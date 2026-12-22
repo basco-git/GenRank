@@ -6,6 +6,7 @@ import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/
 import { useGame, seedHistory, Trade, weekKeyOf } from "./game";
 import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { factors, briefing } from "@/lib/briefing";
+import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory } from "@/lib/players";
 
 const stockHref = (s: Stock) => `/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`;
 
@@ -448,8 +449,7 @@ export function MarketBriefing() {
 }
 
 // ---- 종목 토론방 ----
-type Post = { id: string; who: string; text: string; side: "buy" | "sell" | "hold"; at: number; likes: number; mine?: boolean };
-const SIM_NAMES = ["순위헌터", "저평가줍줍", "차트보는고양이", "랭킹개미", "역전의명수", "존버는승리", "새벽개미", "순위분석가", "브랜드덕후", "다음주1위"];
+type Post = { id: string; who: string; style?: string; text: string; side: "buy" | "sell" | "hold"; at: number; likes: number; mine?: boolean };
 
 function simPosts(s: Stock): Post[] {
   let seed = 0; for (const ch of s.id) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
@@ -467,11 +467,18 @@ function simPosts(s: Stock): Post[] {
     ...(s.rank === 1 && s.previousRank === 1 ? [{ text: `1위 유지하면 배당 2% 받으니까 보유 중이에요`, side: "buy" as const }] : []),
   ];
   const picked = [...templates].sort(() => rnd() - 0.5).slice(0, 5);
-  return picked.map((t, i) => ({
-    id: `sim-${s.id}-${i}`, who: SIM_NAMES[Math.floor(rnd() * SIM_NAMES.length)],
-    text: t.text, side: t.side, at: Date.now() - Math.floor((i + 1) * (14 + rnd() * 40)) * 60000,
-    likes: Math.floor(rnd() * 18),
-  })).sort((a, b) => b.at - a.at);
+  const used = new Set<number>();
+  return picked.map((t, i) => {
+    // 50명 풀에서, 이 카테고리를 선호하는 참여자가 더 자주 등장 (중복 없이)
+    let p = pickPlayerForCategory(s.categoryKey, rnd);
+    for (let k = 0; k < 8 && used.has(p.id); k++) p = pickPlayerForCategory(s.categoryKey, rnd);
+    used.add(p.id);
+    return {
+      id: `sim-${s.id}-${i}`, who: p.name, style: p.style,
+      text: t.text, side: t.side, at: Date.now() - Math.floor((i + 1) * (14 + rnd() * 40)) * 60000,
+      likes: Math.floor(rnd() * 18),
+    };
+  }).sort((a, b) => b.at - a.at);
 }
 
 const sideLabel = (side: Post["side"]) => side === "buy" ? "매수 의견" : side === "sell" ? "매도 의견" : "관망";
@@ -550,6 +557,7 @@ export function Discussion({ s }: { s: Stock }) {
           <div className="post" key={post.id}>
             <div className="post-head">
               <b>{post.who}</b>
+              {post.style && <span className="sub">{post.style}</span>}
               <span className={`badge ${post.side === "buy" ? "badge-up" : post.side === "sell" ? "badge-down" : "badge-flat"}`}>{sideLabel(post.side)}</span>
               <span className="sub">{timeAgo(post.at)}</span>
             </div>
@@ -715,35 +723,30 @@ export function PortfolioView() {
   );
 }
 
-const LEAGUE = [
-  ["순위헌터", 18.4], ["개미왕김철수", 15.2], ["역전의명수", 12.7], ["저평가줍줍", 9.8],
-  ["차트보는고양이", 7.1], ["다음주1위", 4.6], ["존버는승리", 2.3], ["랭킹개미", 0.8],
-  ["물타기전문", -1.9], ["손절장인", -4.4], ["새벽개미", -7.2],
-] as const;
-
 export function LeagueView() {
   const g = useGame();
   const myGrade = useMyGrade();
-  // 시뮬레이션 참여자 등급: 수익률과 이름 기반 활동량으로 같은 기준 적용
-  const simGrade = (name: string, r: number) => {
-    let seed = 0; for (const ch of name) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
-    const score = gradeScore({ profitPct: r, trades: 4 + (seed % 16), holdings: 1 + (seed % 5), dividendClaims: seed % 4 });
-    return { grade: gradeFor(score.total), score: score.total };
-  };
-  const rows = [...LEAGUE.map(([name, r]) => ({ name, r, me: false, ...simGrade(name, r) })),
-    { name: "나", r: Math.round(g.profitPct * 10) / 10, me: true, grade: myGrade.grade, score: myGrade.score.total }]
+  // 시뮬레이션 참여자 50명 전원 + 나. 등급은 같은 기준으로 산출
+  const rows = [...PLAYERS.map((p) => {
+      const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
+      return { name: p.name, r: p.profitPct, me: false, style: p.style, fav: p.favCategoryName, grade: gradeFor(score.total), score: score.total };
+    }),
+    { name: "나", r: Math.round(g.profitPct * 10) / 10, me: true, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total }]
     .sort((a, b) => b.r - a.r);
+  const myRank = rows.findIndex((r) => r.me) + 1;
   return (
     <>
       <h1 style={{ letterSpacing: -1 }}>리그</h1>
-      <p className="sub">이번 주 시즌 수익률 순위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요. 다른 참여자는 시뮬레이션 참여자예요.</p>
+      <p className="sub">이번 주 시즌 수익률 순위예요. 시뮬레이션 참여자 {PLAYER_COUNT}명과 내가 함께 겨뤄요. 내 순위는 {rows.length}명 중 {myRank}위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
       <div className="table-wrap">
       <table className="stocks">
-        <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
+        <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
         <tbody>{rows.map((r, i) => (
           <tr key={r.name} style={r.me ? { background: "#fff3bf", fontWeight: 800 } : undefined}>
             <td className="rank">{i + 1}</td>
-            <td style={{ textAlign: "left" }}>{r.name}{r.me ? " (나)" : ""}</td>
+            <td style={{ textAlign: "left" }}>{r.name}{r.me ? " (나)" : ""}
+              {r.fav && <div className="sub">{r.fav} 선호</div>}</td>
+            <td>{r.style || "-"}</td>
             <td><GradeBadge grade={r.grade} score={r.score} /></td>
             <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>
             <td>{fmt(1_000_000 * (1 + r.r / 100))}점</td>

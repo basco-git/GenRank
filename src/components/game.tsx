@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
 import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
+import { pickPlayer, Player } from "@/lib/players";
 
 export type Holding = { qty: number; avg: number };
 export type Trade = { id: string; who: string; stockId: string; name: string; category: string; side: "buy" | "sell"; qty: number; price: number; at: number; mine?: boolean };
@@ -11,7 +12,6 @@ type State = {
 };
 const START = 1_000_000;
 const initial: State = { cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null };
-const NAMES = ["개미왕김철수", "순위헌터", "저평가줍줍", "다음주1위", "차트보는고양이", "랭킹개미", "역전의명수", "존버는승리", "AI추천신봉자", "떡상기원", "손절장인", "물타기전문", "새벽개미", "순위분석가", "브랜드덕후"];
 export const TICK_MS = 2800; // 눈이 편하도록 체결 틱 간격을 늦춤
 
 type Ctx = {
@@ -61,15 +61,37 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const priceOf = (s: Stock, adj = stateRef.current.demandAdj[s.id] || 0) => currentPrice(s, adj);
 
-  function simTrade(seed: number): Trade {
+  // 참여자 성향에 맞는 종목 풀: 선호 카테고리와 성향별 신호로 종목을 고른다
+  function stockForPlayer(p: Player): Stock {
+    let pool = allStocks;
+    if (Math.random() < 0.55) pool = pool.filter((s) => s.categoryKey === p.favCategoryKey);
+    if (p.style === "공격형" && Math.random() < 0.6) pool = pool.filter((s) => s.rank >= 4 || s.volatility >= 1);
+    if (p.style === "안정형" && Math.random() < 0.7) pool = pool.filter((s) => s.rank <= 3 && s.consensusCount >= 4);
+    if (p.style === "추세추종" && Math.random() < 0.65) pool = pool.filter((s) => s.momentum > 0);
+    if (p.style === "역발상" && Math.random() < 0.65) pool = pool.filter((s) => s.demandPct < 0 || s.momentum < 0);
+    if (p.style === "배당형" && Math.random() < 0.7) pool = pool.filter((s) => s.rank <= 2);
+    if (!pool.length) pool = allStocks;
     // 상위 종목에 체결이 몰리도록 가중 선택 (시장이 살아 보이게)
-    const pool = Math.random() < 0.55 ? allStocks.filter((s) => s.rank <= 5) : allStocks;
-    const s = pool[Math.floor(Math.random() * pool.length)];
-    const side = Math.random() < 0.58 ? "buy" : "sell";
+    if (Math.random() < 0.45) { const top = pool.filter((s) => s.rank <= 5); if (top.length) pool = top; }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function simTrade(seed: number, player?: Player): Trade {
+    // 50명 중 활동 빈도 가중으로 한 명만 활성화 (틱마다 일부만 움직여 가볍게 유지)
+    const p = player || pickPlayer();
+    const s = stockForPlayer(p);
+    // 매수 성향: 추세추종·배당형은 매수 우위, 역발상은 하락 종목 매수, 공격형은 양방향 활발
+    let buyBias = 0.56;
+    if (p.style === "추세추종") buyBias = s.momentum > 0 ? 0.72 : 0.4;
+    if (p.style === "역발상") buyBias = s.demandPct < 0 ? 0.7 : 0.42;
+    if (p.style === "배당형") buyBias = s.rank === 1 ? 0.75 : 0.5;
+    if (p.style === "안정형") buyBias = 0.6;
+    const side = Math.random() < buyBias ? "buy" : "sell";
+    const maxQty = p.style === "공격형" ? 60 : p.style === "안정형" ? 18 : 40;
     return {
-      id: `sim-${seed}-${Date.now()}-${Math.random()}`, who: NAMES[Math.floor(Math.random() * NAMES.length)],
+      id: `sim-${seed}-${Date.now()}-${Math.random()}`, who: p.name,
       stockId: s.id, name: s.name, category: s.categoryName, side,
-      qty: 1 + Math.floor(Math.random() * 40), price: priceOf(s), at: Date.now(),
+      qty: 1 + Math.floor(Math.random() * maxQty), price: priceOf(s), at: Date.now(),
     };
   }
 
@@ -93,8 +115,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const interval = reduced ? 8000 : TICK_MS;
     const t = setInterval(() => {
       if (document.hidden) return; // 탭이 숨겨지면 틱 중단
-      const trades = [simTrade(Math.random()), simTrade(Math.random())];
-      if (Math.random() < 0.5) trades.push(simTrade(Math.random()));
+      // 50명 중 틱마다 2~3명만 활성화해 성능과 눈 편한 움직임을 유지
+      const active = new Set<number>();
+      const trades: Trade[] = [];
+      const count = Math.random() < 0.5 ? 3 : 2;
+      while (trades.length < count) {
+        const p = pickPlayer();
+        if (active.has(p.id)) continue;
+        active.add(p.id);
+        trades.push(simTrade(Math.random(), p));
+      }
       setFeed((f) => [...trades, ...f].slice(0, 80));
       setState((st) => {
         const demandAdj = { ...st.demandAdj };
