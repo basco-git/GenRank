@@ -499,3 +499,10 @@ tr.league-me td{border-bottom-color:var(--gold)}
   .shop-grid{grid-template-columns:1fr}
   .profile-frame{min-width:0;width:100%}
 }
+
+/* 벽지·바닥 테마: 벽/바닥 영역에 또렷하게 보이도록 강한 오버레이를 쓴다.
+   벽은 상단 영역, 바닥은 배경 이미지의 원근 바닥 모양 폴리곤에만 입힌다. */
+.room-wall-overlay{position:absolute;left:0;right:0;top:0;height:73%;pointer-events:none;mix-blend-mode:multiply;transition:background .25s}
+.room-floor-overlay{position:absolute;inset:0;height:auto;pointer-events:none;transition:background .25s;
+  clip-path:polygon(0 84%,47% 72.5%,100% 76.5%,100% 100%,0 100%)}
+.theme-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35);margin-right:7px;vertical-align:-2px}

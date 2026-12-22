@@ -88,17 +88,19 @@ export const ROOM_SIZES = [
   { name: "큰 방", price: 300000, scale: 0.66, desc: "넓은 거실 크기예요. 가구와 소품을 마음껏 배치하세요." },
 ] as const;
 
-// 벽지/바닥 테마: 배경 이미지에 색조를 입혀 분위기를 바꾼다
+// 벽지/바닥 테마: 벽 영역과 바닥 영역에 또렷한 색 오버레이를 입힌다.
+// 배경 이미지가 크림색이라 hue-rotate 필터만으로는 색 차이가 거의 보이지 않아,
+// 영역별 오버레이(벽: 상단, 바닥: 원근 폴리곤)로 확실하게 구분한다.
 export const WALLPAPERS = [
-  { id: "cream", name: "크림 벽지", price: 0, filter: "none" },
-  { id: "mint", name: "민트 벽지", price: 20000, filter: "hue-rotate(55deg) saturate(1.15)" },
-  { id: "rose", name: "로즈 벽지", price: 20000, filter: "hue-rotate(-28deg) saturate(1.2)" },
-  { id: "sky", name: "하늘 벽지", price: 30000, filter: "hue-rotate(95deg) saturate(1.05) brightness(1.03)" },
-  { id: "night", name: "밤하늘 벽지", price: 40000, filter: "hue-rotate(150deg) saturate(1.3) brightness(0.72)" },
+  { id: "cream", name: "크림 벽지", price: 0, overlay: "transparent", swatch: "#f6ead2" },
+  { id: "mint", name: "민트 벽지", price: 20000, overlay: "rgba(64,196,150,0.42)", swatch: "#7fd8b8" },
+  { id: "rose", name: "로즈 벽지", price: 20000, overlay: "rgba(244,114,160,0.40)", swatch: "#f9a8c4" },
+  { id: "sky", name: "하늘 벽지", price: 30000, overlay: "rgba(74,160,240,0.42)", swatch: "#8fc6f7" },
+  { id: "night", name: "밤하늘 벽지", price: 40000, overlay: "rgba(24,32,92,0.58)", swatch: "#2b3568" },
 ] as const;
 export const FLOORS = [
-  { id: "oak", name: "오크 바닥", price: 0, overlay: "transparent" },
-  { id: "walnut", name: "월넛 바닥", price: 20000, overlay: "rgba(90,55,25,0.28)" },
-  { id: "white", name: "화이트 바닥", price: 20000, overlay: "rgba(255,255,255,0.35)" },
-  { id: "gray", name: "그레이 바닥", price: 30000, overlay: "rgba(90,95,105,0.30)" },
+  { id: "oak", name: "오크 바닥", price: 0, overlay: "transparent", swatch: "#e3b87e" },
+  { id: "walnut", name: "월넛 바닥", price: 20000, overlay: "rgba(82,45,18,0.62)", swatch: "#7a4a24" },
+  { id: "white", name: "화이트 바닥", price: 20000, overlay: "rgba(252,250,244,0.72)", swatch: "#f7f3e8" },
+  { id: "gray", name: "그레이 바닥", price: 30000, overlay: "rgba(88,96,110,0.62)", swatch: "#8b95a5" },
 ] as const;

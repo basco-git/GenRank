@@ -54,8 +54,8 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
       onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerLeave={endDrag}
       onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="room-bg-img" src="/room/room-bg.webp" alt="" draggable={false} aria-hidden="true"
-        style={{ filter: wallpaper.filter }} />
+      <img className="room-bg-img" src="/room/room-bg.webp" alt="" draggable={false} aria-hidden="true" />
+      <div className="room-wall-overlay" style={{ background: wallpaper.overlay }} aria-hidden="true" />
       <div className="room-floor-overlay" style={{ background: floor.overlay }} aria-hidden="true" />
       {placed.map(({ item, p }) => (
         <div key={item.id}
@@ -183,6 +183,7 @@ export function RoomView() {
             return (
               <button key={t.id} className={`room-tab${g.state.wallpaper === t.id ? " on" : ""}`}
                 onClick={() => setError(g.buyTheme("wallpaper", t.id) || "")}>
+                <span className="theme-swatch" style={{ background: t.swatch }} aria-hidden="true" />
                 {t.name}{owned ? "" : ` · ${fmt(t.price)}점`}
               </button>
             );
@@ -194,6 +195,7 @@ export function RoomView() {
             return (
               <button key={t.id} className={`room-tab${g.state.floor === t.id ? " on" : ""}`}
                 onClick={() => setError(g.buyTheme("floor", t.id) || "")}>
+                <span className="theme-swatch" style={{ background: t.swatch }} aria-hidden="true" />
                 {t.name}{owned ? "" : ` · ${fmt(t.price)}점`}
               </button>
             );

@@ -90,6 +90,53 @@ const touchActivity = (st: State): State => {
   return { ...st, activeWeeks: st.activeWeeks.includes(wk) ? st.activeWeeks : [...st.activeWeeks, wk], joinedAt: st.joinedAt || Date.now() };
 };
 
+// 저장된 상태를 안전하게 복원한다. 방 물품은 보유 목록과 배치 기록의 합집합으로
+// 되살려, 어느 한쪽만 남아 있어도 산 물품이 사라지지 않게 한다.
+function parseSaved(raw: string): State {
+  const parsed = JSON.parse(raw);
+  delete parsed._savedAt;
+  const clampNum = (v: unknown, min: number, max: number, fallback: number) =>
+    typeof v === "number" && Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback;
+  const placed: Record<string, Placement> = {};
+  for (const [k, v] of Object.entries((parsed.roomPlaced || {}) as Record<string, Partial<Placement>>)) {
+    if (!roomItemById.has(k) || !v || typeof v !== "object") continue;
+    const d = defaultPlacement(roomItemById.get(k)!);
+    placed[k] = {
+      x: clampNum(v.x, -5, 95, d.x), y: clampNum(v.y, 0, 92, d.y),
+      w: clampNum(v.w, 3, 45, d.w), flip: Boolean(v.flip),
+      rot: clampNum(v.rot, 0, 360, 0), z: clampNum(v.z, -100, 100, 1),
+    };
+  }
+  // 옛 고정 슬롯 배치 기록(roomEquipped)도 자유 배치로 이전하되, 이미 배치된 물품은 덮지 않는다
+  for (const v of Object.values(parsed.roomEquipped || {})) {
+    if (roomItemById.has(v as string) && !placed[v as string]) {
+      placed[v as string] = defaultPlacement(roomItemById.get(v as string)!, Object.keys(placed).length + 1);
+    }
+  }
+  const roomItems = [...new Set([
+    ...(Array.isArray(parsed.roomItems) ? parsed.roomItems.filter((id: string) => roomItemById.has(id)) : []),
+    ...Object.keys(placed),
+  ])];
+  const loadedState = { ...initial, ...parsed,
+    attendance: { ...initial.attendance, ...(parsed.attendance || {}) },
+    quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
+    seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
+    roomItems,
+    roomEquipped: Object.fromEntries(Object.entries(parsed.roomEquipped || {}).filter(([, v]) => roomItemById.has(v as string))),
+    roomSpent: parsed.roomSpent || 0,
+    roomPlaced: placed,
+    roomSize: clampNum(parsed.roomSize, 0, ROOM_SIZES.length - 1, 0),
+    wallpaper: WALLPAPERS.some((t) => t.id === parsed.wallpaper) ? parsed.wallpaper : "cream",
+    floor: FLOORS.some((t) => t.id === parsed.floor) ? parsed.floor : "oak",
+    ownedThemes: Array.isArray(parsed.ownedThemes) ? parsed.ownedThemes : [],
+    mascotInRoom: parsed.mascotInRoom !== false } as State;
+  const weeks = new Set(loadedState.activeWeeks);
+  for (const tr of loadedState.myTrades) weeks.add(weekKeyOf(tr.at));
+  loadedState.activeWeeks = [...weeks];
+  if (!loadedState.joinedAt) loadedState.joinedAt = loadedState.myTrades.length ? Math.min(...loadedState.myTrades.map((t) => t.at)) : Date.now();
+  return loadedState;
+}
+
 export function GameProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(initial);
   const [feed, setFeed] = useState<Trade[]>([]);
@@ -97,7 +144,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
   const [flash, setFlash] = useState<Record<string, 1 | -1>>({});
   const [history, setHistory] = useState<Record<string, number[]>>({});
-  const loaded = useRef(false);
+  // 저장 가능 여부: 복원이 끝나기 전에는 절대 저장하지 않는다.
+  // (복원 전 초기 상태를 저장하면 기존 기록을 덮어써 산 물품이 사라진다)
+  const [hydrated, setHydrated] = useState(false);
+  const lastSavedAt = useRef(0);
   const [ready, setReady] = useState(false);
   const [celebration, setCelebration] = useState(0);
   const stateRef = useRef(state); stateRef.current = state;
@@ -142,26 +192,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem("rankjang-v1");
       if (raw) {
-        const parsed = JSON.parse(raw);
-        const loadedState = { ...initial, ...parsed,
-          attendance: { ...initial.attendance, ...(parsed.attendance || {}) },
-          quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
-          seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
-          roomItems: Array.isArray(parsed.roomItems) ? parsed.roomItems.filter((id: string) => roomItemById.has(id)) : [],
-          roomEquipped: Object.fromEntries(Object.entries(parsed.roomEquipped || {}).filter(([, v]) => roomItemById.has(v as string))), roomSpent: parsed.roomSpent || 0,
-          roomPlaced: parsed.roomPlaced && Object.keys(parsed.roomPlaced).length ? Object.fromEntries(Object.entries(parsed.roomPlaced).filter(([k]) => roomItemById.has(k))) : Object.fromEntries(Object.values(parsed.roomEquipped || {}).filter((v) => roomItemById.has(v as string)).map((v, i) => [v, defaultPlacement(roomItemById.get(v as string)!, i + 1)])),
-          roomSize: parsed.roomSize || 0, wallpaper: parsed.wallpaper || "cream", floor: parsed.floor || "oak",
-          ownedThemes: Array.isArray(parsed.ownedThemes) ? parsed.ownedThemes : [], mascotInRoom: parsed.mascotInRoom !== false } as State;
-        const weeks = new Set(loadedState.activeWeeks);
-        for (const tr of loadedState.myTrades) weeks.add(weekKeyOf(tr.at));
-        loadedState.activeWeeks = [...weeks];
-        if (!loadedState.joinedAt) loadedState.joinedAt = loadedState.myTrades.length ? Math.min(...loadedState.myTrades.map((t) => t.at)) : Date.now();
-        setState(loadedState);
+        lastSavedAt.current = JSON.parse(raw)._savedAt || 0;
+        setState(parseSaved(raw));
       } else {
         setState((st) => ({ ...st, joinedAt: Date.now() }));
       }
     } catch {}
-    loaded.current = true;
+    // 복원된 상태와 같은 커밋에서 hydrated를 켜야 저장 이펙트가 초기 상태를 쓰지 않는다
+    setHydrated(true);
     setReady(true);
     setFeed(Array.from({ length: 14 }, (_, i) => ({ ...simTrade(i), at: Date.now() - i * 47000 })));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -204,9 +242,39 @@ export function GameProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 저장: 복원이 끝난 뒤에만, 저장 시각과 함께 기록한다
   useEffect(() => {
-    if (loaded.current) try { localStorage.setItem("rankjang-v1", JSON.stringify(state)); } catch {}
-  }, [state]);
+    if (!hydrated) return;
+    try {
+      lastSavedAt.current = Date.now();
+      localStorage.setItem("rankjang-v1", JSON.stringify({ ...state, _savedAt: lastSavedAt.current }));
+    } catch {}
+  }, [state, hydrated]);
+
+  // 다른 탭에서 저장한 최신 상태를 받아들인다.
+  // 탭마다 틱으로 전체 상태를 저장하므로, 동기화가 없으면 오래된 탭이
+  // 다른 탭에서 산 물품을 덮어써 사라지게 만든다.
+  useEffect(() => {
+    if (!hydrated) return;
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== "rankjang-v1" || !e.newValue) return;
+      try {
+        const savedAt = JSON.parse(e.newValue)._savedAt || 0;
+        if (savedAt <= lastSavedAt.current) return;
+        lastSavedAt.current = savedAt;
+        setState(parseSaved(e.newValue));
+      } catch {}
+    };
+    const flush = () => {
+      try {
+        lastSavedAt.current = Date.now();
+        localStorage.setItem("rankjang-v1", JSON.stringify({ ...stateRef.current, _savedAt: lastSavedAt.current }));
+      } catch {}
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pagehide", flush);
+    return () => { window.removeEventListener("storage", onStorage); window.removeEventListener("pagehide", flush); };
+  }, [hydrated]);
 
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2600); };
   const demand = (s: Stock) => clampDemand(s.demandPct + (state.demandAdj[s.id] || 0));
@@ -339,6 +407,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
   const buyRoomItem = (itemId: string): string | null => {
+    if (!ready) return "기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
     const item = roomItemById.get(itemId);
     if (!item) return "물건을 찾을 수 없어요.";
     if (state.roomItems.includes(itemId)) {
@@ -371,6 +440,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setState((st) => { const roomPlaced = { ...st.roomPlaced }; delete roomPlaced[itemId]; return { ...st, roomPlaced }; });
 
   const buyRoomSize = (): string | null => {
+    if (!ready) return "기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
     const next = ROOM_SIZES[state.roomSize + 1];
     if (!next) return "이미 가장 큰 방이에요.";
     if (next.price > state.cash) return `포인트가 ${(next.price - state.cash).toLocaleString("ko-KR")}점 부족해요.`;
@@ -381,6 +451,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   };
 
   const buyTheme = (kind: "wallpaper" | "floor", id: string): string | null => {
+    if (!ready) return "기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
     const list = kind === "wallpaper" ? WALLPAPERS : FLOORS;
     const theme = list.find((t) => t.id === id);
     if (!theme) return "테마를 찾을 수 없어요.";
