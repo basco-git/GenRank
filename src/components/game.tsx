@@ -20,6 +20,8 @@ type State = {
   dividendClaims: number; dividendClaimWeeks: string[]; activeWeeks: string[]; joinedAt: number | null;
   attendance: { lastDate: string | null; streak: number; total: number; lastReward: number };
   quiz: { lastDate: string | null; selectedId: string | null; correct: boolean | null; total: number; correctCount: number; streak: number };
+  relief: { lastDate: string | null; total: number; lastAmount: number };
+  resetCount: number; lastResetAt: number | null;
   seasonRecords: SeasonRecord[];
   roomItems: string[]; roomEquipped: Record<string, string>; roomSpent: number;
   roomPlaced: Record<string, Placement>; roomSize: number; wallpaper: string; floor: string; ownedThemes: string[]; mascotInRoom: boolean;
@@ -29,9 +31,13 @@ export const DEFAULT_NICKNAME = "랭크장유저";
 const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null,
   attendance: { lastDate: null, streak: 0, total: 0, lastReward: 0 },
   quiz: { lastDate: null, selectedId: null, correct: null, total: 0, correctCount: 0, streak: 0 },
+  relief: { lastDate: null, total: 0, lastAmount: 0 }, resetCount: 0, lastResetAt: null,
   seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0, wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true };
 export const ATTENDANCE_BASE = 5000;
 export const QUIZ_REWARD = 10000;
+export const START_POINTS = START;
+export const RELIEF_AMOUNT = 50_000;
+export const RELIEF_THRESHOLD = 100_000;
 export const attendanceReward = (streak: number) => ATTENDANCE_BASE + Math.min(Math.max(streak - 1, 0), 6) * 1000;
 export function localDateKey(at = Date.now()): string {
   const d = new Date(at);
@@ -53,6 +59,8 @@ type Ctx = {
   toggleWatch: (id: string) => void; claimDividend: () => void;
   setNickname: (name: string) => string | null;
   claimAttendance: () => number;
+  claimRelief: () => number;
+  resetGame: (options: { keepNickname: boolean; keepRoom: boolean }) => boolean;
   answerQuiz: (selectedId: string, correctId: string) => boolean | null;
   buyRoomItem: (itemId: string) => string | null;
   equipRoomItem: (itemId: string) => void;
@@ -120,6 +128,9 @@ function parseSaved(raw: string): State {
   const loadedState = { ...initial, ...parsed,
     attendance: { ...initial.attendance, ...(parsed.attendance || {}) },
     quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
+    relief: { ...initial.relief, ...(parsed.relief || {}) },
+    resetCount: clampNum(parsed.resetCount, 0, 100000, 0),
+    lastResetAt: typeof parsed.lastResetAt === "number" && Number.isFinite(parsed.lastResetAt) ? parsed.lastResetAt : null,
     seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
     roomItems,
     roomEquipped: Object.fromEntries(Object.entries(parsed.roomEquipped || {}).filter(([, v]) => roomItemById.has(v as string))),
@@ -406,6 +417,45 @@ export function GameProvider({ children }: { children: ReactNode }) {
   };
 
 
+
+  // 긴급 지원금: 보유 포인트가 시작 금액의 10% 이하로 떨어졌을 때 하루 한 번 50,000점을 지급한다.
+  // 총 자산이 아니라 바로 쓸 수 있는 보유 포인트 기준이라, 종목에 묶인 경우에도 회복할 수 있다.
+  const claimRelief = (): number => {
+    const today = localDateKey();
+    if (!ready || state.cash > RELIEF_THRESHOLD || state.relief.lastDate === today) return 0;
+    setState((st) => st.cash > RELIEF_THRESHOLD || st.relief.lastDate === today ? st : touchActivity({
+      ...st, cash: st.cash + RELIEF_AMOUNT,
+      relief: { lastDate: today, total: st.relief.total + 1, lastAmount: RELIEF_AMOUNT },
+    }));
+    celebrate();
+    say(`긴급 지원금 ${RELIEF_AMOUNT.toLocaleString("ko-KR")}점 지급 완료`);
+    return RELIEF_AMOUNT;
+  };
+
+  // 초기화: 보유 포인트를 시작 금액으로 되돌리고 보유 종목·거래·배당 기록을 비운다.
+  // 출석·퀴즈·긴급 지원금의 하루 제한과 시즌 기록은 악용 방지와 기록 보존을 위해 유지한다.
+  const resetGame = (options: { keepNickname: boolean; keepRoom: boolean }): boolean => {
+    if (!ready) return false;
+    setState((st) => touchActivity({
+      ...st,
+      nickname: options.keepNickname ? st.nickname : DEFAULT_NICKNAME,
+      cash: START,
+      holdings: {},
+      myTrades: [],
+      dividendWeek: null,
+      dividendClaims: 0,
+      dividendClaimWeeks: [],
+      resetCount: st.resetCount + 1,
+      lastResetAt: Date.now(),
+      ...(options.keepRoom ? {} : {
+        roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0,
+        wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true,
+      }),
+    }));
+    say(`초기화 완료 · 시작 포인트 ${START.toLocaleString("ko-KR")}점으로 다시 시작해요`);
+    return true;
+  };
+
   const buyRoomItem = (itemId: string): string | null => {
     if (!ready) return "기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
     const item = roomItemById.get(itemId);
@@ -501,7 +551,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyTheme, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, claimRelief, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyTheme, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
       {children}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>

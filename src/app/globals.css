@@ -506,3 +506,14 @@ tr.league-me td{border-bottom-color:var(--gold)}
 .room-floor-overlay{position:absolute;inset:0;height:auto;pointer-events:none;transition:background .25s;
   clip-path:polygon(0 84%,47% 72.5%,100% 76.5%,100% 100%,0 100%)}
 .theme-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35);margin-right:7px;vertical-align:-2px}
+
+
+/* 포인트 회복·초기화 */
+.recovery-panel{border-color:var(--gold);background:#fffdf4}
+.recovery-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.reset-confirm{border:1px solid #e5b4b4;background:#fff5f5;padding:14px;margin-top:14px}
+.reset-confirm p{line-height:1.65}
+.recovery-check{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-weight:700;cursor:pointer;line-height:1.45}
+.recovery-check input{margin-top:3px;flex:0 0 auto}
+.recovery-message{font-weight:800;color:var(--accent);line-height:1.6}
+@media(max-width:640px){.recovery-actions .btn{width:100%;text-align:center}}

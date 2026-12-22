@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/lib/market";
-import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD } from "./game";
+import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD, RELIEF_AMOUNT, RELIEF_THRESHOLD, START_POINTS } from "./game";
 import { RankMascot } from "./mascots";
 import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { factors, briefing } from "@/lib/briefing";
@@ -276,6 +276,74 @@ export function DailyPanel() {
   );
 }
 
+
+// ---- 포인트 회복: 긴급 지원금과 초기화 ----
+export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
+  const g = useGame();
+  const today = localDateKey();
+  const claimedToday = g.state.relief.lastDate === today;
+  const eligible = g.ready && g.state.cash <= RELIEF_THRESHOLD && !claimedToday;
+  const [confirming, setConfirming] = useState(false);
+  const [keepNickname, setKeepNickname] = useState(true);
+  const [keepRoom, setKeepRoom] = useState(true);
+  const [message, setMessage] = useState("");
+
+  const claim = () => {
+    const amount = g.claimRelief();
+    setMessage(amount ? `긴급 지원금 ${fmt(amount)}점을 받았어요. 보유 포인트가 ${fmt(g.state.cash + amount)}점이 돼요.` : "지금은 긴급 지원금을 받을 수 없어요.");
+  };
+  const reset = () => {
+    if (!g.resetGame({ keepNickname, keepRoom })) {
+      setMessage("기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");
+      return;
+    }
+    setConfirming(false);
+    setMessage(`초기화했어요. 보유 포인트 ${fmt(START_POINTS)}점으로 다시 시작해요.${keepNickname ? " 닉네임은 유지했어요." : " 닉네임은 기본값으로 돌아갔어요."}${keepRoom ? " 방 꾸미기는 유지했어요." : " 방 꾸미기도 초기화했어요."}`);
+  };
+
+  return (
+    <section className="panel recovery-panel" aria-label="포인트 회복과 초기화">
+      <h2>포인트 회복</h2>
+      <p className="sub">
+        보유 포인트가 <b>{fmt(RELIEF_THRESHOLD)}점 이하</b>일 때 하루 한 번 <b>긴급 지원금 {fmt(RELIEF_AMOUNT)}점</b>을 받을 수 있어요.
+        현재 보유 포인트는 <b>{fmt(g.state.cash)}점</b>이에요.
+      </p>
+      <div className="recovery-actions">
+        <button className="btn" disabled={!eligible} onClick={claim}>
+          {claimedToday ? "오늘 지원금 수령 완료" : `긴급 지원금 ${fmt(RELIEF_AMOUNT)}점 받기`}
+        </button>
+        {!confirming && <button className="btn ghost" disabled={!g.ready} onClick={() => { setConfirming(true); setMessage(""); }}>처음부터 다시 시작</button>}
+      </div>
+      {!eligible && !claimedToday && <p className="sub">보유 포인트가 {fmt(RELIEF_THRESHOLD)}점 이하로 떨어지면 지원금 버튼이 열려요.</p>}
+      {claimedToday && <p className="sub">오늘은 이미 받았어요. 내일 다시 받을 수 있어요. 누적 수령 {g.state.relief.total}회</p>}
+      {confirming && (
+        <div className="reset-confirm" role="alert">
+          <b>정말 초기화할까요?</b>
+          <p>
+            보유 포인트가 시작 금액 <b>{fmt(START_POINTS)}점</b>으로 돌아가고, 보유 종목·내 체결 내역·배당 수령 기록은 삭제돼요.
+            등급과 배지는 초기화된 기록 기준으로 다시 계산돼요. 출석·퀴즈·긴급 지원금의 하루 제한과 역대 시즌 기록은 유지돼요.
+          </p>
+          <label className="recovery-check">
+            <input type="checkbox" checked={keepNickname} onChange={(e) => setKeepNickname(e.target.checked)} />
+            닉네임 유지하기 ({g.state.nickname})
+          </label>
+          <label className="recovery-check">
+            <input type="checkbox" checked={keepRoom} onChange={(e) => setKeepRoom(e.target.checked)} />
+            방 꾸미기 유지하기 (물건 {g.state.roomItems.length}개·방 크기·벽지·바닥)
+          </label>
+          <p className="sub">유지하지 않으면 닉네임은 기본값으로, 방은 빈 작은 방으로 돌아가요.</p>
+          <div className="recovery-actions">
+            <button className="btn sell" onClick={reset}>초기화 실행</button>
+            <button className="btn ghost" onClick={() => setConfirming(false)}>취소</button>
+          </div>
+        </div>
+      )}
+      {message && <p className="recovery-message" role="status">{message}</p>}
+      {!compact && <p className="sub">지원금과 초기화 결과는 이 브라우저에 저장돼 새로고침해도 유지돼요.</p>}
+    </section>
+  );
+}
+
 // ---- 역대 시즌 기록 (내 기록 기준) ----
 export function SeasonRecords() {
   const g = useGame();
@@ -447,6 +515,7 @@ export function MarketView({ catKey }: { catKey: string }) {
             </div>
             <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link><Link className="btn ghost" href="/room">내 방 꾸미기</Link></p>
           </div>
+          <PointRecoveryPanel compact />
           <MarketBriefing />
           <div className="panel">
             <h2><span className="live-dot" aria-hidden="true" /> 실시간 체결</h2>
@@ -866,6 +935,7 @@ export function PortfolioView() {
         <div className="kpi"><div className="v">{fmt(g.state.cash)}점</div><div className="l">보유 포인트</div></div>
         <div className="kpi"><div className="v">{fmt(g.dividendDue)}점</div><div className="l">받을 배당 (1위 유지 종목 2%)</div></div>
       </div>
+      <PointRecoveryPanel />
       <MyGradePanel />
       <SeasonRecords />
       <NicknameEditor />
