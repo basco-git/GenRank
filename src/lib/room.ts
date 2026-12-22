@@ -1,0 +1,51 @@
+import { categories, Stock } from "@/lib/market";
+
+export type RoomGroup = "가구" | "소품" | "배경";
+export type RoomItem = {
+  id: string;
+  name: string;
+  group: RoomGroup;
+  slot: string;
+  slotLabel: string;
+  price: number;
+  desc: string;
+  kind: string;
+  color: string;
+  accent: string;
+  categoryKey: string;
+  rank: number;
+};
+
+// 물건은 실제 GenRank 카테고리 순위와 텍스트로만 연결한다. 브랜드 로고·상표 이미지는 쓰지 않는다.
+export const ROOM_ITEMS: RoomItem[] = [
+  { id: "sofa", name: "포근한 2인 소파", group: "가구", slot: "sofa", slotLabel: "소파 자리", price: 45000, desc: "강아지 둘이 나란히 앉아 시장을 보는 자리예요.", kind: "sofa", color: "#2f7d68", accent: "#f2c94c", categoryKey: "products-fashion", rank: 1 },
+  { id: "desk", name: "순위 분석 책상", group: "가구", slot: "desk", slotLabel: "책상 자리", price: 38000, desc: "다음 주 순위를 예측하며 메모하기 좋은 책상이에요.", kind: "desk", color: "#9a6a3f", accent: "#334155", categoryKey: "software-ai", rank: 1 },
+  { id: "wardrobe", name: "시즌 옷장", group: "가구", slot: "wardrobe", slotLabel: "옷장 자리", price: 52000, desc: "시즌이 바뀔 때마다 방 분위기를 정리해 줘요.", kind: "wardrobe", color: "#7c5c46", accent: "#e8dcc8", categoryKey: "products-fashion", rank: 2 },
+  { id: "bed", name: "낮잠 침대", group: "가구", slot: "bed", slotLabel: "침대 자리", price: 60000, desc: "주간 순위 발표를 기다리며 쉬는 침대예요.", kind: "bed", color: "#dbeafe", accent: "#2563eb", categoryKey: "products-health", rank: 1 },
+  { id: "rug", name: "체크 무늬 러그", group: "가구", slot: "rug", slotLabel: "바닥 자리", price: 24000, desc: "방 가운데를 따뜻하게 채우는 러그예요.", kind: "rug", color: "#b42318", accent: "#f6e7c8", categoryKey: "products-fashion", rank: 3 },
+
+  { id: "coffee", name: "홈카페 커피머신", group: "소품", slot: "coffee", slotLabel: "커피 자리", price: 28000, desc: "아침 출석 후 커피 한 잔과 함께 퀴즈를 풀어요.", kind: "coffee", color: "#3f3f46", accent: "#f59e0b", categoryKey: "places-cafes", rank: 1 },
+  { id: "tv", name: "순위 중계 TV", group: "소품", slot: "tv", slotLabel: "TV 자리", price: 55000, desc: "주간 순위 발표를 큰 화면으로 보는 TV예요.", kind: "tv", color: "#111827", accent: "#38bdf8", categoryKey: "content-tv", rank: 1 },
+  { id: "speaker", name: "방 안 스피커", group: "소품", slot: "speaker", slotLabel: "스피커 자리", price: 22000, desc: "체결 피드를 보며 음악을 듣는 스피커예요.", kind: "speaker", color: "#27272a", accent: "#facc15", categoryKey: "content-music", rank: 1 },
+  { id: "console", name: "미니 게임기", group: "소품", slot: "console", slotLabel: "게임기 자리", price: 34000, desc: "장 마감 후 강아지들과 노는 게임기예요.", kind: "console", color: "#e5e7eb", accent: "#0d5c46", categoryKey: "content-gaming", rank: 1 },
+  { id: "poster", name: "영화 포스터 액자", group: "소품", slot: "poster", slotLabel: "벽 액자 자리", price: 18000, desc: "벽에 걸어 두는 영화 분위기 액자예요.", kind: "poster", color: "#fef3c7", accent: "#92400e", categoryKey: "content-film", rank: 2 },
+  { id: "map", name: "여행 지도", group: "소품", slot: "poster", slotLabel: "벽 액자 자리", price: 20000, desc: "다음 시즌 목표를 표시하는 여행 지도예요.", kind: "map", color: "#dcfce7", accent: "#15803d", categoryKey: "places-travel", rank: 1 },
+  { id: "petbed", name: "강아지 방석", group: "소품", slot: "petbed", slotLabel: "강아지 자리", price: 16000, desc: "두 강아지가 번갈아 눕는 폭신한 방석이에요.", kind: "petbed", color: "#fbcfe8", accent: "#be185d", categoryKey: "products-pets", rank: 1 },
+  { id: "plant", name: "창가 화분", group: "소품", slot: "plant", slotLabel: "화분 자리", price: 14000, desc: "방에 생기를 더하는 작은 화분이에요.", kind: "plant", color: "#b45309", accent: "#16a34a", categoryKey: "products-food", rank: 3 },
+  { id: "lamp", name: "따뜻한 스탠드 조명", group: "소품", slot: "lamp", slotLabel: "조명 자리", price: 26000, desc: "밤에 토론방 글을 읽을 때 켜는 조명이에요.", kind: "lamp", color: "#f59e0b", accent: "#78350f", categoryKey: "products-beauty", rank: 3 },
+  { id: "phone", name: "실시간 알림 거치대", group: "소품", slot: "phone", slotLabel: "거치대 자리", price: 15000, desc: "급등·급락 알림을 바로 확인하는 거치대예요.", kind: "phone", color: "#111827", accent: "#22c55e", categoryKey: "services-telecom", rank: 1 },
+
+  { id: "bg-city", name: "창밖 도시 배경", group: "배경", slot: "background", slotLabel: "배경", price: 70000, desc: "기업 순위를 떠올리게 하는 도시 창밖이에요.", kind: "bg-city", color: "#dbeafe", accent: "#334155", categoryKey: "orgs-companies", rank: 1 },
+  { id: "bg-sunset", name: "노을 여행 배경", group: "배경", slot: "background", slotLabel: "배경", price: 65000, desc: "여행지 순위를 보며 쉬는 노을 배경이에요.", kind: "bg-sunset", color: "#ffedd5", accent: "#ea580c", categoryKey: "places-travel", rank: 2 },
+  { id: "bg-social", name: "소셜 패턴 벽지", group: "배경", slot: "background", slotLabel: "배경", price: 48000, desc: "SNS 순위처럼 경쾌한 동그라미 패턴 벽지예요.", kind: "bg-pattern", color: "#fdf2f8", accent: "#db2777", categoryKey: "software-social-networks", rank: 1 },
+  { id: "bg-night", name: "별밤 배경", group: "배경", slot: "background", slotLabel: "배경", price: 75000, desc: "디지털 자산 순위를 닮은 반짝이는 밤 배경이에요.", kind: "bg-night", color: "#172554", accent: "#facc15", categoryKey: "digital-assets", rank: 1 },
+  { id: "bg-shop", name: "상점 거리 배경", group: "배경", slot: "background", slotLabel: "배경", price: 58000, desc: "쇼핑 카테고리 순위를 떠올리는 상점 거리예요.", kind: "bg-shop", color: "#fef9c3", accent: "#0d5c46", categoryKey: "software-ecommerce", rank: 1 },
+];
+
+export const roomItemById = new Map(ROOM_ITEMS.map((item) => [item.id, item]));
+
+export function linkedStock(item: RoomItem): Stock | null {
+  const cat = categories.find((c) => c.key === item.categoryKey);
+  const stock = cat?.stocks.find((s) => s.rank === item.rank) || cat?.stocks[0];
+  return cat && stock ? ({ ...stock, categoryKey: cat.key, categoryName: cat.name } as Stock) : null;
+}

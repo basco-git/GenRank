@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/lib/market";
-import { useGame, seedHistory, Trade, weekKeyOf } from "./game";
+import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD } from "./game";
+import { DogMascots } from "./mascots";
 import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { factors, briefing } from "@/lib/briefing";
 import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory } from "@/lib/players";
@@ -65,9 +66,9 @@ function rankDelta(s: Stock) {
 }
 
 
-export function GradeBadge({ grade, score }: { grade: Grade; score?: number }) {
+export function GradeBadge({ grade, score, showTitle = true }: { grade: Grade; score?: number; showTitle?: boolean }) {
   return <span className="grade-badge" style={{ color: grade.color, background: grade.bg, borderColor: grade.color }}>
-    {grade.name}{score != null ? ` ${score}점` : ""}
+    {grade.name}{showTitle ? ` · ${grade.title}` : ""}{score != null ? ` ${score}점` : ""}
   </span>;
 }
 
@@ -127,17 +128,46 @@ function BadgeList({ title, defs, earned }: { title: string; defs: readonly { id
 }
 
 export function MyGradePanel() {
+  const g = useGame();
   const { input, score, grade, next } = useMyGrade();
   const badges = useMyBadges();
+  const earned = [
+    ...WEEKLY_BADGES.filter((b) => badges.weekly[b.id]).map((b) => b.name),
+    ...MONTHLY_BADGES.filter((b) => badges.monthly[b.id]).map((b) => b.name),
+  ];
+  const bestSeason = g.state.seasonRecords.length
+    ? Math.max(...g.state.seasonRecords.map((r) => r.bestProfitPct)) : g.profitPct;
   return (
-    <div className="panel" style={{ marginTop: 16 }}>
-      <h2>내 등급과 배지 <span className="sub">내 기록 기준이에요</span></h2>
+    <div className="panel grade-panel" style={{ marginTop: 16, borderColor: grade.frame, boxShadow: `inset 0 0 0 2px ${grade.bg}` }}>
+      <div className="profile-row">
+        <div className="profile-frame" style={{ borderColor: grade.frame, background: grade.bg }}>
+          <span className="sub">내 프로필</span>
+          <b>{g.state.nickname}</b>
+          <span className="profile-title" style={{ color: grade.color }}>{grade.name} · {grade.title}</span>
+        </div>
+        <div>
+          <h2>내 등급과 배지 <span className="sub">내 기록 기준이에요</span></h2>
+          <p className="sub">등급이 오르면 프로필 프레임 색상과 칭호가 바뀌고, 리그에서 내 행이 더 또렷하게 강조돼요.</p>
+          <Link className="btn ghost small" href="/room">내 방에서 성장 보기</Link>
+        </div>
+      </div>
       <p className="grade-line"><GradeBadge grade={grade} score={score.total} />
         <span className="sub">{next ? `다음 등급 ${next.name}까지 ${next.min - score.total}점` : "최고 등급이에요"}</span></p>
       <div className="grade-bar" aria-label={`등급 점수 ${score.total}점`}>
         <i style={{ width: `${score.total}%`, background: grade.color }} />
       </div>
       <p className="sub">수익률 {score.profit}점 · 거래 {input.trades}회 {score.trades}점 · 보유 {input.holdings}종목 {score.holdings}점 · 배당 {input.dividendClaims}회 {score.dividend}점 (100점 만점) · <Link href="/guide">등급 기준 보기</Link></p>
+      <div className="achievement-shelf" aria-label="업적 진열">
+        <h3>업적 진열장</h3>
+        <div className="shelf-items">
+          <span>획득 배지 <b>{earned.length}개</b></span>
+          <span>역대 최고 수익률 <b>{pct(bestSeason)}</b></span>
+          <span>방 물건 <b>{g.state.roomItems.length}개</b></span>
+          <span>연속 출석 <b>{g.state.attendance.streak}일</b></span>
+          <span>퀴즈 정답 <b>{g.state.quiz.correctCount}회</b></span>
+        </div>
+        {earned.length ? <p className="sub">{earned.join(" · ")}</p> : <p className="sub">첫 배지를 획득하면 이곳에 진열돼요.</p>}
+      </div>
       <BadgeList title="주간 배지" defs={WEEKLY_BADGES} earned={badges.weekly} />
       <BadgeList title="월간 누적 배지" defs={MONTHLY_BADGES} earned={badges.monthly} />
     </div>
@@ -160,6 +190,125 @@ export function GuideBanner() {
         <Link className="btn small" href="/guide">가이드 보기</Link>
         <button className="btn ghost small" onClick={close}>닫기</button>
       </div>
+    </div>
+  );
+}
+
+
+// ---- 일일 퀴즈와 출석 보너스 ----
+function hashText(text: string) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h);
+}
+
+export function dailyQuiz(dateKey: string) {
+  const seed = hashText(`rankjang-quiz-${dateKey}`);
+  const cat = categories[seed % categories.length];
+  const correct = stockById.get(cat.stocks[0].id)!;
+  const pool = cat.stocks.slice(1, 9).map((s) => stockById.get(s.id)!);
+  const wrong: Stock[] = [];
+  for (let i = 0; wrong.length < 3 && i < pool.length * 2; i++) {
+    const pick = pool[(seed + i * 3) % pool.length];
+    if (!wrong.some((s) => s.id === pick.id)) wrong.push(pick);
+  }
+  const options = [correct, ...wrong].sort((a, b) =>
+    hashText(`${dateKey}-${a.id}`) - hashText(`${dateKey}-${b.id}`));
+  return { cat, correct, options };
+}
+
+function yesterdayKey(today: string) {
+  const [y, m, d] = today.split("-").map(Number);
+  return localDateKey(new Date(y, m - 1, d - 1).getTime());
+}
+
+export function DailyPanel() {
+  const g = useGame();
+  const today = localDateKey();
+  const quiz = dailyQuiz(today);
+  const attendanceDone = g.state.attendance.lastDate === today;
+  const nextStreak = g.state.attendance.lastDate === yesterdayKey(today) ? g.state.attendance.streak + 1 : 1;
+  const reward = attendanceReward(nextStreak);
+  const quizDone = g.state.quiz.lastDate === today;
+  const selected = quiz.options.find((s) => s.id === g.state.quiz.selectedId);
+  return (
+    <section className="daily-grid" aria-label="오늘의 출석과 퀴즈">
+      <div className="panel daily-card">
+        <div className="daily-dogs"><DogMascots celebrateKey={g.celebration} happy={attendanceDone || g.profitPct > 0} compact /></div>
+        <h2>오늘 출석 보너스</h2>
+        <p className="sub">하루 한 번 접속해 받으면 포인트가 지급돼요. 포인트가 바닥났을 때 회복 장치로도 쓸 수 있어요.</p>
+        <div className="daily-stats">
+          <span>연속 출석 <b>{attendanceDone ? g.state.attendance.streak : nextStreak}일</b></span>
+          <span>누적 출석 <b>{g.state.attendance.total}일</b></span>
+          <span>오늘 보상 <b>{fmt(attendanceDone ? g.state.attendance.lastReward : reward)}점</b></span>
+        </div>
+        <button className="btn" disabled={!g.ready || attendanceDone} onClick={g.claimAttendance}>
+          {attendanceDone ? "오늘 출석 완료" : `${fmt(reward)}점 받기`}
+        </button>
+        <Link className="btn ghost" href="/room" style={{ marginLeft: 8 }}>내 방 가기</Link>
+      </div>
+      <div className="panel daily-card">
+        <p className="briefing-kicker">오늘의 순위 퀴즈 · {today}</p>
+        <h2>{quiz.cat.name} 카테고리 AI 추천 1위는?</h2>
+        <p className="sub">실제 GenRank 순위 데이터로 내는 문제예요. 하루 한 번, 맞히면 {fmt(QUIZ_REWARD)}점을 받아요. 측정 주 {weekStart} · 출처: GenRank.com</p>
+        <div className="quiz-options">
+          {quiz.options.map((s) => {
+            const isCorrect = quizDone && s.id === quiz.correct.id;
+            const isSelected = quizDone && s.id === g.state.quiz.selectedId;
+            return (
+              <button key={s.id} className={`quiz-option${isCorrect ? " correct" : ""}${isSelected && !isCorrect ? " wrong" : ""}`}
+                disabled={!g.ready || quizDone} onClick={() => g.answerQuiz(s.id, quiz.correct.id)}>
+                <b>{s.name}</b>
+                {quizDone && <span>{s.rank}위 · {s.score}점</span>}
+              </button>
+            );
+          })}
+        </div>
+        {quizDone ? (
+          <p className={g.state.quiz.correct ? "up" : "down"}>
+            {g.state.quiz.correct ? `정답이에요. ${fmt(QUIZ_REWARD)}점을 받았어요.` : `아쉬워요. 정답은 ${quiz.correct.name}예요.`}
+            {selected && !g.state.quiz.correct ? ` 고른 답은 ${selected.rank}위였어요.` : ""}
+            {" "}<Link href={stockHref(quiz.correct)}>1위 종목 보기</Link>
+          </p>
+        ) : <p className="sub">누적 퀴즈 {g.state.quiz.total}회 · 정답 {g.state.quiz.correctCount}회 · 연속 정답 {g.state.quiz.streak}회</p>}
+      </div>
+    </section>
+  );
+}
+
+// ---- 역대 시즌 기록 (내 기록 기준) ----
+export function SeasonRecords() {
+  const g = useGame();
+  const records = [...g.state.seasonRecords].sort((a, b) => b.week.localeCompare(a.week));
+  const bestProfit = records.length ? Math.max(...records.map((r) => r.bestProfitPct)) : g.profitPct;
+  const bestValue = records.length ? Math.max(...records.map((r) => r.bestTotalValue)) : g.totalValue;
+  const bestRank = records.length ? Math.min(...records.map((r) => r.bestLeagueRank)) : null;
+  return (
+    <div className="panel" style={{ marginTop: 16 }}>
+      <h2>역대 시즌 기록 <span className="sub">내 기록 기준이에요</span></h2>
+      <div className="season-kpis">
+        <div><span>역대 최고 수익률</span><b className={bestProfit >= 0 ? "up" : "down"}>{pct(bestProfit)}</b></div>
+        <div><span>역대 최고 자산</span><b>{fmt(bestValue)}점</b></div>
+        <div><span>시즌 최고 리그 순위</span><b>{bestRank ? `${bestRank}위` : "기록 중"}</b></div>
+        <div><span>기록한 시즌</span><b>{records.length}개</b></div>
+      </div>
+      {records.length ? (
+        <div className="table-wrap">
+          <table className="stocks season-table">
+            <thead><tr><th style={{ textAlign: "left" }}>시즌 측정 주</th><th>최고 수익률</th><th>최고 자산</th><th>최고 순위</th><th>최근 자산</th><th>등급 칭호</th></tr></thead>
+            <tbody>{records.map((r) => (
+              <tr key={r.week}>
+                <td style={{ textAlign: "left" }}><b>{r.week}</b>{r.week === weekStart ? <span className="badge badge-up">진행 중</span> : null}</td>
+                <td className={r.bestProfitPct >= 0 ? "up" : "down"}>{pct(r.bestProfitPct)}</td>
+                <td>{fmt(r.bestTotalValue)}점</td>
+                <td>{r.bestLeagueRank}위</td>
+                <td>{fmt(r.latestTotalValue)}점</td>
+                <td>{r.gradeName ? `${r.gradeName} · ${r.gradeTitle}` : "-"}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      ) : <p className="sub">이번 시즌 기록을 모으는 중이에요. 시장과 포트폴리오를 오가며 기록이 쌓여요.</p>}
+      <p className="sub">주간 시즌마다 최고 자산·수익률·리그 순위를 이 브라우저에 남겨요. 실제 시즌 종료 데이터가 아니라 내 기록 기준이에요.</p>
     </div>
   );
 }
@@ -236,6 +385,7 @@ export function MarketView({ catKey }: { catKey: string }) {
   return (
     <>
       <GuideBanner />
+      <DailyPanel />
       <IndexBar />
       <div className="tabs" role="tablist" aria-label="카테고리">
         {categories.map((c) => (
@@ -295,7 +445,7 @@ export function MarketView({ catKey }: { catKey: string }) {
               <div className="l">수익률 <span className={g.profitPct >= 0 ? "up" : "down"}>{pct(g.profitPct)}</span> · 보유 포인트 {fmt(g.state.cash)}점</div>
               <div className="l" style={{ marginTop: 6 }}><GradeBadge grade={myGrade.grade} score={myGrade.score.total} /></div>
             </div>
-            <p><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link></p>
+            <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link><Link className="btn ghost" href="/room">내 방 꾸미기</Link></p>
           </div>
           <MarketBriefing />
           <div className="panel">
@@ -678,6 +828,7 @@ export function StockView({ s }: { s: Stock }) {
 
 export function PortfolioView() {
   const g = useGame();
+  const myGrade = useMyGrade();
   const router = useRouter();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rows = Object.entries(g.state.holdings).map(([id, h]) => {
@@ -690,7 +841,7 @@ export function PortfolioView() {
     const x = c.getContext("2d")!;
     x.fillStyle = "#17181c"; x.fillRect(0, 0, 800, 450);
     x.fillStyle = "#f3efe2"; x.font = "900 44px sans-serif"; x.fillText("랭크장 Ranking Stock", 48, 80);
-    x.font = "700 26px sans-serif"; x.fillStyle = "#ffd43b"; x.fillText(g.state.nickname, 48, 118); x.fillStyle = "#f3efe2";
+    x.font = "700 26px sans-serif"; x.fillStyle = "#ffd43b"; x.fillText(`${g.state.nickname} · ${myGrade.grade.name} ${myGrade.grade.title}`, 48, 118); x.fillStyle = "#f3efe2";
     x.font = "700 30px sans-serif"; x.fillText(`총 자산 ${fmt(g.totalValue)}점`, 48, 150);
     x.fillStyle = g.profitPct >= 0 ? "#ff8787" : "#74c0fc";
     x.font = "900 54px sans-serif"; x.fillText(pct(g.profitPct), 48, 220);
@@ -716,11 +867,13 @@ export function PortfolioView() {
         <div className="kpi"><div className="v">{fmt(g.dividendDue)}점</div><div className="l">받을 배당 (1위 유지 종목 2%)</div></div>
       </div>
       <MyGradePanel />
+      <SeasonRecords />
       <NicknameEditor />
       <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
         <button className="btn" onClick={g.claimDividend} disabled={g.dividendDue <= 0}>배당 받기</button>
         <button className="btn ghost" onClick={shareCard}>포트폴리오 공유 카드 만들기</button>
         <Link className="btn ghost" href="/">시장으로 가기</Link>
+        <Link className="btn ghost" href="/room">내 방 꾸미기</Link>
       </p>
       <canvas ref={canvasRef} width={800} height={450} style={{ display: "none" }} />
       {rows.length ? (
@@ -770,14 +923,16 @@ export function LeagueView() {
       <h1 style={{ letterSpacing: -1 }}>리그</h1>
       <p className="sub">이번 주 시즌 수익률 순위예요. 시뮬레이션 참여자 {PLAYER_COUNT}명과 내가 함께 겨뤄요. 내 순위는 {rows.length}명 중 {myRank}위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
       <NicknameEditor />
+      <SeasonRecords />
       <div className="table-wrap" style={{ marginTop: 16 }}>
       <table className="stocks">
         <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
         <tbody>{rows.map((r, i) => (
-          <tr key={r.name} style={r.me ? { background: "#fff3bf", fontWeight: 800 } : undefined}>
+          <tr key={r.name} className={r.me ? "league-me" : undefined}
+            style={r.me ? { background: r.grade.bg, fontWeight: 800, boxShadow: `inset 5px 0 0 ${r.grade.frame}` } : undefined}>
             <td className="rank">{i + 1}</td>
             <td style={{ textAlign: "left" }}>{r.name}{r.me ? " (나)" : ""}
-              {r.fav && <div className="sub">{r.fav} 선호</div>}</td>
+              <div className="sub">{r.grade.title}{r.fav ? ` · ${r.fav} 선호` : ""}</div></td>
             <td>{r.style || "-"}</td>
             <td><GradeBadge grade={r.grade} score={r.score} /></td>
             <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>

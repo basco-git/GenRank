@@ -1,11 +1,11 @@
 // 등급 체계: 누적 수익률과 활동으로 매기는 내 기록 기준 등급
-export type Grade = { name: string; min: number; color: string; bg: string };
+export type Grade = { name: string; title: string; min: number; color: string; bg: string; frame: string };
 export const GRADES: Grade[] = [
-  { name: "다이아몬드", min: 80, color: "#0b7285", bg: "#e3fafc" },
-  { name: "플래티넘", min: 60, color: "#5f3dc4", bg: "#f3f0ff" },
-  { name: "골드", min: 40, color: "#8a6100", bg: "#fff3bf" },
-  { name: "실버", min: 20, color: "#495057", bg: "#e9ecef" },
-  { name: "브론즈", min: 0, color: "#8c4a1d", bg: "#fbe9d9" },
+  { name: "다이아몬드", title: "랭크장 전설", min: 80, color: "#0b7285", bg: "#e3fafc", frame: "#15aabf" },
+  { name: "플래티넘", title: "큰손", min: 60, color: "#5f3dc4", bg: "#f3f0ff", frame: "#9775fa" },
+  { name: "골드", title: "고수", min: 40, color: "#8a6100", bg: "#fff3bf", frame: "#e6a817" },
+  { name: "실버", title: "중수", min: 20, color: "#495057", bg: "#e9ecef", frame: "#adb5bd" },
+  { name: "브론즈", title: "개미", min: 0, color: "#8c4a1d", bg: "#fbe9d9", frame: "#c97b3d" },
 ];
 
 export type GradeInput = {

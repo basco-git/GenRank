@@ -171,3 +171,109 @@ td .badge{margin-left:6px}
 .post-body{margin:6px 0;font-size:14.5px;line-height:1.65;word-break:break-word}
 .like-btn{border:1px solid var(--line);background:transparent;padding:3px 10px;border-radius:999px;font-size:12.5px;cursor:pointer;color:var(--muted);font-variant-numeric:tabular-nums}
 .like-btn.on{border-color:var(--up);color:var(--up);font-weight:800}
+
+/* 일일 퀴즈·출석·시즌 기록·등급 성장 */
+.daily-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-top:16px;align-items:stretch}
+.daily-card{margin-bottom:0;position:relative;overflow:hidden}
+.daily-dogs{max-width:300px;margin:-8px auto 0}
+.dog-mascots{display:block;width:100%;height:auto;overflow:visible}
+.dog-mascots.compact{max-height:150px}
+.dog-one,.dog-two{transform-box:fill-box;transform-origin:center bottom}
+.dog-mascots.happy .dog-one{animation:dog-bob 2.8s ease-in-out infinite}
+.dog-mascots.happy .dog-two{animation:dog-bob 2.8s ease-in-out .35s infinite}
+.dog-mascots.celebrating .dog-one{animation:dog-jump .72s ease-in-out 3}
+.dog-mascots.celebrating .dog-two{animation:dog-jump .72s ease-in-out .12s 3}
+.dog-mascots.celebrating .dog-paw{transform-box:fill-box;transform-origin:left bottom;animation:dog-wave .36s ease-in-out 6 alternate}
+@keyframes dog-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dog-jump{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-22px) scale(1.03)}}
+@keyframes dog-wave{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+.daily-stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.daily-stats span{border:1px solid var(--line);background:#faf6ea;padding:7px 10px;font-size:13px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.quiz-option{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:1px solid var(--ink);background:#fff;padding:11px 12px;font:inherit;cursor:pointer;border-radius:4px}
+.quiz-option:hover:not(:disabled){background:#faf6ea}
+.quiz-option:disabled{cursor:default;opacity:.82}
+.quiz-option.correct{border-color:var(--up);background:#ffe3e3;color:var(--up)}
+.quiz-option.wrong{border-color:var(--down);background:#dbe9ff;color:var(--down)}
+.quiz-option span{font-size:12px;white-space:nowrap}
+.season-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.season-kpis div{border:1px solid var(--line);background:#faf6ea;padding:11px 12px}
+.season-kpis span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.season-kpis b{font-size:20px;font-variant-numeric:tabular-nums}
+.profile-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.profile-frame{display:flex;flex-direction:column;gap:5px;align-items:flex-start;border:4px solid var(--line);border-radius:14px;padding:12px 14px;min-width:190px}
+.profile-frame b{font-size:20px}
+.profile-title{font-weight:900}
+.achievement-shelf{border:1px solid var(--gold);background:#fff8e1;padding:12px 14px;margin-top:16px}
+.achievement-shelf h3{margin:0 0 8px;font-size:14px}
+.shelf-items{display:flex;flex-wrap:wrap;gap:8px}
+.shelf-items span{background:#fff;border:1px solid #ead9a0;padding:7px 10px;font-size:13px}
+tr.league-me td{border-bottom-color:var(--gold)}
+
+/* 내 방 꾸미기 */
+.room-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.room-scene{position:relative;aspect-ratio:16/9;min-height:430px;overflow:hidden;border:5px solid var(--line);border-radius:18px;background:#f8ead2;box-shadow:0 14px 34px rgba(60,45,20,.14)}
+.room-wall{position:absolute;inset:0 0 27% 0;background:#f3e5cf}
+.room-wall .item-art{width:100%;height:100%;display:block}
+.room-window-frame{position:absolute;left:34%;top:7%;width:32%;height:43%;border:10px solid #fffdf7;box-shadow:0 0 0 2px #d8cbb4, inset 0 0 0 2px #d8cbb4;pointer-events:none}
+.room-window-frame:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;background:#fffdf7;transform:translateX(-50%)}
+.room-window-frame:after{content:"";position:absolute;left:0;right:0;top:50%;height:6px;background:#fffdf7;transform:translateY(-50%)}
+.room-floor{position:absolute;left:-8%;right:-8%;bottom:-12%;height:42%;background:#c99b6d;transform:perspective(520px) rotateX(58deg);transform-origin:bottom;border-top:8px solid #a97c50}
+.room-slot{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 7px rgba(60,40,20,.18))}
+.room-slot .item-art{display:block;width:100%;height:auto}
+.slot-poster{left:4%;top:7%;width:17%}
+.slot-wardrobe{left:1%;bottom:19%;width:17%}
+.slot-tv{right:3%;top:8%;width:25%}
+.slot-desk{right:4%;bottom:22%;width:27%}
+.slot-coffee{left:20%;bottom:25%;width:13%}
+.slot-phone{right:29%;bottom:31%;width:8%}
+.slot-speaker{right:1%;bottom:20%;width:10%}
+.slot-console{left:31%;bottom:18%;width:12%}
+.slot-lamp{left:18%;bottom:20%;width:11%}
+.slot-plant{right:31%;bottom:19%;width:11%}
+.slot-bed{left:12%;bottom:7%;width:34%}
+.slot-sofa{right:17%;bottom:7%;width:38%}
+.slot-rug{left:29%;bottom:1%;width:42%;z-index:2}
+.slot-petbed{left:5%;bottom:2%;width:24%;z-index:4}
+.room-dogs{position:absolute;z-index:5;left:50%;bottom:1%;width:min(520px,62%);transform:translateX(-50%);pointer-events:none}
+.room-caption{position:absolute;z-index:6;left:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,253,247,.94);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px}
+.room-points{margin-top:16px}
+.room-tab{flex:0 0 auto;border:1px solid var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;background:var(--paper);cursor:pointer}
+.room-tab.on{background:var(--ink);color:#fff}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.shop-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.shop-card.equipped{border-color:var(--accent);box-shadow:inset 0 0 0 2px #cdeadd}
+.shop-art{background:#faf6ea;border-bottom:1px solid var(--line);padding:10px}
+.shop-art .item-art{display:block;width:100%;height:150px}
+.shop-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.shop-title{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rank-link{font-size:13px;line-height:1.55;margin:0}
+.rank-link a{text-decoration:underline;text-underline-offset:3px}
+.rank-link span{color:var(--muted)}
+.shop-price{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px;font-variant-numeric:tabular-nums}
+.shop-body .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:860px){
+  .daily-grid{grid-template-columns:1fr}
+  .room-scene{min-height:360px;aspect-ratio:4/3}
+  .room-dogs{width:76%}
+  .slot-desk{width:31%}.slot-sofa{width:43%;right:10%}.slot-bed{width:38%}
+}
+@media(max-width:640px){
+  .quiz-options{grid-template-columns:1fr}
+  .room-scene{min-height:330px;border-width:3px;border-radius:12px}
+  .room-window-frame{left:30%;width:40%;border-width:6px}
+  .room-dogs{width:92%;bottom:5%}
+  .room-caption{left:8px;bottom:8px;font-size:12px;padding:6px 9px}
+  .slot-poster{width:22%}.slot-tv{width:31%}.slot-wardrobe{display:none}
+  .slot-desk{width:36%;bottom:27%}.slot-sofa{width:52%;right:2%;bottom:10%}
+  .slot-bed{width:44%;left:2%;bottom:9%}.slot-coffee{left:8%;bottom:31%;width:17%}
+  .slot-lamp{left:1%;width:15%}.slot-plant{right:2%;width:15%}
+  .slot-speaker,.slot-console,.slot-phone{display:none}
+  .shop-grid{grid-template-columns:1fr}
+  .profile-frame{min-width:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .dog-mascots.happy .dog-one,.dog-mascots.happy .dog-two,
+  .dog-mascots.celebrating .dog-one,.dog-mascots.celebrating .dog-two,
+  .dog-mascots.celebrating .dog-paw{animation:none}
+}

@@ -2,28 +2,60 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
 import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
 import { pickPlayer, Player, PLAYERS } from "@/lib/players";
+import { roomItemById } from "@/lib/room";
+import { gradeFor, gradeScore } from "@/lib/grade";
 
 export type Holding = { qty: number; avg: number };
 export type Trade = { id: string; who: string; stockId: string; name: string; category: string; side: "buy" | "sell"; qty: number; price: number; at: number; mine?: boolean };
+export type SeasonRecord = {
+  week: string; firstAt: number; updatedAt: number;
+  bestTotalValue: number; bestProfitPct: number; bestLeagueRank: number;
+  latestTotalValue: number; latestProfitPct: number; latestLeagueRank: number;
+  gradeName: string; gradeTitle: string;
+};
 type State = {
   nickname: string;
   cash: number; holdings: Record<string, Holding>; watch: string[];
   demandAdj: Record<string, number>; dividendWeek: string | null; myTrades: Trade[];
   dividendClaims: number; dividendClaimWeeks: string[]; activeWeeks: string[]; joinedAt: number | null;
+  attendance: { lastDate: string | null; streak: number; total: number; lastReward: number };
+  quiz: { lastDate: string | null; selectedId: string | null; correct: boolean | null; total: number; correctCount: number; streak: number };
+  seasonRecords: SeasonRecord[];
+  roomItems: string[]; roomEquipped: Record<string, string>; roomSpent: number;
 };
 const START = 1_000_000;
 export const DEFAULT_NICKNAME = "랭크장유저";
-const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null };
+const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null,
+  attendance: { lastDate: null, streak: 0, total: 0, lastReward: 0 },
+  quiz: { lastDate: null, selectedId: null, correct: null, total: 0, correctCount: 0, streak: 0 },
+  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0 };
+export const ATTENDANCE_BASE = 5000;
+export const QUIZ_REWARD = 10000;
+export const attendanceReward = (streak: number) => ATTENDANCE_BASE + Math.min(Math.max(streak - 1, 0), 6) * 1000;
+export function localDateKey(at = Date.now()): string {
+  const d = new Date(at);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function previousDateKey(key: string): string {
+  const [y, m, d] = key.split("-").map(Number);
+  const date = new Date(y, m - 1, d - 1);
+  return localDateKey(date.getTime());
+}
 export const TICK_MS = 2800; // 눈이 편하도록 체결 틱 간격을 늦춤
 
 type Ctx = {
-  state: State; feed: Trade[]; toast: string; tick: number;
+  state: State; feed: Trade[]; toast: string; tick: number; ready: boolean; celebration: number;
   price: (s: Stock) => number; demand: (s: Stock) => number;
   flash: Record<string, 1 | -1>; history: Record<string, number[]>;
   index: number; indexDelta: number;
   buy: (s: Stock, qty: number) => void; sell: (s: Stock, qty: number) => void;
   toggleWatch: (id: string) => void; claimDividend: () => void;
   setNickname: (name: string) => string | null;
+  claimAttendance: () => number;
+  answerQuiz: (selectedId: string, correctId: string) => boolean | null;
+  buyRoomItem: (itemId: string) => string | null;
+  equipRoomItem: (itemId: string) => void;
+  celebrate: () => void;
   totalValue: number; profitPct: number; dividendDue: number;
 };
 const GameCtx = createContext<Ctx | null>(null);
@@ -60,6 +92,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [flash, setFlash] = useState<Record<string, 1 | -1>>({});
   const [history, setHistory] = useState<Record<string, number[]>>({});
   const loaded = useRef(false);
+  const [ready, setReady] = useState(false);
+  const [celebration, setCelebration] = useState(0);
   const stateRef = useRef(state); stateRef.current = state;
 
   const priceOf = (s: Stock, adj = stateRef.current.demandAdj[s.id] || 0) => currentPrice(s, adj);
@@ -102,7 +136,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem("rankjang-v1");
       if (raw) {
-        const loadedState = { ...initial, ...JSON.parse(raw) } as State;
+        const parsed = JSON.parse(raw);
+        const loadedState = { ...initial, ...parsed,
+          attendance: { ...initial.attendance, ...(parsed.attendance || {}) },
+          quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
+          seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
+          roomItems: Array.isArray(parsed.roomItems) ? parsed.roomItems : [],
+          roomEquipped: parsed.roomEquipped || {}, roomSpent: parsed.roomSpent || 0 } as State;
         const weeks = new Set(loadedState.activeWeeks);
         for (const tr of loadedState.myTrades) weeks.add(weekKeyOf(tr.at));
         loadedState.activeWeeks = [...weeks];
@@ -113,6 +153,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       }
     } catch {}
     loaded.current = true;
+    setReady(true);
     setFeed(Array.from({ length: 14 }, (_, i) => ({ ...simTrade(i), at: Date.now() - i * 47000 })));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const interval = reduced ? 8000 : TICK_MS;
@@ -254,8 +295,97 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return null;
   };
 
+  const celebrate = () => setCelebration((n) => n + 1);
+
+  // 출석 보너스: 하루 한 번, 연속 출석이면 조금씩 더 지급한다. 포인트가 바닥난 경우의 회복 장치이기도 하다.
+  const claimAttendance = (): number => {
+    const today = localDateKey();
+    if (!ready || state.attendance.lastDate === today) return 0;
+    const streak = state.attendance.lastDate === previousDateKey(today) ? state.attendance.streak + 1 : 1;
+    const reward = attendanceReward(streak);
+    setState((st) => st.attendance.lastDate === today ? st : touchActivity({
+      ...st, cash: st.cash + reward,
+      attendance: { lastDate: today, streak, total: st.attendance.total + 1, lastReward: reward },
+    }));
+    celebrate();
+    say(`출석 보너스 ${reward.toLocaleString("ko-KR")}점 지급 완료 · 연속 ${streak}일`);
+    return reward;
+  };
+
+  // 오늘의 순위 퀴즈: 하루 한 번만 답할 수 있고, 맞히면 포인트를 지급한다.
+  const answerQuiz = (selectedId: string, correctId: string): boolean | null => {
+    const today = localDateKey();
+    if (!ready || state.quiz.lastDate === today) return null;
+    const correct = selectedId === correctId;
+    setState((st) => st.quiz.lastDate === today ? st : touchActivity({
+      ...st, cash: st.cash + (correct ? QUIZ_REWARD : 0),
+      quiz: { lastDate: today, selectedId, correct, total: st.quiz.total + 1,
+        correctCount: st.quiz.correctCount + (correct ? 1 : 0),
+        streak: correct ? st.quiz.streak + 1 : 0 },
+    }));
+    if (correct) { celebrate(); say(`정답이에요. 퀴즈 보상 ${QUIZ_REWARD.toLocaleString("ko-KR")}점 지급 완료`); }
+    else say("아쉬워요. 정답과 순위 근거를 확인해 보세요");
+    return correct;
+  };
+
+  const buyRoomItem = (itemId: string): string | null => {
+    const item = roomItemById.get(itemId);
+    if (!item) return "물건을 찾을 수 없어요.";
+    if (state.roomItems.includes(itemId)) {
+      setState((st) => ({ ...st, roomEquipped: { ...st.roomEquipped, [item.slot]: itemId } }));
+      say(`${item.name}을(를) 방에 배치했어요`);
+      return null;
+    }
+    if (item.price > state.cash) return `포인트가 ${Math.abs(state.cash - item.price).toLocaleString("ko-KR")}점 부족해요. 출석 보너스나 퀴즈로 회복할 수 있어요.`;
+    setState((st) => touchActivity({
+      ...st, cash: st.cash - item.price, roomSpent: st.roomSpent + item.price,
+      roomItems: [...st.roomItems, itemId],
+      roomEquipped: { ...st.roomEquipped, [item.slot]: itemId },
+    }));
+    celebrate();
+    say(`${item.name} 구매 완료 · 잔여 포인트 ${(state.cash - item.price).toLocaleString("ko-KR")}점`);
+    return null;
+  };
+
+  const equipRoomItem = (itemId: string) => {
+    const item = roomItemById.get(itemId);
+    if (!item || !state.roomItems.includes(itemId)) return;
+    setState((st) => ({ ...st, roomEquipped: { ...st.roomEquipped, [item.slot]: itemId } }));
+    say(`${item.name}을(를) 방에 배치했어요`);
+  };
+
+  // 시즌 기록: 현재 측정 주의 최고 자산·수익률·리그 순위를 내 기록으로 남긴다.
+  useEffect(() => {
+    if (!ready) return;
+    const leagueRank = 1 + PLAYERS.filter((p) => p.profitPct > profitPct).length;
+    const grade = gradeFor(gradeScore({ profitPct, trades: state.myTrades.length,
+      holdings: Object.keys(state.holdings).length, dividendClaims: state.dividendClaims }).total);
+    setState((st) => {
+      const existing = st.seasonRecords.find((r) => r.week === weekStart);
+      const now = Date.now();
+      if (!existing) {
+        return { ...st, seasonRecords: [{ week: weekStart, firstAt: now, updatedAt: now,
+          bestTotalValue: totalValue, bestProfitPct: profitPct, bestLeagueRank: leagueRank,
+          latestTotalValue: totalValue, latestProfitPct: profitPct, latestLeagueRank: leagueRank,
+          gradeName: grade.name, gradeTitle: grade.title }, ...st.seasonRecords] };
+      }
+      const improved = totalValue > existing.bestTotalValue || profitPct > existing.bestProfitPct || leagueRank < existing.bestLeagueRank;
+      const stale = now - existing.updatedAt > 60_000;
+      if (!improved && !stale) return st;
+      return { ...st, seasonRecords: st.seasonRecords.map((r) => r.week !== weekStart ? r : {
+        ...r, updatedAt: now,
+        bestTotalValue: Math.max(r.bestTotalValue, totalValue),
+        bestProfitPct: Math.max(r.bestProfitPct, profitPct),
+        bestLeagueRank: Math.min(r.bestLeagueRank, leagueRank),
+        latestTotalValue: totalValue, latestProfitPct: profitPct, latestLeagueRank: leagueRank,
+        gradeName: grade.name, gradeTitle: grade.title,
+      }) };
+    });
+  }, [ready, totalValue, profitPct, state.myTrades.length, state.holdings, state.dividendClaims]);
+
+
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, answerQuiz, buyRoomItem, equipRoomItem, celebrate, totalValue, profitPct, dividendDue }}>
       {children}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>

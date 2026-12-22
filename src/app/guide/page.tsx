@@ -5,8 +5,8 @@ import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES } from "@/lib/grade";
 import { PLAYER_COUNT } from "@/lib/players";
 
 export const metadata: Metadata = {
-  title: "가이드 — 점수와 포인트, 배당, 등급 설명",
-  description: "랭크장 게임 방법: 기준가와 수요 변동, 주간 재평가, 1위 유지 배당 2%, 등급과 배지 기준을 설명합니다.",
+  title: "가이드 — 점수와 포인트, 배당, 등급, 퀴즈와 방 꾸미기 설명",
+  description: "랭크장 게임 방법: 기준가와 수요 변동, 주간 재평가, 배당, 등급 칭호, 일일 퀴즈·출석, 시즌 기록, 방 꾸미기를 설명합니다.",
 };
 
 export default function GuidePage() {
@@ -80,20 +80,21 @@ export default function GuidePage() {
       </div>
       <div className="table-wrap" style={{ marginTop: 10 }}>
         <table className="stocks">
-          <thead><tr><th style={{ textAlign: "left" }}>등급</th><th>필요 점수</th></tr></thead>
+          <thead><tr><th style={{ textAlign: "left" }}>등급</th><th>칭호</th><th>필요 점수</th></tr></thead>
           <tbody>
             {GRADES.map((g) => (
               <tr key={g.name}>
                 <td style={{ textAlign: "left" }}>
                   <span className="grade-badge" style={{ color: g.color, background: g.bg, borderColor: g.color }}>{g.name}</span>
                 </td>
+                <td><b>{g.title}</b></td>
                 <td>{g.min}점 이상</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p>내 등급과 다음 등급까지 남은 점수는 포트폴리오에서, 리그에서는 참가자 전원의 등급을 볼 수 있어요.</p>
+      <p>내 등급과 다음 등급까지 남은 점수는 포트폴리오에서, 리그에서는 참가자 전원의 등급과 칭호를 볼 수 있어요. 등급이 오르면 프로필 프레임 색상이 바뀌고 리그에서 내 행이 등급 색으로 강조돼요. 획득한 배지와 최고 기록은 포트폴리오 업적 진열장에 모여요.</p>
       <p><b>주간 배지</b>: {WEEKLY_BADGES.map((b) => b.name).join(" · ")}</p>
       <p><b>월간 누적 배지</b>: {MONTHLY_BADGES.map((b) => b.name).join(" · ")}</p>
       <p>배지는 포트폴리오의 &ldquo;내 등급과 배지&rdquo;에서 획득 여부와 조건을 확인할 수 있어요.</p>
@@ -114,7 +115,32 @@ export default function GuidePage() {
         <li><b>닉네임 변경</b>: 포트폴리오나 리그 화면의 &ldquo;내 닉네임&rdquo;에서 2~12자로 바꿀 수 있어요. 바꾼 닉네임은 리그 순위표, 토론방 내 글, 공유 카드에 반영되고 이 브라우저에 저장돼요. 다른 참여자와 겹치는 이름은 쓸 수 없어요.</li>
       </ul>
 
-      <h2>9. 데이터 출처</h2>
+
+      <h2>9. 일일 퀴즈와 출석 보너스</h2>
+      <ul>
+        <li><b>오늘의 순위 퀴즈</b>: 날짜마다 정해지는 카테고리의 AI 추천 1위를 맞히는 문제예요. 실제 GenRank 순위 데이터로 출제하고, 하루 한 번 답할 수 있어요. 맞히면 <b>10,000점</b>을 받아요.</li>
+        <li>답한 뒤에는 각 선택지의 실제 순위와 점수를 보여줘서, 다음 주 예측 재료로 쓸 수 있어요.</li>
+        <li><b>출석 보너스</b>: 하루 한 번 시장 화면에서 받을 수 있어요. 기본 5,000점에 연속 출석 일수에 따라 최대 6,000점이 더해져요.</li>
+        <li>포인트가 바닥나도 출석과 퀴즈로 회복할 수 있어요. 연속 출석 일수와 누적 출석, 퀴즈 정답 기록은 이 브라우저에 남아요.</li>
+      </ul>
+
+      <h2>10. 역대 시즌 기록</h2>
+      <p>
+        주간 시즌마다 내 최고 자산, 최고 수익률, 리그 최고 순위를 기록해요.
+        포트폴리오와 리그 화면에서 역대 최고 기록과 시즌별 기록을 볼 수 있어요.
+        실제 시즌 종료 데이터가 아니라 <b>내 기록 기준</b>으로 이 브라우저에 저장돼요.
+      </p>
+
+      <h2>11. 내 방 꾸미기와 캐릭터</h2>
+      <ul>
+        <li>상단 <b>내 방</b>에서 두 마리 흰 강아지 마스코트가 지내는 방을 볼 수 있어요. 수익이 오르거나 퀴즈를 맞히고 출석·구매를 하면 강아지들이 점프하며 반응해요.</li>
+        <li>가구·소품·배경 물건을 포인트로 사면 고정 슬롯에 바로 배치돼요. 같은 자리의 물건은 보유 목록에서 바꿔 끼울 수 있어요.</li>
+        <li>물건마다 관련 카테고리의 실제 AI 추천 순위가 연결돼요. 예를 들어 커피머신에는 카페 및 베이커리 1위 브랜드가 텍스트로 표시되고, 누르면 해당 종목 상세로 이동해요.</li>
+        <li>브랜드 로고나 상표 이미지는 쓰지 않고 이름·순위·측정 주·출처만 표시해요. 구매 전에는 가격과 구매 후 잔여 포인트를 확인할 수 있고, 포인트가 부족하면 안내가 떠요.</li>
+        <li>방에 쓴 포인트는 총 자산에서 빠져요. 투자 수익을 보이는 성장으로 바꾸는 소비처예요.</li>
+      </ul>
+
+      <h2>12. 데이터 출처</h2>
       <p>
         순위는 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a>의
         AI 추천 브랜드 순위예요. AI 서비스들에게 질문했을 때 답변에 등장하는 브랜드를 집계한 것으로,
@@ -122,7 +148,8 @@ export default function GuidePage() {
       </p>
       <p style={{ marginTop: 24 }}>
         <Link className="btn" href="/">시장으로 가기</Link>{" "}
-        <Link className="btn ghost" href="/portfolio">내 등급과 배지 보기</Link>
+        <Link className="btn ghost" href="/portfolio">내 등급과 배지 보기</Link>{" "}
+        <Link className="btn ghost" href="/room">내 방 꾸미기</Link>
       </p>
     </article>
   );
