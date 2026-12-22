@@ -6,7 +6,7 @@ import { PLAYER_COUNT } from "@/lib/players";
 
 export const metadata: Metadata = {
   title: "가이드 — 점수와 포인트, 배당, 등급, 퀴즈 설명",
-  description: "랭크장 게임 방법: 기준가와 수요 변동, 주간 재평가, 배당, 등급 칭호, 일일 퀴즈·출석, 시즌 기록을 설명합니다.",
+  description: "랭크장 게임 방법: 기준가와 수요 변동, 주간 재평가, 배당, 등급 칭호, 일일 퀴즈·출석, 시즌 기록, 내 방 꾸미기를 설명합니다.",
 };
 
 export default function GuidePage() {
@@ -141,6 +141,13 @@ export default function GuidePage() {
         <Link className="btn" href="/">시장으로 가기</Link>{" "}
         <Link className="btn ghost" href="/portfolio">내 등급과 배지 보기</Link>
       </p>
-    </article>
+    
+      <h2>11. 내 방 꾸미기</h2>
+      <ul>
+        <li>내 방 물품은 <b>순위 매길 수 있는 브랜드 제품</b>이에요. 예를 들어 한샘 소파는 가구 카테고리 AI 추천 1위 한샘, 이케아 러그는 가구 2위 이케아와 연결돼요.</li>
+        <li>물품 카드의 연결 순위를 누르면 인기 카테고리 20개 안의 브랜드는 종목 상세로, 가구·매트리스·가전 같은 홈·리빙 카테고리는 GenRank 카테고리 페이지로 이동해요.</li>
+        <li>물건을 사면 고정 슬롯에 바로 배치되고, 같은 자리 물건은 바꿔 끼울 수 있어요. 보유 물건과 쓴 포인트는 이 브라우저에 저장돼요.</li>
+      </ul>
+</article>
   );
 }
