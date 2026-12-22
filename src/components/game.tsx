@@ -1,17 +1,19 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
 import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
-import { pickPlayer, Player } from "@/lib/players";
+import { pickPlayer, Player, PLAYERS } from "@/lib/players";
 
 export type Holding = { qty: number; avg: number };
 export type Trade = { id: string; who: string; stockId: string; name: string; category: string; side: "buy" | "sell"; qty: number; price: number; at: number; mine?: boolean };
 type State = {
+  nickname: string;
   cash: number; holdings: Record<string, Holding>; watch: string[];
   demandAdj: Record<string, number>; dividendWeek: string | null; myTrades: Trade[];
   dividendClaims: number; dividendClaimWeeks: string[]; activeWeeks: string[]; joinedAt: number | null;
 };
 const START = 1_000_000;
-const initial: State = { cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null };
+export const DEFAULT_NICKNAME = "랭크장유저";
+const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null };
 export const TICK_MS = 2800; // 눈이 편하도록 체결 틱 간격을 늦춤
 
 type Ctx = {
@@ -21,6 +23,7 @@ type Ctx = {
   index: number; indexDelta: number;
   buy: (s: Stock, qty: number) => void; sell: (s: Stock, qty: number) => void;
   toggleWatch: (id: string) => void; claimDividend: () => void;
+  setNickname: (name: string) => string | null;
   totalValue: number; profitPct: number; dividendDue: number;
 };
 const GameCtx = createContext<Ctx | null>(null);
@@ -180,7 +183,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const p = price(s), cost = p * qty;
     if (qty <= 0) return;
     if (cost > state.cash) return say("포인트가 부족해요");
-    const tr: Trade = { id: `me-${Date.now()}`, who: "나", stockId: s.id, name: s.name, category: s.categoryName, side: "buy", qty, price: p, at: Date.now(), mine: true };
+    const tr: Trade = { id: `me-${Date.now()}`, who: state.nickname, stockId: s.id, name: s.name, category: s.categoryName, side: "buy", qty, price: p, at: Date.now(), mine: true };
     setState((st) => {
       const h = st.holdings[s.id] || { qty: 0, avg: 0 };
       return touchActivity({
@@ -199,7 +202,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (!h || qty <= 0) return;
     if (qty > h.qty) return say("보유 수량보다 많이 팔 수 없어요");
     const p = price(s);
-    const tr: Trade = { id: `me-${Date.now()}`, who: "나", stockId: s.id, name: s.name, category: s.categoryName, side: "sell", qty, price: p, at: Date.now(), mine: true };
+    const tr: Trade = { id: `me-${Date.now()}`, who: state.nickname, stockId: s.id, name: s.name, category: s.categoryName, side: "sell", qty, price: p, at: Date.now(), mine: true };
     setState((st) => {
       const holdings = { ...st.holdings };
       if (h.qty - qty <= 0) delete holdings[s.id]; else holdings[s.id] = { ...h, qty: h.qty - qty };
@@ -239,8 +242,20 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const totalValue = state.cash + holdingsValue;
   const profitPct = ((totalValue - START) / START) * 100;
 
+  // 닉네임 변경: 2~12자, 빈 값 방지, 시뮬레이션 유저와 중복 방지. 오류 메시지를 반환하고 성공 시 null
+  const setNickname = (raw: string): string | null => {
+    const name = raw.trim();
+    if (!name) return "닉네임을 입력해 주세요.";
+    if (name.length < 2) return "닉네임은 2자 이상으로 해주세요.";
+    if (name.length > 12) return "닉네임은 12자 이하로 해주세요.";
+    if (PLAYERS.some((p) => p.name === name)) return "이미 다른 참여자가 쓰는 닉네임이에요. 다른 이름을 골라주세요.";
+    setState((st) => ({ ...st, nickname: name }));
+    say(`닉네임을 ${name}(으)로 바꿨어요`);
+    return null;
+  };
+
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, totalValue, profitPct, dividendDue }}>
       {children}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>

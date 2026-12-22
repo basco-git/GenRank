@@ -164,13 +164,41 @@ export function GuideBanner() {
   );
 }
 
+// 내 닉네임 변경: 리그 순위표, 토론방 내 글, 공유 카드에 반영되고 로컬 저장소에 남는다
+export function NicknameEditor() {
+  const g = useGame();
+  const [draft, setDraft] = useState("");
+  const [error, setError] = useState("");
+  useEffect(() => { setDraft(g.state.nickname); }, [g.state.nickname]);
+  const save = () => {
+    const err = g.setNickname(draft);
+    setError(err || "");
+  };
+  return (
+    <div className="panel" style={{ marginTop: 16 }}>
+      <h2>내 닉네임</h2>
+      <p className="sub">리그 순위표, 토론방 내 글, 포트폴리오 공유 카드에 표시돼요. 2~12자로 정해 주세요.</p>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+        <input value={draft} maxLength={12} onChange={(e) => { setDraft(e.target.value.slice(0, 12)); setError(""); }}
+          onKeyDown={(e) => { if (e.key === "Enter") save(); }}
+          aria-label="닉네임 입력" placeholder="닉네임 (2~12자)"
+          style={{ padding: "9px 12px", border: "1px solid var(--line)", borderRadius: 8, fontSize: 15, minWidth: 180 }} />
+        <button className="btn small" onClick={save} disabled={!draft.trim() || draft.trim() === g.state.nickname}>닉네임 바꾸기</button>
+        <span className="sub">{draft.trim().length}/12자</span>
+      </div>
+      {error && <p className="down" role="alert" style={{ marginTop: 8 }}>{error}</p>}
+    </div>
+  );
+}
+
 export function FeedList({ items, limit = 12 }: { items: Trade[]; limit?: number }) {
+  const g = useGame();
   if (!items.length) return <p className="sub">아직 체결이 없어요.</p>;
   return (
     <div>
       {items.slice(0, limit).map((t, i) => (
         <div className={`feed-item${i === 0 ? " feed-new" : ""}`} key={t.id}>
-          <span><b>{t.who}</b> · {t.name} <span className="sub">{t.category}</span></span>
+          <span><b>{t.mine ? g.state.nickname : t.who}</b> · {t.name} <span className="sub">{t.category}</span></span>
           <span className={t.side === "buy" ? "up" : "down"}>{t.side === "buy" ? "매수" : "매도"} {t.qty}주 · {fmt(t.price)}점</span>
         </div>
       ))}
@@ -490,6 +518,7 @@ const timeAgo = (at: number) => {
 };
 
 export function Discussion({ s }: { s: Stock }) {
+  const g = useGame();
   const [sim, setSim] = useState<Post[]>(() => simPosts(s));
   const [mine, setMine] = useState<Post[]>([]);
   const [liked, setLiked] = useState<string[]>([]);
@@ -525,7 +554,7 @@ export function Discussion({ s }: { s: Stock }) {
   const submit = () => {
     const body = text.trim().slice(0, 200);
     if (!body) return;
-    const post: Post = { id: `me-${Date.now()}`, who: "나", text: body, side, at: Date.now(), likes: 0, mine: true };
+    const post: Post = { id: `me-${Date.now()}`, who: g.state.nickname, text: body, side, at: Date.now(), likes: 0, mine: true };
     const next = [post, ...mine];
     setMine(next); save(next, liked); setText("");
   };
@@ -556,7 +585,7 @@ export function Discussion({ s }: { s: Stock }) {
         {posts.map((post) => (
           <div className="post" key={post.id}>
             <div className="post-head">
-              <b>{post.who}</b>
+              <b>{post.mine ? g.state.nickname : post.who}</b>
               {post.style && <span className="sub">{post.style}</span>}
               <span className={`badge ${post.side === "buy" ? "badge-up" : post.side === "sell" ? "badge-down" : "badge-flat"}`}>{sideLabel(post.side)}</span>
               <span className="sub">{timeAgo(post.at)}</span>
@@ -661,6 +690,7 @@ export function PortfolioView() {
     const x = c.getContext("2d")!;
     x.fillStyle = "#17181c"; x.fillRect(0, 0, 800, 450);
     x.fillStyle = "#f3efe2"; x.font = "900 44px sans-serif"; x.fillText("랭크장 Ranking Stock", 48, 80);
+    x.font = "700 26px sans-serif"; x.fillStyle = "#ffd43b"; x.fillText(g.state.nickname, 48, 118); x.fillStyle = "#f3efe2";
     x.font = "700 30px sans-serif"; x.fillText(`총 자산 ${fmt(g.totalValue)}점`, 48, 150);
     x.fillStyle = g.profitPct >= 0 ? "#ff8787" : "#74c0fc";
     x.font = "900 54px sans-serif"; x.fillText(pct(g.profitPct), 48, 220);
@@ -686,6 +716,7 @@ export function PortfolioView() {
         <div className="kpi"><div className="v">{fmt(g.dividendDue)}점</div><div className="l">받을 배당 (1위 유지 종목 2%)</div></div>
       </div>
       <MyGradePanel />
+      <NicknameEditor />
       <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
         <button className="btn" onClick={g.claimDividend} disabled={g.dividendDue <= 0}>배당 받기</button>
         <button className="btn ghost" onClick={shareCard}>포트폴리오 공유 카드 만들기</button>
@@ -731,14 +762,15 @@ export function LeagueView() {
       const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
       return { name: p.name, r: p.profitPct, me: false, style: p.style, fav: p.favCategoryName, grade: gradeFor(score.total), score: score.total };
     }),
-    { name: "나", r: Math.round(g.profitPct * 10) / 10, me: true, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total }]
+    { name: g.state.nickname, r: Math.round(g.profitPct * 10) / 10, me: true, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total }]
     .sort((a, b) => b.r - a.r);
   const myRank = rows.findIndex((r) => r.me) + 1;
   return (
     <>
       <h1 style={{ letterSpacing: -1 }}>리그</h1>
       <p className="sub">이번 주 시즌 수익률 순위예요. 시뮬레이션 참여자 {PLAYER_COUNT}명과 내가 함께 겨뤄요. 내 순위는 {rows.length}명 중 {myRank}위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
-      <div className="table-wrap">
+      <NicknameEditor />
+      <div className="table-wrap" style={{ marginTop: 16 }}>
       <table className="stocks">
         <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
         <tbody>{rows.map((r, i) => (
