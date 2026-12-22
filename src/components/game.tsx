@@ -7,11 +7,12 @@ export type Trade = { id: string; who: string; stockId: string; name: string; ca
 type State = {
   cash: number; holdings: Record<string, Holding>; watch: string[];
   demandAdj: Record<string, number>; dividendWeek: string | null; myTrades: Trade[];
+  dividendClaims: number; dividendClaimWeeks: string[]; activeWeeks: string[]; joinedAt: number | null;
 };
 const START = 1_000_000;
-const initial: State = { cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [] };
+const initial: State = { cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null };
 const NAMES = ["개미왕김철수", "순위헌터", "저평가줍줍", "다음주1위", "차트보는고양이", "랭킹개미", "역전의명수", "존버는승리", "AI추천신봉자", "떡상기원", "손절장인", "물타기전문", "새벽개미", "순위분석가", "브랜드덕후"];
-export const TICK_MS = 1800;
+export const TICK_MS = 2800; // 눈이 편하도록 체결 틱 간격을 늦춤
 
 type Ctx = {
   state: State; feed: Trade[]; toast: string; tick: number;
@@ -37,6 +38,16 @@ function seedHistory(s: Stock): number[] {
   pts[23] = end;
   return pts;
 }
+
+// 거래 시각이 속한 주의 시작일(일요일) 키
+export function weekKeyOf(at: number): string {
+  const d = new Date(at); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay());
+  return d.toISOString().slice(0, 10);
+}
+const touchActivity = (st: State): State => {
+  const wk = weekKeyOf(Date.now());
+  return { ...st, activeWeeks: st.activeWeeks.includes(wk) ? st.activeWeeks : [...st.activeWeeks, wk], joinedAt: st.joinedAt || Date.now() };
+};
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(initial);
@@ -65,12 +76,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem("rankjang-v1");
-      if (raw) setState({ ...initial, ...JSON.parse(raw) });
+      if (raw) {
+        const loadedState = { ...initial, ...JSON.parse(raw) } as State;
+        const weeks = new Set(loadedState.activeWeeks);
+        for (const tr of loadedState.myTrades) weeks.add(weekKeyOf(tr.at));
+        loadedState.activeWeeks = [...weeks];
+        if (!loadedState.joinedAt) loadedState.joinedAt = loadedState.myTrades.length ? Math.min(...loadedState.myTrades.map((t) => t.at)) : Date.now();
+        setState(loadedState);
+      } else {
+        setState((st) => ({ ...st, joinedAt: Date.now() }));
+      }
     } catch {}
     loaded.current = true;
     setFeed(Array.from({ length: 14 }, (_, i) => ({ ...simTrade(i), at: Date.now() - i * 47000 })));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const interval = reduced ? 6000 : TICK_MS;
+    const interval = reduced ? 8000 : TICK_MS;
     const t = setInterval(() => {
       if (document.hidden) return; // 탭이 숨겨지면 틱 중단
       const trades = [simTrade(Math.random()), simTrade(Math.random())];
@@ -133,12 +153,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const tr: Trade = { id: `me-${Date.now()}`, who: "나", stockId: s.id, name: s.name, category: s.categoryName, side: "buy", qty, price: p, at: Date.now(), mine: true };
     setState((st) => {
       const h = st.holdings[s.id] || { qty: 0, avg: 0 };
-      return {
+      return touchActivity({
         ...st, cash: st.cash - cost,
         holdings: { ...st.holdings, [s.id]: { qty: h.qty + qty, avg: (h.avg * h.qty + cost) / (h.qty + qty) } },
         demandAdj: { ...st.demandAdj, [s.id]: clampDemand((st.demandAdj[s.id] || 0) + Math.min(2, qty * 0.05)) },
         myTrades: [tr, ...st.myTrades].slice(0, 100),
-      };
+      });
     });
     applyTrade(tr, s, qty);
     say(`${s.name} ${qty}주 매수 완료`);
@@ -153,11 +173,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setState((st) => {
       const holdings = { ...st.holdings };
       if (h.qty - qty <= 0) delete holdings[s.id]; else holdings[s.id] = { ...h, qty: h.qty - qty };
-      return {
+      return touchActivity({
         ...st, cash: st.cash + p * qty, holdings,
         demandAdj: { ...st.demandAdj, [s.id]: clampDemand((st.demandAdj[s.id] || 0) - Math.min(2, qty * 0.05)) },
         myTrades: [tr, ...st.myTrades].slice(0, 100),
-      };
+      });
     });
     applyTrade(tr, s, qty);
     say(`${s.name} ${qty}주 매도 완료`);
@@ -177,7 +197,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const claimDividend = () => {
     if (dividendDue <= 0) return say("받을 배당이 없어요. 1위를 유지한 종목 보유자에게 지급돼요");
-    setState((st) => ({ ...st, cash: st.cash + dividendDue, dividendWeek: weekStart }));
+    setState((st) => touchActivity({ ...st, cash: st.cash + dividendDue, dividendWeek: weekStart,
+      dividendClaims: st.dividendClaims + 1,
+      dividendClaimWeeks: st.dividendClaimWeeks.includes(weekStart) ? st.dividendClaimWeeks : [...st.dividendClaimWeeks, weekStart] }));
     say(`배당 ${dividendDue.toLocaleString("ko-KR")}점 지급 완료`);
   };
 

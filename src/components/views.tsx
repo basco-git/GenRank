@@ -3,7 +3,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/lib/market";
-import { useGame, seedHistory, Trade } from "./game";
+import { useGame, seedHistory, Trade, weekKeyOf } from "./game";
+import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
+import { factors, briefing } from "@/lib/briefing";
 
 const stockHref = (s: Stock) => `/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`;
 
@@ -61,6 +63,106 @@ function rankDelta(s: Stock) {
   return <span className="flat">-</span>;
 }
 
+
+export function GradeBadge({ grade, score }: { grade: Grade; score?: number }) {
+  return <span className="grade-badge" style={{ color: grade.color, background: grade.bg, borderColor: grade.color }}>
+    {grade.name}{score != null ? ` ${score}점` : ""}
+  </span>;
+}
+
+// 내 등급 점수 계산 (내 기록 기준)
+export function useMyGrade() {
+  const g = useGame();
+  const input = {
+    profitPct: g.profitPct,
+    trades: g.state.myTrades.length,
+    holdings: Object.keys(g.state.holdings).length,
+    dividendClaims: g.state.dividendClaims,
+  };
+  const score = gradeScore(input);
+  return { input, score, grade: gradeFor(score.total), next: nextGrade(score.total) };
+}
+
+function useMyBadges() {
+  const g = useGame();
+  const wk = weekKeyOf(Date.now());
+  const weekTrades = g.state.myTrades.filter((t) => weekKeyOf(t.at) === wk);
+  const holdingStocks = Object.keys(g.state.holdings).map((id) => stockById.get(id)).filter(Boolean) as Stock[];
+  const weekly: Record<string, boolean> = {
+    "first-buy": weekTrades.some((t) => t.side === "buy"),
+    "active-week": weekTrades.length >= 5,
+    "diversify": holdingStocks.length >= 3,
+    "dividend-week": g.state.dividendClaimWeeks.includes(weekStart),
+    "hot-holder": holdingStocks.some((s) => g.demand(s) >= 9),
+    "rank1-holder": holdingStocks.some((s) => s.rank === 1),
+    "profit3": g.profitPct >= 3,
+    "profit10": g.profitPct >= 10,
+  };
+  const monthly: Record<string, boolean> = {
+    "profit10m": g.profitPct >= 10,
+    "profit25m": g.profitPct >= 25,
+    "trades20": g.state.myTrades.length >= 20,
+    "dividend3": g.state.dividendClaims >= 3,
+    "holdings5": holdingStocks.length >= 5,
+    "weeks2": g.state.activeWeeks.length >= 2,
+    "weeks4": g.state.activeWeeks.length >= 4,
+  };
+  return { weekly, monthly };
+}
+
+function BadgeList({ title, defs, earned }: { title: string; defs: readonly { id: string; name: string; desc: string }[]; earned: Record<string, boolean> }) {
+  return (
+    <div>
+      <h3 className="badge-title">{title} <span className="sub">{defs.filter((d) => earned[d.id]).length}/{defs.length}개 획득</span></h3>
+      <div className="badge-grid">
+        {defs.map((d) => (
+          <div key={d.id} className={`award${earned[d.id] ? " on" : ""}`} title={d.desc}>
+            <b>{d.name}</b><span>{earned[d.id] ? "획득" : d.desc}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function MyGradePanel() {
+  const { input, score, grade, next } = useMyGrade();
+  const badges = useMyBadges();
+  return (
+    <div className="panel" style={{ marginTop: 16 }}>
+      <h2>내 등급과 배지 <span className="sub">내 기록 기준이에요</span></h2>
+      <p className="grade-line"><GradeBadge grade={grade} score={score.total} />
+        <span className="sub">{next ? `다음 등급 ${next.name}까지 ${next.min - score.total}점` : "최고 등급이에요"}</span></p>
+      <div className="grade-bar" aria-label={`등급 점수 ${score.total}점`}>
+        <i style={{ width: `${score.total}%`, background: grade.color }} />
+      </div>
+      <p className="sub">수익률 {score.profit}점 · 거래 {input.trades}회 {score.trades}점 · 보유 {input.holdings}종목 {score.holdings}점 · 배당 {input.dividendClaims}회 {score.dividend}점 (100점 만점) · <Link href="/guide">등급 기준 보기</Link></p>
+      <BadgeList title="주간 배지" defs={WEEKLY_BADGES} earned={badges.weekly} />
+      <BadgeList title="월간 누적 배지" defs={MONTHLY_BADGES} earned={badges.monthly} />
+    </div>
+  );
+}
+
+// 첫 방문 안내 배너 (닫으면 다시 안 뜸)
+export function GuideBanner() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { try { setShow(!localStorage.getItem("rankjang-guide-seen")); } catch {} }, []);
+  if (!show) return null;
+  const close = () => { try { localStorage.setItem("rankjang-guide-seen", "1"); } catch {}; setShow(false); };
+  return (
+    <div className="guide-banner" role="note">
+      <div>
+        <b>처음이신가요?</b> 가상 포인트 100만 점으로 시작해요. 다음 주 AI 추천 순위가 오를 브랜드를 사 두면,
+        주간 순위 발표 때 기준가가 재평가돼 이익이 돼요. 1위를 유지한 종목은 배당 2%도 받아요.
+      </div>
+      <div className="guide-banner-btns">
+        <Link className="btn small" href="/guide">가이드 보기</Link>
+        <button className="btn ghost small" onClick={close}>닫기</button>
+      </div>
+    </div>
+  );
+}
+
 export function FeedList({ items, limit = 12 }: { items: Trade[]; limit?: number }) {
   if (!items.length) return <p className="sub">아직 체결이 없어요.</p>;
   return (
@@ -101,8 +203,10 @@ export function MarketView({ catKey }: { catKey: string }) {
     .filter((s) => !q || s.name.toLowerCase().includes(q.toLowerCase()));
   const alerts = allStocks.filter((s) => Math.abs(g.demand(s)) >= 9)
     .sort((a, b) => Math.abs(g.demand(b)) - Math.abs(g.demand(a))).slice(0, 5);
+  const myGrade = useMyGrade();
   return (
     <>
+      <GuideBanner />
       <IndexBar />
       <div className="tabs" role="tablist" aria-label="카테고리">
         {categories.map((c) => (
@@ -160,9 +264,11 @@ export function MarketView({ catKey }: { catKey: string }) {
             <div className="kpi" style={{ border: "none", padding: 0 }}>
               <div className="v"><Rolling value={g.totalValue} />점</div>
               <div className="l">수익률 <span className={g.profitPct >= 0 ? "up" : "down"}>{pct(g.profitPct)}</span> · 보유 포인트 {fmt(g.state.cash)}점</div>
+              <div className="l" style={{ marginTop: 6 }}><GradeBadge grade={myGrade.grade} score={myGrade.score.total} /></div>
             </div>
             <p><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link></p>
           </div>
+          <MarketBriefing />
           <div className="panel">
             <h2><span className="live-dot" aria-hidden="true" /> 실시간 체결</h2>
             <FeedList items={g.feed} limit={10} />
@@ -217,24 +323,32 @@ function TradePanel({ s }: { s: Stock }) {
   );
 }
 
-// 호가창: 현재가 위아래 잔량을 시뮬레이션으로 표시, 틱마다 갱신
+// 호가창: 현재가 위아래 잔량을 시뮬레이션으로 표시.
+// 글자 레이아웃에 영향을 주지 않도록 막대는 배경 레이어로만 움직이고,
+// 갱신은 가격 틱보다 느리게(5초) 부드럽게 이어진다.
 function OrderBook({ s }: { s: Stock }) {
   const g = useGame();
   const price = g.price(s);
+  const [seedTick, setSeedTick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => { if (!document.hidden) setSeedTick((n) => n + 1); }, 5000);
+    return () => clearInterval(t);
+  }, []);
   const levels = useMemo(() => {
     let seed = 0; for (const ch of s.id) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
-    seed += g.tick * 7919;
+    seed += seedTick * 104729;
     const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    const step = Math.max(1, Math.round(price * 0.002));
-    const asks = [5, 4, 3, 2, 1].map((i) => ({ price: price + step * i, qty: 5 + Math.floor(rnd() * 180) }));
-    const bids = [1, 2, 3, 4, 5].map((i) => ({ price: price - step * i, qty: 5 + Math.floor(rnd() * 180) }));
-    return { asks, bids, max: Math.max(...asks.map((a) => a.qty), ...bids.map((b) => b.qty)) };
-  }, [s.id, price, g.tick]);
-  const row = (l: { price: number; qty: number }, side: "ask" | "bid") => (
-    <div className="book-row" key={`${side}-${l.price}`}>
-      <span className="book-bar" style={{ width: `${(l.qty / levels.max) * 100}%`, background: side === "ask" ? "#ffe3e3" : "#dbe9ff" }} />
-      <span className={side === "ask" ? "down" : "up"}>{fmt(l.price)}점</span>
-      <span>{l.qty}주</span>
+    const step = Math.max(1, Math.round(s.basePrice * 0.002));
+    const asks = [5, 4, 3, 2, 1].map((i) => ({ offset: i, qty: 20 + Math.floor(rnd() * 120) }));
+    const bids = [1, 2, 3, 4, 5].map((i) => ({ offset: i, qty: 20 + Math.floor(rnd() * 120) }));
+    return { asks, bids, max: Math.max(...asks.map((a) => a.qty), ...bids.map((b) => b.qty)), step };
+  }, [s.id, s.basePrice, seedTick]);
+  const row = (l: { offset: number; qty: number }, side: "ask" | "bid") => (
+    <div className="book-row" key={`${side}-${l.offset}`}>
+      <span className="book-bar" aria-hidden="true"
+        style={{ width: `${(l.qty / levels.max) * 58}%`, background: side === "ask" ? "#f3d9d9" : "#d7e5f7" }} />
+      <span className={`book-price ${side === "ask" ? "down" : "up"}`}>{fmt(price + (side === "ask" ? 1 : -1) * levels.step * l.offset)}점</span>
+      <span className="book-qty">{l.qty}주</span>
     </div>
   );
   return (
@@ -243,7 +357,7 @@ function OrderBook({ s }: { s: Stock }) {
       {levels.asks.map((l) => row(l, "ask"))}
       <div className="book-now">현재가 <b><FlashPrice s={s} /></b></div>
       {levels.bids.map((l) => row(l, "bid"))}
-      <p className="sub">호가 잔량은 시장 시뮬레이션 기준이에요.</p>
+      <p className="sub">호가 잔량은 시장 시뮬레이션 기준이에요. 잔량은 천천히 갱신돼요.</p>
     </div>
   );
 }
@@ -275,6 +389,181 @@ function LiveChart({ s }: { s: Stock }) {
   );
 }
 
+
+// ---- 호재/악재 + 브리핑 ----
+export function FactorCards({ s }: { s: Stock }) {
+  const g = useGame();
+  const { good, bad } = factors(s, g.demand(s));
+  const col = (title: string, items: { title: string; detail: string }[], cls: string, empty: string) => (
+    <div className={`factor-col ${cls}`}>
+      <h3>{title}</h3>
+      {items.length ? items.map((f) => (
+        <div className="factor" key={f.title}><b>{f.title}</b><span>{f.detail}</span></div>
+      )) : <p className="sub">{empty}</p>}
+    </div>
+  );
+  return (
+    <div className="panel">
+      <h2>호재와 악재</h2>
+      <div className="factor-grid">
+        {col("호재 요인", good, "good", "뚜렷한 호재 요인이 없어요.")}
+        {col("악재 요인", bad, "bad", "뚜렷한 악재 요인이 없어요.")}
+      </div>
+      <p className="sub">순위·점수·AI 합의도·점수 격차·수요 변동 데이터로 자동 산출해요.</p>
+    </div>
+  );
+}
+
+export function Briefing({ s }: { s: Stock }) {
+  const g = useGame();
+  const b = briefing(s, g.demand(s));
+  return (
+    <article className="panel briefing">
+      <p className="briefing-kicker">랭크장 브리핑 · {weekStart} 측정 주</p>
+      <h2 className="briefing-head">{b.headline}</h2>
+      {b.body.map((line, i) => <p key={i} className="briefing-body">{line}</p>)}
+      <p className="sub">순위 데이터 출처: GenRank.com · AI 추천 순위이며 품질이나 판매 순위가 아니에요.</p>
+    </article>
+  );
+}
+
+// 시장 화면용 브리핑 헤드라인 모음
+export function MarketBriefing() {
+  const g = useGame();
+  const picks = [...allStocks]
+    .sort((a, b) => Math.abs((b.previousRank ?? b.rank) - b.rank) - Math.abs((a.previousRank ?? a.rank) - a.rank)
+      || Math.abs(g.demand(b)) - Math.abs(g.demand(a)))
+    .slice(0, 3);
+  return (
+    <div className="panel">
+      <h2>랭크장 브리핑</h2>
+      {picks.map((s) => (
+        <div className="briefing-item" key={s.id}>
+          <Link href={stockHref(s)}><b>{briefing(s, g.demand(s)).headline}</b></Link>
+          <div className="sub">{s.categoryName} {s.rank}위 · {weekStart} 측정 · 출처: GenRank.com</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ---- 종목 토론방 ----
+type Post = { id: string; who: string; text: string; side: "buy" | "sell" | "hold"; at: number; likes: number; mine?: boolean };
+const SIM_NAMES = ["순위헌터", "저평가줍줍", "차트보는고양이", "랭킹개미", "역전의명수", "존버는승리", "새벽개미", "순위분석가", "브랜드덕후", "다음주1위"];
+
+function simPosts(s: Stock): Post[] {
+  let seed = 0; for (const ch of s.id) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const d = s.previousRank != null ? s.previousRank - s.rank : 0;
+  const templates: { text: string; side: Post["side"] }[] = [
+    { text: `${s.categoryName} ${s.rank}위인데 AI 합의 ${s.consensusCount}/6이면 꽤 탄탄한 거 아닌가요`, side: "buy" },
+    { text: `언급률 ${s.mentionRate}% 보고 들어왔어요. 다음 주 순위 발표가 관건이네요`, side: "hold" },
+    ...(d > 0 ? [{ text: `전주보다 ${d}계단 올랐네요. 이 흐름이면 더 갈 수도 있겠어요`, side: "buy" as const }] : []),
+    ...(d < 0 ? [{ text: `전주보다 ${-d}계단 내려왔어요. 반등 확인하고 들어가도 늦지 않을 듯해요`, side: "hold" as const }] : []),
+    ...(s.gapAbove != null ? [{ text: `위 종목과 ${s.gapAbove}점 차이라 역전 가능성 있어 보여요`, side: "buy" as const }] : []),
+    ...(s.gapBelow != null ? [{ text: `아래 종목과 ${s.gapBelow}점 차이라 방심하면 추월당할 수 있겠어요`, side: "sell" as const }] : []),
+    { text: `순위 추세 그래프 보니까 ${s.volatility <= 0.5 ? "안정적으로 버티는" : "변동이 좀 있는"} 종목이네요`, side: "hold" },
+    { text: `기준가 대비 수요가 얼마나 붙었는지 보고 판단하려고요`, side: "hold" },
+    ...(s.rank === 1 && s.previousRank === 1 ? [{ text: `1위 유지하면 배당 2% 받으니까 보유 중이에요`, side: "buy" as const }] : []),
+  ];
+  const picked = [...templates].sort(() => rnd() - 0.5).slice(0, 5);
+  return picked.map((t, i) => ({
+    id: `sim-${s.id}-${i}`, who: SIM_NAMES[Math.floor(rnd() * SIM_NAMES.length)],
+    text: t.text, side: t.side, at: Date.now() - Math.floor((i + 1) * (14 + rnd() * 40)) * 60000,
+    likes: Math.floor(rnd() * 18),
+  })).sort((a, b) => b.at - a.at);
+}
+
+const sideLabel = (side: Post["side"]) => side === "buy" ? "매수 의견" : side === "sell" ? "매도 의견" : "관망";
+const timeAgo = (at: number) => {
+  const m = Math.max(0, Math.floor((Date.now() - at) / 60000));
+  if (m < 1) return "방금 전"; if (m < 60) return `${m}분 전`;
+  const h = Math.floor(m / 60); if (h < 24) return `${h}시간 전`;
+  return `${Math.floor(h / 24)}일 전`;
+};
+
+export function Discussion({ s }: { s: Stock }) {
+  const [sim, setSim] = useState<Post[]>(() => simPosts(s));
+  const [mine, setMine] = useState<Post[]>([]);
+  const [liked, setLiked] = useState<string[]>([]);
+  const [text, setText] = useState("");
+  const [side, setSide] = useState<Post["side"]>("hold");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("rankjang-comments-v1");
+      if (raw) { const all = JSON.parse(raw); setMine(all[s.id] || []); setLiked(all.__liked || []); }
+    } catch {}
+    setSim(simPosts(s));
+    // 시뮬레이션 글이 가끔씩 올라옴 (눈 편하게 느린 간격)
+    const t = setInterval(() => {
+      if (document.hidden || Math.random() < 0.45) return;
+      const pool = simPosts(s);
+      const post = { ...pool[Math.floor(Math.random() * pool.length)], id: `sim-live-${Date.now()}`, at: Date.now(), likes: 0 };
+      setSim((prev) => [post, ...prev].slice(0, 30));
+    }, 24000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.id]);
+
+  const save = (nextMine: Post[], nextLiked: string[]) => {
+    try {
+      const raw = localStorage.getItem("rankjang-comments-v1");
+      const all = raw ? JSON.parse(raw) : {};
+      all[s.id] = nextMine; all.__liked = nextLiked;
+      localStorage.setItem("rankjang-comments-v1", JSON.stringify(all));
+    } catch {}
+  };
+
+  const submit = () => {
+    const body = text.trim().slice(0, 200);
+    if (!body) return;
+    const post: Post = { id: `me-${Date.now()}`, who: "나", text: body, side, at: Date.now(), likes: 0, mine: true };
+    const next = [post, ...mine];
+    setMine(next); save(next, liked); setText("");
+  };
+
+  const toggleLike = (id: string) => {
+    const next = liked.includes(id) ? liked.filter((x) => x !== id) : [...liked, id];
+    setLiked(next); save(mine, next);
+  };
+
+  const posts = [...mine, ...sim].sort((a, b) => b.at - a.at).slice(0, 20);
+  return (
+    <div className="panel">
+      <h2>{s.name} 토론방</h2>
+      <div className="post-form">
+        <div className="side-toggle" role="group" aria-label="의견 선택">
+          {(["buy", "hold", "sell"] as const).map((v) => (
+            <button key={v} className={`btn ghost small${side === v ? " on" : ""}`} onClick={() => setSide(v)}>{sideLabel(v)}</button>
+          ))}
+        </div>
+        <textarea value={text} onChange={(e) => setText(e.target.value.slice(0, 200))}
+          placeholder={`${s.name}에 대한 의견을 남겨보세요 (200자 이내)`} rows={2} aria-label="토론 글 입력" />
+        <div className="post-form-row">
+          <span className="sub">{text.length}/200 · 내 글은 이 브라우저에 저장돼요</span>
+          <button className="btn small" onClick={submit} disabled={!text.trim()}>글 올리기</button>
+        </div>
+      </div>
+      <div>
+        {posts.map((post) => (
+          <div className="post" key={post.id}>
+            <div className="post-head">
+              <b>{post.who}</b>
+              <span className={`badge ${post.side === "buy" ? "badge-up" : post.side === "sell" ? "badge-down" : "badge-flat"}`}>{sideLabel(post.side)}</span>
+              <span className="sub">{timeAgo(post.at)}</span>
+            </div>
+            <p className="post-body">{post.text}</p>
+            <button className={`like-btn${liked.includes(post.id) ? " on" : ""}`} onClick={() => toggleLike(post.id)}
+              aria-label="좋아요">좋아요 {post.likes + (liked.includes(post.id) ? 1 : 0)}</button>
+          </div>
+        ))}
+      </div>
+      <p className="sub">다른 참여자의 글은 시장 시뮬레이션이에요. 투자 판단은 순위 데이터와 함께 직접 확인하세요.</p>
+    </div>
+  );
+}
+
 export function StockView({ s }: { s: Stock }) {
   const g = useGame();
   const hist = s.history.slice(-10);
@@ -291,6 +580,7 @@ export function StockView({ s }: { s: Stock }) {
         <a href={`https://www.genrank.com/ko-kr/c/${s.categoryKey}`} target="_blank" rel="noreferrer">GenRank.com 원본 보기</a> · 출처: GenRank.com</p>
       <div className="grid" style={{ marginTop: 16 }}>
         <section>
+          <Briefing s={s} />
           <LiveChart s={s} />
           <div className="panel">
             <h2>순위 추세 (주차별)</h2>
@@ -328,6 +618,8 @@ export function StockView({ s }: { s: Stock }) {
               <tr><td style={{ textAlign: "left" }}>저평가 신호</td><td>{undervalued ? <span className="up">순위 상승 중인데 수요는 하락 — 저평가 구간</span> : "해당 없음"}</td></tr>
             </tbody></table>
           </div>
+          <FactorCards s={s} />
+          <Discussion s={s} />
         </section>
         <aside>
           <TradePanel s={s} />
@@ -385,7 +677,8 @@ export function PortfolioView() {
         <div className="kpi"><div className="v">{fmt(g.state.cash)}점</div><div className="l">보유 포인트</div></div>
         <div className="kpi"><div className="v">{fmt(g.dividendDue)}점</div><div className="l">받을 배당 (1위 유지 종목 2%)</div></div>
       </div>
-      <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <MyGradePanel />
+      <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
         <button className="btn" onClick={g.claimDividend} disabled={g.dividendDue <= 0}>배당 받기</button>
         <button className="btn ghost" onClick={shareCard}>포트폴리오 공유 카드 만들기</button>
         <Link className="btn ghost" href="/">시장으로 가기</Link>
@@ -430,19 +723,28 @@ const LEAGUE = [
 
 export function LeagueView() {
   const g = useGame();
-  const rows = [...LEAGUE.map(([name, r]) => ({ name, r, me: false })), { name: "나", r: Math.round(g.profitPct * 10) / 10, me: true }]
+  const myGrade = useMyGrade();
+  // 시뮬레이션 참여자 등급: 수익률과 이름 기반 활동량으로 같은 기준 적용
+  const simGrade = (name: string, r: number) => {
+    let seed = 0; for (const ch of name) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+    const score = gradeScore({ profitPct: r, trades: 4 + (seed % 16), holdings: 1 + (seed % 5), dividendClaims: seed % 4 });
+    return { grade: gradeFor(score.total), score: score.total };
+  };
+  const rows = [...LEAGUE.map(([name, r]) => ({ name, r, me: false, ...simGrade(name, r) })),
+    { name: "나", r: Math.round(g.profitPct * 10) / 10, me: true, grade: myGrade.grade, score: myGrade.score.total }]
     .sort((a, b) => b.r - a.r);
   return (
     <>
       <h1 style={{ letterSpacing: -1 }}>리그</h1>
-      <p className="sub">이번 주 시즌 수익률 순위예요. 주간 순위 발표가 정산 시점이에요. 다른 참여자는 시뮬레이션 참여자예요.</p>
+      <p className="sub">이번 주 시즌 수익률 순위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요. 다른 참여자는 시뮬레이션 참여자예요.</p>
       <div className="table-wrap">
       <table className="stocks">
-        <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>수익률</th><th>평가 자산</th></tr></thead>
+        <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
         <tbody>{rows.map((r, i) => (
           <tr key={r.name} style={r.me ? { background: "#fff3bf", fontWeight: 800 } : undefined}>
             <td className="rank">{i + 1}</td>
             <td style={{ textAlign: "left" }}>{r.name}{r.me ? " (나)" : ""}</td>
+            <td><GradeBadge grade={r.grade} score={r.score} /></td>
             <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>
             <td>{fmt(1_000_000 * (1 + r.r / 100))}점</td>
           </tr>))}</tbody>
