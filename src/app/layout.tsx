@@ -26,7 +26,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </nav>
             </div>
             <div className="ticker" aria-label="카테고리 1위 종목">
-              {ticker.map((s, i) => <span key={i}><b>{categories[i].name} 1위</b> {s.name} · {s.score}점</span>)}
+              <div className="ticker-track">
+                {[0, 1].map((dup) => (
+                  <span className="ticker-set" key={dup} aria-hidden={dup === 1}>
+                    {ticker.map((s, i) => <span key={i}><b>{categories[i].name} 1위</b> {s.name} · {s.score}점</span>)}
+                  </span>
+                ))}
+              </div>
             </div>
           </header>
           <main className="wrap">{children}</main>
