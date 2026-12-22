@@ -228,6 +228,7 @@ tr.league-me td{border-bottom-color:var(--gold)}
 .slot-sofa{right:17%;bottom:7%;width:38%}
 .slot-rug{left:29%;bottom:1%;width:42%;z-index:2}
 .slot-petbed{left:5%;bottom:2%;width:24%;z-index:4}
+.slot-car{right:1%;bottom:1%;width:30%;z-index:4}
 .room-dogs{position:absolute;z-index:5;left:50%;bottom:0;width:min(470px,56%);max-width:94%;transform:translateX(-50%);pointer-events:none}
 .room-caption{position:absolute;z-index:6;left:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,253,247,.94);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px}
 .room-points{margin-top:16px}

@@ -1,6 +1,6 @@
 import { categories, Stock } from "@/lib/market";
 
-export type RoomGroup = "가구" | "소품" | "배경";
+export type RoomGroup = "가구" | "소품" | "생활" | "배경";
 export type RoomItem = {
   id: string;
   name: string;
@@ -35,6 +35,17 @@ export const ROOM_ITEMS: RoomItem[] = [
   { id: "lamp", name: "메이크업 조명", group: "소품", slot: "lamp", slotLabel: "조명 자리", price: 26000, desc: "화장대 거울 앞에서 켜는 밝고 따뜻한 조명이에요.", kind: "lamp", color: "#f59e0b", accent: "#78350f", categoryKey: "products-beauty", rank: 3 },
   { id: "phone", name: "스마트폰 거치대", group: "소품", slot: "phone", slotLabel: "거치대 자리", price: 15000, desc: "통신 알림과 급등·급락 소식을 바로 확인하는 거치대예요.", kind: "phone", color: "#111827", accent: "#22c55e", categoryKey: "services-telecom", rank: 1 },
 
+  { id: "takeout", name: "테이크아웃 커피", group: "생활", slot: "coffee", slotLabel: "커피 자리", price: 12000, desc: "카페에서 사 온 테이크아웃 커피예요. 출석 후 한 잔 어때요.", kind: "takeout", color: "#fff", accent: "#b45309", categoryKey: "places-cafes", rank: 2 },
+  { id: "camera", name: "미러리스 카메라", group: "생활", slot: "desk", slotLabel: "책상 자리", price: 68000, desc: "강아지들 사진을 찍어 주는 카메라예요.", kind: "camera", color: "#111827", accent: "#38bdf8", categoryKey: "products-electronics", rank: 1 },
+  { id: "earbuds", name: "무선 이어폰", group: "생활", slot: "phone", slotLabel: "거치대 자리", price: 32000, desc: "체결 알림과 음악을 듣는 무선 이어폰이에요.", kind: "earbuds", color: "#fff", accent: "#9ca3af", categoryKey: "products-electronics", rank: 3 },
+  { id: "supplement", name: "홍삼 영양제", group: "생활", slot: "plant", slotLabel: "화분 자리", price: 30000, desc: "주간 순위 발표를 기다리며 챙겨 먹는 영양제예요.", kind: "supplement", color: "#b42318", accent: "#f2c94c", categoryKey: "products-health", rank: 6 },
+  { id: "car", name: "전기차와 주차장", group: "생활", slot: "car", slotLabel: "주차 자리", price: 90000, desc: "방 한쪽에 주차해 둔 전기차예요. 다음 시즌 여행을 준비해요.", kind: "car", color: "#38bdf8", accent: "#111827", categoryKey: "products-vehicles", rank: 1 },
+  { id: "delivery", name: "장보기 배달 박스", group: "생활", slot: "rug", slotLabel: "바닥 자리", price: 20000, desc: "마트에서 배달 온 장보기 박스예요.", kind: "delivery", color: "#d6a35c", accent: "#0d5c46", categoryKey: "products-food", rank: 1 },
+  { id: "cream", name: "수분 크림", group: "생활", slot: "lamp", slotLabel: "조명 자리", price: 18000, desc: "자기 전 바르는 수분 크림이에요.", kind: "cream", color: "#dbeafe", accent: "#2563eb", categoryKey: "products-beauty", rank: 2 },
+  { id: "clothes", name: "옷걸이 옷", group: "생활", slot: "wardrobe", slotLabel: "옷장 자리", price: 26000, desc: "시즌 옷장에 걸어 둔 기본 옷이에요.", kind: "clothes", color: "#f3e5cf", accent: "#b45309", categoryKey: "products-fashion", rank: 1 },
+  { id: "piggy", name: "저금통", group: "생활", slot: "desk", slotLabel: "책상 자리", price: 15000, desc: "배당 포인트를 조금씩 모아 두는 저금통이에요.", kind: "piggy", color: "#facc15", accent: "#b45309", categoryKey: "services-financial", rank: 2 },
+  { id: "suitcase", name: "일본 여행 가방", group: "생활", slot: "bed", slotLabel: "침대 자리", price: 42000, desc: "다음 시즌 일본 여행을 준비하는 가방이에요.", kind: "suitcase", color: "#f59e0b", accent: "#78350f", categoryKey: "places-travel", rank: 1 },
+  { id: "petfood", name: "강아지 사료", group: "생활", slot: "petbed", slotLabel: "강아지 자리", price: 22000, desc: "두 강아지가 좋아하는 사료 포대와 밥그릇이에요.", kind: "petfood", color: "#fbcfe8", accent: "#be185d", categoryKey: "products-pets", rank: 1 },
   { id: "bg-city", name: "기업 스카이라인 배경", group: "배경", slot: "background", slotLabel: "배경", price: 70000, desc: "기업 본사들이 모인 스카이라인을 창밖으로 보는 배경이에요.", kind: "bg-city", color: "#dbeafe", accent: "#334155", categoryKey: "orgs-companies", rank: 1 },
   { id: "bg-sunset", name: "노을 여행 배경", group: "배경", slot: "background", slotLabel: "배경", price: 65000, desc: "여행지 순위를 보며 쉬는 노을 배경이에요.", kind: "bg-sunset", color: "#ffedd5", accent: "#ea580c", categoryKey: "places-travel", rank: 2 },
   { id: "bg-social", name: "소셜 패턴 벽지", group: "배경", slot: "background", slotLabel: "배경", price: 48000, desc: "SNS 순위처럼 경쾌한 동그라미 패턴 벽지예요.", kind: "bg-pattern", color: "#fdf2f8", accent: "#db2777", categoryKey: "software-social-networks", rank: 1 },

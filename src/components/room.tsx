@@ -51,6 +51,7 @@ function RoomScene() {
       {slotItem("sofa", "slot-sofa")}
       {slotItem("rug", "slot-rug")}
       {slotItem("petbed", "slot-petbed")}
+      {slotItem("car", "slot-car")}
       <div className="room-dogs">
         <DogMascots celebrateKey={g.celebration} happy={g.profitPct > 0} />
       </div>
@@ -100,7 +101,7 @@ export function RoomView() {
       {error && <p className="warn" role="alert">{error}</p>}
 
       <div className="tabs" role="tablist" aria-label="물건 분류">
-        {(["가구", "소품", "배경"] as RoomGroup[]).map((name) => (
+        {(["가구", "소품", "생활", "배경"] as RoomGroup[]).map((name) => (
           <button key={name} className={`room-tab${group === name ? " on" : ""}`} onClick={() => setGroup(name)}>{name}</button>
         ))}
       </div>
