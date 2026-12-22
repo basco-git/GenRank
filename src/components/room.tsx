@@ -6,7 +6,7 @@ import { ROOM_ITEMS, ROOM_SIZES, WALLPAPERS, FLOORS, RoomGroup, RoomItem } from 
 import { useGame } from "./game";
 import { GradeBadge, useMyGrade } from "./views";
 
-// 물건 그림은 3D 애니메이션 스타일 생성 이미지를 쓴다. 브랜드 로고·상표 이미지는 사용하지 않는다.
+// 물건 그림은 흰 테두리 스티커형 일러스트를 쓴다. 브랜드 로고·상표 이미지는 사용하지 않는다.
 export function ItemArt({ item, large = false }: { item: RoomItem; large?: boolean }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -53,10 +53,15 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
     <section className="room-scene" ref={sceneRef} style={{ borderColor: grade.frame }} aria-label="내 방"
       onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerLeave={endDrag}
       onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="room-bg-img" src="/room/room-bg.webp" alt="" draggable={false} aria-hidden="true" />
-      <div className="room-wall-overlay" style={{ background: wallpaper.overlay }} aria-hidden="true" />
-      <div className="room-floor-overlay" style={{ background: floor.overlay }} aria-hidden="true" />
+      <div className="room-wall" data-wallpaper={wallpaper.id}
+        style={{ background: wallpaper.background, backgroundSize: wallpaper.backgroundSize }} aria-hidden="true" />
+      <div className="room-window" aria-hidden="true">
+        <span className="room-window-sky" /><span className="room-window-cross" />
+        <span className="room-curtain left" /><span className="room-curtain right" />
+      </div>
+      <div className="room-floor" data-floor={floor.id}
+        style={{ background: floor.background, backgroundSize: floor.backgroundSize }} aria-hidden="true" />
+      <div className="room-baseboard" aria-hidden="true" />
       {placed.map(({ item, p }) => (
         <div key={item.id}
           className={`room-piece${selected === item.id ? " selected" : ""}`}
@@ -113,7 +118,7 @@ export function RoomView() {
       <div className="room-head">
         <div>
           <h1 style={{ letterSpacing: -1, marginBottom: 6 }}>내 방 꾸미기</h1>
-          <p className="sub">빈 방에 순위 매길 수 있는 브랜드 제품을 자유롭게 배치해요. 물건을 끌어서 옮기고, 방향과 크기를 조절할 수 있어요. 연결 순위는 그 브랜드의 실제 AI 추천 순위예요.</p>
+          <p className="sub">싸이월드 미니룸처럼 아기자기한 스티커를 붙여 방을 꾸며요. 스티커를 끌어서 옮기고, 방향과 크기를 조절할 수 있어요. 연결 순위는 그 브랜드의 실제 AI 추천 순위예요.</p>
         </div>
         <div className="profile-frame" style={{ borderColor: grade.frame, background: grade.bg }}>
           <span className="sub">내 프로필</span>
@@ -183,7 +188,7 @@ export function RoomView() {
             return (
               <button key={t.id} className={`room-tab${g.state.wallpaper === t.id ? " on" : ""}`}
                 onClick={() => setError(g.buyTheme("wallpaper", t.id) || "")}>
-                <span className="theme-swatch" style={{ background: t.swatch }} aria-hidden="true" />
+                <span className="theme-swatch" style={{ background: t.background, backgroundSize: t.backgroundSize }} aria-hidden="true" />
                 {t.name}{owned ? "" : ` · ${fmt(t.price)}점`}
               </button>
             );
@@ -195,7 +200,7 @@ export function RoomView() {
             return (
               <button key={t.id} className={`room-tab${g.state.floor === t.id ? " on" : ""}`}
                 onClick={() => setError(g.buyTheme("floor", t.id) || "")}>
-                <span className="theme-swatch" style={{ background: t.swatch }} aria-hidden="true" />
+                <span className="theme-swatch" style={{ background: t.background, backgroundSize: t.backgroundSize }} aria-hidden="true" />
                 {t.name}{owned ? "" : ` · ${fmt(t.price)}점`}
               </button>
             );
