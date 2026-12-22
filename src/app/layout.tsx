@@ -5,6 +5,7 @@ import { GameProvider } from "@/components/game";
 import { categories, weekStart } from "@/lib/market";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: "랭크장 — Ranking Stock | AI 추천 순위 모의주식 게임", template: "%s | 랭크장" },
   description: "AI가 추천하는 브랜드 순위를 주식처럼 사고팔며 다음 주 순위를 예측하는 모의투자 게임. 가상 포인트 100만 점으로 바로 시작하세요.",
   openGraph: { title: "랭크장 — Ranking Stock", description: "AI 추천 순위를 사고파는 모의투자 게임", type: "website", locale: "ko_KR" },
