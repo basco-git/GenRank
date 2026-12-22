@@ -65,3 +65,40 @@ export const ROOM_ITEMS: RoomItem[] = [
 ];
 
 export const roomItemById = new Map(ROOM_ITEMS.map((item) => [item.id, item]));
+
+// 자유 배치 기본값: 방 너비 대비 % 좌표(x: 왼쪽, y: 아래쪽 기준), 너비 %
+export type Placement = { x: number; y: number; w: number; flip: boolean; rot: number; z: number };
+const DEFAULT_POS: Record<string, [number, number, number]> = {
+  sofa: [38, 6, 26], rug: [40, 2, 24], wardrobe: [82, 8, 13], desk: [62, 8, 17], bed: [6, 6, 22],
+  storage: [86, 4, 10], tv: [60, 22, 18], styler: [88, 8, 10], coffee: [30, 8, 10], lamp: [78, 6, 8],
+  vacuum: [52, 3, 11], airpurifier: [84, 6, 7], camera: [48, 10, 8], phone: [56, 10, 6], earbuds: [58, 6, 6],
+  speaker: [74, 6, 6], plant: [24, 6, 8], poster: [52, 38, 12], map: [66, 38, 12], console: [44, 6, 10],
+  piggy: [64, 8, 8], takeout: [34, 6, 6], supplement: [66, 6, 6], car: [4, 4, 24], delivery: [28, 4, 11],
+  cream: [76, 8, 6], clothes: [88, 8, 11], suitcase: [16, 4, 10], petfood: [20, 4, 8], petbed: [24, 3, 11],
+};
+export function defaultPlacement(item: RoomItem, z = 1): Placement {
+  const [x, y, w] = DEFAULT_POS[item.id] || [45, 6, 12];
+  return { x, y, w, flip: false, rot: 0, z };
+}
+
+// 방 크기 확장: 구매하면 배치 공간이 넓어지고 소품이 상대적으로 작아 보인다
+export const ROOM_SIZES = [
+  { name: "작은 방", price: 0, scale: 1, desc: "기본 방이에요." },
+  { name: "중간 방", price: 120000, scale: 0.82, desc: "공간이 넓어져 소품을 더 여유롭게 놓을 수 있어요." },
+  { name: "큰 방", price: 300000, scale: 0.66, desc: "넓은 거실 크기예요. 가구와 소품을 마음껏 배치하세요." },
+] as const;
+
+// 벽지/바닥 테마: 배경 이미지에 색조를 입혀 분위기를 바꾼다
+export const WALLPAPERS = [
+  { id: "cream", name: "크림 벽지", price: 0, filter: "none" },
+  { id: "mint", name: "민트 벽지", price: 20000, filter: "hue-rotate(55deg) saturate(1.15)" },
+  { id: "rose", name: "로즈 벽지", price: 20000, filter: "hue-rotate(-28deg) saturate(1.2)" },
+  { id: "sky", name: "하늘 벽지", price: 30000, filter: "hue-rotate(95deg) saturate(1.05) brightness(1.03)" },
+  { id: "night", name: "밤하늘 벽지", price: 40000, filter: "hue-rotate(150deg) saturate(1.3) brightness(0.72)" },
+] as const;
+export const FLOORS = [
+  { id: "oak", name: "오크 바닥", price: 0, overlay: "transparent" },
+  { id: "walnut", name: "월넛 바닥", price: 20000, overlay: "rgba(90,55,25,0.28)" },
+  { id: "white", name: "화이트 바닥", price: 20000, overlay: "rgba(255,255,255,0.35)" },
+  { id: "gray", name: "그레이 바닥", price: 30000, overlay: "rgba(90,95,105,0.30)" },
+] as const;

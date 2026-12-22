@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
 import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
 import { pickPlayer, Player, PLAYERS } from "@/lib/players";
-import { roomItemById } from "@/lib/room";
+import { roomItemById, defaultPlacement, ROOM_SIZES, WALLPAPERS, FLOORS, Placement } from "@/lib/room";
 import { gradeFor, gradeScore } from "@/lib/grade";
 
 export type Holding = { qty: number; avg: number };
@@ -22,13 +22,14 @@ type State = {
   quiz: { lastDate: string | null; selectedId: string | null; correct: boolean | null; total: number; correctCount: number; streak: number };
   seasonRecords: SeasonRecord[];
   roomItems: string[]; roomEquipped: Record<string, string>; roomSpent: number;
+  roomPlaced: Record<string, Placement>; roomSize: number; wallpaper: string; floor: string; ownedThemes: string[]; mascotInRoom: boolean;
 };
 const START = 1_000_000;
 export const DEFAULT_NICKNAME = "랭크장유저";
 const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null,
   attendance: { lastDate: null, streak: 0, total: 0, lastReward: 0 },
   quiz: { lastDate: null, selectedId: null, correct: null, total: 0, correctCount: 0, streak: 0 },
-  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0 };
+  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0, wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true };
 export const ATTENDANCE_BASE = 5000;
 export const QUIZ_REWARD = 10000;
 export const attendanceReward = (streak: number) => ATTENDANCE_BASE + Math.min(Math.max(streak - 1, 0), 6) * 1000;
@@ -55,6 +56,11 @@ type Ctx = {
   answerQuiz: (selectedId: string, correctId: string) => boolean | null;
   buyRoomItem: (itemId: string) => string | null;
   equipRoomItem: (itemId: string) => void;
+  placeRoomItem: (itemId: string, patch: Partial<Placement>) => void;
+  removeRoomItem: (itemId: string) => void;
+  buyRoomSize: () => string | null;
+  buyTheme: (kind: "wallpaper" | "floor", id: string) => string | null;
+  toggleMascot: () => void;
   celebrate: () => void;
   totalValue: number; profitPct: number; dividendDue: number;
 };
@@ -142,7 +148,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
           quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
           seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
           roomItems: Array.isArray(parsed.roomItems) ? parsed.roomItems.filter((id: string) => roomItemById.has(id)) : [],
-          roomEquipped: Object.fromEntries(Object.entries(parsed.roomEquipped || {}).filter(([, v]) => roomItemById.has(v as string))), roomSpent: parsed.roomSpent || 0 } as State;
+          roomEquipped: Object.fromEntries(Object.entries(parsed.roomEquipped || {}).filter(([, v]) => roomItemById.has(v as string))), roomSpent: parsed.roomSpent || 0,
+          roomPlaced: parsed.roomPlaced && Object.keys(parsed.roomPlaced).length ? Object.fromEntries(Object.entries(parsed.roomPlaced).filter(([k]) => roomItemById.has(k))) : Object.fromEntries(Object.values(parsed.roomEquipped || {}).filter((v) => roomItemById.has(v as string)).map((v, i) => [v, defaultPlacement(roomItemById.get(v as string)!, i + 1)])),
+          roomSize: parsed.roomSize || 0, wallpaper: parsed.wallpaper || "cream", floor: parsed.floor || "oak",
+          ownedThemes: Array.isArray(parsed.ownedThemes) ? parsed.ownedThemes : [], mascotInRoom: parsed.mascotInRoom !== false } as State;
         const weeks = new Set(loadedState.activeWeeks);
         for (const tr of loadedState.myTrades) weeks.add(weekKeyOf(tr.at));
         loadedState.activeWeeks = [...weeks];
@@ -333,7 +342,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const item = roomItemById.get(itemId);
     if (!item) return "물건을 찾을 수 없어요.";
     if (state.roomItems.includes(itemId)) {
-      setState((st) => ({ ...st, roomEquipped: { ...st.roomEquipped, [item.slot]: itemId } }));
+      setState((st) => ({ ...st, roomPlaced: { ...st.roomPlaced, [itemId]: st.roomPlaced[itemId] || defaultPlacement(item, Object.keys(st.roomPlaced).length + 1) } }));
       say(`${item.name}을(를) 방에 배치했어요`);
       return null;
     }
@@ -341,7 +350,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setState((st) => touchActivity({
       ...st, cash: st.cash - item.price, roomSpent: st.roomSpent + item.price,
       roomItems: [...st.roomItems, itemId],
-      roomEquipped: { ...st.roomEquipped, [item.slot]: itemId },
+      roomPlaced: { ...st.roomPlaced, [itemId]: defaultPlacement(item, Object.keys(st.roomPlaced).length + 1) },
     }));
     celebrate();
     say(`${item.name} 구매 완료 · 잔여 포인트 ${(state.cash - item.price).toLocaleString("ko-KR")}점`);
@@ -351,9 +360,44 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const equipRoomItem = (itemId: string) => {
     const item = roomItemById.get(itemId);
     if (!item || !state.roomItems.includes(itemId)) return;
-    setState((st) => ({ ...st, roomEquipped: { ...st.roomEquipped, [item.slot]: itemId } }));
+    setState((st) => ({ ...st, roomPlaced: { ...st.roomPlaced, [itemId]: st.roomPlaced[itemId] || defaultPlacement(item, Object.keys(st.roomPlaced).length + 1) } }));
     say(`${item.name}을(를) 방에 배치했어요`);
   };
+
+  const placeRoomItem = (itemId: string, patch: Partial<Placement>) =>
+    setState((st) => st.roomPlaced[itemId] ? { ...st, roomPlaced: { ...st.roomPlaced, [itemId]: { ...st.roomPlaced[itemId], ...patch } } } : st);
+
+  const removeRoomItem = (itemId: string) =>
+    setState((st) => { const roomPlaced = { ...st.roomPlaced }; delete roomPlaced[itemId]; return { ...st, roomPlaced }; });
+
+  const buyRoomSize = (): string | null => {
+    const next = ROOM_SIZES[state.roomSize + 1];
+    if (!next) return "이미 가장 큰 방이에요.";
+    if (next.price > state.cash) return `포인트가 ${(next.price - state.cash).toLocaleString("ko-KR")}점 부족해요.`;
+    setState((st) => touchActivity({ ...st, cash: st.cash - next.price, roomSpent: st.roomSpent + next.price, roomSize: st.roomSize + 1 }));
+    celebrate();
+    say(`${next.name}(으)로 확장 완료 · 잔여 포인트 ${(state.cash - next.price).toLocaleString("ko-KR")}점`);
+    return null;
+  };
+
+  const buyTheme = (kind: "wallpaper" | "floor", id: string): string | null => {
+    const list = kind === "wallpaper" ? WALLPAPERS : FLOORS;
+    const theme = list.find((t) => t.id === id);
+    if (!theme) return "테마를 찾을 수 없어요.";
+    const key = `${kind}:${id}`;
+    if (theme.price > 0 && !state.ownedThemes.includes(key)) {
+      if (theme.price > state.cash) return `포인트가 ${(theme.price - state.cash).toLocaleString("ko-KR")}점 부족해요.`;
+      setState((st) => touchActivity({ ...st, cash: st.cash - theme.price, roomSpent: st.roomSpent + theme.price,
+        ownedThemes: [...st.ownedThemes, key], [kind]: id }));
+      say(`${theme.name} 구매·적용 완료 · 잔여 포인트 ${(state.cash - theme.price).toLocaleString("ko-KR")}점`);
+    } else {
+      setState((st) => ({ ...st, [kind]: id }));
+      say(`${theme.name} 적용했어요`);
+    }
+    return null;
+  };
+
+  const toggleMascot = () => setState((st) => ({ ...st, mascotInRoom: !st.mascotInRoom }));
 
   // 시즌 기록: 현재 측정 주의 최고 자산·수익률·리그 순위를 내 기록으로 남긴다.
   useEffect(() => {
@@ -386,7 +430,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, answerQuiz, buyRoomItem, equipRoomItem, celebrate, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyTheme, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
       {children}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>
