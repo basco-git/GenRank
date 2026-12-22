@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/lib/market";
 import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD } from "./game";
-import { DogMascots } from "./mascots";
+import { RankMascot } from "./mascots";
 import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { factors, briefing } from "@/lib/briefing";
 import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory } from "@/lib/players";
@@ -148,7 +148,6 @@ export function MyGradePanel() {
         <div>
           <h2>내 등급과 배지 <span className="sub">내 기록 기준이에요</span></h2>
           <p className="sub">등급이 오르면 프로필 프레임 색상과 칭호가 바뀌고, 리그에서 내 행이 더 또렷하게 강조돼요.</p>
-          <Link className="btn ghost small" href="/room">내 방에서 성장 보기</Link>
         </div>
       </div>
       <p className="grade-line"><GradeBadge grade={grade} score={score.total} />
@@ -162,7 +161,6 @@ export function MyGradePanel() {
         <div className="shelf-items">
           <span>획득 배지 <b>{earned.length}개</b></span>
           <span>역대 최고 수익률 <b>{pct(bestSeason)}</b></span>
-          <span>방 물건 <b>{g.state.roomItems.length}개</b></span>
           <span>연속 출석 <b>{g.state.attendance.streak}일</b></span>
           <span>퀴즈 정답 <b>{g.state.quiz.correctCount}회</b></span>
         </div>
@@ -234,7 +232,7 @@ export function DailyPanel() {
   return (
     <section className="daily-grid" aria-label="오늘의 출석과 퀴즈">
       <div className="panel daily-card">
-        <div className="daily-dogs"><DogMascots celebrateKey={g.celebration} happy={attendanceDone || g.profitPct > 0} compact /></div>
+        <div className="daily-mascot"><RankMascot celebrateKey={g.celebration} happy={attendanceDone || g.profitPct > 0} compact /></div>
         <h2>오늘 출석 보너스</h2>
         <p className="sub">하루 한 번 접속해 받으면 포인트가 지급돼요. 포인트가 바닥났을 때 회복 장치로도 쓸 수 있어요.</p>
         <div className="daily-stats">
@@ -245,7 +243,6 @@ export function DailyPanel() {
         <button className="btn" disabled={!g.ready || attendanceDone} onClick={g.claimAttendance}>
           {attendanceDone ? "오늘 출석 완료" : `${fmt(reward)}점 받기`}
         </button>
-        <Link className="btn ghost" href="/room" style={{ marginLeft: 8 }}>내 방 가기</Link>
       </div>
       <div className="panel daily-card">
         <p className="briefing-kicker">오늘의 순위 퀴즈 · {today}</p>
@@ -445,7 +442,7 @@ export function MarketView({ catKey }: { catKey: string }) {
               <div className="l">수익률 <span className={g.profitPct >= 0 ? "up" : "down"}>{pct(g.profitPct)}</span> · 보유 포인트 {fmt(g.state.cash)}점</div>
               <div className="l" style={{ marginTop: 6 }}><GradeBadge grade={myGrade.grade} score={myGrade.score.total} /></div>
             </div>
-            <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link><Link className="btn ghost" href="/room">내 방 꾸미기</Link></p>
+            <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link></p>
           </div>
           <MarketBriefing />
           <div className="panel">
@@ -873,7 +870,7 @@ export function PortfolioView() {
         <button className="btn" onClick={g.claimDividend} disabled={g.dividendDue <= 0}>배당 받기</button>
         <button className="btn ghost" onClick={shareCard}>포트폴리오 공유 카드 만들기</button>
         <Link className="btn ghost" href="/">시장으로 가기</Link>
-        <Link className="btn ghost" href="/room">내 방 꾸미기</Link>
+        
       </p>
       <canvas ref={canvasRef} width={800} height={450} style={{ display: "none" }} />
       {rows.length ? (

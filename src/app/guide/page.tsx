@@ -5,8 +5,8 @@ import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES } from "@/lib/grade";
 import { PLAYER_COUNT } from "@/lib/players";
 
 export const metadata: Metadata = {
-  title: "가이드 — 점수와 포인트, 배당, 등급, 퀴즈와 방 꾸미기 설명",
-  description: "랭크장 게임 방법: 기준가와 수요 변동, 주간 재평가, 배당, 등급 칭호, 일일 퀴즈·출석, 시즌 기록, 방 꾸미기를 설명합니다.",
+  title: "가이드 — 점수와 포인트, 배당, 등급, 퀴즈 설명",
+  description: "랭크장 게임 방법: 기준가와 수요 변동, 주간 재평가, 배당, 등급 칭호, 일일 퀴즈·출석, 시즌 기록을 설명합니다.",
 };
 
 export default function GuidePage() {
@@ -131,16 +131,7 @@ export default function GuidePage() {
         실제 시즌 종료 데이터가 아니라 <b>내 기록 기준</b>으로 이 브라우저에 저장돼요.
       </p>
 
-      <h2>11. 내 방 꾸미기와 캐릭터</h2>
-      <ul>
-        <li>상단 <b>내 방</b>에서 두 마리 흰 강아지 마스코트가 지내는 방을 볼 수 있어요. 수익이 오르거나 퀴즈를 맞히고 출석·구매를 하면 강아지들이 점프하며 반응해요.</li>
-        <li>가구·소품·배경 물건을 포인트로 사면 고정 슬롯에 바로 배치돼요. 같은 자리의 물건은 보유 목록에서 바꿔 끼울 수 있어요.</li>
-        <li>물건마다 그 물건과 직접 관련된 카테고리의 실제 AI 추천 순위가 연결돼요. 예를 들어 홈카페 세트에는 카페 및 베이커리 1위 브랜드가 텍스트로 표시되고, 누르면 해당 종목 상세로 이동해요.</li>
-        <li>브랜드 로고나 상표 이미지는 쓰지 않고 이름·순위·측정 주·출처만 표시해요. 구매 전에는 가격과 구매 후 잔여 포인트를 확인할 수 있고, 포인트가 부족하면 안내가 떠요.</li>
-        <li>방에 쓴 포인트는 총 자산에서 빠져요. 투자 수익을 보이는 성장으로 바꾸는 소비처예요.</li>
-      </ul>
-
-      <h2>12. 데이터 출처</h2>
+      <h2>11. 데이터 출처</h2>
       <p>
         순위는 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a>의
         AI 추천 브랜드 순위예요. AI 서비스들에게 질문했을 때 답변에 등장하는 브랜드를 집계한 것으로,
@@ -148,8 +139,7 @@ export default function GuidePage() {
       </p>
       <p style={{ marginTop: 24 }}>
         <Link className="btn" href="/">시장으로 가기</Link>{" "}
-        <Link className="btn ghost" href="/portfolio">내 등급과 배지 보기</Link>{" "}
-        <Link className="btn ghost" href="/room">내 방 꾸미기</Link>
+        <Link className="btn ghost" href="/portfolio">내 등급과 배지 보기</Link>
       </p>
     </article>
   );

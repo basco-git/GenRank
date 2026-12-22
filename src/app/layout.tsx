@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/" className="logo">랭크장<small>RANKING STOCK</small></Link>
               <nav className="main">
                 <Link href="/">시장</Link><Link href="/portfolio">포트폴리오</Link>
-                <Link href="/league">리그</Link><Link href="/room">내 방</Link><Link href="/feed">체결 피드</Link><Link href="/guide">가이드</Link>
+                <Link href="/league">리그</Link><Link href="/feed">체결 피드</Link><Link href="/guide">가이드</Link>
               </nav>
             </div>
             <div className="ticker" aria-label="카테고리 1위 종목">
