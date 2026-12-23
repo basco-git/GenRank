@@ -51,7 +51,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node rankjang/scripts/find-questions.mjs
+      - run: node 1deungman/scripts/find-questions.mjs
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
           FIND: ${{ inputs.find }}
@@ -68,7 +68,7 @@ jobs:
         with:
           node-version: 22
       - name: 상황 질문 원본 수집
-        working-directory: rankjang
+        working-directory: 1deungman
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
           ONLY: ${{ inputs.only }}
@@ -76,7 +76,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: situations-raw
-          path: rankjang/.raw
+          path: 1deungman/.raw
           include-hidden-files: true
           retention-days: 1
 
@@ -86,7 +86,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: rankjang
+        working-directory: 1deungman
     steps:
       - uses: actions/checkout@v4
 
@@ -94,7 +94,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: rankjang/package-lock.json
+          cache-dependency-path: 1deungman/package-lock.json
 
       - name: 새 측정 주 완료 확인 (/runs)
         id: check
@@ -131,13 +131,13 @@ jobs:
         if: steps.check.outputs.has_new == 'true' || inputs.force == true
         working-directory: .
         run: |
-          if git diff --quiet -- rankjang/src/data; then
+          if git diff --quiet -- 1deungman/src/data; then
             echo "데이터 변경 없음. 커밋 생략." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rankjang/src/data
+          git add 1deungman/src/data
           git commit -m "주간 데이터 자동 갱신: 측정 주 ${{ steps.check.outputs.latest_week }}"
           git push
           echo "측정 주 ${{ steps.check.outputs.latest_week }} 데이터 커밋·푸시 완료." >> "$GITHUB_STEP_SUMMARY"
