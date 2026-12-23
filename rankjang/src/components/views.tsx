@@ -1020,12 +1020,6 @@ export function StockView({ s }: { s: Stock }) {
         <aside>
           <TradePanel s={s} />
           <OrderBook s={s} />
-          <div className="panel">
-            <h2>시장 심리 (일간)</h2>
-            <div className="bar-row"><span>매수 비율</span><span className="bar"><i style={{ width: `${s.buyRatio}%`, background: "#c92a2a" }} /></span><span>{s.buyRatio}%</span></div>
-            <p className="sub">보유자 {fmt(s.holders + (g.state.holdings[s.id] ? 1 : 0))}명 · 관심 종목 등록 {fmt(s.watchers + (g.state.watch.includes(s.id) ? 1 : 0))}명</p>
-            <p className="sub">시장 심리는 게임 참여자 데이터 기준이에요.</p>
-          </div>
           <div className="panel"><h2><span className="live-dot" aria-hidden="true" /> 이 종목 체결</h2>
             {myFeed.length ? <FeedList items={myFeed} limit={8} /> : <p className="sub">아직 이 종목 체결이 없어요. 시장 전체 체결은 계속 흘러가고 있어요.</p>}
           </div>

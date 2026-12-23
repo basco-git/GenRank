@@ -80,9 +80,6 @@ for (const [key, label] of CATEGORIES) {
       gapAbove: above ? Math.round((above.score - r.score) * 10) / 10 : null,
       gapBelow: below ? Math.round((r.score - below.score) * 10) / 10 : null,
       momentum, volatility,
-      holders: 120 + Math.floor(seeded(r.id + "holders") * 4800),
-      watchers: 80 + Math.floor(seeded(r.id + "watch") * 3200),
-      buyRatio: 35 + Math.floor(seeded(r.id + "buy") * 45),
     };
   });
 
