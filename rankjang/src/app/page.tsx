@@ -20,7 +20,7 @@ export default function Home() {
       <Ranker group={groups[0]} />
       <section className="finding">
         <h2>주인을 찾습니다</h2>
-        <p>가전 {groups.length}종에 상황 {upsets.length}개를 물었더니 <b>종합 1등이 {toppled.length}번 밀려났어요.</b> 그 자리에 올라온 제품들이에요.</p>
+        <p>제품군 {groups.length}종에 상황 {upsets.length}개를 물었더니 <b>종합 1등이 {toppled.length}번 밀려났어요.</b> 그 자리에 올라온 제품들이에요.</p>
         <UpsetList items={upsets} />
       </section>
     </>

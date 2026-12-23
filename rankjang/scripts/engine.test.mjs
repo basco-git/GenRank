@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { decodeWeights, encodeWeights, rerank, situationScore, tippingPoint } from "../src/lib/engine.mjs";
-import { aliasesOf, extractEvidence } from "./evidence.mjs";
+import { aliasesOf, cleanLine, extractEvidence } from "./evidence.mjs";
 
 const P = [
   { id: "a", base: 1, s: { x: 0.2 } },
@@ -58,4 +58,8 @@ test("모든 상황에 푸념·주인·대사가 있다", () => {
   const d = JSON.parse(readFileSync(new URL("../src/data/products.json", import.meta.url), "utf8"));
   const lines = readFileSync(new URL("../src/lib/lines.ts", import.meta.url), "utf8");
   for (const s of d.groups.flatMap((g) => g.situations)) assert.ok(lines.includes(`"${s.key}": { me: "`), s.key);
+});
+test("소수점 숫자를 목록 번호로 착각해 자르지 않는다", () => {
+  assert.equal(cleanLine("- 1.55kg의 가벼운 노트북입니다."), "1.55kg의 가벼운 노트북입니다.");
+  assert.equal(cleanLine("2. 가벼운 노트북입니다."), "가벼운 노트북입니다.");
 });

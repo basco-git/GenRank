@@ -8,7 +8,7 @@ import { generatedAt, toppled, upsets, weekStart } from "@/lib/data";
 import { SITE, siteUrl } from "@/lib/site";
 
 const display = Black_Han_Sans({ weight: "400", preload: false, variable: "--display", display: "swap" });
-const description = `AI가 추천한 가전 순위를 내 조건으로 다시 매깁니다. 구매 상황 ${upsets.length}개 중 ${toppled.length}개에서 종합 1등이 밀려났습니다.`;
+const description = `AI가 추천한 가전·전자기기 순위를 내 조건으로 다시 매깁니다. 구매 상황 ${upsets.length}개 중 ${toppled.length}개에서 종합 1등이 밀려났습니다.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

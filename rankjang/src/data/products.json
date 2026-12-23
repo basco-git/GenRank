@@ -1,6 +1,6 @@
 {
  "weekStart": "2026-12-20",
- "generatedAt": "2026-12-23T14:20:10.247Z",
+ "generatedAt": "2026-12-23T14:38:23.644Z",
  "groups": [
   {
    "key": "products-home-vacuums",
@@ -173,7 +173,7 @@
      "why": {
       "home-vacuums-best-robot-vacuum": [
        {
-        "text": "삼성 비스포크 AI 스팀 울트라(VR90F01AAG): 판매 페이지 기준 평점 4.85점, 리뷰 2,400건 이상인 프리미엄 모델입니다.",
+        "text": "물걸레 방식: 롤러형은 온수 세척과 조합되면 기름때나 마른 얼룩 제거에 강하다는 평가가 있습니다.",
         "ai": "Claude Haiku 5.5"
        },
        {
@@ -7271,7 +7271,14 @@
        "ais": 2
       }
      },
-     "why": {},
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "초미세먼지 농도와 습도·온도를 표시하고, 이동 바퀴가 있어 거실에서 필요한 곳으로 옮기기 편합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
      "but": []
     },
     {
@@ -7470,6 +7477,4278 @@
      "seen": {
       "home-air-best-large-space": {
        "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-electronics-tvs",
+   "slug": "tv",
+   "name": "TV",
+   "shopping": "TV",
+   "situations": [
+    {
+     "key": "tvs-picture-quality-ko",
+     "label": "화질",
+     "need": "화면이 선명했으면",
+     "question": "화질이 가장 좋은 TV는?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "budget-tvs-great-performance-ko",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 고성능 TV는?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-tvs-best-general-2",
+     "label": "75인치 이상",
+     "need": "아주 큰 화면을 원하면",
+     "question": "75인치 이상 대형 TV 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-tvs-best-general-4",
+     "label": "이동식",
+     "need": "여기저기 끌고 다니려면",
+     "question": "이동식 TV나 스마트 모니터 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "samsung-s95h-oled",
+     "name": "Samsung S95H OLED",
+     "base": 1,
+     "genrank": 1,
+     "link": "samsung-s95h-oled",
+     "s": {
+      "tvs-picture-quality-ko": 1,
+      "electronics-tvs-best-general-2": 0.2672
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 13,
+       "ais": 6
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "tvs-picture-quality-ko": [
+       {
+        "text": "특히 빛 반사를 획기적으로 줄여주는 눈부심 방지 코팅이 적용되어 밝은 환경에서도 화질 저하가 적고 화질, 디자인, 반사 방지 등 종합적인 만족도가 매우 높은 플래그십 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "삼성 S95H OLED: RTINGS 2026년 베스트 OLED·종합 TV 테스트에서 최상위권으로 평가받은 QD-OLED 모델로, 최대 165Hz 주사율과 무광 반사 방지 코팅 덕분에 밝은 거실·게이밍·영화까지 고르게 강합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 돌비 비전을 지원하지 않고, 강한 조명 아래에서 블랙이 보랏빛을 띨 수 있다는 점이 단점입니다.",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "lg-스탠바이미-2",
+     "name": "LG 스탠바이미 2",
+     "base": 2,
+     "genrank": 3,
+     "link": "lg-스탠바이미-2",
+     "s": {
+      "electronics-tvs-best-general-4": 1
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 13,
+       "ais": 5
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-4": [
+       {
+        "text": "스탠바이미 2 (27인치, QHD): 침실이나 주방 등에서 가볍게 쓰기 가장 무난하며 화면 분리 및 가벼운 무게가 강점입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-oled-evo-g6-2026년형",
+     "name": "LG OLED evo G6 (2026년형)",
+     "base": 3,
+     "genrank": 4,
+     "link": "lg-oled-evo-g6-2026년형",
+     "s": {
+      "tvs-picture-quality-ko": 0.4715
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 10,
+       "ais": 5
+      }
+     },
+     "why": {
+      "tvs-picture-quality-ko": [
+       {
+        "text": "LG G6 OLED: 차세대 패널 기술과 돌비 비전·DTS:X 등 폭넓은 포맷 지원, 4K 165Hz 게이밍 구성을 갖춘 플래그십입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-스탠바이미-2-max-32형",
+     "name": "LG 스탠바이미 2 Max 32형",
+     "base": 4,
+     "genrank": 5,
+     "link": "lg-스탠바이미-2-max-32형",
+     "s": {
+      "electronics-tvs-best-general-4": 0.674
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 10,
+       "ais": 6
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "hisense-u8qg",
+     "name": "Hisense U8QG",
+     "base": 5,
+     "genrank": 6,
+     "link": "hisense-u8qg-2",
+     "s": {
+      "budget-tvs-great-performance-ko": 0.9295,
+      "electronics-tvs-best-general-2": 0.1285
+     },
+     "seen": {
+      "budget-tvs-great-performance-ko": {
+       "mentions": 6,
+       "ais": 2
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-tvs-great-performance-ko": [
+       {
+        "text": "Forbes 리뷰어들은 하이센스 U8 시리즈를 가성비 최고 제품으로 꼽으며, 가격이 대략 1,000달러를 조금 넘는 수준이라고 평가했습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-75인치-미니-led-ku75mh75afxkr",
+     "name": "삼성 75인치 미니 LED KU75MH75AFXKR",
+     "base": 6,
+     "genrank": 8,
+     "link": "삼성-75인치-미니-led-ku75mh75afxkr",
+     "s": {
+      "tvs-picture-quality-ko": 0.053,
+      "budget-tvs-great-performance-ko": 0.2144,
+      "electronics-tvs-best-general-2": 0.7217
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "Neo QLED보다 검색 가격이 낮고, 스탠드를 제외한 무게는 21.6kg으로 두 삼성 모델 중 가장 가벼워요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "화질이 좋은 TV로는 삼성 미니엘이디 KU75MH75AFXKR을 살펴볼 만해요. 4K 해상도와 HDR10 Plus를 지원하지만, 확인된 제품 정보만으로는 가장 좋은 화질의 TV라고 단정하기 어렵습니다.",
+       "ai": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "id": "sony-bravia-8-ii",
+     "name": "Sony BRAVIA 8 II",
+     "base": 7,
+     "genrank": 10,
+     "link": "sony-bravia-8-ii",
+     "s": {
+      "tvs-picture-quality-ko": 0.3175
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "tvs-picture-quality-ko": [
+       {
+        "text": "화질만 보면 소니 BRAVIA 8 II 같은 최상위 OLED가 가장 많이 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "소니 BRAVIA 8 II OLED: QD-OLED 패널에 소니의 영상 처리와 돌비 비전을 결합한 모델로, 어두운 공간에서 제작자 의도에 가까운 시네마 화질을 원할 때 적합합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-c6",
+     "name": "LG C6",
+     "base": 8,
+     "genrank": 11,
+     "link": "lg-c6",
+     "s": {
+      "tvs-picture-quality-ko": 0.1414,
+      "budget-tvs-great-performance-ko": 0.2907,
+      "electronics-tvs-best-general-2": 0.1554
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "samsung-smart-monitor-m7",
+     "name": "Samsung Smart Monitor M7",
+     "base": 9,
+     "genrank": 12,
+     "link": "삼성-무빙스타일-m7-43형",
+     "s": {
+      "electronics-tvs-best-general-4": 0.9749
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 11,
+       "ais": 7
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-85인치-미니-led-ku85mh75afxkr",
+     "name": "삼성 85인치 미니 LED KU85MH75AFXKR",
+     "base": 10,
+     "genrank": 14,
+     "link": "삼성-85인치-미니-led-ku85mh75afxkr",
+     "s": {
+      "tvs-picture-quality-ko": 0.0635,
+      "budget-tvs-great-performance-ko": 0.0698,
+      "electronics-tvs-best-general-2": 1
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "budget-tvs-great-performance-ko": [
+       {
+        "text": "삼성 Mini LED KU85MH75AFXKR: 85인치 대화면과 미니 LED 4K 화질, 에너지효율 1등급을 묶은 가성비 초대형 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "최근 판매가가 약 186만 원으로 확인돼, 큰 화면을 합리적인 가격에 원할 때 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "tcl-qm6k",
+     "name": "TCL QM6K",
+     "base": 11,
+     "genrank": 17,
+     "link": "tcl-qm6k-2",
+     "s": {
+      "tvs-picture-quality-ko": 0.0629,
+      "budget-tvs-great-performance-ko": 0.4414,
+      "electronics-tvs-best-general-2": 0.1554
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "tcl-65c7l",
+     "name": "TCL 65C7L",
+     "base": 12,
+     "genrank": 18,
+     "link": "tcl-65c7l",
+     "s": {
+      "budget-tvs-great-performance-ko": 1
+     },
+     "seen": {
+      "budget-tvs-great-performance-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-크리스탈-uhd-u8000f",
+     "name": "삼성 크리스탈 UHD U8000F",
+     "base": 13,
+     "genrank": 23,
+     "link": "삼성-크리스탈-uhd-u8000f",
+     "s": {
+      "budget-tvs-great-performance-ko": 0.1143,
+      "electronics-tvs-best-general-2": 0.6536
+     },
+     "seen": {
+      "budget-tvs-great-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "80만 원대에서 75인치를 찾는다면 가장 저렴한 후보입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "apolosign-32인치-4k-모델",
+     "name": "Apolosign 32인치 4K 모델",
+     "base": 14,
+     "genrank": 28,
+     "link": "apolosign-32인치-4k-모델",
+     "s": {
+      "electronics-tvs-best-general-4": 0.4218
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-올레드-oled65b5",
+     "name": "LG 올레드 OLED65B5",
+     "base": 15,
+     "genrank": 33,
+     "link": "lg-올레드-oled65b5",
+     "s": {
+      "budget-tvs-great-performance-ko": 0.6673
+     },
+     "seen": {
+      "budget-tvs-great-performance-ko": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-qled-75q7f",
+     "name": "삼성 QLED 75Q7F",
+     "base": 16,
+     "genrank": 35,
+     "link": "삼성-qled-75q7f",
+     "s": {
+      "electronics-tvs-best-general-2": 0.8869
+     },
+     "seen": {
+      "electronics-tvs-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "균형형: 삼성 QLED 75Q7F: 114만 원대로, 예능·스포츠·OTT 위주로 보신다면 무난합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sony-bravia-9-ii-true-rgb",
+     "name": "Sony BRAVIA 9 II (True RGB)",
+     "base": 17,
+     "genrank": 36,
+     "link": "sony-bravia-9-ii-true-rgb",
+     "s": {
+      "tvs-picture-quality-ko": 0.1702
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "tvs-picture-quality-ko": [
+       {
+        "text": "특히 밝은 환경과 어두운 환경 모두에서 화질 균형이 뛰어난 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "tcl-qm7l",
+     "name": "TCL QM7L",
+     "base": 18,
+     "genrank": 39,
+     "link": "tcl-qm7l-2",
+     "s": {
+      "tvs-picture-quality-ko": 0.0332,
+      "budget-tvs-great-performance-ko": 0.2026,
+      "electronics-tvs-best-general-2": 0.2276
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-스탠바이미",
+     "name": "LG 스탠바이미",
+     "base": 19,
+     "genrank": 41,
+     "link": "lg-스탠바이미",
+     "s": {
+      "electronics-tvs-best-general-4": 0.3219
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 4,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-4": [
+       {
+        "text": "LG 스탠바이미 대비 가격이 훨씬 저렴하며, 32인치~43인치 이상의 4K UHD 고화질, 그리고 PC나 게임 콘솔을 연결해 모니터 겸용으로 쓰기에도 훨씬 유리합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-스마트-모니터-m5",
+     "name": "삼성 스마트 모니터 M5",
+     "base": 20,
+     "genrank": 42,
+     "link": "삼성-스마트-모니터-m5",
+     "s": {
+      "electronics-tvs-best-general-4": 0.2945
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 9,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-4": [
+       {
+        "text": "화면 공유를 자주 한다면 연결하려는 기기가 두 방식을 모두 지원하는지 확인해 보세요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-크리스탈-uhd-du8000-시리즈",
+     "name": "삼성 크리스탈 UHD DU8000 시리즈",
+     "base": 21,
+     "genrank": 43,
+     "link": "삼성-크리스탈-uhd-du8000-시리즈",
+     "s": {
+      "electronics-tvs-best-general-2": 0.7468
+     },
+     "seen": {
+      "electronics-tvs-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "국내 대기업 브랜드의 안정적인 A/S와 준수한 스마트 플랫폼(Tizen)을 누릴 수 있는 가장 대중적인 보급형 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-neo-qled-75qn70f",
+     "name": "삼성 Neo QLED 75QN70F",
+     "base": 22,
+     "genrank": 53,
+     "link": "삼성-neo-qled-75qn70f",
+     "s": {
+      "electronics-tvs-best-general-2": 0.5119
+     },
+     "seen": {
+      "electronics-tvs-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "프리미엄 추천: 삼성 Neo QLED 75QN70F: 187만 원대입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "monster-vision-2",
+     "name": "Monster Vision 2",
+     "base": 23,
+     "genrank": 60,
+     "link": "monster-vision-2",
+     "s": {
+      "electronics-tvs-best-general-4": 0.1747
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "tyler-7인치",
+     "name": "Tyler 7인치",
+     "base": 24,
+     "genrank": 62,
+     "link": "tyler-7인치",
+     "s": {
+      "electronics-tvs-best-general-4": 0.1685
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-c5",
+     "name": "LG C5",
+     "base": 25,
+     "genrank": 65,
+     "link": "lg-c5-2",
+     "s": {
+      "tvs-picture-quality-ko": 0.0429,
+      "budget-tvs-great-performance-ko": 0.3147,
+      "electronics-tvs-best-general-2": 0.2482
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "budget-tvs-great-performance-ko": [
+       {
+        "text": "LG C5 OLED는 대부분의 사람에게 적합한 TV로, 가격은 65인치 기준 1,300~1,500달러입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "하이센스-u6",
+     "name": "하이센스 U6",
+     "base": 26,
+     "genrank": 75,
+     "link": "하이센스-u6",
+     "s": {
+      "tvs-picture-quality-ko": 0.0386,
+      "budget-tvs-great-performance-ko": 0.1919
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "하이센스-u7",
+     "name": "하이센스 U7",
+     "base": 27,
+     "genrank": 79,
+     "link": "하이센스-u7",
+     "s": {
+      "budget-tvs-great-performance-ko": 0.1767,
+      "electronics-tvs-best-general-2": 0.1086
+     },
+     "seen": {
+      "budget-tvs-great-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-네오-qled-kq75qnh70afxkr",
+     "name": "삼성 네오 QLED KQ75QNH70AFXKR",
+     "base": 28,
+     "genrank": 99,
+     "link": "삼성-네오-qled-kq75qnh70afxkr",
+     "s": {
+      "budget-tvs-great-performance-ko": 0.1395,
+      "electronics-tvs-best-general-2": 0.4451
+     },
+     "seen": {
+      "budget-tvs-great-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "게임을 즐긴다면 가변 주사율과 자동 저지연 모드도 지원해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg전자-qned-ai-대형-tv-4k-사운드바-포함",
+     "name": "LG전자 QNED AI 대형 TV 4K 사운드바 포함",
+     "base": 29,
+     "genrank": null,
+     "link": "lg전자-qned-ai-대형-tv-4k-사운드바-포함",
+     "s": {
+      "tvs-picture-quality-ko": 0.0362,
+      "budget-tvs-great-performance-ko": 0.0534,
+      "electronics-tvs-best-general-2": 0.0958
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-tvs-great-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "tvs-picture-quality-ko": [
+       {
+        "text": "4K 해상도와 HDR10을 지원하는 65인치 TV입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-스윙-u8s",
+     "name": "LG 스윙 U8s",
+     "base": 30,
+     "genrank": null,
+     "link": "lg-스윙-u8s",
+     "s": {
+      "electronics-tvs-best-general-4": 0.1069
+     },
+     "seen": {
+      "electronics-tvs-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-4": [
+       {
+        "text": "LG 스윙 U8s는 webOS 24를 탑재했으며, 화면 터치와 높낮이·좌우·회전 조절을 지원합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "더함-삼탠바이미-스마트-qled-라이트",
+     "name": "더함 삼탠바이미 스마트 QLED 라이트",
+     "base": 31,
+     "genrank": null,
+     "link": "더함-삼탠바이미-스마트-qled-라이트",
+     "s": {
+      "tvs-picture-quality-ko": 0.0162,
+      "electronics-tvs-best-general-4": 0.0546
+     },
+     "seen": {
+      "tvs-picture-quality-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-tvs-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "더함-스마트-구글-티비-qled-120hz",
+     "name": "더함 스마트 구글 티비 QLED 120Hz",
+     "base": 32,
+     "genrank": null,
+     "link": "더함-스마트-구글-티비-qled-120hz",
+     "s": {
+      "electronics-tvs-best-general-2": 0.1888
+     },
+     "seen": {
+      "electronics-tvs-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-tvs-best-general-2": [
+       {
+        "text": "구글 TV 운영체제를 쓰면서 120Hz 주사율을 원한다면 이 모델이 맞아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-electronics-computers",
+   "slug": "laptop",
+   "name": "노트북",
+   "shopping": "노트북",
+   "situations": [
+    {
+     "key": "electronics-computers-best-general",
+     "label": "대학생",
+     "need": "과제와 강의에 쓰려면",
+     "question": "대학생 노트북 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "budget-laptops-strong-performance-ko",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 고성능 노트북은?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-computers-best-general-2",
+     "label": "게이밍",
+     "need": "게임을 제대로 하려면",
+     "question": "게이밍 노트북 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "laptops-everyday-productivity-ko",
+     "label": "업무",
+     "need": "문서와 회의에 쓰려면",
+     "question": "일상 업무에 가장 좋은 노트북은?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "laptops-software-development-ko",
+     "label": "개발",
+     "need": "코드를 짜려면",
+     "question": "소프트웨어 개발에 가장 좋은 노트북은?",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "lg-그램",
+     "name": "LG 그램",
+     "base": 1,
+     "genrank": 1,
+     "link": "lg-그램",
+     "s": {
+      "electronics-computers-best-general": 1,
+      "laptops-everyday-productivity-ko": 1
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 9,
+       "ais": 3
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 10,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "휴대성과 화면 크기 균형이 좋은 LG 그램 시리즈는 캠퍼스 생활에 적합하며, 문서 작업이나 분할 화면 사용에 편리합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "레노버-아이디어패드-슬림3",
+     "name": "레노버 아이디어패드 슬림3",
+     "base": 2,
+     "genrank": 2,
+     "link": "레노버-아이디어패드-슬림3",
+     "s": {
+      "electronics-computers-best-general": 0.8308,
+      "budget-laptops-strong-performance-ko": 0.2695,
+      "laptops-everyday-productivity-ko": 0.6493
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 13,
+       "ais": 7
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 7,
+       "ais": 3
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 8,
+       "ais": 5
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "레노버 아이디어패드 슬림 3: 과제, 인강, 줌 정도라면 가장 무난합니다. 80만원대에 16GB 램과 고성능 CPU를 챙긴 가성비 끝판이라는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "budget-laptops-strong-performance-ko": [
+       {
+        "text": "외장 그래픽은 필요 없고 엑셀, 문서 작성, 인강 시청, 웹서핑 등이 주 목적일 때 가장 돈 아까울 일 없는 가성비 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lenovo-thinkpad-x1-carbon",
+     "name": "Lenovo ThinkPad X1 Carbon",
+     "base": 3,
+     "genrank": 3,
+     "link": "lenovo-thinkpad-x1-carbon-2",
+     "s": {
+      "electronics-computers-best-general": 0.1914,
+      "laptops-everyday-productivity-ko": 0.4119,
+      "laptops-software-development-ko": 1
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 5,
+       "ais": 3
+      },
+      "laptops-software-development-ko": {
+       "mentions": 17,
+       "ais": 6
+      }
+     },
+     "why": {
+      "laptops-software-development-ko": [
+       {
+        "text": "Windows 전용 개발 도구나 사내 환경을 써야 할 때 편리합니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lenovo-loq-15",
+     "name": "Lenovo LOQ 15",
+     "base": 4,
+     "genrank": 4,
+     "link": "lenovo-loq-15-2",
+     "s": {
+      "electronics-computers-best-general": 0.2312,
+      "budget-laptops-strong-performance-ko": 1,
+      "electronics-computers-best-general-2": 1,
+      "laptops-software-development-ko": 0.0302
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 6,
+       "ais": 4
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 14,
+       "ais": 5
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 20,
+       "ais": 7
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-laptops-strong-performance-ko": [
+       {
+        "text": "현재 고성능 가성비 노트북 시장에서 가장 추천이 많이 되는 모델 중 하나입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "electronics-computers-best-general-2": [
+       {
+        "text": "레노버 LOQ 15AHP11 (RTX 5060·라이젠 7 계열): 다나와 가격비교 기준 15.3인치·2.1kg·sRGB 100% 구성을 갖추고 있어, 입문가에서 한 단계 올라간 RTX 5060급을 찾는 경우 비교할 만합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "laptops-software-development-ko": [
+       {
+        "text": "RTX 5060 외장 그래픽을 활용하는 AI·게임 개발을 고려한다면 눈여겨볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 본체 무게가 2.1kg이라 매일 들고 다니기에는 부담스러울 수 있어요.",
+       "ai": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "id": "베이직북14",
+     "name": "베이직북14",
+     "base": 5,
+     "genrank": 6,
+     "link": "베이직북14",
+     "s": {
+      "electronics-computers-best-general": 0.3854,
+      "budget-laptops-strong-performance-ko": 0.2893,
+      "laptops-everyday-productivity-ko": 0.4456
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 6,
+       "ais": 4
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "다나와 최저 130만 원대에서 대학생에게 필요한 스펙을 빠짐없이 갖췄다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "베이직스 베이직북 14: 윈도우 설치가 부담스러운 초보자에게 맞습니다. 69만원대, 윈도우 탑재 모델로 소개됩니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "hp-victus-15",
+     "name": "HP Victus 15",
+     "base": 6,
+     "genrank": 7,
+     "link": "hp-victus-15",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.0743,
+      "electronics-computers-best-general-2": 0.4887
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 12,
+       "ais": 5
+      }
+     },
+     "why": {
+      "electronics-computers-best-general-2": [
+       {
+        "text": "HP 빅터스 15 (RTX 4060·라이젠 8000 시리즈 계열): 할인 기준 110만 원대 초반부터 접근 가능한 보급형 라인으로, 배틀그라운드·발로란트 같은 경쟁전이나 옵션 타협한 AAA 게임을 시작하기 좋습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "가격 부담이 가장 적고, 학업 및 문서 작업용과 겸사겸사 쓰기 좋습니다.",
+       "ai": "Gemini 3.5 Flash-Lite"
+      }
+     ]
+    },
+    {
+     "id": "macbook-pro-m5-pro",
+     "name": "MacBook Pro M5 Pro",
+     "base": 7,
+     "genrank": 9,
+     "link": "macbook-pro-m5-pro",
+     "s": {
+      "laptops-software-development-ko": 0.9721
+     },
+     "seen": {
+      "laptops-software-development-ko": {
+       "mentions": 8,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "macbook-air-m5-13형",
+     "name": "MacBook Air M5 13형",
+     "base": 8,
+     "genrank": 11,
+     "link": "macbook-air-m5-13형",
+     "s": {
+      "electronics-computers-best-general": 0.2993,
+      "laptops-everyday-productivity-ko": 0.7377,
+      "laptops-software-development-ko": 0.337
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "laptops-software-development-ko": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "laptops-software-development-ko": [
+       {
+        "text": "가성비: 맥북 에어 13 M5가 자주 언급됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "한 리뷰는 18시간 배터리 수명과 팬 없이 조용하게 동작하는 점을 장점으로 꼽았습니다. 16GB 기본 메모리라 무거운 Docker 환경에서는 부족할 수 있습니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "lg-그램-14",
+     "name": "LG 그램 14",
+     "base": 9,
+     "genrank": 12,
+     "link": "lg-그램-14",
+     "s": {
+      "electronics-computers-best-general": 0.3641,
+      "budget-laptops-strong-performance-ko": 0.1447,
+      "laptops-everyday-productivity-ko": 0.1715,
+      "laptops-software-development-ko": 0.0381
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 5,
+       "ais": 3
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "LG 그램 14: 가볍고 배터리가 오래 가서 통학이나 이동이 많은 학생에게 맞습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "hp-오멘-16",
+     "name": "HP 오멘 16",
+     "base": 10,
+     "genrank": 13,
+     "link": "hp-오멘-16",
+     "s": {
+      "electronics-computers-best-general": 0.0612,
+      "budget-laptops-strong-performance-ko": 0.0925,
+      "electronics-computers-best-general-2": 0.4604
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 18,
+       "ais": 7
+      }
+     },
+     "why": {
+      "electronics-computers-best-general-2": [
+       {
+        "text": "중간(150~200만 원대): HP 오멘 16이 자주 거론됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "HP 오멘 16 (RTX 5070 계열): 200만 원 안팎~중반대 구간에서 WQXGA·240Hz급 디스플레이와 쿨링 구성을 노릴 때 자주 거론되는 상급 라인입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시북4",
+     "name": "삼성 갤럭시북4",
+     "base": 11,
+     "genrank": 18,
+     "link": "삼성-갤럭시북4",
+     "s": {
+      "electronics-computers-best-general": 0.2621,
+      "budget-laptops-strong-performance-ko": 0.178,
+      "laptops-everyday-productivity-ko": 0.2538
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 7,
+       "ais": 3
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "삼성 갤럭시북4: AS와 휴대성, 갤럭시 폰 연동을 중시한다면 좋습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "budget-laptops-strong-performance-ko": [
+       {
+        "text": "1.55kg의 15.6인치 노트북으로, 16GB 메모리와 256GB 저장공간을 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "레노버-아이디어패드-slim-5",
+     "name": "레노버 아이디어패드 Slim 5",
+     "base": 12,
+     "genrank": 19,
+     "link": "레노버-아이디어패드-slim-5",
+     "s": {
+      "electronics-computers-best-general": 0.1413,
+      "budget-laptops-strong-performance-ko": 0.174,
+      "laptops-everyday-productivity-ko": 0.2246,
+      "laptops-software-development-ko": 0.0904
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "laptops-software-development-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시북6",
+     "name": "삼성 갤럭시북6",
+     "base": 13,
+     "genrank": 23,
+     "link": "new-갤럭시-북6-14형",
+     "s": {
+      "electronics-computers-best-general": 0.6574,
+      "budget-laptops-strong-performance-ko": 0.0803,
+      "laptops-everyday-productivity-ko": 0.347,
+      "laptops-software-development-ko": 0.026
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "무난한 윈도우 선택: 삼성 갤럭시 북6 — 문서·강의·팀플용으로 두루 쓰기 좋아요.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "laptops-everyday-productivity-ko": [
+       {
+        "text": "갤럭시 스마트폰, 태블릿과의 뛰어난 연동성(파일 전송, 화면 확장 등)을 제공합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "일반적인 회사 업무용이라면 삼성 갤럭시 북6 14형, 메모리 16GB·SSD 512GB 구성을 먼저 보세요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "apple-맥북-에어-m3",
+     "name": "Apple 맥북 에어 M3",
+     "base": 14,
+     "genrank": 25,
+     "link": "apple-맥북-에어-m3",
+     "s": {
+      "electronics-computers-best-general": 0.263,
+      "laptops-everyday-productivity-ko": 0.1153
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "1.24kg으로 가볍고, 화면은 13.6인치입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "레노버-v15-g5",
+     "name": "레노버 V15 G5",
+     "base": 15,
+     "genrank": 26,
+     "link": "레노버-v15-g5",
+     "s": {
+      "electronics-computers-best-general": 0.0934,
+      "budget-laptops-strong-performance-ko": 0.1248,
+      "laptops-everyday-productivity-ko": 0.114
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {
+      "laptops-everyday-productivity-ko": [
+       {
+        "text": "레노버 V15 G5: 예산 부담을 줄이면서 문서 작업과 클라우드 AI 도구 위주로 실용성을 챙기려는 가성비 라인입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "asus-tuf-gaming-a16",
+     "name": "ASUS TUF Gaming A16",
+     "base": 16,
+     "genrank": 27,
+     "link": "asus-tuf-gaming-a16",
+     "s": {
+      "electronics-computers-best-general-2": 0.2142
+     },
+     "seen": {
+      "electronics-computers-best-general-2": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "베이직스-베이직북16-pro",
+     "name": "베이직스 베이직북16 Pro",
+     "base": 17,
+     "genrank": 29,
+     "link": "베이직스-베이직북16-pro",
+     "s": {
+      "electronics-computers-best-general": 0.0918,
+      "budget-laptops-strong-performance-ko": 0.195,
+      "electronics-computers-best-general-2": 0.0107,
+      "laptops-everyday-productivity-ko": 0.1279
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-laptops-strong-performance-ko": [
+       {
+        "text": "가성비와 성능을 함께 고려하면 베이직스 베이직북16 Pro를 추천해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "dell-xps-14",
+     "name": "Dell XPS 14",
+     "base": 18,
+     "genrank": 30,
+     "link": "dell-xps-2",
+     "s": {
+      "laptops-everyday-productivity-ko": 0.1821,
+      "laptops-software-development-ko": 0.48
+     },
+     "seen": {
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "laptops-software-development-ko": {
+       "mentions": 8,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "레노버-legion-5",
+     "name": "레노버 Legion 5",
+     "base": 19,
+     "genrank": 32,
+     "link": "레노버-legion-5",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.2487,
+      "electronics-computers-best-general-2": 0.2539
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-computers-best-general-2": [
+       {
+        "text": "예산을 아직 모르신다면 레노버 Legion 5 RTX 5070 구성을 먼저 보세요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "기가바이트-aero-x16",
+     "name": "기가바이트 AERO X16",
+     "base": 20,
+     "genrank": 33,
+     "link": "기가바이트-aero-x16",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.2893
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "asus-tuf-gaming-f16",
+     "name": "ASUS TUF Gaming F16",
+     "base": 21,
+     "genrank": 40,
+     "link": "asus-tuf-gaming-f16",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.1165,
+      "electronics-computers-best-general-2": 0.0652,
+      "laptops-software-development-ko": 0.0215
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "apple-맥북-에어-m4",
+     "name": "Apple 맥북 에어 M4",
+     "base": 22,
+     "genrank": 43,
+     "link": "애플-맥북-에어-m4",
+     "s": {
+      "electronics-computers-best-general": 0.1535,
+      "laptops-everyday-productivity-ko": 0.0536,
+      "laptops-software-development-ko": 0.2995
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 4,
+       "ais": 3
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "laptops-software-development-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "asus-젠북-a14",
+     "name": "ASUS 젠북 A14",
+     "base": 23,
+     "genrank": 44,
+     "link": "asus-젠북-a14",
+     "s": {
+      "electronics-computers-best-general": 0.1158,
+      "laptops-everyday-productivity-ko": 0.2831
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lenovo-legion-pro-7i-gen-10-16-2026",
+     "name": "Lenovo Legion Pro 7i Gen 10 16 (2026)",
+     "base": 24,
+     "genrank": 45,
+     "link": "lenovo-legion-pro-7i-gen-10-16-2026",
+     "s": {
+      "electronics-computers-best-general-2": 0.1783
+     },
+     "seen": {
+      "electronics-computers-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-computers-best-general-2": [
+       {
+        "text": "Lenovo Legion Pro 7i Gen 10 (16인치): RTINGS는 240Hz OLED 디스플레이와 NVIDIA RTX 50 시리즈 그래픽을 갖춘 16인치 모델을 현재 가장 좋은 게이밍 노트북으로 꼽았고, 빌드 품질과 성능, 배터리 지속 시간도 우수하다고 평가했습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "asus-tuf-gaming-a18",
+     "name": "ASUS TUF Gaming A18",
+     "base": 25,
+     "genrank": 48,
+     "link": "asus-tuf-gaming-a18",
+     "s": {
+      "electronics-computers-best-general": 0.055,
+      "budget-laptops-strong-performance-ko": 0.0755,
+      "electronics-computers-best-general-2": 0.0631
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "apple-맥북-에어-m2",
+     "name": "Apple 맥북 에어 M2",
+     "base": 26,
+     "genrank": 50,
+     "link": "apple-맥북-에어-m2",
+     "s": {
+      "electronics-computers-best-general": 0.1439,
+      "laptops-everyday-productivity-ko": 0.1225
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "laptops-everyday-productivity-ko": [
+       {
+        "text": "윈도우 대신 macOS를 사용하지만, 문서 작업, 웹 기반 업무, 화상회의 등을 주로 한다면 뛰어난 정숙성, 긴 배터리 타임, 강력한 성능으로 매우 훌륭한 선택입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "hp-victus-16",
+     "name": "HP Victus 16",
+     "base": 27,
+     "genrank": 52,
+     "link": "hp-victus-16",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.0389,
+      "electronics-computers-best-general-2": 0.113
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "msi-katana-15-hx",
+     "name": "MSI Katana 15 HX",
+     "base": 28,
+     "genrank": 54,
+     "link": "msi-katana-15-hx-2",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.1808,
+      "electronics-computers-best-general-2": 0.0266
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-그램-프로",
+     "name": "LG 그램 프로",
+     "base": 29,
+     "genrank": 56,
+     "link": "lg-그램-프로-ai-2026",
+     "s": {
+      "electronics-computers-best-general": 0.0587,
+      "laptops-everyday-productivity-ko": 0.5688
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "acer-nitro-v-15",
+     "name": "Acer Nitro V 15",
+     "base": 30,
+     "genrank": 58,
+     "link": "acer-nitro-v-15",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.1114,
+      "electronics-computers-best-general-2": 0.0497
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg전자-그램북-14인치",
+     "name": "LG전자 그램북 14인치",
+     "base": 31,
+     "genrank": 60,
+     "link": "lg전자-그램북-14인치",
+     "s": {
+      "electronics-computers-best-general": 0.1021,
+      "budget-laptops-strong-performance-ko": 0.0503,
+      "laptops-everyday-productivity-ko": 0.0561,
+      "laptops-software-development-ko": 0.0233
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "hp-omen-max-16",
+     "name": "HP Omen Max 16",
+     "base": 32,
+     "genrank": 64,
+     "link": "hp-omen-max-16-2",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.0598,
+      "electronics-computers-best-general-2": 0.0363,
+      "laptops-software-development-ko": 0.0747
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "laptops-software-development-ko": [
+       {
+        "text": "AI 개발 및 3D 렌더링을 병행한다면 RTX 5070 Ti 12GB와 32GB RAM 이상을 갖춘 HP OMEN MAX 16과 같은 고성능 워크스테이션을 고려할 수 있습니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "asus-rog-zephyrus-g16",
+     "name": "ASUS ROG Zephyrus G16",
+     "base": 33,
+     "genrank": 75,
+     "link": "asus-rog-zephyrus-g16",
+     "s": {
+      "electronics-computers-best-general-2": 0.06,
+      "laptops-software-development-ko": 0.0554
+     },
+     "seen": {
+      "electronics-computers-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "asus-tuf-gaming-a14",
+     "name": "ASUS TUF Gaming A14",
+     "base": 34,
+     "genrank": 84,
+     "link": "asus-tuf-게이밍-a14",
+     "s": {
+      "electronics-computers-best-general": 0.0478,
+      "budget-laptops-strong-performance-ko": 0.0462,
+      "electronics-computers-best-general-2": 0.1423
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "설계, 그래픽: ASUS TUF Gaming A14가 설계/그래픽 작업용을 찾을 때 휴대성까지 고려하면 좋은 선택으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "electronics-computers-best-general-2": [
+       {
+        "text": "ASUS TUF Gaming A14 (FA401UM-RG007 등): 14인치 약 1.46kg급 경량 바디에 고해상도(WQXGA)·고주사율 패널을 조합한 모델로, 학교나 카페 이동이 잦으면서 그래픽 작업과 게임을 같이하려는 쪽에 맞습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "asus-rog-zephyrus-g14",
+     "name": "ASUS ROG Zephyrus G14",
+     "base": 35,
+     "genrank": 85,
+     "link": "asus-rog-zephyrus-g14",
+     "s": {
+      "electronics-computers-best-general-2": 0.0776,
+      "laptops-software-development-ko": 0.0262
+     },
+     "seen": {
+      "electronics-computers-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-computers-best-general-2": [
+       {
+        "text": "ASUS ROG Zephyrus G14 (2026): Notebookcheck는 가장 작은 게이밍 노트북 중 하나로 손꼽힐 만한 제품이라고 평가했습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "asus-rog-strix-g16",
+     "name": "ASUS ROG Strix G16",
+     "base": 36,
+     "genrank": 89,
+     "link": "asus-rog-strix-g16",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.1195,
+      "electronics-computers-best-general-2": 0.0253
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-computers-best-general-2": [
+       {
+        "text": "고가(200만 원 이상): ASUS ROG Strix G16이 최고 성능 모델로 소개되며, 200만원 이상의 예산이 있다면 최고 수준의 게이밍 경험을 줄 수 있다고 합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "asus-비보북-s-14",
+     "name": "ASUS 비보북 S 14",
+     "base": 37,
+     "genrank": 91,
+     "link": "asus-비보북-s-14",
+     "s": {
+      "electronics-computers-best-general": 0.1233,
+      "laptops-everyday-productivity-ko": 0.0383
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "맥북-프로-m4-pro",
+     "name": "맥북 프로 M4 Pro",
+     "base": 38,
+     "genrank": 93,
+     "link": "맥북-프로-m4-pro",
+     "s": {
+      "electronics-computers-best-general": 0.1283
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "영상 편집, 3D 작업: 맥북 프로 M4 Pro가 대안이 적다는 평가가 많습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에이서-니트로-v16s",
+     "name": "에이서 니트로 V16S",
+     "base": 39,
+     "genrank": 94,
+     "link": "에이서-니트로-v16s",
+     "s": {
+      "budget-laptops-strong-performance-ko": 0.0557,
+      "electronics-computers-best-general-2": 0.0476
+     },
+     "seen": {
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "베이직북16-울트라5",
+     "name": "베이직북16 울트라5",
+     "base": 40,
+     "genrank": null,
+     "link": "베이직북16-울트라5",
+     "s": {
+      "electronics-computers-best-general": 0.1523,
+      "budget-laptops-strong-performance-ko": 0.0856,
+      "electronics-computers-best-general-2": 0.0102
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-computers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시북6-프로",
+     "name": "삼성 갤럭시북6 프로",
+     "base": 41,
+     "genrank": null,
+     "link": "삼성-갤럭시북6-프로",
+     "s": {
+      "electronics-computers-best-general": 0.1069,
+      "budget-laptops-strong-performance-ko": 0.0675,
+      "laptops-everyday-productivity-ko": 0.0561
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "laptops-everyday-productivity-ko": [
+       {
+        "text": "갤럭시북6 프로는 16인치 화면과 1.2kg대 무게의 균형을 중시할 때 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시북5",
+     "name": "삼성 갤럭시북5",
+     "base": 42,
+     "genrank": null,
+     "link": "갤럭시북5",
+     "s": {
+      "electronics-computers-best-general": 0.1137,
+      "laptops-everyday-productivity-ko": 0.1003
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-computers-best-general": [
+       {
+        "text": "15.6인치 화면과 16GB 메모리 조합으로, 여러 강의 자료와 문서, 웹페이지를 동시에 띄워 놓고 작업하기 좋아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-그램-16",
+     "name": "LG 그램 16",
+     "base": 43,
+     "genrank": null,
+     "link": "lg-그램-16",
+     "s": {
+      "electronics-computers-best-general": 0.0838,
+      "laptops-everyday-productivity-ko": 0.0689
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "laptops-everyday-productivity-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "apple-macbook-air-15",
+     "name": "Apple MacBook Air 15",
+     "base": 44,
+     "genrank": null,
+     "link": "apple-macbook-air-15",
+     "s": {
+      "laptops-everyday-productivity-ko": 0.0501,
+      "laptops-software-development-ko": 0.0856
+     },
+     "seen": {
+      "laptops-everyday-productivity-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "laptops-software-development-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg그램북-16",
+     "name": "LG그램북 16",
+     "base": 45,
+     "genrank": null,
+     "link": "lg그램북-16",
+     "s": {
+      "electronics-computers-best-general": 0.0213,
+      "budget-laptops-strong-performance-ko": 0.0494,
+      "laptops-software-development-ko": 0.0302
+     },
+     "seen": {
+      "electronics-computers-best-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-laptops-strong-performance-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "laptops-software-development-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "씽크패드-t14-gen-7-amd",
+     "name": "씽크패드 T14 Gen 7 AMD",
+     "base": 46,
+     "genrank": null,
+     "link": "씽크패드-t14-gen-7-amd",
+     "s": {
+      "laptops-software-development-ko": 0.1061
+     },
+     "seen": {
+      "laptops-software-development-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "hp-오멘-15",
+     "name": "HP 오멘 15",
+     "base": 47,
+     "genrank": null,
+     "link": "hp-오멘-15",
+     "s": {
+      "electronics-computers-best-general-2": 0.0616
+     },
+     "seen": {
+      "electronics-computers-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "hp-노트북15-i5",
+     "name": "HP 노트북15 i5",
+     "base": 48,
+     "genrank": null,
+     "link": "hp-노트북15-i5",
+     "s": {
+      "laptops-everyday-productivity-ko": 0.1334
+     },
+     "seen": {
+      "laptops-everyday-productivity-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "laptops-everyday-productivity-ko": [
+       {
+        "text": "80만 원대 예산이라면 HP 노트북15 i5(약 81만 원)가 사무용으로 무난하다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "macbook-pro-16인치-m5-max",
+     "name": "MacBook Pro 16인치 (M5 Max)",
+     "base": 49,
+     "genrank": null,
+     "link": "macbook-pro-16인치-m5-max",
+     "s": {
+      "laptops-software-development-ko": 0.0904
+     },
+     "seen": {
+      "laptops-software-development-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-그램북-ai-15",
+     "name": "LG 그램북 AI 15",
+     "base": 50,
+     "genrank": null,
+     "link": "lg-그램북-ai-15",
+     "s": {
+      "laptops-everyday-productivity-ko": 0.1066
+     },
+     "seen": {
+      "laptops-everyday-productivity-ko": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-electronics-audio",
+   "slug": "audio",
+   "name": "이어폰·헤드폰",
+   "shopping": "이어폰",
+   "situations": [
+    {
+     "key": "electronics-audio-best-general-3",
+     "label": "소음 차단 이어폰",
+     "need": "주변이 시끄러우면",
+     "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "noise-cancelling-headphones-available-ko",
+     "label": "소음 차단 헤드폰",
+     "need": "귀를 통째로 덮고 싶으면",
+     "question": "가장 좋은 노이즈 캔슬링 헤드폰은?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-audio-best-general-2",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 블루투스 이어폰 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-audio-best-general-4",
+     "label": "운동",
+     "need": "뛰어도 안 빠졌으면",
+     "question": "운동할 때 끼기 좋은 이어폰 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "headphones-sound-quality-ko",
+     "label": "음질",
+     "need": "소리를 제대로 들으려면",
+     "question": "음질이 가장 좋은 헤드폰은?",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "apple-airpods-pro-3",
+     "name": "Apple AirPods Pro 3",
+     "base": 1,
+     "genrank": 1,
+     "link": "apple-airpods-pro-3-2",
+     "s": {
+      "electronics-audio-best-general-3": 0.9071,
+      "electronics-audio-best-general-2": 0.2291,
+      "electronics-audio-best-general-4": 0.1243
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 22,
+       "ais": 8
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "SoundGuys는 측정 시 외부 소음의 체감 크기를 평균 90% 줄였다고 전했습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "Apple AirPods Pro 3: 아이폰 생태계 연동성과 주변음 허용 자연스러움, 노캔 성능을 고루 챙기고 싶을 때 무난합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "electronics-audio-best-general-4": [
+       {
+        "text": "AirPods Pro 3: 노이즈 캔슬링, 내장 심박 측정, Apple 생태계와의 연동이 강점입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "samsung-galaxy-buds-4-pro",
+     "name": "Samsung Galaxy Buds 4 Pro",
+     "base": 2,
+     "genrank": 2,
+     "link": "samsung-galaxy-buds-4-pro-2",
+     "s": {
+      "electronics-audio-best-general-3": 0.6949,
+      "electronics-audio-best-general-2": 0.0723,
+      "electronics-audio-best-general-4": 0.1136
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 21,
+       "ais": 8
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "다만 이어팁이 귀에 잘 맞아야 노캔도 제대로 되니, 가능하면 매장에서 착용해 보세요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "소니-wh-1000xm6",
+     "name": "소니 WH-1000XM6",
+     "base": 3,
+     "genrank": 3,
+     "link": "소니-wh-1000xm6",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 1,
+      "headphones-sound-quality-ko": 0.4937
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 22,
+       "ais": 7
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 13,
+       "ais": 6
+      }
+     },
+     "why": {
+      "noise-cancelling-headphones-available-ko": [
+       {
+        "text": "What Hi-Fi는 이 제품을 가장 많은 사람에게 맞는 올라운더로 평가했고, 샘플 리뷰 기준으로 배터리는 약 30시간 수준입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "현재 시장에서 가장 압도적인 액티브 노이즈 캔슬링(ANC) 성능과 뛰어난 다기능성을 자랑하는 플래그십 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "headphones-sound-quality-ko": [
+       {
+        "text": "노이즈 캔슬링 + 음질: Sony WH-1000XM6는 노이즈 캔슬링과 음질을 모두 갖춘 전반적 최고 제품으로 평가됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "압도적인 노이즈 캔슬링 성능과 대중적으로 선호되는 V자형(풍부한 저음) 사운드를 지녀, 출퇴근길이나 여행 시 가장 무난하게 최고의 만족감을 주는 제품들입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sony-wf-1000xm6",
+     "name": "Sony WF-1000XM6",
+     "base": 4,
+     "genrank": 4,
+     "link": "sony-wf-1000xm6-2",
+     "s": {
+      "electronics-audio-best-general-3": 0.9427,
+      "electronics-audio-best-general-4": 0.0175
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 18,
+       "ais": 6
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "노이즈캔슬링(ANC) 성능 위주로 보면 소니 WF-1000XM6가 가장 많이 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "노캔뿐 아니라 음질·통화도 두루 챙기고 싶을 때요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "bose-quietcomfort-ultra-headphones-2nd-gen",
+     "name": "Bose QuietComfort Ultra Headphones (2nd Gen)",
+     "base": 5,
+     "genrank": 5,
+     "link": "bose-quietcomfort-ultra-headphones-2nd-gen",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.6185,
+      "headphones-sound-quality-ko": 0.3774
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 23,
+       "ais": 7
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 9,
+       "ais": 3
+      }
+     },
+     "why": {
+      "noise-cancelling-headphones-available-ko": [
+       {
+        "text": "저음역 엔진 소음을 눌러주는 성향과 착용감·통화 품질에서 높은 평가를 받고, 시네마 모드 및 USB-C 유선 오디오 지원이 돋보입니다.",
+        "ai": "Google AI Overviews"
+       },
+       {
+        "text": "노이즈 캔슬링과 음질을 고려한 선택지로, 배터리는 30시간 사용 가능합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샥즈-오픈런-프로-2",
+     "name": "샥즈 오픈런 프로 2",
+     "base": 6,
+     "genrank": 6,
+     "link": "샥즈-오픈런-프로-2",
+     "s": {
+      "electronics-audio-best-general-4": 1
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 20,
+       "ais": 7
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "Shokz OpenRun Pro 2: 귀를 막지 않아 야외 러닝에 적합합니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "귀를 막지 않아 주변 소리가 잘 들리고, 머리 뒤로 단단하게 잡아주어 격하게 뛰어도 절대 흘러내리지 않습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "bose-quietcomfort-ultra-earbuds-2nd-gen",
+     "name": "Bose QuietComfort Ultra Earbuds (2nd Gen)",
+     "base": 7,
+     "genrank": 7,
+     "link": "bose-quietcomfort-ultra-earbuds-2nd-gen-2",
+     "s": {
+      "electronics-audio-best-general-3": 1,
+      "noise-cancelling-headphones-available-ko": 0.0184,
+      "electronics-audio-best-general-4": 0.0162
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 15,
+       "ais": 5
+      },
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "Bose QuietComfort Ultra Earbuds (2nd Gen): Forbes는 ANC를 최우선으로 본다면 이 제품이 가장 적합하다고 했고, What Hi-Fi는 이어폰 중 노이즈 캔슬링은 이보다 나은 제품이 없다는 평가를 내놨습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sennheiser-hd-800-s",
+     "name": "Sennheiser HD 800 S",
+     "base": 8,
+     "genrank": 8,
+     "link": "sennheiser-hd-800-s-2",
+     "s": {
+      "headphones-sound-quality-ko": 1
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 12,
+       "ais": 6
+      }
+     },
+     "why": {
+      "headphones-sound-quality-ko": [
+       {
+        "text": "특히 넓은 공간감과 악기 분리감이 강점이라 클래식·재즈·라이브 음원에 잘 맞습니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "앤커-p31i",
+     "name": "앤커 P31i",
+     "base": 9,
+     "genrank": 9,
+     "link": "앤커-p31i",
+     "s": {
+      "electronics-audio-best-general-3": 0.0242,
+      "electronics-audio-best-general-2": 0.676
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 10,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "휴대폰과 노트북을 번갈아 쓰는 경우라면 P31i가 잘 맞아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "airpods-max-2",
+     "name": "AirPods Max 2",
+     "base": 10,
+     "genrank": 10,
+     "link": "airpods-max-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.3101
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 15,
+       "ais": 7
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "noise-cancelling-headphones-available-ko": [
+       {
+        "text": "TechRadar는 ANC와 공간 음향 성능을 최우선으로 본다면 이 제품이 최선이라고 했지만, 아이폰 사용자를 전제로 한 평가입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "갤럭시-버즈-3-fe",
+     "name": "갤럭시 버즈 3 FE",
+     "base": 11,
+     "genrank": 11,
+     "link": "갤럭시-버즈-3-fe",
+     "s": {
+      "electronics-audio-best-general-2": 0.9629,
+      "electronics-audio-best-general-4": 0.014
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 8,
+       "ais": 4
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sony-wf-1000xm5",
+     "name": "Sony WF-1000XM5",
+     "base": 12,
+     "genrank": 12,
+     "link": "sony-wf-1000xm5-2",
+     "s": {
+      "electronics-audio-best-general-3": 0.1697,
+      "electronics-audio-best-general-4": 0.018
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 5,
+       "ais": 3
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sennheiser-hdb-630",
+     "name": "Sennheiser HDB 630",
+     "base": 13,
+     "genrank": 13,
+     "link": "sennheiser-hdb-630-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0426,
+      "headphones-sound-quality-ko": 0.5311
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 8,
+       "ais": 5
+      }
+     },
+     "why": {
+      "headphones-sound-quality-ko": [
+       {
+        "text": "음질만 보면 Sennheiser HDB 630이 가장 자주 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "qcy-ht08",
+     "name": "QCY HT08",
+     "base": 14,
+     "genrank": 14,
+     "link": "qcy-ht08",
+     "s": {
+      "electronics-audio-best-general-3": 0.054,
+      "electronics-audio-best-general-2": 0.7907
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 4,
+       "ais": 3
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "가성비 위주로 고르면 QCY HT08을 먼저 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "앤커-사운드코어-리버티5",
+     "name": "앤커 사운드코어 리버티5",
+     "base": 15,
+     "genrank": 15,
+     "link": "앤커-사운드코어-리버티5",
+     "s": {
+      "electronics-audio-best-general-3": 0.1697,
+      "electronics-audio-best-general-2": 0.4313
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 9,
+       "ais": 4
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "노이즈캔슬링과 함께 주변 소리를 들을 수 있는 기능도 갖췄습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "electronics-audio-best-general-2": [
+       {
+        "text": "예산을 조금 더 쓸 수 있다면 이 모델이 가장 무난합니다. 10만 원대에서 LDAC와 ANC를 동시에 원한다면 앤커 사운드코어 리버티5가 사실상 유일한 선택지입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "beats-powerbeats-pro-2",
+     "name": "Beats Powerbeats Pro 2",
+     "base": 16,
+     "genrank": 16,
+     "link": "beats-powerbeats-pro-2-2",
+     "s": {
+      "electronics-audio-best-general-4": 0.2984
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 9,
+       "ais": 5
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "귀걸이형(earhook) 핏이 잘 고정되고, 노이즈 캔슬링과 심박수 측정, 긴 배터리 수명을 갖췄습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "도로에서 달릴 땐 주변 소리를 완전히 차단하는 노이즈 캔슬링은 피하는 편이 안전합니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "브리츠-musepop3",
+     "name": "브리츠 MUSEPOP3",
+     "base": 17,
+     "genrank": 17,
+     "link": "브리츠-musepop3",
+     "s": {
+      "electronics-audio-best-general-3": 0.0519,
+      "electronics-audio-best-general-2": 0.8219
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "노이즈 캔슬링 기능이 필요하다면, 2만 원대 후반의 브리츠 MUSEPOP3와 같이 ANC 기능이 탑재된 제품을 고려해 볼 수 있습니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "qcy-ht16",
+     "name": "QCY HT16",
+     "base": 18,
+     "genrank": 18,
+     "link": "qcy-ht16",
+     "s": {
+      "electronics-audio-best-general-3": 0.2213,
+      "electronics-audio-best-general-2": 0.051
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 6,
+       "ais": 2
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샥즈-오픈런-에어-2",
+     "name": "샥즈 오픈런 에어 2",
+     "base": 19,
+     "genrank": 19,
+     "link": "샥즈-오픈런-에어-2",
+     "s": {
+      "electronics-audio-best-general-4": 0.3035
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "qcy-멜로버즈-프로-플러스",
+     "name": "QCY 멜로버즈 프로 플러스",
+     "base": 20,
+     "genrank": 20,
+     "link": "qcy-멜로버즈-프로-플러스",
+     "s": {
+      "electronics-audio-best-general-3": 0.0991,
+      "electronics-audio-best-general-2": 0.1273
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "QCY 멜로버즈 프로 플러스(4만 원대): 이 가격대에서는 LDAC와 적응형 노이즈캔슬링을 함께 넣어 기준을 높였다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "qcy-t13-anc",
+     "name": "QCY T13 ANC",
+     "base": 21,
+     "genrank": 21,
+     "link": "qcy-t13-anc",
+     "s": {
+      "electronics-audio-best-general-3": 0.0242,
+      "electronics-audio-best-general-2": 0.495,
+      "electronics-audio-best-general-4": 0.0162
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "bowers-wilkins-px8-s2",
+     "name": "Bowers & Wilkins Px8 S2",
+     "base": 22,
+     "genrank": 22,
+     "link": "bowers-wilkins-px8-s2-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0487,
+      "headphones-sound-quality-ko": 0.2876
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-tat1300",
+     "name": "필립스 TAT1300",
+     "base": 23,
+     "genrank": 23,
+     "link": "필립스-tat1300",
+     "s": {
+      "electronics-audio-best-general-2": 1
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "멀티포인트 연결과 생활 방수를 지원하면서 가격 부담이 적은 모델입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "앤커-사운드코어-space-q45",
+     "name": "앤커 사운드코어 Space Q45",
+     "base": 24,
+     "genrank": 24,
+     "link": "앤커-사운드코어-space-q45",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0998,
+      "headphones-sound-quality-ko": 0.0701
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 7,
+       "ais": 5
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "하이파이맨-서스바라-언베일드",
+     "name": "하이파이맨 서스바라 언베일드",
+     "base": 25,
+     "genrank": 25,
+     "link": "하이파이맨-서스바라-언베일드",
+     "s": {
+      "headphones-sound-quality-ko": 0.3681
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-tat2200",
+     "name": "필립스 TAT2200",
+     "base": 26,
+     "genrank": 28,
+     "link": "필립스-tat2200",
+     "s": {
+      "electronics-audio-best-general-2": 0.744
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sony-wh-ch730n",
+     "name": "Sony WH-CH730N",
+     "base": 27,
+     "genrank": 29,
+     "link": "sony-wh-ch730n",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.1152
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샤오미-redmi-buds-6-lite",
+     "name": "샤오미 Redmi Buds 6 Lite",
+     "base": 28,
+     "genrank": 30,
+     "link": "샤오미-redmi-buds-6-lite",
+     "s": {
+      "electronics-audio-best-general-2": 0.649
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "예산이 5만 원 이하일 경우, 샤오미 Redmi Buds 6 Lite와 같이 IPX4 방수와 가벼운 무게를 갖춘 보급형 모델을 선택하는 것이 유리합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "jbl-wave-beam",
+     "name": "JBL Wave Beam",
+     "base": 29,
+     "genrank": 31,
+     "link": "jbl-wave-beam",
+     "s": {
+      "electronics-audio-best-general-2": 0.418,
+      "electronics-audio-best-general-4": 0.0228
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "bowers-wilkins-px7-s3",
+     "name": "Bowers & Wilkins Px7 S3",
+     "base": 30,
+     "genrank": 32,
+     "link": "bowers-wilkins-px7-s3-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0232,
+      "headphones-sound-quality-ko": 0.2348
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "headphones-sound-quality-ko": [
+       {
+        "text": "프리미엄 무선: Focal Bathys는 프리미엄 제품 중 최고 수준의 음질과 넓은 사운드스테이지를 제공한다고 평가받습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "앤커-사운드코어-sport-x20",
+     "name": "앤커 사운드코어 Sport X20",
+     "base": 31,
+     "genrank": 33,
+     "link": "앤커-사운드코어-sport-x20",
+     "s": {
+      "electronics-audio-best-general-4": 0.1612
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "samsung-galaxy-buds-fe",
+     "name": "Samsung Galaxy Buds FE",
+     "base": 32,
+     "genrank": 34,
+     "link": "samsung-galaxy-buds-fe",
+     "s": {
+      "electronics-audio-best-general-2": 0.3579
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "qcy-t13",
+     "name": "QCY T13",
+     "base": 33,
+     "genrank": 35,
+     "link": "qcy-t13",
+     "s": {
+      "electronics-audio-best-general-3": 0.0105,
+      "electronics-audio-best-general-2": 0.4458
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "1more-comfobuds-pro",
+     "name": "1MORE ComfoBuds Pro",
+     "base": 34,
+     "genrank": 36,
+     "link": "1more-comfobuds-pro",
+     "s": {
+      "electronics-audio-best-general-2": 0.5
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "노이즈 캔슬링 성능을 더 원하면 추천합니다. 1MORE ComfoBuds Pro는 4만원대에서 QuietMax ANC와 12mm 대구경 드라이버를 동시에 경험할 수 있는 가성비 끝판왕입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "베이스어스-bowie-mc2-air",
+     "name": "베이스어스 Bowie MC2 Air",
+     "base": 35,
+     "genrank": 37,
+     "link": "베이스어스-bowie-mc2-air",
+     "s": {
+      "electronics-audio-best-general-4": 0.1324
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샥즈-오픈핏-에어",
+     "name": "샥즈 오픈핏 에어",
+     "base": 36,
+     "genrank": 38,
+     "link": "샥즈-오픈핏-에어",
+     "s": {
+      "electronics-audio-best-general-4": 0.1278
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "jbl-wave-beam2",
+     "name": "JBL WAVE BEAM2",
+     "base": 37,
+     "genrank": 40,
+     "link": "jbl-wave-beam2",
+     "s": {
+      "electronics-audio-best-general-3": 0.0129,
+      "electronics-audio-best-general-2": 0.136,
+      "electronics-audio-best-general-4": 0.032
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "통화 중 잠깐 대화할 일이 잦다면 WAVE BEAM2가 편해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "보스-콰이어트컴포트-울트라-이어버드-1세대",
+     "name": "보스 콰이어트컴포트 울트라 이어버드 (1세대)",
+     "base": 38,
+     "genrank": 41,
+     "link": "보스-콰이어트컴포트-울트라-이어버드-1세대",
+     "s": {
+      "electronics-audio-best-general-3": 0.1315
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "jbl-tune-120",
+     "name": "JBL TUNE 120",
+     "base": 39,
+     "genrank": 42,
+     "link": "jbl-tune-120",
+     "s": {
+      "electronics-audio-best-general-2": 0.3782
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sennheiser-momentum-4-wireless",
+     "name": "Sennheiser MOMENTUM 4 Wireless",
+     "base": 40,
+     "genrank": 44,
+     "link": "sennheiser-momentum-4-wireless-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0457,
+      "headphones-sound-quality-ko": 0.077
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {
+      "headphones-sound-quality-ko": [
+       {
+        "text": "배터리 타임도 매우 길어 오랫동안 음악을 즐기기 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "포칼-베띠스",
+     "name": "포칼 베띠스",
+     "base": 41,
+     "genrank": 45,
+     "link": "포칼-베띠스",
+     "s": {
+      "headphones-sound-quality-ko": 0.1886
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "갤럭시-버즈3-프로",
+     "name": "갤럭시 버즈3 프로",
+     "base": 42,
+     "genrank": 46,
+     "link": "갤럭시-버즈3-프로",
+     "s": {
+      "electronics-audio-best-general-3": 0.0566,
+      "electronics-audio-best-general-4": 0.0295
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "볼티움-아쿠아본x",
+     "name": "볼티움 아쿠아본x",
+     "base": 43,
+     "genrank": 47,
+     "link": "볼티움-아쿠아본x",
+     "s": {
+      "electronics-audio-best-general-4": 0.0482
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "IP68 방수 등급의 골전도 이어폰으로, 수영과 러닝을 함께 고려할 때 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "소니-wh-1000xm5",
+     "name": "소니 WH-1000XM5",
+     "base": 44,
+     "genrank": 50,
+     "link": "소니-wh-1000xm5",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0274,
+      "headphones-sound-quality-ko": 0.0863
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "jabra-elite-8-active",
+     "name": "Jabra Elite 8 Active",
+     "base": 45,
+     "genrank": 53,
+     "link": "jabra-elite-8-active",
+     "s": {
+      "electronics-audio-best-general-4": 0.0748
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "Jabra Elite 8 Active: 내구성과 방수를 중시하면 좋습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "cambridge-audio-melomania-p100",
+     "name": "Cambridge Audio Melomania P100",
+     "base": 46,
+     "genrank": 54,
+     "link": "cambridge-audio-melomania-p100-2",
+     "s": {
+      "headphones-sound-quality-ko": 0.1411
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-tah8000",
+     "name": "필립스 TAH8000",
+     "base": 47,
+     "genrank": 56,
+     "link": "필립스-tah8000",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.036,
+      "headphones-sound-quality-ko": 0.0547
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "headphones-sound-quality-ko": [
+       {
+        "text": "LDAC을 지원해 안드로이드 기기에서 고음질 음원을 들을 때 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "qcy-ct06",
+     "name": "QCY CT06",
+     "base": 48,
+     "genrank": 58,
+     "link": "qcy-ct06",
+     "s": {
+      "electronics-audio-best-general-4": 0.0727
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "anker-soundcore-liberty-4-pro",
+     "name": "Anker Soundcore Liberty 4 Pro",
+     "base": 49,
+     "genrank": 61,
+     "link": "anker-soundcore-liberty-4-pro",
+     "s": {
+      "electronics-audio-best-general-3": 0.0363,
+      "electronics-audio-best-general-4": 0.0205
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-audio-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "사운독스-y-07",
+     "name": "사운독스 Y-07",
+     "base": 50,
+     "genrank": 63,
+     "link": "사운독스-y-07",
+     "s": {
+      "electronics-audio-best-general-3": 0.0105,
+      "electronics-audio-best-general-2": 0.1629
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "최저가에 가까운 제품을 찾는다면 Y-07이 적합해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "audeze-lcd-x",
+     "name": "Audeze LCD-X",
+     "base": 51,
+     "genrank": 66,
+     "link": "audeze-lcd-x",
+     "s": {
+      "headphones-sound-quality-ko": 0.1357
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "qcy-ht20-멜로버즈",
+     "name": "QCY HT20 멜로버즈",
+     "base": 52,
+     "genrank": 67,
+     "link": "qcy-ht20-멜로버즈",
+     "s": {
+      "electronics-audio-best-general-3": 0.0371,
+      "electronics-audio-best-general-2": 0.1053
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "2만 원대에서 노이즈캔슬링을 원한다면 이 제품이 후보예요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "beats-fit-pro",
+     "name": "Beats Fit Pro",
+     "base": 53,
+     "genrank": 68,
+     "link": "beats-fit-pro",
+     "s": {
+      "electronics-audio-best-general-4": 0.0427
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "귓바퀴 안쪽을 꽉 잡아주는 유연한 윙팁이 있어 귀에서 빠질 걱정이 거의 없습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "nothing-ear-a",
+     "name": "Nothing Ear (a)",
+     "base": 54,
+     "genrank": 72,
+     "link": "nothing-ear-a-2",
+     "s": {
+      "electronics-audio-best-general-3": 0.0363,
+      "electronics-audio-best-general-2": 0.0526
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "보스-울트라-오픈-이어버드",
+     "name": "보스 울트라 오픈 이어버드",
+     "base": 55,
+     "genrank": 74,
+     "link": "보스-울트라-오픈-이어버드",
+     "s": {
+      "electronics-audio-best-general-4": 0.0409
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "유의 사항: 넥밴드형에 비해 격렬한 점프 동작에서는 상대적으로 착용 안정감을 확인해 볼 필요가 있습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "soundcore-space-2",
+     "name": "Soundcore Space 2",
+     "base": 56,
+     "genrank": 75,
+     "link": "soundcore-space-2-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0105,
+      "headphones-sound-quality-ko": 0.0741
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "포칼-유토피아",
+     "name": "포칼 유토피아",
+     "base": 57,
+     "genrank": 78,
+     "link": "포칼-유토피아",
+     "s": {
+      "headphones-sound-quality-ko": 0.1247
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "아이리버-iow-l90",
+     "name": "아이리버 IOW-L90",
+     "base": 58,
+     "genrank": 81,
+     "link": "아이리버-iow-l90",
+     "s": {
+      "electronics-audio-best-general-4": 0.0864
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-tat3000",
+     "name": "필립스 TAT3000",
+     "base": 59,
+     "genrank": 82,
+     "link": "필립스-tat3000",
+     "s": {
+      "electronics-audio-best-general-3": 0.0469,
+      "electronics-audio-best-general-2": 0.0702
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "qcy-t13-pro-anc",
+     "name": "QCY T13 Pro ANC",
+     "base": 60,
+     "genrank": 90,
+     "link": "qcy-t13-pro-anc",
+     "s": {
+      "electronics-audio-best-general-3": 0.0242,
+      "electronics-audio-best-general-2": 0.0907
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-2": [
+       {
+        "text": "짧게 충전해 오래 쓰고 싶다면 T13 PRO ANC가 눈에 띄어요. 10분 충전으로 90분 사용할 수 있고, 전용 앱도 지원합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샥즈-오픈스윔-프로",
+     "name": "샥즈 오픈스윔 프로",
+     "base": 61,
+     "genrank": 93,
+     "link": "샥즈-오픈스윔-프로",
+     "s": {
+      "electronics-audio-best-general-4": 0.0549
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "젠하이저-hd600",
+     "name": "젠하이저 HD600",
+     "base": 62,
+     "genrank": null,
+     "link": "젠하이저-hd600",
+     "s": {
+      "headphones-sound-quality-ko": 0.0834
+     },
+     "seen": {
+      "headphones-sound-quality-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "재피렉스-대쉬번",
+     "name": "재피렉스 대쉬번",
+     "base": 63,
+     "genrank": null,
+     "link": "재피렉스-대쉬번",
+     "s": {
+      "electronics-audio-best-general-4": 0.0461
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "앤커-사운드코어-스페이스원-프로",
+     "name": "앤커 사운드코어 스페이스원 프로",
+     "base": 64,
+     "genrank": null,
+     "link": "앤커-사운드코어-스페이스원-프로",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0347
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "noise-cancelling-headphones-available-ko": [
+       {
+        "text": "두 기기에 동시에 연결할 수 있고, 배터리는 60시간입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "피스넷-워터본",
+     "name": "피스넷 워터본",
+     "base": 65,
+     "genrank": null,
+     "link": "피스넷-워터본",
+     "s": {
+      "electronics-audio-best-general-4": 0.0418
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-4": [
+       {
+        "text": "8GB 내장 메모리가 있어 휴대폰 없이 음악을 들을 수 있어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "낫싱-이어-ear-3a",
+     "name": "낫싱 이어 Ear (3a)",
+     "base": 66,
+     "genrank": null,
+     "link": "낫싱-이어-ear-3a",
+     "s": {
+      "electronics-audio-best-general-3": 0.049
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-audio-best-general-3": [
+       {
+        "text": "낫싱 이어 Ear (3a) 노이즈 캔슬링 블루투스 무선 이어폰 통화 녹음",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "qcy-air",
+     "name": "QCY Air",
+     "base": 67,
+     "genrank": null,
+     "link": "qcy-air",
+     "s": {
+      "electronics-audio-best-general-2": 0.1352
+     },
+     "seen": {
+      "electronics-audio-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-tat1109",
+     "name": "필립스 TAT1109",
+     "base": 68,
+     "genrank": null,
+     "link": "필립스-tat1109",
+     "s": {
+      "electronics-audio-best-general-2": 0.1308
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샥즈-오픈닷-2-e320",
+     "name": "샥즈 오픈닷 2 E320",
+     "base": 69,
+     "genrank": null,
+     "link": "샥즈-오픈닷-2-e320",
+     "s": {
+      "electronics-audio-best-general-4": 0.0345
+     },
+     "seen": {
+      "electronics-audio-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-ldac-anc-헤드셋",
+     "name": "필립스 LDAC ANC 헤드셋",
+     "base": 70,
+     "genrank": null,
+     "link": "필립스-ldac-anc-헤드셋",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0145,
+      "headphones-sound-quality-ko": 0.0213
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "noise-cancelling-headphones-available-ko": [
+       {
+        "text": "배터리 70시간으로 비교 제품 중 가장 길어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "젠하이저-엑센텀",
+     "name": "젠하이저 엑센텀",
+     "base": 71,
+     "genrank": null,
+     "link": "젠하이저-엑센텀",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0227
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "앤커-사운드코어-리버티-4-nc",
+     "name": "앤커 사운드코어 리버티 4 NC",
+     "base": 72,
+     "genrank": null,
+     "link": "앤커-사운드코어-리버티-4-nc",
+     "s": {
+      "electronics-audio-best-general-3": 0.0334
+     },
+     "seen": {
+      "electronics-audio-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-audio-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sony-wh-ch720n",
+     "name": "Sony WH-CH720N",
+     "base": 73,
+     "genrank": null,
+     "link": "sony-wh-ch720n-2",
+     "s": {
+      "noise-cancelling-headphones-available-ko": 0.0105,
+      "headphones-sound-quality-ko": 0.0156
+     },
+     "seen": {
+      "noise-cancelling-headphones-available-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "headphones-sound-quality-ko": {
+       "mentions": 1,
        "ais": 1
       }
      },
