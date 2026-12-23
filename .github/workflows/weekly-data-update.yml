@@ -25,6 +25,10 @@ on:
         description: "새 주가 없어도 현재 주로 다시 수집·빌드·배포"
         type: boolean
         default: false
+      raw_only:
+        description: "상황 질문 원본만 받아 1일 보관 파일로 올림(커밋·배포 없음)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,7 +38,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  raw:
+    if: inputs.raw_only == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 상황 질문 원본 수집
+        working-directory: rankjang
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: node scripts/fetch-situations.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: situations-raw
+          path: rankjang/.raw
+          include-hidden-files: true
+          retention-days: 1
+
   update:
+    if: inputs.raw_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
