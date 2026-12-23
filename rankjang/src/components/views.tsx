@@ -1081,7 +1081,22 @@ export function LeagueView() {
           <h2>챌린저 리그</h2>
           <p className="sub">다른 유저들과 같은 리그에서 겨루려면 구글 로그인이 필요해요. 로그인하면 게스트 기록을 계정으로 옮길 수 있고, 기기가 바뀌어도 기록이 이어져요. 사람이 적을 때는 봇이 빈자리를 채워 전체 51명을 유지하고, 사람이 늘 때마다 봇이 한 명씩 빠져요.</p>
           <div className="recovery-actions">
-            <a className="btn" href="/api/auth/signin/google">구글 로그인하고 참여하기</a>
+            <button className="btn" onClick={async () => {
+              // Auth.js v5는 GET /api/auth/signin/google를 지원하지 않는다(UnknownAction).
+              // CSRF 토큰을 받아 POST로 로그인해야 한다.
+              const res = await fetch("/api/auth/csrf");
+              const { csrfToken } = await res.json();
+              const form = document.createElement("form");
+              form.method = "POST";
+              form.action = "/api/auth/signin/google";
+              for (const [name, value] of [["csrfToken", csrfToken], ["callbackUrl", "/league"]] as const) {
+                const input = document.createElement("input");
+                input.type = "hidden"; input.name = name; input.value = value;
+                form.appendChild(input);
+              }
+              document.body.appendChild(form);
+              form.submit();
+            }}>구글 로그인하고 참여하기</button>
             <button className="btn ghost" onClick={() => setTab("practice")}>게스트로 연습 리그 하기</button>
           </div>
         </section>
