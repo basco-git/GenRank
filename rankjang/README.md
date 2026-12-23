@@ -101,7 +101,7 @@ npm run start   # 프로덕션 서버
 
 ### 자동 갱신 (GitHub Actions)
 
-저장소 루트의 `.github/workflows/weekly-data-update.yml`이 매주 월요일 03:00·12:00·21:00, 화요일 12:00(KST)에 실행됩니다.
+워크플로 원본은 `docs/weekly-data-update.workflow.yml`에 보관 중입니다. 현재 GitHub 토큰에 workflow 권한이 없어 `.github/workflows/` 푸시가 거부되므로, `gh auth refresh -h github.com -s workflow` 재인증 후 이 파일을 저장소 루트 `.github/workflows/weekly-data-update.yml`로 옮겨 푸시해야 활성화됩니다. 활성화 후 매주 월요일 03:00·12:00·21:00, 화요일 12:00(KST)에 실행됩니다.
 
 1. `scripts/check-new-week.mjs`가 `GET /runs?language=ko`로 완료(completed)된 가장 최근 측정 주를 확인해 현재 캐시(`src/data/market.json`)의 측정 주와 비교합니다.
 2. 새 주가 없으면 아무것도 바꾸지 않고 종료합니다.
