@@ -78,3 +78,6 @@ export function pickPlayerForCategory(categoryKey: string, rnd: () => number = M
   for (const p of PLAYERS) { roll -= weight(p); if (roll <= 0) return p; }
   return PLAYERS[PLAYERS.length - 1];
 }
+
+// 컴퓨터 봇은 어디서든 닉네임 뒤에 [봇] 표시를 붙인다.
+export const botName = (name: string) => `${name} [봇]`;

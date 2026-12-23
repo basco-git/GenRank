@@ -7,7 +7,7 @@ import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward,
 import { RankMascot } from "./mascots";
 import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { factors, briefing } from "@/lib/briefing";
-import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory } from "@/lib/players";
+import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory, botName } from "@/lib/players";
 
 const stockHref = (s: Stock) => `/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`;
 
@@ -729,7 +729,7 @@ function simPosts(s: Stock): Post[] {
     for (let k = 0; k < 8 && used.has(p.id); k++) p = pickPlayerForCategory(s.categoryKey, rnd);
     used.add(p.id);
     return {
-      id: `sim-${s.id}-${i}`, who: p.name, style: p.style,
+      id: `sim-${s.id}-${i}`, who: botName(p.name), style: p.style,
       text: t.text, side: t.side, at: Date.now() - Math.floor((i + 1) * (14 + rnd() * 40)) * 60000,
       likes: Math.floor(rnd() * 18),
     };
@@ -991,72 +991,111 @@ export function PortfolioView() {
   );
 }
 
-// 실제 유저 리그: 서버(DB)가 연결되면 실제 순위를, 아니면 게스트/시뮬레이션 안내를 보여준다.
-function LiveLeaguePanel() {
+type LeagueData = { mode: string; googleLoginEnabled?: boolean; databaseEnabled?: boolean; loggedIn?: boolean;
+  entries: { nickname: string; profitPct: number; totalValue: number; me?: boolean }[] };
+
+// 리그 두 갈래:
+// - 연습 리그: 게스트도 바로 참여. 봇 50명([봇] 표시)과 겨룬다.
+// - 챌린저 리그: 구글 로그인한 실제 유저끼리 겨룬다. 사람이 적을 때는 봇이 빈자리를 채워
+//   전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명 빠진다.
+export function LeagueView() {
   const g = useGame();
-  const [data, setData] = useState<{ mode: string; entries: { nickname: string; profitPct: number; totalValue: number }[] } | null>(null);
+  const myGrade = useMyGrade();
+  const [tab, setTab] = useState<"practice" | "challenger">("practice");
+  const [data, setData] = useState<LeagueData | null>(null);
   const [message, setMessage] = useState("");
-  useEffect(() => { fetch("/api/league").then((r) => r.json()).then(setData).catch(() => setData({ mode: "simulation", entries: [] })); }, []);
+  useEffect(() => {
+    fetch("/api/league").then((r) => r.json()).then(setData)
+      .catch(() => setData({ mode: "simulation", entries: [], googleLoginEnabled: false, loggedIn: false }));
+  }, []);
+
+  const botRow = (p: (typeof PLAYERS)[number]) => {
+    const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
+    return { name: botName(p.name), r: p.profitPct, me: false, bot: true, style: p.style, fav: p.favCategoryName, grade: gradeFor(score.total), score: score.total };
+  };
+  const myRow = { name: g.state.nickname, r: Math.round(g.profitPct * 10) / 10, me: true, bot: false, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total };
+
+  // 연습 리그: 봇 50 + 나 = 51명
+  const practiceRows = [...PLAYERS.map(botRow), myRow].sort((a, b) => b.r - a.r);
+  const myPracticeRank = practiceRows.findIndex((r) => r.me) + 1;
+
+  // 챌린저 리그: 실제 유저 + 빈자리 봇 = 51명 유지
+  const humans = (data?.entries ?? []).slice(0, 51);
+  const challengerRows = [
+    ...humans.map((e) => ({ name: e.nickname, r: Math.round(e.profitPct * 10) / 10, me: Boolean(e.me), bot: false, style: "", fav: "", grade: myGrade.grade, score: 0 })),
+    ...[...PLAYERS].sort((a, b) => b.profitPct - a.profitPct).slice(0, Math.max(0, 51 - humans.length)).map(botRow),
+  ].sort((a, b) => b.r - a.r);
+
   const migrate = async () => {
     const res = await fetch("/api/migrate", { method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ state: g.state, profitPct: g.profitPct, totalValue: g.totalValue }) });
     const json = await res.json().catch(() => ({}));
-    setMessage(json.ok ? "내 기록을 계정에 저장했어요. 실제 유저 리그에 반영돼요." : (json.message || "아직 서버 저장이 설정되지 않았어요."));
+    setMessage(json.ok ? "내 기록을 계정에 저장했어요. 챌린저 리그에 반영돼요." : (json.message || "아직 서버 저장이 설정되지 않았어요."));
     if (json.ok) fetch("/api/league").then((r) => r.json()).then(setData).catch(() => {});
   };
-  return (
-    <section className="panel" aria-label="실제 유저 리그" style={{ marginTop: 16 }}>
-      <h2>실제 유저 리그</h2>
-      {data?.mode === "live" && data.entries.length ? (
-        <ol>{data.entries.slice(0, 20).map((e, i) => (
-          <li key={i}>{e.nickname} · {pct(e.profitPct)} · {fmt(e.totalValue)}점</li>))}</ol>
-      ) : (
-        <p className="sub">지금은 게스트 기록으로 플레이 중이라 아래 순위는 시뮬레이션 참여자 50명과의 경쟁이에요. 구글 로그인과 서버 저장이 연결되면 다른 유저들과 같은 리그에서 겨루고, 기록이 기기가 바뀌어도 이어져요.</p>
-      )}
-      <div className="recovery-actions">
-        <a className="btn ghost" href="/api/auth/signin/google">구글 로그인</a>
-        <button className="btn ghost" onClick={migrate}>내 기록 계정에 저장</button>
-      </div>
-      {message && <p className="recovery-message" role="status">{message}</p>}
-    </section>
-  );
-}
 
-export function LeagueView() {
-  const g = useGame();
-  const myGrade = useMyGrade();
-  // 시뮬레이션 참여자 50명 전원 + 나. 등급은 같은 기준으로 산출
-  const rows = [...PLAYERS.map((p) => {
-      const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
-      return { name: p.name, r: p.profitPct, me: false, style: p.style, fav: p.favCategoryName, grade: gradeFor(score.total), score: score.total };
-    }),
-    { name: g.state.nickname, r: Math.round(g.profitPct * 10) / 10, me: true, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total }]
-    .sort((a, b) => b.r - a.r);
-  const myRank = rows.findIndex((r) => r.me) + 1;
-  return (
-    <>
-      <h1 style={{ letterSpacing: -1 }}>리그</h1>
-      <p className="sub">이번 주 시즌 수익률 순위예요. 시뮬레이션 참여자 {PLAYER_COUNT}명과 내가 함께 겨뤄요. 내 순위는 {rows.length}명 중 {myRank}위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
-      <NicknameEditor />
-      <LiveLeaguePanel />
-      <SeasonRecords />
-      <div className="table-wrap" style={{ marginTop: 16 }}>
+  const table = (rows: typeof practiceRows) => (
+    <div className="table-wrap" style={{ marginTop: 16 }}>
       <table className="stocks">
         <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
         <tbody>{rows.map((r, i) => (
-          <tr key={r.name} className={r.me ? "league-me" : undefined}
+          <tr key={`${r.name}-${i}`} className={r.me ? "league-me" : undefined}
             style={r.me ? { background: r.grade.bg, fontWeight: 800, boxShadow: `inset 5px 0 0 ${r.grade.frame}` } : undefined}>
             <td className="rank">{i + 1}</td>
             <td style={{ textAlign: "left" }}>{r.name}{r.me ? " (나)" : ""}
-              <div className="sub">{r.grade.title}{r.fav ? ` · ${r.fav} 선호` : ""}</div></td>
+              <div className="sub">{r.bot ? "컴퓨터 봇" : r.grade.title}{r.fav ? ` · ${r.fav} 선호` : ""}</div></td>
             <td>{r.style || "-"}</td>
-            <td><GradeBadge grade={r.grade} score={r.score} /></td>
+            <td>{r.bot || r.me ? <GradeBadge grade={r.grade} score={r.score} /> : "-"}</td>
             <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>
             <td>{fmt(1_000_000 * (1 + r.r / 100))}점</td>
           </tr>))}</tbody>
       </table>
+    </div>
+  );
+
+  return (
+    <>
+      <h1 style={{ letterSpacing: -1 }}>리그</h1>
+      <div className="side-toggle" role="tablist" aria-label="리그 선택" style={{ marginBottom: 12 }}>
+        <button className={`btn ghost small${tab === "practice" ? " on" : ""}`} role="tab" aria-selected={tab === "practice"} onClick={() => setTab("practice")}>연습 리그</button>
+        <button className={`btn ghost small${tab === "challenger" ? " on" : ""}`} role="tab" aria-selected={tab === "challenger"} onClick={() => setTab("challenger")}>챌린저 리그</button>
       </div>
-      <p className="meta-line">친구 초대 링크 공유는 다음 단계에서 연결돼요. 지금은 내 수익률이 리그에 바로 반영돼요.</p>
+      {tab === "practice" ? (
+        <>
+          <p className="sub">게스트로 바로 참여하는 연습 리그예요. 컴퓨터 봇 {PLAYER_COUNT}명과 내가 함께 겨루고, 내 순위는 {practiceRows.length}명 중 {myPracticeRank}위예요. 봇 닉네임에는 [봇] 표시가 붙어요. 사람과 겨루려면 챌린저 리그에서 구글 로그인하세요.</p>
+          <NicknameEditor />
+          <SeasonRecords />
+          {table(practiceRows)}
+        </>
+      ) : !data?.googleLoginEnabled ? (
+        <section className="panel" aria-label="챌린저 리그 준비 중">
+          <h2>챌린저 리그</h2>
+          <p className="sub">사람끼리 겨루는 챌린저 리그는 구글 로그인 연결을 준비 중이에요. 지금은 게스트 기록으로 연습 리그에서 플레이할 수 있고, 기록은 이 브라우저에 백업본과 함께 저장돼요.</p>
+          <div className="recovery-actions">
+            <button className="btn ghost" disabled>구글 로그인 (준비 중)</button>
+            <button className="btn ghost" onClick={() => setTab("practice")}>연습 리그로 돌아가기</button>
+          </div>
+        </section>
+      ) : !data.loggedIn ? (
+        <section className="panel" aria-label="챌린저 리그 로그인">
+          <h2>챌린저 리그</h2>
+          <p className="sub">다른 유저들과 같은 리그에서 겨루려면 구글 로그인이 필요해요. 로그인하면 게스트 기록을 계정으로 옮길 수 있고, 기기가 바뀌어도 기록이 이어져요. 사람이 적을 때는 봇이 빈자리를 채워 전체 51명을 유지하고, 사람이 늘 때마다 봇이 한 명씩 빠져요.</p>
+          <div className="recovery-actions">
+            <a className="btn" href="/api/auth/signin/google">구글 로그인하고 참여하기</a>
+            <button className="btn ghost" onClick={() => setTab("practice")}>게스트로 연습 리그 하기</button>
+          </div>
+        </section>
+      ) : (
+        <>
+          <p className="sub">실제 유저 {humans.length}명과 봇 {Math.max(0, 51 - humans.length)}명이 함께 겨루는 챌린저 리그예요. 전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요.</p>
+          <div className="recovery-actions">
+            <button className="btn ghost" onClick={migrate}>내 기록 계정에 저장</button>
+          </div>
+          {message && <p className="recovery-message" role="status">{message}</p>}
+          {table(challengerRows)}
+        </>
+      )}
+      <p className="meta-line">주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
     </>
   );
 }

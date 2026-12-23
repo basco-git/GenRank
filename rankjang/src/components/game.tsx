@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
 import { allStocks, stockById, currentPrice, clampDemand, demandOf, weekStart, Stock } from "@/lib/market";
 import { signalBuyBias } from "@/lib/signal";
-import { pickPlayer, Player, PLAYERS } from "@/lib/players";
+import { pickPlayer, Player, PLAYERS, botName } from "@/lib/players";
 import { roomItemById, defaultPlacement, ROOM_SIZES, ROOM_BACKGROUNDS, Placement } from "@/lib/room";
 import { gradeFor, gradeScore } from "@/lib/grade";
 import { readWithFallback, writeWithBackup, quarantine, shouldAcceptRemote, buildExport, parseExport, PRIMARY_KEY, COMMENTS_KEY, COMMENTS_BACKUP_KEY } from "@/lib/persistence.mjs";
@@ -219,7 +219,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const side = Math.random() < buyBias ? "buy" : "sell";
     const maxQty = p.style === "공격형" ? 60 : p.style === "안정형" ? 18 : 40;
     return {
-      id: `sim-${seed}-${Date.now()}-${Math.random()}`, who: p.name,
+      id: `sim-${seed}-${Date.now()}-${Math.random()}`, who: botName(p.name),
       stockId: s.id, name: s.name, category: s.categoryName, side,
       qty: 1 + Math.floor(Math.random() * maxQty), price: priceOf(s), at: Date.now(),
     };
