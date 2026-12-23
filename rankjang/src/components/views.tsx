@@ -10,6 +10,7 @@ import { STAGE_NAMES, STAGE_COLORS, fmtBadgeValue, BadgeProgress } from "@/lib/b
 import { BadgeArt } from "./badge-art";
 import { useBadgeProgress } from "./use-badges";
 import { ChallengerPanel, googleLogin } from "./challenger";
+import { StockRowsHead, StockTradeRow, LeagueTable } from "./market-rows";
 import { QtyStepper } from "./qty-stepper";
 import { factors, briefing } from "@/lib/briefing";
 import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory, botName } from "@/lib/players";
@@ -438,16 +439,25 @@ function IndexBar() {
   );
 }
 
+// 연습 시장: 챌린저 시장과 같은 방식·형식으로 보여준다.
+// 종목 행(순위·이름·미니 차트·현재가·수요·거래 칸), 수량 버튼, 포인트 정보 박스,
+// 매수/매도 버튼 배치가 챌린저와 동일하고, 시장 목록에서 바로 거래할 수 있다.
+// 차이는 상대와 저장 위치뿐이다: 게스트 로컬 기록으로 봇 50명과 겨룬다.
 export function MarketView({ catKey }: { catKey: string }) {
   const g = useGame();
-  const router = useRouter();
   const [q, setQ] = useState("");
+  const [qtyByStock, setQtyByStock] = useState<Record<string, number>>({});
   const cat = categories.find((c) => c.key === catKey) || categories[0];
   const stocks = (cat.stocks.map((s) => stockById.get(s.id)!) as Stock[])
     .filter((s) => !q || s.name.toLowerCase().includes(q.toLowerCase()));
   const alerts = allStocks.filter((s) => Math.abs(g.demand(s)) >= 9)
     .sort((a, b) => Math.abs(g.demand(b)) - Math.abs(g.demand(a))).slice(0, 5);
-  const myGrade = useMyGrade();
+  const holdingRows = Object.entries(g.state.holdings)
+    .map(([id, h]) => ({ s: stockById.get(id)!, h }))
+    .filter((r) => r.s)
+    .sort((a, b) => g.price(b.s) * b.h.qty - g.price(a.s) * a.h.qty);
+  const leagueRows = practiceLeagueRows(g);
+  const myRank = leagueRows.findIndex((r) => r.me);
   return (
     <>
       <div className="market-kind">
@@ -457,11 +467,19 @@ export function MarketView({ catKey }: { catKey: string }) {
       <GuideBanner />
       <DailyPanel />
       <IndexBar />
-      <div className="tabs" role="tablist" aria-label="카테고리">
-        {categories.map((c) => (
-          <Link key={c.key} href={`/?market=practice&cat=${c.key}`} className={c.key === cat.key ? "on" : ""}>{c.name}</Link>
-        ))}
+      <p className="sub">컴퓨터 봇 {PLAYER_COUNT}명과 내가 같은 연습 시장에서 거래하는 연습 리그예요.
+        기록은 이 브라우저에 저장되고, 챌린저 리그 기록·점수와는 별개예요. 가격은 실시간 체결로 움직여요.</p>
+      <div className="kpis">
+        <div className="kpi"><div className="v"><Rolling value={g.totalValue} />점</div><div className="l">연습 총 자산{myRank >= 0 ? ` · ${myRank + 1}위` : ""}</div></div>
+        <div className="kpi"><div className={`v ${g.profitPct >= 0 ? "up" : "down"}`}>{pct(g.profitPct)}</div><div className="l">연습 수익률</div></div>
+        <div className="kpi"><div className="v">{fmt(g.state.cash)}점</div><div className="l">연습 보유 포인트</div></div>
+        <div className="kpi"><div className="v">{fmt(g.dividendDue)}점</div><div className="l">받을 배당 (1위 유지 종목 2%)</div></div>
       </div>
+      <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+        <button className="btn ghost small" disabled={g.dividendDue <= 0} onClick={g.claimDividend}>연습 배당 받기</button>
+        <Link className="btn ghost small" href="/portfolio">포트폴리오 보기</Link>
+        <Link className="btn ghost small" href="/room">내 방 꾸미기</Link>
+      </p>
       {alerts.length > 0 && (
         <div className="alert">
           <b>급등·급락 알림</b> · {alerts.map((s) => (
@@ -471,63 +489,105 @@ export function MarketView({ catKey }: { catKey: string }) {
           <div className="sub">수요 변동이 기준가 대비 ±9%를 넘은 종목이에요. 수요 변동 상한은 ±20%예요.</div>
         </div>
       )}
-      <div className="grid">
-        <section>
-          <input className="search" placeholder={`${cat.name} 종목 검색`} value={q} onChange={(e) => setQ(e.target.value)} />
-          <div className="table-wrap">
-          <table className="stocks">
-            <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>종목</th><th>실시간 흐름</th><th>현재가</th><th>수요 변동</th><th>점수</th></tr></thead>
-            <tbody>
-              {stocks.map((s) => {
-                const d = g.demand(s);
-                const hot = Math.abs(d) >= 9;
-                return (
-                <tr key={s.id} className={`row-link${hot ? " row-hot" : ""}${g.flash[s.id] ? (g.flash[s.id] > 0 ? " row-flash-up" : " row-flash-down") : ""}`}
-                  onClick={() => router.push(stockHref(s))} tabIndex={0} role="link" aria-label={`${s.name} 종목 상세`}
-                  onKeyDown={(e) => { if (e.key === "Enter") router.push(stockHref(s)); }}>
-                  <td className="rank">{s.rank}<div className="sub">{rankDelta(s)}</div></td>
-                  <td style={{ textAlign: "left" }}>
-                    <span className="name">{s.name}</span>
-                    {hot && <span className={`badge ${d > 0 ? "badge-up" : "badge-down"}`}>{d > 0 ? "급등" : "급락"}</span>}
-                    <div className="sub">AI 합의 {s.consensusCount}/6 · 언급률 {s.mentionRate}%</div>
-                  </td>
-                  <td><Spark s={s} /></td>
-                  <td><b><FlashPrice s={s} /></b><div className="sub">기준가 {fmt(s.basePrice)}점</div></td>
-                  <td><span className={`badge ${d > 0 ? "badge-up" : d < 0 ? "badge-down" : "badge-flat"}`}>{pct(d)}</span></td>
-                  <td>{s.score}</td>
-                </tr>
-                );
-              })}
-              {!stocks.length && <tr><td colSpan={6} style={{ textAlign: "center" }}>검색 결과가 없어요.</td></tr>}
-            </tbody>
-          </table>
-          </div>
-          <p className="meta-line">
-            측정 주 {cat.weekStart} · 전체 {cat.total}개 브랜드 중 상위 20개 상장 ·{" "}
-            <a href={cat.genrankUrl} target="_blank" rel="noreferrer">GenRank.com 원본 순위 보기</a> · 출처: GenRank.com
-          </p>
+      {holdingRows.length > 0 && (
+        <section className="panel" aria-label="연습 보유 종목" style={{ marginTop: 16 }}>
+          <h2>내 연습 보유 종목</h2>
+          {holdingRows.map(({ s, h }) => {
+            const p = g.price(s);
+            const profit = (p - h.avg) * h.qty;
+            return (
+              <div className="feed-item" key={s.id}>
+                <span><b>{s.name}</b> <span className="sub">{s.categoryName} {s.rank}위 · {h.qty}주 · 평균 {fmt(h.avg)}점</span></span>
+                <span>{fmt(p)}점 <span className={profit >= 0 ? "up" : "down"}>{fmt(profit)}점</span></span>
+              </div>
+            );
+          })}
         </section>
-        <aside>
-          <div className="panel">
-            <h2>내 자산</h2>
-            <div className="kpi" style={{ border: "none", padding: 0 }}>
-              <div className="v"><Rolling value={g.totalValue} />점</div>
-              <div className="l">수익률 <span className={g.profitPct >= 0 ? "up" : "down"}>{pct(g.profitPct)}</span> · 보유 포인트 {fmt(g.state.cash)}점</div>
-              <div className="l" style={{ marginTop: 6 }}><GradeBadge grade={myGrade.grade} score={myGrade.score.total} /></div>
+      )}
+      <section className="panel" aria-label="연습 시장" style={{ marginTop: 16 }}>
+        <h2>연습 시장</h2>
+        <p className="sub">여기서 거래하면 연습 시장 수요에 반영돼 봇 체결 가격도 움직여요.
+          종목 분석은 종목 상세에서 보고, 연습 거래는 이 시장 목록에서 바로 해요. 챌린저 시장 가격·포트폴리오와는 별개예요.</p>
+        <div className="challenger-cats" role="tablist" aria-label="연습 카테고리">
+          {categories.map((c) => (
+            <Link key={c.key} role="tab" aria-selected={c.key === cat.key}
+              href={`/?market=practice&cat=${c.key}`}
+              className={`btn ghost small${c.key === cat.key ? " on" : ""}`}>{c.name}</Link>
+          ))}
+        </div>
+        <input className="search" placeholder={`${cat.name} 종목 검색`} value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="ch-rows" role="table" aria-label={`${cat.name} 연습 종목`}>
+          <StockRowsHead priceLabel="연습 현재가" />
+          {stocks.map((s) => {
+            const d = g.demand(s);
+            const qty = qtyByStock[s.id] ?? 10;
+            return (
+              <StockTradeRow key={s.id} s={s} price={g.price(s)} demand={d}
+                cash={g.state.cash} held={g.state.holdings[s.id]?.qty || 0} qty={qty}
+                spark={<Spark s={s} />}
+                nameExtra={Math.abs(d) >= 9
+                  ? <span className={`badge ${d > 0 ? "badge-up" : "badge-down"}`}>{d > 0 ? "급등" : "급락"}</span>
+                  : undefined}
+                onQty={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))}
+                onBuy={() => g.buy(s, qty)}
+                onSell={() => g.sell(s, qty)} />
+            );
+          })}
+          {!stocks.length && <div className="ch-row"><span className="sub">검색 결과가 없어요.</span></div>}
+        </div>
+        <p className="meta-line">
+          측정 주 {cat.weekStart} · 전체 {cat.total}개 브랜드 중 상위 20개 상장 ·{" "}
+          <a href={cat.genrankUrl} target="_blank" rel="noreferrer">GenRank.com 원본 순위 보기</a> · 출처: GenRank.com
+        </p>
+      </section>
+      <div className="grid" style={{ marginTop: 16 }}>
+        <section className="panel" aria-label="연습 체결 피드">
+          <h2><span className="live-dot" aria-hidden="true" /> 연습 체결</h2>
+          <FeedList items={g.feed} limit={15} />
+          <p><Link href="/feed">체결 피드 전체 보기 →</Link></p>
+        </section>
+        <section className="panel" aria-label="연습 순위 요약">
+          <h2>연습 순위</h2>
+          <p className="sub">봇 {PLAYER_COUNT}명과 같은 시장에서 낸 수익률로 겨뤄요. 전체 순위는 리그에서 봐요.</p>
+          {leagueRows.slice(0, 5).map((e, i) => (
+            <div className="feed-item" key={`${e.name}-${i}`}>
+              <span><b>{i + 1}위 {e.name}</b>{e.me ? " (나)" : ""}</span>
+              <span className={e.profitPct >= 0 ? "up" : "down"}>{pct(e.profitPct)}</span>
             </div>
-            <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link className="btn ghost" href="/portfolio">포트폴리오 보기</Link><Link className="btn ghost" href="/room">내 방 꾸미기</Link></p>
-          </div>
-          <PointRecoveryPanel compact />
-          <MarketBriefing />
-          <div className="panel">
-            <h2><span className="live-dot" aria-hidden="true" /> 실시간 체결</h2>
-            <FeedList items={g.feed} limit={10} />
-            <p><Link href="/feed">체결 피드 전체 보기 →</Link></p>
-          </div>
-        </aside>
+          ))}
+        </section>
+      </div>
+      <div className="grid" style={{ marginTop: 16 }}>
+        <PointRecoveryPanel compact />
+        <MarketBriefing />
       </div>
     </>
   );
+}
+
+// 연습 리그 순위 행: 챌린저 리그 표와 같은 형식(LeagueTable)으로 만든다.
+function practiceLeagueRows(g: ReturnType<typeof useGame>) {
+  const botRows = PLAYERS.map((p) => {
+    const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
+    const grade = gradeFor(score.total);
+    return {
+      name: botName(p.name), me: false, style: p.style,
+      sub: `컴퓨터 봇${p.favCategoryName ? ` · ${p.favCategoryName} 선호` : ""}`,
+      gradeName: grade.name, gradeColor: grade.color, gradeBg: grade.bg, gradeFrame: grade.frame,
+      score: score.total, profitPct: p.profitPct, totalValue: Math.round(1_000_000 * (1 + p.profitPct / 100)),
+    };
+  });
+  const myScore = gradeScore({
+    profitPct: g.profitPct, trades: g.state.myTrades.length,
+    holdings: Object.keys(g.state.holdings).length, dividendClaims: g.state.dividendClaims,
+  });
+  const myGrade = gradeFor(myScore.total);
+  const myRow = {
+    name: g.state.nickname, me: true, style: "", sub: myGrade.title,
+    gradeName: myGrade.name, gradeColor: myGrade.color, gradeBg: myGrade.bg, gradeFrame: myGrade.frame,
+    score: myScore.total, profitPct: Math.round(g.profitPct * 10) / 10, totalValue: Math.round(g.totalValue),
+  };
+  return [...botRows, myRow].sort((a, b) => b.profitPct - a.profitPct);
 }
 
 // 메인 화면: 챌린저 시장이 메인, 연습 시장은 보조다.
@@ -1058,15 +1118,8 @@ export function PortfolioView() {
 //   연습 리그 점수는 반영되지 않고 포트폴리오도 분리된다. (components/challenger.tsx)
 export function LeagueView() {
   const g = useGame();
-  const myGrade = useMyGrade();
   const [tab, setTab] = useState<"practice" | "challenger">("challenger");
-
-  const botRow = (p: (typeof PLAYERS)[number]) => {
-    const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
-    return { name: botName(p.name), r: p.profitPct, me: false, bot: true, style: p.style, fav: p.favCategoryName, grade: gradeFor(score.total), score: score.total };
-  };
-  const myRow = { name: g.state.nickname, r: Math.round(g.profitPct * 10) / 10, me: true, bot: false, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total };
-  const practiceRows = [...PLAYERS.map(botRow), myRow].sort((a, b) => b.r - a.r);
+  const practiceRows = practiceLeagueRows(g);
   const myPracticeRank = practiceRows.findIndex((r) => r.me) + 1;
 
   return (
@@ -1080,25 +1133,24 @@ export function LeagueView() {
         <>
           <p className="sub">게스트로 바로 참여하는 연습 리그예요. 컴퓨터 봇 {PLAYER_COUNT}명과 내가 함께 겨루고, 내 순위는 {practiceRows.length}명 중 {myPracticeRank}위예요. 봇 닉네임에는 [봇] 표시가 붙어요. 사람과 같은 시장에서 겨루려면 챌린저 리그에서 구글 로그인하세요.</p>
           <NicknameEditor />
-          <SeasonRecords />
-          <div className="table-wrap league-wrap" style={{ marginTop: 16 }}>
-            <table className="stocks league-table">
-              <colgroup><col className="col-rank" /><col /><col className="col-style" /><col className="col-grade" /><col className="col-profit" /><col className="col-value" /></colgroup>
-              <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
-              <tbody>{practiceRows.map((r, i) => (
-                <tr key={`${r.name}-${i}`} className={r.me ? "league-me" : undefined}
-                  style={r.me ? { background: r.grade.bg, fontWeight: 800, boxShadow: `inset 5px 0 0 ${r.grade.frame}` } : undefined}>
-                  <td className="rank">{i + 1}</td>
-                  <td className="league-name">{r.name}{r.me ? " (나)" : ""}
-                    <div className="sub">{r.bot ? "컴퓨터 봇" : r.grade.title}{r.fav ? ` · ${r.fav} 선호` : ""}</div></td>
-                  <td className="league-style">{r.style || "-"}</td>
-                  <td><span className="grade-badge compact" style={{ color: r.grade.color, background: r.grade.bg, borderColor: r.grade.color }}>
-                    {r.grade.name} {r.score}점</span></td>
-                  <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>
-                  <td className="league-value">{fmt(1_000_000 * (1 + r.r / 100))}점</td>
-                </tr>))}</tbody>
-            </table>
+          <div className="grid" style={{ marginTop: 16 }}>
+            <section className="panel" aria-label="연습 체결 피드">
+              <h2><span className="live-dot" aria-hidden="true" /> 연습 체결</h2>
+              <FeedList items={g.feed} limit={15} />
+            </section>
+            <section className="panel" aria-label="연습 순위 요약">
+              <h2>연습 순위</h2>
+              <p className="sub">봇 {PLAYER_COUNT}명과 같은 시장에서 낸 수익률로 겨뤄요. 전체 순위는 아래 표에서 봐요.</p>
+              {practiceRows.slice(0, 5).map((e, i) => (
+                <div className="feed-item" key={`${e.name}-${i}`}>
+                  <span><b>{i + 1}위 {e.name}</b>{e.me ? " (나)" : ""}</span>
+                  <span className={e.profitPct >= 0 ? "up" : "down"}>{pct(e.profitPct)}</span>
+                </div>
+              ))}
+            </section>
           </div>
+          <LeagueTable rows={practiceRows} />
+          <SeasonRecords />
         </>
       ) : (
         <ChallengerPanel onPractice={() => setTab("practice")} />

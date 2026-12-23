@@ -686,3 +686,8 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
 .ch-points b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ch-points b.down{color:var(--down)}
 .ch-warn{display:block;text-align:left;font-size:12px;margin:0}
+
+/* 연습·챌린저 시장 공통 형식: 카테고리 선택 표시와 행 미니 차트 크기를 두 시장 동일하게 */
+.challenger-cats .btn.on{background:var(--ink);color:#fff}
+.challenger-cats a.btn{text-decoration:none}
+.ch-spark-cell .spark{width:72px;height:24px}

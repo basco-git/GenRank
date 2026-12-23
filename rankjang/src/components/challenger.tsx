@@ -3,10 +3,9 @@
 // 연습 리그와 분리된 서버 포트폴리오로, 로그인 유저와 봇이 같은 시장에서 거래한다.
 // 5초 폴링으로 공유 수요·다른 유저 체결·순위를 받아 가격에 반영한다.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { categories, stockById, currentPrice, demandOf, fmt, pct, Stock } from "@/lib/market";
 import { useGame } from "./game";
-import { QtyStepper } from "./qty-stepper";
+import { StockRowsHead, StockTradeRow, LeagueTable } from "./market-rows";
 
 type Entry = {
   name: string; bot: boolean; me: boolean; style: string; fav: string;
@@ -235,53 +234,19 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
               ))}
             </div>
             <div className="ch-rows" role="table" aria-label={`${category.name} 챌린저 종목`}>
-              <div className="ch-row ch-head" role="row">
-                <span>순위</span><span className="ch-name">종목</span><span>흐름</span>
-                <span className="ch-price">챌린저 현재가</span><span className="ch-demand">수요</span><span className="ch-trade-cell">거래</span>
-              </div>
+              <StockRowsHead priceLabel="챌린저 현재가" />
               {category.stocks.map((raw) => {
                 const s = { ...raw, categoryKey: category.key, categoryName: category.name } as Stock;
-                const p = price(s), d = demand(s);
-                const held = me.holdings[s.id]?.qty || 0;
                 const qty = qtyByStock[s.id] ?? 10;
-                const amount = p * qty;
-                const afterBuy = me.cash - amount;
-                const afterSell = me.cash + amount;
-                const cantBuy = amount > me.cash;
-                const maxBuy = Math.floor(me.cash / p);
                 return (
-                  <div className="ch-row" role="row" key={s.id}>
-                    <span className="rank ch-rank">{s.rank}</span>
-                    <span className="ch-name">
-                      <Link href={`/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`}><b>{s.name}</b></Link>
-                      <span className="sub">{held ? `보유 ${held}주` : `기준가 ${fmt(s.basePrice)}점`}</span>
-                    </span>
-                    <span className="ch-spark-cell"><ChallengerSpark points={priceHist[s.id] ?? seedChallengerHistory(s, p)} /></span>
-                    <span className="ch-price">{fmt(p)}점</span>
-                    <span className="ch-demand"><span className={`badge ${d > 0 ? "badge-up" : d < 0 ? "badge-down" : "badge-flat"}`}>{pct(d)}</span></span>
-                    <span className="ch-trade-cell">
-                      <span className="challenger-trade">
-                        <QtyStepper qty={qty} max={100000} label={`${s.name} 수량`}
-                          onChange={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))} />
-                        <span className="ch-points" aria-label={`${s.name} 주문 포인트 정보`}>
-                          <span>현재 보유 포인트<b>{fmt(me.cash)}점</b></span>
-                          <span>구매가격 · 주문 금액 ({qty}주 × {fmt(p)}점)<b>{fmt(amount)}점</b></span>
-                          <span>매수 후 잔여 포인트<b className={cantBuy ? "down" : undefined}>{fmt(afterBuy)}점</b></span>
-                          <span>매도 후 포인트 (보유 {held}주)<b>{fmt(afterSell)}점</b></span>
-                        </span>
-                        {cantBuy && <span className="warn ch-warn">포인트가 {fmt(amount - me.cash)}점 부족해요. 최대 {fmt(maxBuy)}주까지 매수할 수 있어요.</span>}
-                        {held > 0 && qty > held && <span className="warn ch-warn">보유 수량({held}주)보다 많이 팔 수 없어요.</span>}
-                        <span className="challenger-trade-btns">
-                        <button className="btn small" disabled={busy || cantBuy}
-                          onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
-                            (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}>매수</button>
-                        <button className="btn ghost small" disabled={busy || held < qty}
-                          onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "sell", qty },
-                            (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`)}>매도</button>
-                        </span>
-                      </span>
-                    </span>
-                  </div>
+                  <StockTradeRow key={s.id} s={s} price={price(s)} demand={demand(s)}
+                    cash={me.cash} held={me.holdings[s.id]?.qty || 0} qty={qty} busy={busy}
+                    spark={<ChallengerSpark points={priceHist[s.id] ?? seedChallengerHistory(s, price(s))} />}
+                    onQty={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))}
+                    onBuy={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
+                      (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}
+                    onSell={() => post("/api/challenger/trade", { stockId: s.id, side: "sell", qty },
+                      (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`)} />
                 );
               })}
             </div>
@@ -312,24 +277,12 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
         </section>
       </div>
 
-      <div className="table-wrap league-wrap" style={{ marginTop: 16 }}>
-        <table className="stocks league-table">
-          <colgroup><col className="col-rank" /><col /><col className="col-style" /><col className="col-grade" /><col className="col-profit" /><col className="col-value" /></colgroup>
-          <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
-          <tbody>{data.entries.map((e, i) => (
-            <tr key={`${e.name}-${i}`} className={e.me ? "league-me" : undefined}
-              style={e.me ? { background: e.gradeBg, fontWeight: 800, boxShadow: `inset 5px 0 0 ${e.gradeFrame}` } : undefined}>
-              <td className="rank">{i + 1}</td>
-              <td className="league-name">{e.name}{e.me ? " (나)" : ""}
-                <div className="sub">{e.bot ? "컴퓨터 봇" : e.gradeTitle}{e.fav ? ` · ${e.fav} 선호` : ""}</div></td>
-              <td className="league-style">{e.style || "-"}</td>
-              <td><span className="grade-badge compact" style={{ color: e.gradeColor, background: e.gradeBg, borderColor: e.gradeColor }}>
-                {e.gradeName} {e.score}점</span></td>
-              <td className={e.profitPct >= 0 ? "up" : "down"}>{pct(e.profitPct)}</td>
-              <td className="league-value">{fmt(e.totalValue)}점</td>
-            </tr>))}</tbody>
-        </table>
-      </div>
+      <LeagueTable rows={data.entries.map((e) => ({
+        name: e.name, me: e.me, style: e.style,
+        sub: `${e.bot ? "컴퓨터 봇" : e.gradeTitle}${e.fav ? ` · ${e.fav} 선호` : ""}`,
+        gradeName: e.gradeName, gradeColor: e.gradeColor, gradeBg: e.gradeBg,
+        gradeFrame: e.gradeFrame, score: e.score, profitPct: e.profitPct, totalValue: e.totalValue,
+      }))} />
     </>
   );
 }
