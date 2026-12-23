@@ -244,6 +244,11 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
                 const p = price(s), d = demand(s);
                 const held = me.holdings[s.id]?.qty || 0;
                 const qty = qtyByStock[s.id] ?? 10;
+                const amount = p * qty;
+                const afterBuy = me.cash - amount;
+                const afterSell = me.cash + amount;
+                const cantBuy = amount > me.cash;
+                const maxBuy = Math.floor(me.cash / p);
                 return (
                   <div className="ch-row" role="row" key={s.id}>
                     <span className="rank ch-rank">{s.rank}</span>
@@ -258,8 +263,16 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
                       <span className="challenger-trade">
                         <QtyStepper qty={qty} max={100000} label={`${s.name} 수량`}
                           onChange={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))} />
+                        <span className="ch-points" aria-label={`${s.name} 주문 포인트 정보`}>
+                          <span>현재 보유 포인트<b>{fmt(me.cash)}점</b></span>
+                          <span>구매가격 · 주문 금액 ({qty}주 × {fmt(p)}점)<b>{fmt(amount)}점</b></span>
+                          <span>매수 후 잔여 포인트<b className={cantBuy ? "down" : undefined}>{fmt(afterBuy)}점</b></span>
+                          <span>매도 후 포인트 (보유 {held}주)<b>{fmt(afterSell)}점</b></span>
+                        </span>
+                        {cantBuy && <span className="warn ch-warn">포인트가 {fmt(amount - me.cash)}점 부족해요. 최대 {fmt(maxBuy)}주까지 매수할 수 있어요.</span>}
+                        {held > 0 && qty > held && <span className="warn ch-warn">보유 수량({held}주)보다 많이 팔 수 없어요.</span>}
                         <span className="challenger-trade-btns">
-                        <button className="btn small" disabled={busy || p * qty > me.cash}
+                        <button className="btn small" disabled={busy || cantBuy}
                           onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
                             (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}>매수</button>
                         <button className="btn ghost small" disabled={busy || held < qty}

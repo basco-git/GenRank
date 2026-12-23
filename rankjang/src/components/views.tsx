@@ -616,11 +616,11 @@ function TradePanel({ s }: { s: Stock }) {
       <p className="sub">기준가 {fmt(s.basePrice)}점 (순위 기반) · 수요 변동 {pct(g.demand(s))} (상한 ±20%)</p>
       <div className="points-box">
         <div><span>현재 보유 포인트</span><b>{fmt(cash)}점</b></div>
-        <div><span>주문 금액 ({qty}주 × {fmt(price)}점)</span><b>{fmt(amount)}점</b></div>
+        <div><span>구매가격 · 주문 금액 ({qty}주 × {fmt(price)}점)</span><b>{fmt(amount)}점</b></div>
         <div><span>매수 후 잔여 포인트</span><b className={cantBuy ? "down" : undefined}>{fmt(afterBuy)}점</b></div>
-        {h && <div><span>매도 후 포인트 (보유 {h.qty}주 · 평균 {fmt(h.avg)}점)</span><b>{fmt(afterSell)}점</b></div>}
+        <div><span>매도 후 포인트 (보유 {h?.qty ?? 0}주{h ? ` · 평균 ${fmt(h.avg)}점` : ""})</span><b>{fmt(afterSell)}점</b></div>
       </div>
-      {cantBuy && <p className="warn">포인트가 부족해요. 최대 {fmt(maxBuy)}주까지 매수할 수 있어요.</p>}
+      {cantBuy && <p className="warn">포인트가 {fmt(amount - cash)}점 부족해요. 최대 {fmt(maxBuy)}주까지 매수할 수 있어요.</p>}
       {h && qty > h.qty && <p className="warn">보유 수량({h.qty}주)보다 많이 팔 수 없어요.</p>}
       <QtyStepper qty={qty} onChange={setQty} label="수량" />
       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 8 }}>

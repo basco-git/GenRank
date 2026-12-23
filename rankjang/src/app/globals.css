@@ -678,3 +678,11 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
 .market-kind-badge.challenger{background:#0d5c46;color:#fff}
 .market-kind-badge.practice{background:#e9e2cf;color:#5c5340;border:1px solid var(--line)}
 .challenger-cta{border:2px solid #0d5c46}
+
+/* 챌린저 거래 칸 포인트 정보: 보유·주문 금액·거래 후 잔여를 행마다 표시한다.
+   라벨과 값을 양끝 정렬하고 줄바꿈을 허용해 모바일(320px~)에서도 잘리지 않는다. */
+.ch-points{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:#faf6ea;padding:6px 8px;font-size:12px;text-align:left}
+.ch-points>span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted)}
+.ch-points b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ch-points b.down{color:var(--down)}
+.ch-warn{display:block;text-align:left;font-size:12px;margin:0}
