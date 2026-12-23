@@ -1,4 +1,4 @@
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://rankjang.vercel.app").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://1deungman.vercel.app").replace(/\/$/, "");
 export const SITE = "1등만 추천하는 더러운 세상";
 export const groupPath = (g: string) => `/${g}`;
 export const productPath = (g: string, id: string) => `/${g}/${encodeURIComponent(id)}`;

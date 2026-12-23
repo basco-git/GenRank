@@ -1,6 +1,8 @@
 # 1등만 추천하는 더러운 세상
 
 AI가 꼽은 1등이 내 사정에 맞지 않을 때, 그 상황에서 더 자주 추천된 후순위 가전을 찾아 주는 웹 앱입니다.
+배포 주소: https://1deungman.vercel.app
+
 GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API 데이터에서 계산합니다. (출처: GenRank.com)
 
 ## 알게 된 것
