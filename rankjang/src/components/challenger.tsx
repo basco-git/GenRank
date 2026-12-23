@@ -21,6 +21,7 @@ type SeasonResult = {
 };
 type Snapshot = {
   mode: string; week?: string; googleLoginEnabled?: boolean; databaseEnabled?: boolean;
+  message?: string; code?: string;
   loggedIn?: boolean; humanCount?: number; botCount?: number;
   demandAdj: Record<string, number>; entries: Entry[]; feed: FeedItem[];
   history?: SeasonResult[];
@@ -109,25 +110,59 @@ export async function googleLogin(callbackUrl = "/league") {
   form.submit();
 }
 
+// 챌린저 요청 실패를 상황별로 나눈다. 서버 지연(응답 없음·5xx)과
+// 로그인 만료(401), 네트워크 단절을 같은 문구로 뭉개지 않는다.
+type ChallengerError = { kind: "timeout" | "server" | "network" | "auth"; text: string };
+const FETCH_TIMEOUT_MS = 8000;
+async function fetchWithTimeout(url: string, init?: RequestInit): Promise<Response> {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+  try { return await fetch(url, { ...init, signal: ctrl.signal }); }
+  finally { clearTimeout(t); }
+}
+function classifyError(e: unknown): ChallengerError {
+  if (e instanceof DOMException && e.name === "AbortError") {
+    return { kind: "timeout", text: "서버 응답이 늦어요. 챌린저 데이터베이스가 지연되고 있을 수 있어요." };
+  }
+  return { kind: "network", text: "네트워크 연결이 끊겼어요. 연결을 확인해 주세요." };
+}
+
 export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/league" }: {
   onPractice: () => void; initialCatKey?: string; callbackUrl?: string;
 }) {
   const g = useGame();
   const [data, setData] = useState<Snapshot | null>(null);
   const [message, setMessage] = useState("");
+  const [pollError, setPollError] = useState<ChallengerError | null>(null);
+  const [authExpired, setAuthExpired] = useState(false);
+  const [lastOkAt, setLastOkAt] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [catKey, setCatKey] = useState(initialCatKey && categories.some((c) => c.key === initialCatKey) ? initialCatKey : categories[1]?.key ?? categories[0].key);
   const [qtyByStock, setQtyByStock] = useState<Record<string, number>>({});
   const [priceHist, setPriceHist] = useState<Record<string, number[]>>({});
   const alive = useRef(true);
+  const loadingRef = useRef(false);
 
   const load = useCallback(async () => {
+    if (loadingRef.current) return; // 5초 폴링과 8초 타임아웃이 겹쳐 쌓이지 않게
+    loadingRef.current = true;
     try {
-      const res = await fetch("/api/challenger", { cache: "no-store" });
-      const json = await res.json();
-      if (alive.current) setData(json);
-    } catch {
-      if (alive.current) setMessage("챌린저 시장을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+      const res = await fetchWithTimeout("/api/challenger", { cache: "no-store" });
+      const json = await res.json().catch(() => null);
+      if (!alive.current) return;
+      if (!res.ok || !json || json.mode === "error") {
+        // 5xx 스냅샷을 빈 미리보기로 그리지 않는다. 기존 데이터가 있으면 유지한다.
+        setPollError({ kind: "server",
+          text: json?.message || "챌린저 서버가 응답하지 못했어요. 데이터베이스 지연일 수 있어요." });
+        return;
+      }
+      setData(json);
+      setPollError(null);
+      setLastOkAt(Date.now());
+    } catch (e) {
+      if (alive.current) setPollError(classifyError(e));
+    } finally {
+      loadingRef.current = false;
     }
   }, []);
 
@@ -158,14 +193,39 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
     if (busy) return;
     setBusy(true);
     try {
-      const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+      const res = await fetchWithTimeout(url, { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify(body) });
       const json = await res.json().catch(() => ({}));
-      if (json.ok) { setData(json); setMessage(okMessage(json)); }
-      else setMessage(json.message || "처리에 실패했어요.");
-    } catch { setMessage("네트워크 오류예요. 잠시 후 다시 시도해 주세요."); }
+      if (json.ok) {
+        setData(json); setMessage(okMessage(json));
+        setPollError(null); setAuthExpired(false); setLastOkAt(Date.now());
+      } else if (res.status === 401) {
+        setAuthExpired(true);
+        setMessage("로그인이 만료됐어요. 다시 로그인하면 챌린저 기록 그대로 이어서 거래할 수 있어요.");
+      } else if (res.status >= 500) {
+        setMessage(json.message || "서버 처리가 늦어 거래를 마치지 못했어요. 체결됐는지 새로고침으로 확인한 뒤 다시 시도해 주세요.");
+      } else setMessage(json.message || "처리에 실패했어요. 입력값을 확인해 주세요.");
+    } catch (e) {
+      const err = classifyError(e);
+      setMessage(err.kind === "timeout"
+        ? "서버 응답이 늦어 거래 결과를 확인하지 못했어요. 체결됐는지 새로고침으로 확인한 뒤 다시 시도해 주세요."
+        : "네트워크 연결이 끊겨 거래를 보내지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.");
+    }
     setBusy(false);
   };
+
+  // 폴링 실패 배너: 기존 데이터가 있으면 마지막 정상 화면을 유지한 채 알린다.
+  const staleBanner = pollError ? (
+    <div className="alert state-alert" role="alert">
+      <b>{data ? "최신 가격을 받지 못하고 있어요." : "챌린저 시장을 불러오지 못했어요."}</b>{" "}
+      {pollError.text}
+      {data && lastOkAt ? ` 화면은 ${new Date(lastOkAt).toLocaleTimeString("ko-KR")} 기준 마지막 정상 데이터예요. 5초마다 자동으로 다시 연결해요.` : ""}
+      <div className="recovery-actions">
+        <button className="btn ghost small" onClick={() => { void load(); }}>지금 다시 시도하기</button>
+        <button className="btn ghost small" onClick={onPractice}>연습 시장으로 가기</button>
+      </div>
+    </div>
+  ) : null;
 
   const adj = data?.demandAdj ?? {};
   const price = (s: Stock) => currentPrice(s, adj[s.id] || 0);
@@ -179,13 +239,35 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data]);
 
-  if (!data) return <section className="panel"><h2>챌린저 리그</h2><p className="sub">챌린저 시장을 불러오는 중이에요…</p></section>;
+  if (!data) {
+    if (pollError) {
+      return (
+        <section className="panel state-panel" aria-label="챌린저 리그 연결 오류">
+          <h2>챌린저 리그</h2>
+          {staleBanner}
+          <p className="sub">연습 리그는 이 브라우저 기록으로 바로 플레이할 수 있어요.</p>
+        </section>
+      );
+    }
+    return (
+      <section className="panel state-panel" aria-busy="true" aria-label="챌린저 리그 불러오는 중">
+        <h2>챌린저 리그</h2>
+        <p className="sub">챌린저 시장을 불러오는 중이에요… 서버 가격과 순위를 받아오고 있어요.</p>
+        <div className="state-skeleton" aria-hidden="true"><span /><span /><span /></div>
+      </section>
+    );
+  }
 
   if (!data.googleLoginEnabled || !data.databaseEnabled) {
     return (
       <section className="panel" aria-label="챌린저 리그 준비 중">
         <h2>챌린저 리그</h2>
-        <p className="sub">사람끼리 같은 시장에서 겨루는 챌린저 리그는 구글 로그인 연결을 준비 중이에요. 지금은 게스트 기록으로 연습 리그에서 플레이할 수 있어요.</p>
+        <p className="sub">사람끼리 같은 시장에서 겨루는 챌린저 리그는
+          {!data.googleLoginEnabled && !data.databaseEnabled
+            ? " 구글 로그인과 서버 저장 연결을"
+            : !data.googleLoginEnabled ? " 구글 로그인 연결을" : " 서버 저장(데이터베이스) 연결을"}
+          {" "}준비 중이에요. 지금은 게스트 기록으로 연습 리그에서 플레이할 수 있어요.</p>
+        {staleBanner}
         <div className="recovery-actions">
           <button className="btn ghost" disabled>구글 로그인 (준비 중)</button>
           <button className="btn ghost" onClick={onPractice}>연습 리그로 돌아가기</button>
@@ -207,6 +289,7 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
             <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 로그인하고 챌린저 거래하기</button>
             <button className="btn ghost" onClick={onPractice}>게스트로 연습 시장 거래하기</button>
           </div>
+          {staleBanner}
         </section>
         <section className="panel" aria-label="챌린저 시장 미리보기" style={{ marginTop: 16 }}>
           <h2>챌린저 시장 <span className="sub">(읽기 전용)</span></h2>
@@ -243,12 +326,12 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
           <section className="panel" aria-label="챌린저 순위 미리보기">
             <h2>챌린저 순위</h2>
             <p className="sub">같은 시장에서 낸 수익률로 겨뤄요. 전체 51명 순위는 로그인 후 봐요.</p>
-            {data.entries.slice(0, 5).map((e, i) => (
+            {data.entries.length ? data.entries.slice(0, 5).map((e, i) => (
               <div className="feed-item" key={`${e.name}-${i}`}>
                 <span><b>{i + 1}위 {e.name}</b></span>
                 <span className={e.profitPct >= 0 ? "up" : "down"}>{pct(e.profitPct)}</span>
               </div>
-            ))}
+            )) : <p className="sub">아직 챌린저 순위 기록이 없어요. 첫 거래가 생기면 여기에 표시돼요.</p>}
           </section>
         </div>
       </>
@@ -261,7 +344,14 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
       <p className="sub">실제 유저 {data.humanCount ?? 0}명과 봇 {data.botCount ?? 0}명이 같은 시장에서 거래하는
         챌린저 리그예요. 전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요.
         연습 리그 기록과 점수는 반영되지 않아요. 가격은 5초마다 새로 받아요.</p>
+      {staleBanner}
       {message && <p className="recovery-message" role="status">{message}</p>}
+      {authExpired && (
+        <div className="recovery-actions">
+          <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 다시 로그인하기</button>
+          <button className="btn ghost" onClick={onPractice}>연습 시장으로 가기</button>
+        </div>
+      )}
 
       {!me ? (
         <section className="panel" aria-label="챌린저 리그 참가">
@@ -300,6 +390,13 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
             leagueRank={myRank >= 0 ? myRank + 1 : null} leagueSize={data.entries.length}
             dividendClaimed={me.dividendWeek === (data.week ?? weekStart)} />
 
+          {holdingRows.length === 0 && (
+            <section className="panel" aria-label="챌린저 보유 종목 없음" style={{ marginTop: 16 }}>
+              <h2>내 챌린저 보유 종목</h2>
+              <p className="sub">아직 보유 종목이 없어요. 아래 챌린저 시장에서 다음 주 순위가 오를 브랜드를 골라 매수해 보세요.</p>
+              <p><a className="btn ghost small" href="#challenger-market">챌린저 시장으로 이동</a></p>
+            </section>
+          )}
           {holdingRows.length > 0 && (
             <section className="panel" aria-label="챌린저 보유 종목" style={{ marginTop: 16 }}>
               <h2>내 챌린저 보유 종목</h2>
@@ -316,7 +413,7 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
             </section>
           )}
 
-          <section className="panel" aria-label="챌린저 시장" style={{ marginTop: 16 }}>
+          <section className="panel" id="challenger-market" aria-label="챌린저 시장" style={{ marginTop: 16 }}>
             <h2>챌린저 시장</h2>
             <p className="sub">여기서 거래하면 공유 수요에 반영돼 다른 유저와 봇 화면 가격도 움직여요.
               종목 분석은 종목 상세에서 보고, 챌린저 거래는 이 시장에서 해요. 연습 시장 가격·포트폴리오와는 별개예요.</p>
@@ -389,14 +486,35 @@ export function ChallengerPreview({ catKey, onOpen, callbackUrl = "/" }: {
   catKey: string; onOpen: () => void; callbackUrl?: string;
 }) {
   const [data, setData] = useState<Snapshot | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
   useEffect(() => {
     let alive = true;
-    const load = () => fetch("/api/challenger", { cache: "no-store" })
-      .then((r) => r.json()).then((j) => { if (alive) setData(j); }).catch(() => {});
+    const load = () => fetchWithTimeout("/api/challenger", { cache: "no-store" })
+      .then(async (r) => {
+        const j = await r.json().catch(() => null);
+        if (!alive) return;
+        if (!r.ok || !j || j.mode === "error") { setFailed(true); return; }
+        setData(j); setFailed(false);
+      })
+      .catch(() => { if (alive) setFailed(true); });
     load();
     const t = setInterval(() => { if (!document.hidden) load(); }, 5000);
     return () => { alive = false; clearInterval(t); };
-  }, []);
+  }, [retryTick]);
+  if (!data && failed) {
+    return (
+      <section className="panel challenger-cta" aria-label="챌린저 리그 미리보기 연결 오류" style={{ marginTop: 16 }}>
+        <h2>챌린저 리그 실시간 미리보기</h2>
+        <p className="sub">챌린저 서버 응답이 늦거나 연결이 끊겨 미리보기를 불러오지 못했어요.
+          연습 시장 거래는 그대로 할 수 있고, 미리보기는 5초마다 자동으로 다시 연결해요.</p>
+        <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+          <button className="btn ghost" onClick={() => setRetryTick((n) => n + 1)}>미리보기 다시 시도하기</button>
+          <button className="btn ghost" onClick={onOpen}>챌린저 탭 열기</button>
+        </p>
+      </section>
+    );
+  }
   if (!data || !data.googleLoginEnabled || !data.databaseEnabled || data.loggedIn) return null;
   const category = categories.find((c) => c.key === catKey) ?? categories[0];
   const adj = data.demandAdj ?? {};

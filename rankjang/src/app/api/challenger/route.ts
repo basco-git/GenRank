@@ -25,6 +25,8 @@ export async function GET() {
     console.error("challenger snapshot failed", e);
     return NextResponse.json({ mode: "error", week: weekStart, googleLoginEnabled,
       databaseEnabled, loggedIn: false, entries: [], feed: [], demandAdj: {}, me: null, history: [],
+      code: "challenger-unavailable",
+      message: "챌린저 서버가 응답하지 못했어요. 데이터베이스 지연일 수 있어요. 잠시 후 다시 시도해 주세요.",
       error: "challenger-market-failed" }, { status: 500 });
   }
 }

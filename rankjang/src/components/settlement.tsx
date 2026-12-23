@@ -166,7 +166,8 @@ export function SettlementCard({ leagueLabel, nickname, week, holdings, priceOf,
         </div>
       ) : (
         <p className="sub">아직 보유 종목이 없어요. 다음 주 순위가 오를 브랜드를 사 두면
-          순위 변화와 손익이 이 카드에 결산돼요.</p>
+          순위 변화와 손익이 이 카드에 결산돼요.{" "}
+          <a href="/" style={{ textDecoration: "underline" }}>시장에서 종목 고르기</a></p>
       )}
       <p className="sub">
         적중은 순위 상승과 1위 유지(배당), 빗나감은 순위 하락으로 세요.

@@ -409,9 +409,10 @@ export function NicknameEditor() {
   );
 }
 
-export function FeedList({ items, limit = 12 }: { items: Trade[]; limit?: number }) {
+export function FeedList({ items, limit = 12, emptyMessage = "아직 체결이 없어요. 거래가 생기면 여기에 표시돼요." }:
+  { items: Trade[]; limit?: number; emptyMessage?: string }) {
   const g = useGame();
-  if (!items.length) return <p className="sub">아직 체결이 없어요.</p>;
+  if (!items.length) return <p className="sub">{emptyMessage}</p>;
   return (
     <div>
       {items.slice(0, limit).map((t, i) => (
@@ -495,7 +496,12 @@ export function MarketView({ catKey, afterMarket }: { catKey: string; afterMarke
                 onSell={() => g.sell(s, qty)} />
             );
           })}
-          {!stocks.length && <div className="ch-row"><span className="sub">검색 결과가 없어요.</span></div>}
+          {!stocks.length && (
+            <div className="ch-row"><span className="sub">
+              &ldquo;{q}&rdquo; 검색 결과가 없어요. {cat.name} 카테고리 안에서 찾고 있어요.{" "}
+              <button className="btn ghost small" onClick={() => setQ("")}>검색 지우기</button>
+            </span></div>
+          )}
         </div>
         <p className="meta-line">
           측정 주 {cat.weekStart} · 전체 {cat.total}개 브랜드 중 상위 20개 상장 ·{" "}
@@ -526,6 +532,12 @@ export function MarketView({ catKey, afterMarket }: { catKey: string; afterMarke
           ))}
           <div className="sub">수요 변동이 기준가 대비 ±9%를 넘은 종목이에요. 수요 변동 상한은 ±20%예요.</div>
         </div>
+      )}
+      {holdingRows.length === 0 && (
+        <section className="panel" aria-label="연습 보유 종목 없음" style={{ marginTop: 16 }}>
+          <h2>내 연습 보유 종목</h2>
+          <p className="sub">아직 보유 종목이 없어요. 위 연습 시장에서 다음 주 순위가 오를 브랜드를 골라 매수해 보세요.</p>
+        </section>
       )}
       {holdingRows.length > 0 && (
         <section className="panel" aria-label="연습 보유 종목" style={{ marginTop: 16 }}>
@@ -1100,6 +1112,12 @@ export function PortfolioView() {
         </div>
       ) : <div className="panel"><p>아직 보유 종목이 없어요. 시장에서 다음 주 순위가 오를 브랜드를 골라 매수해 보세요.</p>
         <Link className="btn" href="/">시장 보기</Link></div>}
+      {g.state.watch.length === 0 && (
+        <div className="panel" style={{ marginTop: 16 }}><h2>관심 종목</h2>
+          <p className="sub">아직 관심 종목이 없어요. 종목 상세에서 관심 종목으로 등록하면 가격을 모아 볼 수 있어요.</p>
+          <Link className="btn ghost small" href="/">시장 보기</Link>
+        </div>
+      )}
       {g.state.watch.length > 0 && (
         <div className="panel" style={{ marginTop: 16 }}><h2>관심 종목</h2>
           {g.state.watch.map((id) => { const s = stockById.get(id); return s ? (
@@ -1109,7 +1127,9 @@ export function PortfolioView() {
             </div>) : null; })}
         </div>
       )}
-      <div className="panel" style={{ marginTop: 16 }}><h2>내 체결 내역</h2><FeedList items={g.state.myTrades} limit={20} /></div>
+      <div className="panel" style={{ marginTop: 16 }}><h2>내 체결 내역</h2>
+        <FeedList items={g.state.myTrades} limit={20}
+          emptyMessage="아직 내 체결 내역이 없어요. 시장에서 매수·매도하면 여기에 남아요." /></div>
     </>
   );
 }
@@ -1215,7 +1235,10 @@ export function FeedView() {
         <button className={`btn ${onlyMine ? "ghost" : ""}`} onClick={() => setOnlyMine(false)}>전체 체결</button>
         <button className={`btn ${onlyMine ? "" : "ghost"}`} onClick={() => setOnlyMine(true)}>내 체결</button>
       </p>
-      <div className="panel"><FeedList items={items} limit={60} /></div>
+      <div className="panel"><FeedList items={items} limit={60}
+        emptyMessage={onlyMine
+          ? "아직 내 체결이 없어요. 시장에서 매수·매도하면 여기에 표시돼요."
+          : "아직 체결이 없어요. 봇 거래가 곧 시작돼요."} /></div>
       <p className="sub">다른 참여자의 체결은 시장 시뮬레이션이에요. 내 매매는 실제 포트폴리오에 반영돼요.</p>
     </>
   );

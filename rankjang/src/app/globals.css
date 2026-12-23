@@ -720,3 +720,27 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
   table.settlement-table .settle-qty{display:none}
   table.settlement-table td{font-size:13px}
 }
+
+/* 오류·빈 상태·로딩 경계와 모바일 폭 실측(README 표) 반영 */
+.state-panel h1{font-size:24px;letter-spacing:-.5px;margin:0 0 10px}
+.state-panel .sub{font-size:14px;line-height:1.65}
+.state-alert{margin:12px 0}
+.state-skeleton{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.state-skeleton span{display:block;height:18px;background:#eee7d6;border-radius:4px;animation:state-pulse 1.4s ease-in-out infinite}
+.state-skeleton span:nth-child(2){width:78%}
+.state-skeleton span:nth-child(3){width:56%}
+@keyframes state-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.state-skeleton span{animation:none}}
+.room-caption{max-width:calc(100% - 28px)}
+@media(max-width:640px){
+  .room-caption{max-width:calc(100% - 16px)}
+  /* 리그 표: 등급 배지(다이아몬드 100점)가 92px 열에서 잘리지 않게 열을 재배분한다.
+     320px 기준 본문 296 = 순위 32 + 참여자 92 + 등급 112 + 수익률 60 */
+  table.league-table .col-rank{width:32px}
+  table.league-table .col-grade{width:112px}
+  table.league-table .col-profit{width:60px}
+  table.league-table .grade-badge.compact{font-size:11px;padding:2px 5px}
+  /* 결산 표: 320px 패널 안쪽 262px에서 손익·종목명이 가로 스크롤 없이 접히게 한다 */
+  table.settlement-table th,table.settlement-table td{padding:8px 4px;font-size:12px;overflow-wrap:anywhere}
+  table.settlement-table .badge{padding:2px 5px;font-size:11px}
+}

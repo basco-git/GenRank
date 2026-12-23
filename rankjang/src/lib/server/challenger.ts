@@ -381,7 +381,8 @@ export async function tradeChallenger(userId: string, stockId: string, side: "bu
   const price = priceWith(stock, adj);
   if (side === "buy") {
     const cost = price * qty;
-    if (cost > account.cash) return { ok: false as const, message: "챌린저 포인트가 부족해요." };
+    if (cost > account.cash) return { ok: false as const,
+      message: `챌린저 포인트가 ${(cost - account.cash).toLocaleString("ko-KR")}점 부족해요. 최대 ${Math.floor(account.cash / price)}주까지 매수할 수 있어요.` };
     const h = account.holdings[stockId] || { qty: 0, avg: 0 };
     account.holdings[stockId] = { qty: h.qty + qty, avg: (h.avg * h.qty + cost) / (h.qty + qty) };
     account.cash -= cost;
