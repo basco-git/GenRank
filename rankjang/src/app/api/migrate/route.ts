@@ -5,7 +5,7 @@ import { weekStart } from "@/lib/market";
 
 export const dynamic = "force-dynamic";
 
-// 게스트 기록을 로그인 계정으로 이전한다. 로그인+DB가 모두 있을 때만 동작한다.
+// 게스트(연습 리그) 기록을 로그인 계정에 백업 저장한다. 챌린저 리그 점수에는 반영되지 않는다.
 // 본문: { state: 게임 상태, profitPct: number, totalValue: number }
 export async function POST(req: NextRequest) {
   if (!googleLoginEnabled || !databaseEnabled || !sql) {
@@ -42,10 +42,7 @@ export async function POST(req: NextRequest) {
     on conflict (user_id) do update set items = excluded.items, placed = excluded.placed,
       background = excluded.background, owned_backgrounds = excluded.owned_backgrounds,
       room_size = excluded.room_size, spent = excluded.spent, updated_at = now()`;
-  await sql`insert into season_entries (user_id, week, nickname, profit_pct, total_value, updated_at)
-    values (${userId}, ${weekStart}, ${nickname}, ${profitPct}, ${totalValue}, now())
-    on conflict (user_id, week) do update set nickname = excluded.nickname,
-      profit_pct = excluded.profit_pct, total_value = excluded.total_value, updated_at = now()`;
-
+  // 챌린저 리그 순위는 전용 시장(challenger_accounts)에서만 집계한다.
+  // 연습 리그 기록을 저장해도 챌린저 점수에는 반영되지 않는다.
   return NextResponse.json({ ok: true, mode: "live", week: weekStart });
 }

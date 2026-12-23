@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, weekStart } from "@/lib/market";
-import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES } from "@/lib/grade";
+import { GRADES } from "@/lib/grade";
+import { WEEKLY_BADGE_TRACKS, MONTHLY_BADGE_TRACKS } from "@/lib/badges";
 import { PLAYER_COUNT } from "@/lib/players";
 
 export const metadata: Metadata = {
@@ -94,10 +95,10 @@ export default function GuidePage() {
           </tbody>
         </table>
       </div>
-      <p>내 등급과 다음 등급까지 남은 점수는 포트폴리오에서, 리그에서는 참가자 전원의 등급과 칭호를 볼 수 있어요. 등급이 오르면 프로필 프레임 색상이 바뀌고 리그에서 내 행이 등급 색으로 강조돼요. 획득한 배지와 최고 기록은 포트폴리오 업적 진열장에 모여요.</p>
-      <p><b>주간 배지</b>: {WEEKLY_BADGES.map((b) => b.name).join(" · ")}</p>
-      <p><b>월간 누적 배지</b>: {MONTHLY_BADGES.map((b) => b.name).join(" · ")}</p>
-      <p>배지는 포트폴리오의 &ldquo;내 등급과 배지&rdquo;에서 획득 여부와 조건을 확인할 수 있어요.</p>
+      <p>내 등급은 화면 상단 칩에서 항상 볼 수 있고, 누르면 업적 페이지로 이동해요. 리그에서는 참가자 전원의 등급과 칭호를 볼 수 있어요. 등급이 오르면 프로필 프레임 색상이 바뀌고 리그에서 내 행이 등급 색으로 강조돼요.</p>
+      <p><b>주간 배지</b>: {WEEKLY_BADGE_TRACKS.map((b) => b.name).join(" · ")}</p>
+      <p><b>월간 누적 배지</b>: {MONTHLY_BADGE_TRACKS.map((b) => b.name).join(" · ")}</p>
+      <p><b>성장형 배지</b>: 배지는 칸만 채우는 게 아니라 <b>씨앗 → 새싹 → 꽃 → 열매</b> 4단계로 자라요. 단계가 오를수록 배지 모양이 성장하고 테두리 색이 동·은·금·다이아몬드로 바뀌어요. 아직 못 딴 배지는 흐릿하게 보이고, 다음 단계까지 얼마나 남았는지 진행 막대와 수치로 표시돼요. 단계가 오르면 축하 연출이 나와요. 업적 페이지와 포트폴리오에서 확인할 수 있어요.</p>
 
       <h2>7. 토론방과 호재·악재 보는 법</h2>
       <ul>
@@ -167,7 +168,8 @@ export default function GuidePage() {
       <ul>
         <li>지금은 게스트 기록으로 플레이해요. 기록은 이 브라우저에 저장되고, 저장할 때마다 백업본을 함께 남겨요. 기록이 손상되면 백업에서 복원하고, 저장에 실패하면 화면에 알려요.</li>
         <li>포트폴리오의 &ldquo;기록 백업&rdquo;에서 기록을 파일로 내보내거나 가져올 수 있어요. 기기를 바꾸기 전에 내보내 두세요.</li>
-        <li>리그는 두 갈래예요. 연습 리그는 게스트로 바로 참여해 봇 50명([봇] 표시)과 겨루고, 챌린저 리그는 구글 로그인한 실제 유저끼리 겨뤄요. 챌린저 리그는 사람이 적을 때 봇이 빈자리를 채워 전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요.</li>
+        <li>리그는 두 갈래예요. 연습 리그는 게스트로 바로 참여해 봇 50명([봇] 표시)과 겨루는 로컬 시장이에요.</li>
+        <li><b>챌린저 리그는 전용 시장</b>이에요. 연습 리그 점수를 반영하는 순위표가 아니라, 구글 로그인한 유저와 봇이 같은 서버 시장에서 거래하고 그 거래가 공유 수요에 반영돼 다른 유저 화면 가격도 움직여요. 포트폴리오도 연습 리그와 분리돼 별도 시작 포인트 1,000,000점으로 시작해요. 봇도 실제 포트폴리오를 갖고 거래하며, 사람이 적을 때 봇이 빈자리를 채워 전체 51명을 유지하고 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요. 측정 주가 바뀌면 새 시즌으로 초기화돼요.</li>
       </ul>
 
 </article>

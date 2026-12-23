@@ -55,3 +55,51 @@ create table if not exists season_entries (
   primary key (user_id, week)
 );
 create index if not exists season_entries_week_idx on season_entries (week, profit_pct desc);
+
+-- 챌린저 리그 전용 시장: 연습 리그와 분리된 서버 포트폴리오·공유 수요·체결.
+-- 앱이 첫 사용 때 자동 생성하므로 다시 실행하지 않아도 된다.
+create table if not exists challenger_meta (
+  week text primary key,
+  last_bot_tick timestamptz not null default 'epoch'
+);
+create table if not exists challenger_accounts (
+  user_id text primary key,
+  week text not null,
+  nickname text not null default '랭크장유저',
+  cash bigint not null default 1000000,
+  holdings jsonb not null default '{}'::jsonb,
+  trades_count int not null default 0,
+  dividend_claims int not null default 0,
+  dividend_week text,
+  updated_at timestamptz not null default now()
+);
+create table if not exists challenger_bots (
+  week text not null,
+  bot_id int not null,
+  cash bigint not null default 1000000,
+  holdings jsonb not null default '{}'::jsonb,
+  trades_count int not null default 0,
+  dividend_claims int not null default 0,
+  updated_at timestamptz not null default now(),
+  primary key (week, bot_id)
+);
+create table if not exists challenger_demand (
+  week text not null,
+  stock_id text not null,
+  adj double precision not null default 0,
+  updated_at timestamptz not null default now(),
+  primary key (week, stock_id)
+);
+create table if not exists challenger_trades (
+  id bigserial primary key,
+  week text not null,
+  actor_id text not null,
+  actor_name text not null,
+  is_bot boolean not null default false,
+  stock_id text not null,
+  side text not null check (side in ('buy','sell')),
+  qty int not null,
+  price bigint not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists challenger_trades_week_idx on challenger_trades (week, created_at desc);

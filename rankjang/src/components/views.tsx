@@ -5,7 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/lib/market";
 import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD, START_POINTS } from "./game";
 import { RankMascot } from "./mascots";
-import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
+import { GRADES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
+import { STAGE_NAMES, STAGE_COLORS, fmtBadgeValue, BadgeProgress } from "@/lib/badges";
+import { BadgeArt } from "./badge-art";
+import { useBadgeProgress } from "./use-badges";
+import { ChallengerPanel } from "./challenger";
 import { factors, briefing } from "@/lib/briefing";
 import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory, botName } from "@/lib/players";
 
@@ -85,41 +89,27 @@ export function useMyGrade() {
   return { input, score, grade: gradeFor(score.total), next: nextGrade(score.total) };
 }
 
-function useMyBadges() {
-  const g = useGame();
-  const wk = weekKeyOf(Date.now());
-  const weekTrades = g.state.myTrades.filter((t) => weekKeyOf(t.at) === wk);
-  const holdingStocks = Object.keys(g.state.holdings).map((id) => stockById.get(id)).filter(Boolean) as Stock[];
-  const weekly: Record<string, boolean> = {
-    "first-buy": weekTrades.some((t) => t.side === "buy"),
-    "active-week": weekTrades.length >= 5,
-    "diversify": holdingStocks.length >= 3,
-    "dividend-week": g.state.dividendClaimWeeks.includes(weekStart),
-    "hot-holder": holdingStocks.some((s) => g.demand(s) >= 9),
-    "rank1-holder": holdingStocks.some((s) => s.rank === 1),
-    "profit3": g.profitPct >= 3,
-    "profit10": g.profitPct >= 10,
-  };
-  const monthly: Record<string, boolean> = {
-    "profit10m": g.profitPct >= 10,
-    "profit25m": g.profitPct >= 25,
-    "trades20": g.state.myTrades.length >= 20,
-    "dividend3": g.state.dividendClaims >= 3,
-    "holdings5": holdingStocks.length >= 5,
-    "weeks2": g.state.activeWeeks.length >= 2,
-    "weeks4": g.state.activeWeeks.length >= 4,
-  };
-  return { weekly, monthly };
-}
-
-function BadgeList({ title, defs, earned }: { title: string; defs: readonly { id: string; name: string; desc: string }[]; earned: Record<string, boolean> }) {
+// 성장형 배지 목록: 이미지(씨앗→새싹→꽃→열매), 단계, 다음 단계 진행도를 보여준다.
+// 아직 못 딴 배지는 흐릿하게 보이고 얼마나 남았는지 표시된다.
+function BadgeList({ title, items }: { title: string; items: BadgeProgress[] }) {
   return (
     <div>
-      <h3 className="badge-title">{title} <span className="sub">{defs.filter((d) => earned[d.id]).length}/{defs.length}개 획득</span></h3>
+      <h3 className="badge-title">{title} <span className="sub">{items.filter((b) => b.stage > 0).length}/{items.length}개 획득 · 최고 단계 {STAGE_NAMES[Math.max(0, ...items.map((b) => b.stage))]}</span></h3>
       <div className="badge-grid">
-        {defs.map((d) => (
-          <div key={d.id} className={`award${earned[d.id] ? " on" : ""}`} title={d.desc}>
-            <b>{d.name}</b><span>{earned[d.id] ? "획득" : d.desc}</span>
+        {items.map((b) => (
+          <div key={b.track.id} className={`award growth${b.stage > 0 ? " on" : " locked"}`}
+            title={`${b.track.desc}: ${fmtBadgeValue(b.value)}${b.track.unit}`}>
+            <BadgeArt stage={b.stage} size={58} />
+            <b>{b.track.name}</b>
+            <span className="badge-stage" style={{ color: STAGE_COLORS[b.stage] }}>
+              {STAGE_NAMES[b.stage]}{b.stage > 0 ? ` ${b.stage}단계` : ""}
+            </span>
+            <span className="badge-progress" aria-label={`다음 단계 진행도 ${Math.round(b.ratio * 100)}%`}>
+              <i style={{ width: `${Math.round(b.ratio * 100)}%`, background: STAGE_COLORS[Math.min(4, b.stage + 1)] }} />
+            </span>
+            <span>{b.nextThreshold == null
+              ? "열매 완성"
+              : `${b.track.desc} ${fmtBadgeValue(b.value)}/${fmtBadgeValue(b.nextThreshold)}${b.track.unit} · ${STAGE_NAMES[b.stage + 1]}까지 ${fmtBadgeValue(b.remaining)}${b.track.unit}`}</span>
           </div>
         ))}
       </div>
@@ -130,11 +120,9 @@ function BadgeList({ title, defs, earned }: { title: string; defs: readonly { id
 export function MyGradePanel() {
   const g = useGame();
   const { input, score, grade, next } = useMyGrade();
-  const badges = useMyBadges();
-  const earned = [
-    ...WEEKLY_BADGES.filter((b) => badges.weekly[b.id]).map((b) => b.name),
-    ...MONTHLY_BADGES.filter((b) => badges.monthly[b.id]).map((b) => b.name),
-  ];
+  const badges = useBadgeProgress();
+  const earned = badges.all.filter((b) => b.stage > 0)
+    .map((b) => `${b.track.name} ${STAGE_NAMES[b.stage]}`);
   const bestSeason = g.state.seasonRecords.length
     ? Math.max(...g.state.seasonRecords.map((r) => r.bestProfitPct)) : g.profitPct;
   return (
@@ -161,6 +149,7 @@ export function MyGradePanel() {
         <h3>업적 진열장</h3>
         <div className="shelf-items">
           <span>획득 배지 <b>{earned.length}개</b></span>
+          <span>최고 배지 단계 <b>{STAGE_NAMES[Math.max(0, ...badges.all.map((b) => b.stage))]}</b></span>
           <span>역대 최고 수익률 <b>{pct(bestSeason)}</b></span>
           <span>방 물건 <b>{g.state.roomItems.length}개</b></span>
           <span>연속 출석 <b>{g.state.attendance.streak}일</b></span>
@@ -168,8 +157,8 @@ export function MyGradePanel() {
         </div>
         {earned.length ? <p className="sub">{earned.join(" · ")}</p> : <p className="sub">첫 배지를 획득하면 이곳에 진열돼요.</p>}
       </div>
-      <BadgeList title="주간 배지" defs={WEEKLY_BADGES} earned={badges.weekly} />
-      <BadgeList title="월간 누적 배지" defs={MONTHLY_BADGES} earned={badges.monthly} />
+      <BadgeList title="주간 배지" items={badges.weekly} />
+      <BadgeList title="월간 누적 배지" items={badges.monthly} />
     </div>
   );
 }
@@ -991,67 +980,22 @@ export function PortfolioView() {
   );
 }
 
-type LeagueData = { mode: string; googleLoginEnabled?: boolean; databaseEnabled?: boolean; loggedIn?: boolean;
-  entries: { nickname: string; profitPct: number; totalValue: number; me?: boolean }[] };
-
 // 리그 두 갈래:
-// - 연습 리그: 게스트도 바로 참여. 봇 50명([봇] 표시)과 겨룬다.
-// - 챌린저 리그: 구글 로그인한 실제 유저끼리 겨룬다. 사람이 적을 때는 봇이 빈자리를 채워
-//   전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명 빠진다.
+// - 연습 리그: 게스트도 바로 참여. 봇 50명([봇] 표시)과 겨루는 로컬 시장.
+// - 챌린저 리그: 로그인 유저와 봇이 같은 서버 시장에서 거래하는 전용 시장.
+//   연습 리그 점수는 반영되지 않고 포트폴리오도 분리된다. (components/challenger.tsx)
 export function LeagueView() {
   const g = useGame();
   const myGrade = useMyGrade();
   const [tab, setTab] = useState<"practice" | "challenger">("practice");
-  const [data, setData] = useState<LeagueData | null>(null);
-  const [message, setMessage] = useState("");
-  useEffect(() => {
-    fetch("/api/league").then((r) => r.json()).then(setData)
-      .catch(() => setData({ mode: "simulation", entries: [], googleLoginEnabled: false, loggedIn: false }));
-  }, []);
 
   const botRow = (p: (typeof PLAYERS)[number]) => {
     const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
     return { name: botName(p.name), r: p.profitPct, me: false, bot: true, style: p.style, fav: p.favCategoryName, grade: gradeFor(score.total), score: score.total };
   };
   const myRow = { name: g.state.nickname, r: Math.round(g.profitPct * 10) / 10, me: true, bot: false, style: "", fav: "", grade: myGrade.grade, score: myGrade.score.total };
-
-  // 연습 리그: 봇 50 + 나 = 51명
   const practiceRows = [...PLAYERS.map(botRow), myRow].sort((a, b) => b.r - a.r);
   const myPracticeRank = practiceRows.findIndex((r) => r.me) + 1;
-
-  // 챌린저 리그: 실제 유저 + 빈자리 봇 = 51명 유지
-  const humans = (data?.entries ?? []).slice(0, 51);
-  const challengerRows = [
-    ...humans.map((e) => ({ name: e.nickname, r: Math.round(e.profitPct * 10) / 10, me: Boolean(e.me), bot: false, style: "", fav: "", grade: myGrade.grade, score: 0 })),
-    ...[...PLAYERS].sort((a, b) => b.profitPct - a.profitPct).slice(0, Math.max(0, 51 - humans.length)).map(botRow),
-  ].sort((a, b) => b.r - a.r);
-
-  const migrate = async () => {
-    const res = await fetch("/api/migrate", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ state: g.state, profitPct: g.profitPct, totalValue: g.totalValue }) });
-    const json = await res.json().catch(() => ({}));
-    setMessage(json.ok ? "내 기록을 계정에 저장했어요. 챌린저 리그에 반영돼요." : (json.message || "아직 서버 저장이 설정되지 않았어요."));
-    if (json.ok) fetch("/api/league").then((r) => r.json()).then(setData).catch(() => {});
-  };
-
-  const table = (rows: typeof practiceRows) => (
-    <div className="table-wrap" style={{ marginTop: 16 }}>
-      <table className="stocks">
-        <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
-        <tbody>{rows.map((r, i) => (
-          <tr key={`${r.name}-${i}`} className={r.me ? "league-me" : undefined}
-            style={r.me ? { background: r.grade.bg, fontWeight: 800, boxShadow: `inset 5px 0 0 ${r.grade.frame}` } : undefined}>
-            <td className="rank">{i + 1}</td>
-            <td style={{ textAlign: "left" }}>{r.name}{r.me ? " (나)" : ""}
-              <div className="sub">{r.bot ? "컴퓨터 봇" : r.grade.title}{r.fav ? ` · ${r.fav} 선호` : ""}</div></td>
-            <td>{r.style || "-"}</td>
-            <td>{r.bot || r.me ? <GradeBadge grade={r.grade} score={r.score} /> : "-"}</td>
-            <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>
-            <td>{fmt(1_000_000 * (1 + r.r / 100))}점</td>
-          </tr>))}</tbody>
-      </table>
-    </div>
-  );
 
   return (
     <>
@@ -1062,55 +1006,73 @@ export function LeagueView() {
       </div>
       {tab === "practice" ? (
         <>
-          <p className="sub">게스트로 바로 참여하는 연습 리그예요. 컴퓨터 봇 {PLAYER_COUNT}명과 내가 함께 겨루고, 내 순위는 {practiceRows.length}명 중 {myPracticeRank}위예요. 봇 닉네임에는 [봇] 표시가 붙어요. 사람과 겨루려면 챌린저 리그에서 구글 로그인하세요.</p>
+          <p className="sub">게스트로 바로 참여하는 연습 리그예요. 컴퓨터 봇 {PLAYER_COUNT}명과 내가 함께 겨루고, 내 순위는 {practiceRows.length}명 중 {myPracticeRank}위예요. 봇 닉네임에는 [봇] 표시가 붙어요. 사람과 같은 시장에서 겨루려면 챌린저 리그에서 구글 로그인하세요.</p>
           <NicknameEditor />
           <SeasonRecords />
-          {table(practiceRows)}
+          <div className="table-wrap league-wrap" style={{ marginTop: 16 }}>
+            <table className="stocks league-table">
+              <colgroup><col className="col-rank" /><col /><col className="col-style" /><col className="col-grade" /><col className="col-profit" /><col className="col-value" /></colgroup>
+              <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>참여자</th><th>성향</th><th>등급</th><th>수익률</th><th>평가 자산</th></tr></thead>
+              <tbody>{practiceRows.map((r, i) => (
+                <tr key={`${r.name}-${i}`} className={r.me ? "league-me" : undefined}
+                  style={r.me ? { background: r.grade.bg, fontWeight: 800, boxShadow: `inset 5px 0 0 ${r.grade.frame}` } : undefined}>
+                  <td className="rank">{i + 1}</td>
+                  <td className="league-name">{r.name}{r.me ? " (나)" : ""}
+                    <div className="sub">{r.bot ? "컴퓨터 봇" : r.grade.title}{r.fav ? ` · ${r.fav} 선호` : ""}</div></td>
+                  <td className="league-style">{r.style || "-"}</td>
+                  <td><span className="grade-badge compact" style={{ color: r.grade.color, background: r.grade.bg, borderColor: r.grade.color }}>
+                    {r.grade.name} {r.score}점</span></td>
+                  <td className={r.r >= 0 ? "up" : "down"}>{pct(r.r)}</td>
+                  <td className="league-value">{fmt(1_000_000 * (1 + r.r / 100))}점</td>
+                </tr>))}</tbody>
+            </table>
+          </div>
         </>
-      ) : !data?.googleLoginEnabled ? (
-        <section className="panel" aria-label="챌린저 리그 준비 중">
-          <h2>챌린저 리그</h2>
-          <p className="sub">사람끼리 겨루는 챌린저 리그는 구글 로그인 연결을 준비 중이에요. 지금은 게스트 기록으로 연습 리그에서 플레이할 수 있고, 기록은 이 브라우저에 백업본과 함께 저장돼요.</p>
-          <div className="recovery-actions">
-            <button className="btn ghost" disabled>구글 로그인 (준비 중)</button>
-            <button className="btn ghost" onClick={() => setTab("practice")}>연습 리그로 돌아가기</button>
-          </div>
-        </section>
-      ) : !data.loggedIn ? (
-        <section className="panel" aria-label="챌린저 리그 로그인">
-          <h2>챌린저 리그</h2>
-          <p className="sub">다른 유저들과 같은 리그에서 겨루려면 구글 로그인이 필요해요. 로그인하면 게스트 기록을 계정으로 옮길 수 있고, 기기가 바뀌어도 기록이 이어져요. 사람이 적을 때는 봇이 빈자리를 채워 전체 51명을 유지하고, 사람이 늘 때마다 봇이 한 명씩 빠져요.</p>
-          <div className="recovery-actions">
-            <button className="btn" onClick={async () => {
-              // Auth.js v5는 GET /api/auth/signin/google를 지원하지 않는다(UnknownAction).
-              // CSRF 토큰을 받아 POST로 로그인해야 한다.
-              const res = await fetch("/api/auth/csrf");
-              const { csrfToken } = await res.json();
-              const form = document.createElement("form");
-              form.method = "POST";
-              form.action = "/api/auth/signin/google";
-              for (const [name, value] of [["csrfToken", csrfToken], ["callbackUrl", "/league"]] as const) {
-                const input = document.createElement("input");
-                input.type = "hidden"; input.name = name; input.value = value;
-                form.appendChild(input);
-              }
-              document.body.appendChild(form);
-              form.submit();
-            }}>구글 로그인하고 참여하기</button>
-            <button className="btn ghost" onClick={() => setTab("practice")}>게스트로 연습 리그 하기</button>
-          </div>
-        </section>
       ) : (
-        <>
-          <p className="sub">실제 유저 {humans.length}명과 봇 {Math.max(0, 51 - humans.length)}명이 함께 겨루는 챌린저 리그예요. 전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요.</p>
-          <div className="recovery-actions">
-            <button className="btn ghost" onClick={migrate}>내 기록 계정에 저장</button>
-          </div>
-          {message && <p className="recovery-message" role="status">{message}</p>}
-          {table(challengerRows)}
-        </>
+        <ChallengerPanel onPractice={() => setTab("practice")} />
       )}
       <p className="meta-line">주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
+    </>
+  );
+}
+
+// 업적 페이지: 상단 등급 칩과 메뉴에서 바로 들어온다.
+// 등급·칭호, 성장형 배지, 시즌 기록, 등급 기준을 한곳에 모았다.
+export function AchievementsView() {
+  const badges = useBadgeProgress();
+  const earned = badges.all.filter((b) => b.stage > 0).length;
+  const fruits = badges.all.filter((b) => b.stage === 4).length;
+  return (
+    <>
+      <h1 style={{ letterSpacing: -1 }}>내 업적</h1>
+      <p className="sub">등급과 칭호, 성장형 배지를 한곳에서 확인해요. 배지는 씨앗 → 새싹 → 꽃 → 열매로 자라고,
+        아직 못 딴 배지는 흐릿하게 보이며 다음 단계까지 얼마나 남았는지 표시돼요. 단계가 오르면 축하 연출이 나와요.</p>
+      <div className="kpis">
+        <div className="kpi"><div className="v">{earned}개</div><div className="l">획득한 배지</div></div>
+        <div className="kpi"><div className="v">{fruits}개</div><div className="l">열매 단계 배지</div></div>
+        <div className="kpi"><div className="v">{STAGE_NAMES[Math.max(0, ...badges.all.map((b) => b.stage))]}</div><div className="l">최고 배지 단계</div></div>
+      </div>
+      <p style={{ marginTop: 12 }}>
+        <button className="btn ghost small" onClick={() => window.dispatchEvent(new Event("rankjang-badge-preview"))}>
+          축하 연출 미리보기</button>
+      </p>
+      <MyGradePanel />
+      <SeasonRecords />
+      <section className="panel" style={{ marginTop: 16 }} aria-label="등급 기준">
+        <h2>등급 기준</h2>
+        <div className="table-wrap league-wrap">
+          <table className="stocks league-table">
+            <thead><tr><th style={{ textAlign: "left" }}>등급</th><th>칭호</th><th>필요 점수</th></tr></thead>
+            <tbody>{GRADES.map((gr) => (
+              <tr key={gr.name}>
+                <td style={{ textAlign: "left" }}><span className="grade-badge compact"
+                  style={{ color: gr.color, background: gr.bg, borderColor: gr.color }}>{gr.name}</span></td>
+                <td>{gr.title}</td><td>{gr.min}점 이상</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+        <p className="sub">등급 점수는 수익률 최대 60점, 거래 최대 20점, 보유 종목 최대 10점, 배당 최대 10점으로 계산해요.</p>
+      </section>
     </>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { GameProvider } from "@/components/game";
+import { TopGradeChip } from "@/components/top-grade";
+import { BadgeCelebration } from "@/components/badge-celebration";
 import { categories, weekStart } from "@/lib/market";
 
 export const metadata: Metadata = {
@@ -22,8 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/" className="logo">랭크장<small>RANKING STOCK</small></Link>
               <nav className="main">
                 <Link href="/">시장</Link><Link href="/portfolio">포트폴리오</Link>
-                <Link href="/league">리그</Link><Link href="/room">내 방</Link><Link href="/feed">체결 피드</Link><Link href="/guide">가이드</Link>
+                <Link href="/league">리그</Link><Link href="/achievements">업적</Link><Link href="/room">내 방</Link><Link href="/feed">체결 피드</Link><Link href="/guide">가이드</Link>
               </nav>
+              <TopGradeChip />
             </div>
             <div className="ticker" aria-label="카테고리 1위 종목">
               <div className="ticker-track">
@@ -36,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </header>
           <main className="wrap">{children}</main>
+          <BadgeCelebration />
           <footer className="wrap">
             랭크장은 AI 추천 브랜드 순위를 소재로 한 모의투자 게임이에요. 실제 돈이 오가지 않고, 순위는 품질이나 판매 순위가 아니에요.<br />
             순위 데이터 출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a> · 측정 주 {weekStart} · 출처: GenRank.com

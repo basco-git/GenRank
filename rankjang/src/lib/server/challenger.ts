@@ -1,0 +1,388 @@
+// 챌린저 리그 전용 시장 (서버)
+//
+// 설계 원칙: 챌린저 리그는 연습 리그 점수를 반영하는 순위표가 아니다.
+// - 로그인 유저와 봇이 같은 서버 시장에서 거래하고, 모든 거래가 공유 수요
+//   변동(challenger_demand)에 반영돼 다른 유저 화면 가격에도 나타난다.
+// - 챌린저 포트폴리오는 연습 리그(게스트 로컬)와 완전히 분리된다.
+//   참가 시 별도 시작 포인트 1,000,000점을 받고, 연습 기록은 넘어오지 않는다.
+// - 봇도 실제 포트폴리오(현금·보유 종목)를 갖고 같은 시장에서 거래한다.
+//   전체 51명을 유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠진다.
+// - 봇 거래는 폴링 요청이 들어올 때 서버에서 전진시킨다(별도 크론 없음).
+//   동시 요청이 겹쳐도 한 요청만 봇 틱을 실행하도록 원자적으로 선점한다.
+// - 가격 공식은 연습 시장과 같다: 현재가 = 기준가 × (1 + 수요 변동),
+//   수요 변동 = clamp(브리핑 신호 ±6%p + 공유 체결 조정, -20%, +20%).
+//   체결 한 건의 수요 영향 = 방향 × clamp(수량 × 0.04, 0.1, 1.5)%p.
+// - 측정 주(weekStart)가 바뀌면 새 시즌: 계정·봇 포트폴리오가 시작 포인트로
+//   초기화되고 수요 조정도 0부터 다시 쌓인다.
+import { sql, databaseEnabled } from "./db";
+import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
+import { briefingSignalPct, signalBuyBias } from "@/lib/signal";
+import { PLAYERS, Player, botName } from "@/lib/players";
+import { gradeScore, gradeFor } from "@/lib/grade";
+
+export const CHALLENGER_START = 1_000_000;
+export const LEAGUE_SIZE = 51;
+const BOT_TICK_MS = 15_000; // 봇 시장이 움직이는 최소 간격
+
+export type Holding = { qty: number; avg: number };
+export type Account = {
+  userId: string; nickname: string; cash: number; holdings: Record<string, Holding>;
+  tradesCount: number; dividendClaims: number; dividendWeek: string | null;
+};
+type BotRow = {
+  botId: number; cash: number; holdings: Record<string, Holding>;
+  tradesCount: number; dividendClaims: number;
+};
+
+const ready = () => databaseEnabled && sql;
+let tablesReady: Promise<void> | null = null;
+
+// 챌린저 테이블은 첫 사용 때 자동 생성한다. 사용자가 스키마를 다시 실행할 필요가 없다.
+// (db/schema.sql에도 같은 정의를 남겨 둔다)
+export function ensureChallengerTables(): Promise<void> {
+  if (!ready()) return Promise.resolve();
+  if (!tablesReady) {
+    tablesReady = (async () => {
+      await sql!`create table if not exists challenger_meta (
+        week text primary key, last_bot_tick timestamptz not null default 'epoch')`;
+      await sql!`create table if not exists challenger_accounts (
+        user_id text primary key, week text not null, nickname text not null default '랭크장유저',
+        cash bigint not null default 1000000, holdings jsonb not null default '{}'::jsonb,
+        trades_count int not null default 0, dividend_claims int not null default 0,
+        dividend_week text, updated_at timestamptz not null default now())`;
+      await sql!`create table if not exists challenger_bots (
+        week text not null, bot_id int not null,
+        cash bigint not null default 1000000, holdings jsonb not null default '{}'::jsonb,
+        trades_count int not null default 0, dividend_claims int not null default 0,
+        updated_at timestamptz not null default now(), primary key (week, bot_id))`;
+      await sql!`create table if not exists challenger_demand (
+        week text not null, stock_id text not null, adj double precision not null default 0,
+        updated_at timestamptz not null default now(), primary key (week, stock_id))`;
+      await sql!`create table if not exists challenger_trades (
+        id bigserial primary key, week text not null, actor_id text not null,
+        actor_name text not null, is_bot boolean not null default false,
+        stock_id text not null, side text not null check (side in ('buy','sell')),
+        qty int not null, price bigint not null, created_at timestamptz not null default now())`;
+      await sql!`create index if not exists challenger_trades_week_idx
+        on challenger_trades (week, created_at desc)`;
+    })().catch((e) => { tablesReady = null; throw e; });
+  }
+  return tablesReady;
+}
+
+const impactPct = (qty: number) => Math.max(0.1, Math.min(1.5, qty * 0.04));
+
+// 공유 수요 조정을 원자적으로 누적한다. 총 수요 변동이 ±20%를 넘지 않게
+// 종목별 브리핑 신호를 감안한 조정 범위로 제한한다.
+async function applyDemand(stock: Stock, side: "buy" | "sell", qty: number) {
+  const signal = briefingSignalPct(stock);
+  const delta = impactPct(qty) * (side === "buy" ? 1 : -1);
+  await sql!`insert into challenger_demand (week, stock_id, adj)
+    values (${weekStart}, ${stock.id}, ${Math.max(-20 - signal, Math.min(20 - signal, delta))})
+    on conflict (week, stock_id) do update
+    set adj = least(${20 - signal}, greatest(${-20 - signal}, challenger_demand.adj + ${delta})),
+        updated_at = now()`;
+}
+
+export async function demandMap(): Promise<Record<string, number>> {
+  const rows = await sql!`select stock_id as "stockId", adj from challenger_demand where week = ${weekStart}`;
+  return Object.fromEntries(rows.map((r: any) => [r.stockId, Number(r.adj)]));
+}
+
+const priceWith = (s: Stock, adj: Record<string, number>) => currentPrice(s, adj[s.id] || 0);
+const valueOf = (cash: number, holdings: Record<string, Holding>, adj: Record<string, number>) =>
+  cash + Object.entries(holdings).reduce((sum, [id, h]) => {
+    const s = stockById.get(id);
+    return s ? sum + priceWith(s, adj) * h.qty : sum;
+  }, 0);
+const profitOf = (total: number) => ((total - CHALLENGER_START) / CHALLENGER_START) * 100;
+
+function cleanHoldings(raw: unknown): Record<string, Holding> {
+  const out: Record<string, Holding> = {};
+  if (raw && typeof raw === "object") {
+    for (const [id, h] of Object.entries(raw as Record<string, any>)) {
+      if (stockById.has(id) && h && Number(h.qty) > 0) {
+        out[id] = { qty: Math.floor(Number(h.qty)), avg: Math.max(0, Number(h.avg) || 0) };
+      }
+    }
+  }
+  return out;
+}
+
+// ---- 사람 계정 ----
+export async function getAccount(userId: string): Promise<Account | null> {
+  const rows = await sql!`select user_id as "userId", week, nickname, cash, holdings,
+    trades_count as "tradesCount", dividend_claims as "dividendClaims", dividend_week as "dividendWeek"
+    from challenger_accounts where user_id = ${userId}`;
+  if (!rows.length) return null;
+  const r: any = rows[0];
+  if (r.week !== weekStart) return null; // 지난 시즌 계정은 새 시즌 참가 전 상태
+  return { userId: r.userId, nickname: r.nickname, cash: Number(r.cash),
+    holdings: cleanHoldings(r.holdings), tradesCount: Number(r.tradesCount),
+    dividendClaims: Number(r.dividendClaims), dividendWeek: r.dividendWeek };
+}
+
+export async function joinChallenger(userId: string, email: string | null, nickname: string): Promise<Account> {
+  await sql!`insert into users (id, email, nickname) values (${userId}, ${email}, ${nickname})
+    on conflict (id) do update set email = excluded.email, nickname = excluded.nickname`;
+  // 새 시즌이면 시작 포인트로 초기화, 같은 시즌 재참가는 기존 포트폴리오 유지
+  await sql!`insert into challenger_accounts (user_id, week, nickname)
+    values (${userId}, ${weekStart}, ${nickname})
+    on conflict (user_id) do update set
+      nickname = excluded.nickname,
+      cash = case when challenger_accounts.week = ${weekStart} then challenger_accounts.cash else ${CHALLENGER_START} end,
+      holdings = case when challenger_accounts.week = ${weekStart} then challenger_accounts.holdings else '{}'::jsonb end,
+      trades_count = case when challenger_accounts.week = ${weekStart} then challenger_accounts.trades_count else 0 end,
+      dividend_claims = case when challenger_accounts.week = ${weekStart} then challenger_accounts.dividend_claims else 0 end,
+      dividend_week = case when challenger_accounts.week = ${weekStart} then challenger_accounts.dividend_week else null end,
+      week = ${weekStart}, updated_at = now()`;
+  return (await getAccount(userId))!;
+}
+
+async function humanCount(): Promise<number> {
+  const rows = await sql!`select count(*)::int as n from challenger_accounts where week = ${weekStart}`;
+  return Number(rows[0].n);
+}
+// 봇 풀은 50명이라 사람 0명일 때는 봇 50명, 사람이 1명 이상이면 합계 51명을 유지한다.
+export const botCountFor = (humans: number) => Math.min(PLAYERS.length, Math.max(0, LEAGUE_SIZE - humans));
+
+// ---- 봇 포트폴리오 ----
+// 봇은 시즌 시작 때 선호 카테고리 중심으로 초기 포트폴리오를 사 둔다.
+// 그래서 봇 수익률도 같은 시장 가격으로 실제로 움직인다.
+function seedBotHoldings(p: Player, adj: Record<string, number>): BotRow {
+  let seed = 0;
+  for (const ch of `${weekStart}-${p.name}`) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const fav = allStocks.filter((s) => s.categoryKey === p.favCategoryKey);
+  const picks: Stock[] = [];
+  const pool = [...fav.sort((a, b) => a.rank - b.rank).slice(0, 6),
+    ...allStocks.filter((s) => s.rank === 1 && rnd() < 0.25)];
+  for (const s of pool) if (picks.length < 4 && !picks.includes(s)) picks.push(s);
+  const investRatio = p.style === "공격형" ? 0.85 : p.style === "안정형" ? 0.55 : 0.7;
+  let cash = CHALLENGER_START;
+  const holdings: Record<string, Holding> = {};
+  for (const s of picks) {
+    const budget = (CHALLENGER_START * investRatio) / picks.length;
+    const price = priceWith(s, adj);
+    const qty = Math.max(1, Math.floor(budget / price));
+    if (qty * price > cash) continue;
+    cash -= qty * price;
+    holdings[s.id] = { qty, avg: price };
+  }
+  return { botId: p.id, cash, holdings, tradesCount: Object.keys(holdings).length, dividendClaims: 0 };
+}
+
+async function loadBots(count: number, adj: Record<string, number>): Promise<BotRow[]> {
+  if (count <= 0) return [];
+  const rows = await sql!`select bot_id as "botId", cash, holdings,
+    trades_count as "tradesCount", dividend_claims as "dividendClaims"
+    from challenger_bots where week = ${weekStart} and bot_id < ${count} order by bot_id`;
+  const byId = new Map(rows.map((r: any) => [Number(r.botId), {
+    botId: Number(r.botId), cash: Number(r.cash), holdings: cleanHoldings(r.holdings),
+    tradesCount: Number(r.tradesCount), dividendClaims: Number(r.dividendClaims),
+  } as BotRow]));
+  const bots: BotRow[] = [];
+  for (let i = 0; i < count; i++) {
+    const existing = byId.get(i);
+    if (existing) { bots.push(existing); continue; }
+    const seeded = seedBotHoldings(PLAYERS[i], adj);
+    await sql!`insert into challenger_bots (week, bot_id, cash, holdings, trades_count)
+      values (${weekStart}, ${i}, ${seeded.cash}, ${JSON.stringify(seeded.holdings)}::jsonb, ${seeded.tradesCount})
+      on conflict (week, bot_id) do nothing`;
+    bots.push(seeded);
+  }
+  return bots;
+}
+
+function stockForBot(p: Player, bot: BotRow): Stock {
+  let pool = allStocks;
+  if (Math.random() < 0.55) pool = pool.filter((s) => s.categoryKey === p.favCategoryKey);
+  if (p.style === "공격형" && Math.random() < 0.6) pool = pool.filter((s) => s.rank >= 4 || s.volatility >= 1);
+  if (p.style === "안정형" && Math.random() < 0.7) pool = pool.filter((s) => s.rank <= 3 && s.consensusCount >= 4);
+  if (p.style === "추세추종" && Math.random() < 0.65) pool = pool.filter((s) => s.momentum > 0);
+  if (p.style === "역발상" && Math.random() < 0.65) pool = pool.filter((s) => s.momentum < 0);
+  if (p.style === "배당형" && Math.random() < 0.7) pool = pool.filter((s) => s.rank <= 2);
+  if (!pool.length) pool = allStocks;
+  if (Math.random() < 0.45) { const top = pool.filter((s) => s.rank <= 5); if (top.length) pool = top; }
+  // 보유 종목 매도 기회도 섞는다
+  const held = Object.keys(bot.holdings);
+  if (held.length && Math.random() < 0.35) return stockById.get(held[Math.floor(Math.random() * held.length)])!;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// 봇 시장 전진: 마지막 틱에서 BOT_TICK_MS가 지났을 때만, 한 요청이 선점해 실행한다.
+// 오래 비었으면 그만큼 더 거래하되 한 번에 최대 12건으로 제한한다.
+export async function advanceBots(): Promise<void> {
+  const humans = await humanCount();
+  const count = botCountFor(humans);
+  if (count <= 0) return;
+  await sql!`insert into challenger_meta (week) values (${weekStart}) on conflict (week) do nothing`;
+  const claimed = await sql!`update challenger_meta set last_bot_tick = now()
+    where week = ${weekStart} and last_bot_tick < now() - (${BOT_TICK_MS} || ' milliseconds')::interval
+    returning week`;
+  if (!claimed.length) return; // 다른 요청이 이미 전진시키는 중이거나 아직 때가 아님
+
+  const adj = await demandMap();
+  const bots = await loadBots(count, adj);
+  const trades: { bot: BotRow; stock: Stock; side: "buy" | "sell"; qty: number; price: number }[] = [];
+  const n = 6; // 틱당 봇 체결 수
+  for (let i = 0; i < n; i++) {
+    // 활동 빈도 가중으로 봇 선택 (활성 봇 범위 안에서만)
+    const active = PLAYERS.slice(0, count);
+    const total = active.reduce((sum, p) => sum + p.activity, 0);
+    let roll = Math.random() * total, p = active[0];
+    for (const cand of active) { roll -= cand.activity; if (roll <= 0) { p = cand; break; } }
+    const bot = bots[p.id];
+    const s = stockForBot(p, bot);
+    let buyBias = 0.56;
+    if (p.style === "추세추종") buyBias = s.momentum > 0 ? 0.72 : 0.4;
+    if (p.style === "역발상") buyBias = s.momentum < 0 ? 0.7 : 0.42;
+    if (p.style === "배당형") buyBias = s.rank === 1 ? 0.75 : 0.5;
+    if (p.style === "안정형") buyBias = 0.6;
+    buyBias = Math.max(0.15, Math.min(0.85, buyBias + signalBuyBias(s)));
+    let side: "buy" | "sell" = Math.random() < buyBias ? "buy" : "sell";
+    const price = priceWith(s, adj);
+    const held = bot.holdings[s.id]?.qty || 0;
+    if (side === "sell" && held <= 0) side = "buy";
+    if (side === "buy" && bot.cash < price) {
+      if (!held) continue;
+      side = "sell";
+    }
+    const maxQty = p.style === "공격형" ? 30 : p.style === "안정형" ? 10 : 20;
+    let qty = 1 + Math.floor(Math.random() * maxQty);
+    if (side === "buy") qty = Math.min(qty, Math.floor(bot.cash / price));
+    else qty = Math.min(qty, held);
+    if (qty <= 0) continue;
+    // 봇 포트폴리오와 공유 수요에 즉시 반영 (같은 틱 안에서도 가격이 이어진다)
+    if (side === "buy") {
+      const h = bot.holdings[s.id] || { qty: 0, avg: 0 };
+      bot.holdings[s.id] = { qty: h.qty + qty, avg: (h.avg * h.qty + price * qty) / (h.qty + qty) };
+      bot.cash -= price * qty;
+    } else {
+      const h = bot.holdings[s.id];
+      if (h.qty - qty <= 0) delete bot.holdings[s.id];
+      else bot.holdings[s.id] = { ...h, qty: h.qty - qty };
+      bot.cash += price * qty;
+    }
+    bot.tradesCount += 1;
+    adj[s.id] = clampDemand(briefingSignalPct(s) + (adj[s.id] || 0) + impactPct(qty) * (side === "buy" ? 1 : -1)) - briefingSignalPct(s);
+    trades.push({ bot, stock: s, side, qty, price });
+  }
+  if (!trades.length) return;
+  for (const t of trades) await applyDemand(t.stock, t.side, t.qty);
+  const changedBots = [...new Map(trades.map((t) => [t.bot.botId, t.bot])).values()];
+  for (const b of changedBots) {
+    await sql!`update challenger_bots set cash = ${b.cash},
+      holdings = ${JSON.stringify(b.holdings)}::jsonb, trades_count = ${b.tradesCount}, updated_at = now()
+      where week = ${weekStart} and bot_id = ${b.botId}`;
+  }
+  for (const t of trades) {
+    await sql!`insert into challenger_trades (week, actor_id, actor_name, is_bot, stock_id, side, qty, price)
+      values (${weekStart}, ${`bot-${t.bot.botId}`}, ${botName(PLAYERS[t.bot.botId].name)}, true,
+        ${t.stock.id}, ${t.side}, ${t.qty}, ${t.price})`;
+  }
+}
+
+// ---- 사람 거래 ----
+export async function tradeChallenger(userId: string, stockId: string, side: "buy" | "sell", qty: number) {
+  const stock = stockById.get(stockId);
+  if (!stock) return { ok: false as const, message: "종목을 찾을 수 없어요." };
+  const account = await getAccount(userId);
+  if (!account) return { ok: false as const, message: "먼저 챌린저 리그에 참가해 주세요." };
+  const adj = await demandMap();
+  const price = priceWith(stock, adj);
+  if (side === "buy") {
+    const cost = price * qty;
+    if (cost > account.cash) return { ok: false as const, message: "챌린저 포인트가 부족해요." };
+    const h = account.holdings[stockId] || { qty: 0, avg: 0 };
+    account.holdings[stockId] = { qty: h.qty + qty, avg: (h.avg * h.qty + cost) / (h.qty + qty) };
+    account.cash -= cost;
+  } else {
+    const h = account.holdings[stockId];
+    if (!h || qty > h.qty) return { ok: false as const, message: "보유 수량보다 많이 팔 수 없어요." };
+    if (h.qty - qty <= 0) delete account.holdings[stockId];
+    else account.holdings[stockId] = { ...h, qty: h.qty - qty };
+    account.cash += price * qty;
+  }
+  account.tradesCount += 1;
+  await sql!`update challenger_accounts set cash = ${account.cash},
+    holdings = ${JSON.stringify(account.holdings)}::jsonb,
+    trades_count = ${account.tradesCount}, updated_at = now()
+    where user_id = ${userId} and week = ${weekStart}`;
+  await applyDemand(stock, side, qty);
+  await sql!`insert into challenger_trades (week, actor_id, actor_name, is_bot, stock_id, side, qty, price)
+    values (${weekStart}, ${userId}, ${account.nickname}, false, ${stockId}, ${side}, ${qty}, ${price})`;
+  return { ok: true as const, price, account };
+}
+
+export async function claimChallengerDividend(userId: string) {
+  const account = await getAccount(userId);
+  if (!account) return { ok: false as const, message: "먼저 챌린저 리그에 참가해 주세요." };
+  if (account.dividendWeek === weekStart) return { ok: false as const, message: "이번 주 배당은 이미 받았어요." };
+  const adj = await demandMap();
+  const due = Object.entries(account.holdings).reduce((sum, [id, h]) => {
+    const s = stockById.get(id);
+    return s && s.rank === 1 && s.previousRank === 1 ? sum + Math.round(priceWith(s, adj) * h.qty * 0.02) : sum;
+  }, 0);
+  if (due <= 0) return { ok: false as const, message: "받을 배당이 없어요. 1위를 유지한 종목 보유자에게 지급돼요." };
+  account.cash += due;
+  account.dividendClaims += 1;
+  account.dividendWeek = weekStart;
+  await sql!`update challenger_accounts set cash = ${account.cash},
+    dividend_claims = ${account.dividendClaims}, dividend_week = ${weekStart}, updated_at = now()
+    where user_id = ${userId} and week = ${weekStart}`;
+  return { ok: true as const, due, account };
+}
+
+// ---- 시장 스냅샷: 수요, 체결 피드, 순위, 내 계정 ----
+export async function challengerSnapshot(userId: string | null) {
+  const adj = await demandMap();
+  const humans = await humanCount();
+  const count = botCountFor(humans);
+  const bots = await loadBots(count, adj);
+  const accountRows = await sql!`select user_id as "userId", nickname, cash, holdings,
+    trades_count as "tradesCount", dividend_claims as "dividendClaims"
+    from challenger_accounts where week = ${weekStart}`;
+  const entry = (name: string, bot: boolean, me: boolean, cash: number,
+    holdings: Record<string, Holding>, trades: number, dividends: number, style = "", fav = "") => {
+    const total = valueOf(cash, holdings, adj);
+    const profitPct = profitOf(total);
+    const score = gradeScore({ profitPct, trades, holdings: Object.keys(holdings).length, dividendClaims: dividends });
+    const grade = gradeFor(score.total);
+    return { name, bot, me, style, fav, profitPct: Math.round(profitPct * 10) / 10,
+      totalValue: Math.round(total), gradeName: grade.name, gradeTitle: grade.title,
+      gradeColor: grade.color, gradeBg: grade.bg, gradeFrame: grade.frame, score: score.total };
+  };
+  const entries = [
+    ...accountRows.map((r: any) => entry(r.nickname, false, userId !== null && r.userId === userId,
+      Number(r.cash), cleanHoldings(r.holdings), Number(r.tradesCount), Number(r.dividendClaims))),
+    ...bots.map((b) => entry(botName(PLAYERS[b.botId].name), true, false, b.cash, b.holdings,
+      b.tradesCount, b.dividendClaims, PLAYERS[b.botId].style, PLAYERS[b.botId].favCategoryName)),
+  ].sort((a, b) => b.profitPct - a.profitPct || b.totalValue - a.totalValue);
+
+  const feedRows = await sql!`select actor_name as "who", is_bot as "isBot", stock_id as "stockId",
+    side, qty, price, extract(epoch from created_at) * 1000 as at
+    from challenger_trades where week = ${weekStart} order by created_at desc, id desc limit 30`;
+  const feed = feedRows.map((r: any) => {
+    const s = stockById.get(r.stockId);
+    return { who: r.who, isBot: Boolean(r.isBot), stockId: r.stockId,
+      name: s?.name ?? r.stockId, category: s?.categoryName ?? "",
+      side: r.side, qty: Number(r.qty), price: Number(r.price), at: Number(r.at) };
+  });
+
+  const me = userId ? await getAccount(userId) : null;
+  const myTotal = me ? valueOf(me.cash, me.holdings, adj) : null;
+  const dividendDue = me && me.dividendWeek !== weekStart
+    ? Object.entries(me.holdings).reduce((sum, [id, h]) => {
+        const s = stockById.get(id);
+        return s && s.rank === 1 && s.previousRank === 1 ? sum + Math.round(priceWith(s, adj) * h.qty * 0.02) : sum;
+      }, 0)
+    : 0;
+  return {
+    week: weekStart, humanCount: humans, botCount: count, demandAdj: adj, entries, feed,
+    me: me ? { nickname: me.nickname, cash: me.cash, holdings: me.holdings,
+      tradesCount: me.tradesCount, dividendClaims: me.dividendClaims,
+      totalValue: Math.round(myTotal!), profitPct: Math.round(profitOf(myTotal!) * 10) / 10,
+      dividendDue } : null,
+  };
+}
