@@ -9,8 +9,8 @@ header.top{border-bottom:2px solid var(--ink);background:var(--paper)}
 nav.main{display:flex;gap:16px;font-weight:700;font-size:15px}nav.main a{padding:4px 2px}nav.main a:hover{color:var(--accent)}
 .ticker{border-bottom:1px solid var(--line);background:#17181c;color:#f3efe2;overflow:hidden;white-space:nowrap;font-size:13px;padding:6px 0}
 .ticker span{margin:0 18px}.ticker b{color:#ffd43b}
-.hero{padding:26px 0 8px}.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:0 0 8px;letter-spacing:-1px}
-.hero p{color:var(--muted);margin:0;font-size:16px;line-height:1.6}
+.hero{padding:14px 0 2px}.hero h1{font-size:clamp(21px,3.6vw,32px);line-height:1.25;margin:0 0 6px;letter-spacing:-.5px}
+.hero p{color:var(--muted);margin:0;font-size:15px;line-height:1.55}
 .meta-line{font-size:13px;color:var(--muted);margin-top:10px}.meta-line a{text-decoration:underline}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 10px;scrollbar-width:none}
 .tabs a{flex:0 0 auto;border:1px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;background:var(--paper)}

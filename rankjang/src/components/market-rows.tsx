@@ -8,11 +8,30 @@ import { ReactNode } from "react";
 import { fmt, pct, Stock } from "@/lib/market";
 import { QtyStepper } from "./qty-stepper";
 
-export function StockRowsHead({ priceLabel }: { priceLabel: string }) {
+export function StockRowsHead({ priceLabel, tradeLabel = "거래" }: { priceLabel: string; tradeLabel?: string }) {
   return (
     <div className="ch-row ch-head" role="row">
       <span>순위</span><span className="ch-name">종목</span><span>흐름</span>
-      <span className="ch-price">{priceLabel}</span><span className="ch-demand">수요</span><span className="ch-trade-cell">거래</span>
+      <span className="ch-price">{priceLabel}</span><span className="ch-demand">수요</span><span className="ch-trade-cell">{tradeLabel}</span>
+    </div>
+  );
+}
+
+// 읽기 전용 가격 행: 게스트 챌린저 미리보기용. 거래 칸 대신 안내 문구를 보여준다.
+export function StockPriceRow({ s, price, demand, spark, note }: {
+  s: Stock; price: number; demand: number; spark: ReactNode; note: string;
+}) {
+  return (
+    <div className="ch-row" role="row">
+      <span className="rank ch-rank">{s.rank}</span>
+      <span className="ch-name">
+        <Link href={`/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`}><b>{s.name}</b></Link>
+        <span className="sub">기준가 {fmt(s.basePrice)}점</span>
+      </span>
+      <span className="ch-spark-cell">{spark}</span>
+      <span className="ch-price">{fmt(price)}점</span>
+      <span className="ch-demand"><span className={`badge ${demand > 0 ? "badge-up" : demand < 0 ? "badge-down" : "badge-flat"}`}>{pct(demand)}</span></span>
+      <span className="ch-trade-cell"><span className="sub">{note}</span></span>
     </div>
   );
 }

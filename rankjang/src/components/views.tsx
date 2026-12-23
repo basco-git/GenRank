@@ -9,7 +9,8 @@ import { GRADES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { STAGE_NAMES, STAGE_COLORS, fmtBadgeValue, BadgeProgress } from "@/lib/badges";
 import { BadgeArt } from "./badge-art";
 import { useBadgeProgress } from "./use-badges";
-import { ChallengerPanel, googleLogin } from "./challenger";
+import { ChallengerPanel, ChallengerPreview } from "./challenger";
+import type { ReactNode } from "react";
 import { StockRowsHead, StockTradeRow, LeagueTable } from "./market-rows";
 import { QtyStepper } from "./qty-stepper";
 import { factors, briefing } from "@/lib/briefing";
@@ -443,7 +444,7 @@ function IndexBar() {
 // 종목 행(순위·이름·미니 차트·현재가·수요·거래 칸), 수량 버튼, 포인트 정보 박스,
 // 매수/매도 버튼 배치가 챌린저와 동일하고, 시장 목록에서 바로 거래할 수 있다.
 // 차이는 상대와 저장 위치뿐이다: 게스트 로컬 기록으로 봇 50명과 겨룬다.
-export function MarketView({ catKey }: { catKey: string }) {
+export function MarketView({ catKey, afterMarket }: { catKey: string; afterMarket?: ReactNode }) {
   const g = useGame();
   const [q, setQ] = useState("");
   const [qtyByStock, setQtyByStock] = useState<Record<string, number>>({});
@@ -464,8 +465,43 @@ export function MarketView({ catKey }: { catKey: string }) {
         <span className="market-kind-badge practice">연습 시장</span>
         <span className="sub">게스트로 바로 거래하는 보조 시장이에요. 봇과 겨루는 로컬 기록이라 챌린저 시장 가격·포트폴리오와는 별개예요.</span>
       </div>
-      <GuideBanner />
-      <DailyPanel />
+      <section className="panel" aria-label="연습 시장" style={{ marginTop: 4 }}>
+        <h2>연습 시장</h2>
+        <p className="sub">여기서 거래하면 연습 시장 수요에 반영돼 봇 체결 가격도 움직여요.
+          종목 분석은 종목 상세에서 보고, 연습 거래는 이 시장 목록에서 바로 해요. 챌린저 시장 가격·포트폴리오와는 별개예요.</p>
+        <div className="challenger-cats" role="tablist" aria-label="연습 카테고리">
+          {categories.map((c) => (
+            <Link key={c.key} role="tab" aria-selected={c.key === cat.key}
+              href={`/?market=practice&cat=${c.key}`}
+              className={`btn ghost small${c.key === cat.key ? " on" : ""}`}>{c.name}</Link>
+          ))}
+        </div>
+        <input className="search" placeholder={`${cat.name} 종목 검색`} value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="ch-rows" role="table" aria-label={`${cat.name} 연습 종목`}>
+          <StockRowsHead priceLabel="연습 현재가" />
+          {stocks.map((s) => {
+            const d = g.demand(s);
+            const qty = qtyByStock[s.id] ?? 10;
+            return (
+              <StockTradeRow key={s.id} s={s} price={g.price(s)} demand={d}
+                cash={g.state.cash} held={g.state.holdings[s.id]?.qty || 0} qty={qty}
+                spark={<Spark s={s} />}
+                nameExtra={Math.abs(d) >= 9
+                  ? <span className={`badge ${d > 0 ? "badge-up" : "badge-down"}`}>{d > 0 ? "급등" : "급락"}</span>
+                  : undefined}
+                onQty={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))}
+                onBuy={() => g.buy(s, qty)}
+                onSell={() => g.sell(s, qty)} />
+            );
+          })}
+          {!stocks.length && <div className="ch-row"><span className="sub">검색 결과가 없어요.</span></div>}
+        </div>
+        <p className="meta-line">
+          측정 주 {cat.weekStart} · 전체 {cat.total}개 브랜드 중 상위 20개 상장 ·{" "}
+          <a href={cat.genrankUrl} target="_blank" rel="noreferrer">GenRank.com 원본 순위 보기</a> · 출처: GenRank.com
+        </p>
+      </section>
+      {afterMarket}
       <IndexBar />
       <p className="sub">컴퓨터 봇 {PLAYER_COUNT}명과 내가 같은 연습 시장에서 거래하는 연습 리그예요.
         기록은 이 브라우저에 저장되고, 챌린저 리그 기록·점수와는 별개예요. 가격은 실시간 체결로 움직여요.</p>
@@ -504,42 +540,6 @@ export function MarketView({ catKey }: { catKey: string }) {
           })}
         </section>
       )}
-      <section className="panel" aria-label="연습 시장" style={{ marginTop: 16 }}>
-        <h2>연습 시장</h2>
-        <p className="sub">여기서 거래하면 연습 시장 수요에 반영돼 봇 체결 가격도 움직여요.
-          종목 분석은 종목 상세에서 보고, 연습 거래는 이 시장 목록에서 바로 해요. 챌린저 시장 가격·포트폴리오와는 별개예요.</p>
-        <div className="challenger-cats" role="tablist" aria-label="연습 카테고리">
-          {categories.map((c) => (
-            <Link key={c.key} role="tab" aria-selected={c.key === cat.key}
-              href={`/?market=practice&cat=${c.key}`}
-              className={`btn ghost small${c.key === cat.key ? " on" : ""}`}>{c.name}</Link>
-          ))}
-        </div>
-        <input className="search" placeholder={`${cat.name} 종목 검색`} value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="ch-rows" role="table" aria-label={`${cat.name} 연습 종목`}>
-          <StockRowsHead priceLabel="연습 현재가" />
-          {stocks.map((s) => {
-            const d = g.demand(s);
-            const qty = qtyByStock[s.id] ?? 10;
-            return (
-              <StockTradeRow key={s.id} s={s} price={g.price(s)} demand={d}
-                cash={g.state.cash} held={g.state.holdings[s.id]?.qty || 0} qty={qty}
-                spark={<Spark s={s} />}
-                nameExtra={Math.abs(d) >= 9
-                  ? <span className={`badge ${d > 0 ? "badge-up" : "badge-down"}`}>{d > 0 ? "급등" : "급락"}</span>
-                  : undefined}
-                onQty={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))}
-                onBuy={() => g.buy(s, qty)}
-                onSell={() => g.sell(s, qty)} />
-            );
-          })}
-          {!stocks.length && <div className="ch-row"><span className="sub">검색 결과가 없어요.</span></div>}
-        </div>
-        <p className="meta-line">
-          측정 주 {cat.weekStart} · 전체 {cat.total}개 브랜드 중 상위 20개 상장 ·{" "}
-          <a href={cat.genrankUrl} target="_blank" rel="noreferrer">GenRank.com 원본 순위 보기</a> · 출처: GenRank.com
-        </p>
-      </section>
       <div className="grid" style={{ marginTop: 16 }}>
         <section className="panel" aria-label="연습 체결 피드">
           <h2><span className="live-dot" aria-hidden="true" /> 연습 체결</h2>
@@ -557,6 +557,8 @@ export function MarketView({ catKey }: { catKey: string }) {
           ))}
         </section>
       </div>
+      <div style={{ marginTop: 16 }}><DailyPanel /></div>
+      <GuideBanner />
       <div className="grid" style={{ marginTop: 16 }}>
         <PointRecoveryPanel compact />
         <MarketBriefing />
@@ -619,18 +621,6 @@ export function HomeView({ catKey, initialTab }: { catKey: string; initialTab?: 
 
   return (
     <>
-      {auth === "guest" && tab === "practice" && (
-        <section className="panel challenger-cta" aria-label="챌린저 리그 안내">
-          <h2>메인은 챌린저 리그예요</h2>
-          <p className="sub">지금 보는 시장은 게스트 연습 시장이에요. 구글 로그인하면 실제 유저와 봇이
-            같은 시장에서 거래하는 챌린저 시장이 메인으로 열리고, 그 거래가 가격에 반영돼요.
-            연습 기록과 챌린저 포트폴리오는 분리돼 있어요.</p>
-          <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button className="btn" onClick={() => googleLogin("/")}>구글 로그인하고 챌린저 시장 열기</button>
-            <button className="btn ghost" onClick={() => pick("challenger")}>챌린저 리그 먼저 보기</button>
-          </p>
-        </section>
-      )}
       {auth === "member" && tab === "practice" && (
         <p className="sub">연습 시장(보조)을 보고 있어요. 메인 챌린저 시장은 위 탭에서 열어요.</p>
       )}
@@ -649,7 +639,9 @@ export function HomeView({ catKey, initialTab }: { catKey: string; initialTab?: 
           <ChallengerPanel onPractice={() => pick("practice")} initialCatKey={catKey} callbackUrl="/" />
         </>
       ) : (
-        <MarketView catKey={catKey} />
+        <MarketView catKey={catKey} afterMarket={auth === "guest" ? (
+          <ChallengerPreview catKey={catKey} onOpen={() => pick("challenger")} callbackUrl="/" />
+        ) : undefined} />
       )}
     </>
   );

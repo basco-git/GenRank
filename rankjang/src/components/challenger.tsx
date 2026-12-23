@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { categories, stockById, currentPrice, demandOf, fmt, pct, Stock } from "@/lib/market";
 import { useGame } from "./game";
-import { StockRowsHead, StockTradeRow, LeagueTable } from "./market-rows";
+import { StockRowsHead, StockTradeRow, StockPriceRow, LeagueTable } from "./market-rows";
 
 type Entry = {
   name: string; bot: boolean; me: boolean; style: string; fav: string;
@@ -152,18 +152,63 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
   }
 
   if (!data.loggedIn) {
+    // 게스트 읽기 전용 미리보기: 실시간 가격·체결 피드·순위를 보여주고 거래만 로그인으로 유도한다.
     return (
-      <section className="panel" aria-label="챌린저 리그 로그인">
-        <h2>챌린저 리그</h2>
-        <p className="sub">챌린저 리그는 연습 리그 점수를 반영하는 순위표가 아니에요. 로그인한 유저와 봇이
-          같은 서버 시장에서 거래하고, 그 거래가 가격 수요에 반영돼요. 포트폴리오도 연습 리그와 분리돼
-          별도 시작 포인트 1,000,000점으로 시작해요. 사람이 적을 때는 봇이 빈자리를 채워 전체 51명을
-          유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요.</p>
-        <div className="recovery-actions">
-          <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 로그인하고 참여하기</button>
-          <button className="btn ghost" onClick={onPractice}>게스트로 연습 리그 하기</button>
+      <>
+        <section className="panel challenger-cta" aria-label="챌린저 리그 미리보기 안내">
+          <h2>챌린저 리그 실시간 미리보기</h2>
+          <p className="sub">실제 유저 {data.humanCount ?? 0}명과 봇 {data.botCount ?? 0}명이 같은 시장에서
+            거래 중이에요. 아래 가격·체결·순위는 로그인 없이 볼 수 있고, 거래하려면 구글 로그인이 필요해요.
+            챌린저 포트폴리오는 연습 리그와 분리돼 별도 시작 포인트 1,000,000점으로 시작해요.</p>
+          <div className="recovery-actions">
+            <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 로그인하고 챌린저 거래하기</button>
+            <button className="btn ghost" onClick={onPractice}>게스트로 연습 시장 거래하기</button>
+          </div>
+        </section>
+        <section className="panel" aria-label="챌린저 시장 미리보기" style={{ marginTop: 16 }}>
+          <h2>챌린저 시장 <span className="sub">(읽기 전용)</span></h2>
+          <div className="challenger-cats" role="tablist" aria-label="챌린저 미리보기 카테고리">
+            {categories.map((c) => (
+              <button key={c.key} role="tab" aria-selected={c.key === catKey}
+                className={`btn ghost small${c.key === catKey ? " on" : ""}`}
+                onClick={() => setCatKey(c.key)}>{c.name}</button>
+            ))}
+          </div>
+          <div className="ch-rows" role="table" aria-label={`${category.name} 챌린저 미리보기 종목`}>
+            <StockRowsHead priceLabel="챌린저 현재가" tradeLabel="거래" />
+            {category.stocks.map((raw) => {
+              const s = { ...raw, categoryKey: category.key, categoryName: category.name } as Stock;
+              return (
+                <StockPriceRow key={s.id} s={s} price={price(s)} demand={demand(s)}
+                  spark={<ChallengerSpark points={priceHist[s.id] ?? seedChallengerHistory(s, price(s))} />}
+                  note="로그인하면 거래 가능" />
+              );
+            })}
+          </div>
+        </section>
+        <div className="grid" style={{ marginTop: 16 }}>
+          <section className="panel" aria-label="챌린저 체결 피드 미리보기">
+            <h2><span className="live-dot" aria-hidden="true" /> 챌린저 체결</h2>
+            {data.feed.length ? data.feed.slice(0, 10).map((f, i) => (
+              <div className="feed-item" key={`${f.at}-${i}`}>
+                <span><b>{f.who}</b> <span className="sub">{f.name} · {f.category}</span></span>
+                <span className={f.side === "buy" ? "up" : "down"}>
+                  {f.side === "buy" ? "매수" : "매도"} {f.qty}주 · {fmt(f.price)}점</span>
+              </div>
+            )) : <p className="sub">아직 챌린저 체결이 없어요. 봇 거래가 곧 시작돼요.</p>}
+          </section>
+          <section className="panel" aria-label="챌린저 순위 미리보기">
+            <h2>챌린저 순위</h2>
+            <p className="sub">같은 시장에서 낸 수익률로 겨뤄요. 전체 51명 순위는 로그인 후 봐요.</p>
+            {data.entries.slice(0, 5).map((e, i) => (
+              <div className="feed-item" key={`${e.name}-${i}`}>
+                <span><b>{i + 1}위 {e.name}</b></span>
+                <span className={e.profitPct >= 0 ? "up" : "down"}>{pct(e.profitPct)}</span>
+              </div>
+            ))}
+          </section>
         </div>
-      </section>
+      </>
     );
   }
 
@@ -284,5 +329,65 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
         gradeFrame: e.gradeFrame, score: e.score, profitPct: e.profitPct, totalValue: e.totalValue,
       }))} />
     </>
+  );
+}
+
+// 게스트 연습 시장 아래에 붙는 챌린저 실시간 미리보기 요약(읽기 전용).
+// 전체 미리보기는 챌린저 탭에서, 거래는 구글 로그인 후 가능하다.
+export function ChallengerPreview({ catKey, onOpen, callbackUrl = "/" }: {
+  catKey: string; onOpen: () => void; callbackUrl?: string;
+}) {
+  const [data, setData] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const load = () => fetch("/api/challenger", { cache: "no-store" })
+      .then((r) => r.json()).then((j) => { if (alive) setData(j); }).catch(() => {});
+    load();
+    const t = setInterval(() => { if (!document.hidden) load(); }, 5000);
+    return () => { alive = false; clearInterval(t); };
+  }, []);
+  if (!data || !data.googleLoginEnabled || !data.databaseEnabled || data.loggedIn) return null;
+  const category = categories.find((c) => c.key === catKey) ?? categories[0];
+  const adj = data.demandAdj ?? {};
+  return (
+    <section className="panel challenger-cta" aria-label="챌린저 리그 실시간 미리보기" style={{ marginTop: 16 }}>
+      <h2><span className="live-dot" aria-hidden="true" /> 챌린저 리그 실시간 미리보기</h2>
+      <p className="sub">메인 챌린저 시장에서는 실제 유저 {data.humanCount ?? 0}명과 봇 {data.botCount ?? 0}명이
+        같은 시장에서 거래 중이에요. {category.name} 상위 종목 챌린저 가격과 최근 체결, 순위를 로그인 없이 볼 수 있어요.</p>
+      <div className="grid">
+        <div>
+          {category.stocks.slice(0, 5).map((raw) => {
+            const s = { ...raw, categoryKey: category.key, categoryName: category.name } as Stock;
+            const d = demandOf(s, adj[s.id] || 0);
+            return (
+              <div className="feed-item" key={s.id}>
+                <span><b>{s.rank}위 {s.name}</b></span>
+                <span>{fmt(currentPrice(s, adj[s.id] || 0))}점{" "}
+                  <span className={d > 0 ? "up" : d < 0 ? "down" : undefined}>{pct(d)}</span></span>
+              </div>
+            );
+          })}
+          {data.entries.slice(0, 3).map((e, i) => (
+            <div className="feed-item" key={`${e.name}-${i}`}>
+              <span className="sub">챌린저 {i + 1}위 {e.name}</span>
+              <span className={e.profitPct >= 0 ? "up" : "down"}>{pct(e.profitPct)}</span>
+            </div>
+          ))}
+        </div>
+        <div>
+          {data.feed.length ? data.feed.slice(0, 5).map((f, i) => (
+            <div className="feed-item" key={`${f.at}-${i}`}>
+              <span><b>{f.who}</b> <span className="sub">{f.name}</span></span>
+              <span className={f.side === "buy" ? "up" : "down"}>
+                {f.side === "buy" ? "매수" : "매도"} {f.qty}주 · {fmt(f.price)}점</span>
+            </div>
+          )) : <p className="sub">아직 챌린저 체결이 없어요.</p>}
+        </div>
+      </div>
+      <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+        <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 로그인하고 챌린저 거래하기</button>
+        <button className="btn ghost" onClick={onOpen}>챌린저 시장 전체 미리보기</button>
+      </p>
+    </section>
   );
 }
