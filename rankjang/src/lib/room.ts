@@ -69,12 +69,12 @@ export const roomItemById = new Map(ROOM_ITEMS.map((item) => [item.id, item]));
 // 자유 배치 기본값: 방 너비 대비 % 좌표(x: 왼쪽, y: 아래쪽 기준), 너비 %
 export type Placement = { x: number; y: number; w: number; flip: boolean; rot: number; z: number };
 const DEFAULT_POS: Record<string, [number, number, number]> = {
-  sofa: [38, 6, 26], rug: [40, 2, 24], wardrobe: [82, 8, 13], desk: [62, 8, 17], bed: [6, 6, 22],
-  storage: [86, 4, 10], tv: [60, 22, 18], styler: [88, 8, 10], coffee: [30, 8, 10], lamp: [78, 6, 8],
-  vacuum: [52, 3, 11], airpurifier: [84, 6, 7], camera: [48, 10, 8], phone: [56, 10, 6], earbuds: [58, 6, 6],
-  speaker: [74, 6, 6], plant: [24, 6, 8], poster: [52, 38, 12], map: [66, 38, 12], console: [44, 6, 10],
-  piggy: [64, 8, 8], takeout: [34, 6, 6], supplement: [66, 6, 6], car: [4, 4, 24], delivery: [28, 4, 11],
-  cream: [76, 8, 6], clothes: [88, 8, 11], suitcase: [16, 4, 10], petfood: [20, 4, 8], petbed: [24, 3, 11],
+  sofa: [40, 5, 15], rug: [42, 2, 14], wardrobe: [84, 7, 8], desk: [64, 7, 10], bed: [7, 5, 13],
+  storage: [87, 3, 6], tv: [62, 20, 11], styler: [89, 7, 6], coffee: [32, 7, 6], lamp: [79, 5, 5],
+  vacuum: [53, 2, 7], airpurifier: [85, 5, 5], camera: [49, 9, 5], phone: [57, 9, 4], earbuds: [59, 5, 4],
+  speaker: [75, 5, 4], plant: [26, 5, 5], poster: [54, 36, 7], map: [67, 36, 7], console: [46, 5, 6],
+  piggy: [65, 7, 5], takeout: [36, 5, 4], supplement: [67, 5, 4], car: [5, 3, 14], delivery: [30, 3, 7],
+  cream: [77, 7, 4], clothes: [89, 7, 7], suitcase: [18, 3, 6], petfood: [22, 3, 5], petbed: [26, 2, 7],
 };
 export function defaultPlacement(item: RoomItem, z = 1): Placement {
   const [x, y, w] = DEFAULT_POS[item.id] || [45, 6, 12];
@@ -112,3 +112,21 @@ export const FLOORS = [
   { id: "gray", name: "그레이 체커 바닥", price: 30000, swatch: "#697386",
     background: "conic-gradient(#f2f4f8 25%,#697386 0 50%,#f2f4f8 0 75%,#697386 0)", backgroundSize: "72px 72px" },
 ] as const;
+
+// 배경: 랭크를 먼저 확인한 뒤 선정했다. 실제 GenRank 카테고리가 있는 공간만 넣는다.
+// (측정 주 2026-12-20 API 확인: 해변/국립공원/엔터테인먼트 이벤트/엔터테인먼트 시설/
+//  캠핑장 및 글램핑/스포츠 및 레크리에이션/가구 카테고리 실재, 스키장 전용 카테고리는
+//  없어 하이원리조트가 3위인 스포츠 및 레크리에이션으로 연결)
+export type RoomBackground = {
+  id: string; name: string; price: number;
+  categoryKey: string; categoryName: string; leader: string; leaderRank: number; href: string;
+};
+export const ROOM_BACKGROUNDS: RoomBackground[] = [
+  { id: "room", name: "미니룸", price: 0, categoryKey: "products-home-furniture", categoryName: "가구", leader: "한샘", leaderRank: 1, href: genrank("products-home-furniture") },
+  { id: "beach", name: "해변", price: 30000, categoryKey: "places-travel-beaches", categoryName: "해변", leader: "강릉 경포대해수욕장", leaderRank: 1, href: genrank("places-travel-beaches") },
+  { id: "park", name: "국립공원 산", price: 30000, categoryKey: "places-travel-parks", categoryName: "국립공원", leader: "옐로스톤 국립공원", leaderRank: 1, href: genrank("places-travel-parks") },
+  { id: "festival", name: "공연장 축제", price: 40000, categoryKey: "events-entertainment", categoryName: "엔터테인먼트 이벤트", leader: "인천 펜타포트 락 페스티벌", leaderRank: 1, href: genrank("events-entertainment") },
+  { id: "themepark", name: "테마파크", price: 40000, categoryKey: "places-entertainment", categoryName: "엔터테인먼트 시설", leader: "에버랜드", leaderRank: 1, href: genrank("places-entertainment") },
+  { id: "campsite", name: "캠핑장", price: 30000, categoryKey: "places-campsites", categoryName: "캠핑장 및 글램핑", leader: "연곡해변 솔향기캠핑장", leaderRank: 1, href: genrank("places-campsites") },
+  { id: "ski", name: "스키장", price: 40000, categoryKey: "places-sports", categoryName: "스포츠 및 레크리에이션", leader: "하이원리조트", leaderRank: 3, href: genrank("places-sports") },
+];

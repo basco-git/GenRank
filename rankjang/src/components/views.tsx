@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categories, allStocks, stockById, fmt, pct, weekStart, Stock } from "@/lib/market";
-import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD, RELIEF_AMOUNT, RELIEF_THRESHOLD, START_POINTS } from "./game";
+import { useGame, seedHistory, Trade, weekKeyOf, localDateKey, attendanceReward, QUIZ_REWARD, START_POINTS } from "./game";
 import { RankMascot } from "./mascots";
 import { GRADES, WEEKLY_BADGES, MONTHLY_BADGES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { factors, briefing } from "@/lib/briefing";
@@ -277,21 +277,14 @@ export function DailyPanel() {
 }
 
 
-// ---- 포인트 회복: 긴급 지원금과 초기화 ----
+// ---- 초기화 ----
 export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
   const g = useGame();
-  const today = localDateKey();
-  const claimedToday = g.state.relief.lastDate === today;
-  const eligible = g.ready && g.state.cash <= RELIEF_THRESHOLD && !claimedToday;
   const [confirming, setConfirming] = useState(false);
   const [keepNickname, setKeepNickname] = useState(true);
   const [keepRoom, setKeepRoom] = useState(true);
   const [message, setMessage] = useState("");
 
-  const claim = () => {
-    const amount = g.claimRelief();
-    setMessage(amount ? `긴급 지원금 ${fmt(amount)}점을 받았어요. 보유 포인트가 ${fmt(g.state.cash + amount)}점이 돼요.` : "지금은 긴급 지원금을 받을 수 없어요.");
-  };
   const reset = () => {
     if (!g.resetGame({ keepNickname, keepRoom })) {
       setMessage("기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");
@@ -302,26 +295,18 @@ export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <section className="panel recovery-panel" aria-label="포인트 회복과 초기화">
-      <h2>포인트 회복</h2>
-      <p className="sub">
-        보유 포인트가 <b>{fmt(RELIEF_THRESHOLD)}점 이하</b>일 때 하루 한 번 <b>긴급 지원금 {fmt(RELIEF_AMOUNT)}점</b>을 받을 수 있어요.
-        현재 보유 포인트는 <b>{fmt(g.state.cash)}점</b>이에요.
-      </p>
+    <section className="panel recovery-panel" aria-label="초기화">
+      <h2>처음부터 다시 시작</h2>
+      <p className="sub">포인트가 바닥나면 출석 보너스와 일일 퀴즈로 회복하거나, 초기화해서 시작 포인트로 다시 시작할 수 있어요. 현재 보유 포인트는 <b>{fmt(g.state.cash)}점</b>이에요.</p>
       <div className="recovery-actions">
-        <button className="btn" disabled={!eligible} onClick={claim}>
-          {claimedToday ? "오늘 지원금 수령 완료" : `긴급 지원금 ${fmt(RELIEF_AMOUNT)}점 받기`}
-        </button>
         {!confirming && <button className="btn ghost" disabled={!g.ready} onClick={() => { setConfirming(true); setMessage(""); }}>처음부터 다시 시작</button>}
       </div>
-      {!eligible && !claimedToday && <p className="sub">보유 포인트가 {fmt(RELIEF_THRESHOLD)}점 이하로 떨어지면 지원금 버튼이 열려요.</p>}
-      {claimedToday && <p className="sub">오늘은 이미 받았어요. 내일 다시 받을 수 있어요. 누적 수령 {g.state.relief.total}회</p>}
       {confirming && (
         <div className="reset-confirm" role="alert">
           <b>정말 초기화할까요?</b>
           <p>
             보유 포인트가 시작 금액 <b>{fmt(START_POINTS)}점</b>으로 돌아가고, 보유 종목·내 체결 내역·배당 수령 기록은 삭제돼요.
-            등급과 배지는 초기화된 기록 기준으로 다시 계산돼요. 출석·퀴즈·긴급 지원금의 하루 제한과 역대 시즌 기록은 유지돼요.
+            등급과 배지는 초기화된 기록 기준으로 다시 계산돼요. 출석·퀴즈의 하루 제한과 역대 시즌 기록은 유지돼요.
           </p>
           <label className="recovery-check">
             <input type="checkbox" checked={keepNickname} onChange={(e) => setKeepNickname(e.target.checked)} />
@@ -329,7 +314,7 @@ export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
           </label>
           <label className="recovery-check">
             <input type="checkbox" checked={keepRoom} onChange={(e) => setKeepRoom(e.target.checked)} />
-            방 꾸미기 유지하기 (물건 {g.state.roomItems.length}개·방 크기·벽지·바닥)
+            방 꾸미기 유지하기 (물건 {g.state.roomItems.length}개·배경·방 크기·벽지·바닥)
           </label>
           <p className="sub">유지하지 않으면 닉네임은 기본값으로, 방은 빈 작은 방으로 돌아가요.</p>
           <div className="recovery-actions">
@@ -339,7 +324,7 @@ export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
         </div>
       )}
       {message && <p className="recovery-message" role="status">{message}</p>}
-      {!compact && <p className="sub">지원금과 초기화 결과는 이 브라우저에 저장돼 새로고침해도 유지돼요.</p>}
+      {!compact && <p className="sub">초기화 결과는 이 브라우저에 저장돼 새로고침해도 유지돼요.</p>}
     </section>
   );
 }
@@ -642,11 +627,11 @@ function LiveChart({ s }: { s: Stock }) {
 export function FactorCards({ s }: { s: Stock }) {
   const g = useGame();
   const { good, bad } = factors(s, g.demand(s));
-  const col = (title: string, items: { title: string; detail: string }[], cls: string, empty: string) => (
+  const col = (title: string, items: { title: string; detail: string; impactPct: number }[], cls: string, empty: string) => (
     <div className={`factor-col ${cls}`}>
       <h3>{title}</h3>
       {items.length ? items.map((f) => (
-        <div className="factor" key={f.title}><b>{f.title}</b><span>{f.detail}</span></div>
+        <div className="factor" key={f.title}><b>{f.title} <span className={f.impactPct >= 0 ? "up" : "down"}>{f.impactPct >= 0 ? "+" : ""}{f.impactPct.toFixed(1)}%p</span></b><span>{f.detail}</span></div>
       )) : <p className="sub">{empty}</p>}
     </div>
   );
@@ -657,7 +642,7 @@ export function FactorCards({ s }: { s: Stock }) {
         {col("호재 요인", good, "good", "뚜렷한 호재 요인이 없어요.")}
         {col("악재 요인", bad, "bad", "뚜렷한 악재 요인이 없어요.")}
       </div>
-      <p className="sub">순위·점수·AI 합의도·점수 격차·수요 변동 데이터로 자동 산출해요.</p>
+      <p className="sub">각 요인의 %p가 합쳐져 브리핑 신호가 되고, 그 신호가 수요 변동과 체결 매수·매도 압력에 그대로 반영돼요. 신호 상한은 ±6%p예요.</p>
     </div>
   );
 }

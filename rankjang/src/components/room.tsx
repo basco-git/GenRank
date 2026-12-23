@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { fmt, weekStart } from "@/lib/market";
-import { ROOM_ITEMS, ROOM_SIZES, WALLPAPERS, FLOORS, RoomGroup, RoomItem } from "@/lib/room";
+import { ROOM_ITEMS, ROOM_SIZES, WALLPAPERS, FLOORS, ROOM_BACKGROUNDS, RoomGroup, RoomItem } from "@/lib/room";
 import { useGame } from "./game";
 import { GradeBadge, useMyGrade } from "./views";
 
@@ -29,6 +29,8 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
     .sort((a, b) => a.p.z - b.p.z);
 
   const onPointerDown = (e: React.PointerEvent, id: string) => {
+    // 터치에서는 먼저 눌러 선택한 소품만 끌 수 있다. 선택 전 터치는 페이지 스크롤로 넘어간다.
+    if (e.pointerType === "touch" && selected !== id) { setSelected(id); return; }
     const scene = sceneRef.current; if (!scene) return;
     const rect = scene.getBoundingClientRect();
     const p = g.state.roomPlaced[id]; if (!p) return;
@@ -53,15 +55,16 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
     <section className="room-scene" ref={sceneRef} style={{ borderColor: grade.frame }} aria-label="내 방"
       onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerLeave={endDrag}
       onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}>
-      <div className="room-wall" data-wallpaper={wallpaper.id}
-        style={{ background: wallpaper.background, backgroundSize: wallpaper.backgroundSize }} aria-hidden="true" />
-      <div className="room-window" aria-hidden="true">
-        <span className="room-window-sky" /><span className="room-window-cross" />
-        <span className="room-curtain left" /><span className="room-curtain right" />
-      </div>
-      <div className="room-floor" data-floor={floor.id}
-        style={{ background: floor.background, backgroundSize: floor.backgroundSize }} aria-hidden="true" />
-      <div className="room-baseboard" aria-hidden="true" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="room-bg-img" src={`/room/backgrounds/${g.state.roomBackground}.webp`} alt="" draggable={false} aria-hidden="true" />
+      {g.state.roomBackground === "room" && (
+        <>
+          <div className="room-wall-tint" data-wallpaper={wallpaper.id}
+            style={{ background: wallpaper.background, backgroundSize: wallpaper.backgroundSize }} aria-hidden="true" />
+          <div className="room-floor-tint" data-floor={floor.id}
+            style={{ background: floor.background, backgroundSize: floor.backgroundSize }} aria-hidden="true" />
+        </>
+      )}
       {placed.map(({ item, p }) => (
         <div key={item.id}
           className={`room-piece${selected === item.id ? " selected" : ""}`}
@@ -84,9 +87,9 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
       <div className="room-caption">
         <b>{g.state.nickname}의 방</b>
         <span>{grade.name} · {grade.title}</span>
-        <span>{size.name} · 배치한 물건 {placed.length}개</span>
+        <span>{ROOM_BACKGROUNDS.find((b) => b.id === g.state.roomBackground)?.name} · {size.name} · 배치 {placed.length}개</span>
       </div>
-      {placed.length === 0 && <p className="room-empty">아직 비어 있어요. 아래 상점에서 물건을 사서 놓아 보세요.</p>}
+      {placed.length === 0 && <p className="room-empty">아직 비어 있어요. 바로 아래 목록에서 물건을 골라 놓아 보세요.</p>}
     </section>
   );
 }
@@ -118,7 +121,7 @@ export function RoomView() {
       <div className="room-head">
         <div>
           <h1 style={{ letterSpacing: -1, marginBottom: 6 }}>내 방 꾸미기</h1>
-          <p className="sub">싸이월드 미니룸처럼 아기자기한 스티커를 붙여 방을 꾸며요. 스티커를 끌어서 옮기고, 방향과 크기를 조절할 수 있어요. 연결 순위는 그 브랜드의 실제 AI 추천 순위예요.</p>
+          <p className="sub">싸이월드 미니룸처럼 아기자기한 스티커를 붙여 꾸며요. 소품을 눌러 선택한 뒤 끌어서 옮기세요. 빈 곳을 쓸면 페이지가 스크롤돼요. 배경과 물품 모두 실제 GenRank 랭크와 연결돼 있어요.</p>
         </div>
         <div className="profile-frame" style={{ borderColor: grade.frame, background: grade.bg }}>
           <span className="sub">내 프로필</span>
@@ -153,6 +156,37 @@ export function RoomView() {
           <span className="sub">방 안 물건을 누르면 방향·크기·겹침 순서를 조절할 수 있어요.</span>
         )}
       </div>
+
+      <section className="room-tray" aria-label="내 물품과 배경">
+        <div className="room-tray-head"><b>내 물품 {g.state.roomItems.length}개</b><span className="sub">구매한 물품은 여기에 남아요. 눌러서 선택하거나 다시 놓을 수 있어요.</span></div>
+        {g.state.roomItems.length ? (
+          <div className="room-tray-scroll">
+            {g.state.roomItems.map((id) => { const item = ROOM_ITEMS.find((i) => i.id === id); if (!item) return null;
+              const placedNow = Boolean(g.state.roomPlaced[id]);
+              return (
+                <button key={id} className={`tray-chip${selected === id ? " on" : ""}`}
+                  onClick={() => { if (!placedNow) g.buyRoomItem(id); setSelected(id); }}>
+                  <ItemArt item={item} /><span>{item.name}</span><em>{placedNow ? "배치 중" : "보관 중"}</em>
+                </button>); })}
+          </div>
+        ) : <p className="sub">아직 산 물품이 없어요. 아래 상점에서 골라 보세요.</p>}
+        <div className="room-tray-head" style={{ marginTop: 14 }}><b>배경 선택</b><span className="sub">배경마다 연결된 GenRank 카테고리와 대표 순위를 표시해요.</span></div>
+        <div className="room-tray-scroll">
+          {ROOM_BACKGROUNDS.map((bg) => { const owned = g.state.ownedBackgrounds.includes(bg.id);
+            return (
+              <div key={bg.id} className={`bg-card${g.state.roomBackground === bg.id ? " on" : ""}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/room/backgrounds/${bg.id}.webp`} alt={bg.name} draggable={false} />
+                <b>{bg.name}</b>
+                <a href={bg.href} target="_blank" rel="noreferrer">{bg.categoryName} AI 추천 {bg.leaderRank}위 · {bg.leader}</a>
+                <span className="sub">측정 주 {weekStart} · 출처: GenRank.com</span>
+                <button className="btn small" disabled={!owned && bg.price > g.state.cash}
+                  onClick={() => setError(g.buyBackground(bg.id) || "")}>
+                  {g.state.roomBackground === bg.id ? "사용 중" : owned ? "이 배경으로" : `${fmt(bg.price)}점에 구매`}
+                </button>
+              </div>); })}
+        </div>
+      </section>
 
       <div className="points-box room-points">
         <div><span>현재 보유 포인트</span><b>{fmt(g.state.cash)}점</b></div>
@@ -214,7 +248,7 @@ export function RoomView() {
         ))}
       </div>
 
-      <div className="shop-grid">
+      <div className="shop-scroll" aria-label="물건 상점">
         {items.map((item) => {
           const owned = g.state.roomItems.includes(item.id);
           const placedNow = Boolean(g.state.roomPlaced[item.id]);

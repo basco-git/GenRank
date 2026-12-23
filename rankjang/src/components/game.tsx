@@ -1,8 +1,9 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
-import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
+import { allStocks, stockById, currentPrice, clampDemand, demandOf, weekStart, Stock } from "@/lib/market";
+import { signalBuyBias } from "@/lib/signal";
 import { pickPlayer, Player, PLAYERS } from "@/lib/players";
-import { roomItemById, defaultPlacement, ROOM_SIZES, WALLPAPERS, FLOORS, Placement } from "@/lib/room";
+import { roomItemById, defaultPlacement, ROOM_SIZES, WALLPAPERS, FLOORS, ROOM_BACKGROUNDS, Placement } from "@/lib/room";
 import { gradeFor, gradeScore } from "@/lib/grade";
 
 export type Holding = { qty: number; avg: number };
@@ -20,24 +21,22 @@ type State = {
   dividendClaims: number; dividendClaimWeeks: string[]; activeWeeks: string[]; joinedAt: number | null;
   attendance: { lastDate: string | null; streak: number; total: number; lastReward: number };
   quiz: { lastDate: string | null; selectedId: string | null; correct: boolean | null; total: number; correctCount: number; streak: number };
-  relief: { lastDate: string | null; total: number; lastAmount: number };
   resetCount: number; lastResetAt: number | null;
   seasonRecords: SeasonRecord[];
   roomItems: string[]; roomEquipped: Record<string, string>; roomSpent: number;
   roomPlaced: Record<string, Placement>; roomSize: number; wallpaper: string; floor: string; ownedThemes: string[]; mascotInRoom: boolean;
+  roomBackground: string; ownedBackgrounds: string[];
 };
 const START = 1_000_000;
 export const DEFAULT_NICKNAME = "랭크장유저";
 const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, watch: [], demandAdj: {}, dividendWeek: null, myTrades: [], dividendClaims: 0, dividendClaimWeeks: [], activeWeeks: [], joinedAt: null,
   attendance: { lastDate: null, streak: 0, total: 0, lastReward: 0 },
   quiz: { lastDate: null, selectedId: null, correct: null, total: 0, correctCount: 0, streak: 0 },
-  relief: { lastDate: null, total: 0, lastAmount: 0 }, resetCount: 0, lastResetAt: null,
-  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0, wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true };
+resetCount: 0, lastResetAt: null,
+  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0, wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true, roomBackground: "room", ownedBackgrounds: ["room"] };
 export const ATTENDANCE_BASE = 5000;
 export const QUIZ_REWARD = 10000;
 export const START_POINTS = START;
-export const RELIEF_AMOUNT = 50_000;
-export const RELIEF_THRESHOLD = 100_000;
 export const attendanceReward = (streak: number) => ATTENDANCE_BASE + Math.min(Math.max(streak - 1, 0), 6) * 1000;
 export function localDateKey(at = Date.now()): string {
   const d = new Date(at);
@@ -59,7 +58,6 @@ type Ctx = {
   toggleWatch: (id: string) => void; claimDividend: () => void;
   setNickname: (name: string) => string | null;
   claimAttendance: () => number;
-  claimRelief: () => number;
   resetGame: (options: { keepNickname: boolean; keepRoom: boolean }) => boolean;
   answerQuiz: (selectedId: string, correctId: string) => boolean | null;
   buyRoomItem: (itemId: string) => string | null;
@@ -68,6 +66,7 @@ type Ctx = {
   removeRoomItem: (itemId: string) => void;
   buyRoomSize: () => string | null;
   buyTheme: (kind: "wallpaper" | "floor", id: string) => string | null;
+  buyBackground: (id: string) => string | null;
   toggleMascot: () => void;
   celebrate: () => void;
   totalValue: number; profitPct: number; dividendDue: number;
@@ -128,7 +127,6 @@ function parseSaved(raw: string): State {
   const loadedState = { ...initial, ...parsed,
     attendance: { ...initial.attendance, ...(parsed.attendance || {}) },
     quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
-    relief: { ...initial.relief, ...(parsed.relief || {}) },
     resetCount: clampNum(parsed.resetCount, 0, 100000, 0),
     lastResetAt: typeof parsed.lastResetAt === "number" && Number.isFinite(parsed.lastResetAt) ? parsed.lastResetAt : null,
     seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
@@ -140,7 +138,9 @@ function parseSaved(raw: string): State {
     wallpaper: WALLPAPERS.some((t) => t.id === parsed.wallpaper) ? parsed.wallpaper : "cream",
     floor: FLOORS.some((t) => t.id === parsed.floor) ? parsed.floor : "oak",
     ownedThemes: Array.isArray(parsed.ownedThemes) ? parsed.ownedThemes : [],
-    mascotInRoom: parsed.mascotInRoom !== false } as State;
+    mascotInRoom: parsed.mascotInRoom !== false,
+    roomBackground: ROOM_BACKGROUNDS.some((b) => b.id === parsed.roomBackground) ? parsed.roomBackground : "room",
+    ownedBackgrounds: [...new Set(["room", ...(Array.isArray(parsed.ownedBackgrounds) ? parsed.ownedBackgrounds.filter((id: string) => ROOM_BACKGROUNDS.some((b) => b.id === id)) : [])])] } as State;
   const weeks = new Set(loadedState.activeWeeks);
   for (const tr of loadedState.myTrades) weeks.add(weekKeyOf(tr.at));
   loadedState.activeWeeks = [...weeks];
@@ -190,6 +190,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (p.style === "역발상") buyBias = s.demandPct < 0 ? 0.7 : 0.42;
     if (p.style === "배당형") buyBias = s.rank === 1 ? 0.75 : 0.5;
     if (p.style === "안정형") buyBias = 0.6;
+    // 브리핑 신호 연동: 호재 우세 종목은 매수 확률이, 악재 우세 종목은 매도 확률이 높아진다
+    buyBias = Math.max(0.15, Math.min(0.85, buyBias + signalBuyBias(s)));
     const side = Math.random() < buyBias ? "buy" : "sell";
     const maxQty = p.style === "공격형" ? 60 : p.style === "안정형" ? 18 : 40;
     return {
@@ -288,13 +290,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, [hydrated]);
 
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2600); };
-  const demand = (s: Stock) => clampDemand(s.demandPct + (state.demandAdj[s.id] || 0));
+  const demand = (s: Stock) => demandOf(s, state.demandAdj[s.id] || 0);
   const price = (s: Stock) => currentPrice(s, state.demandAdj[s.id] || 0);
 
   // 랭크장 지수: 전체 종목 평균 수요 변동을 1,000 기준으로 환산
   const { index, indexDelta } = useMemo(() => {
     const avg = allStocks.reduce((sum, s) => sum + demand(s), 0) / allStocks.length;
-    const base = allStocks.reduce((sum, s) => sum + s.demandPct, 0) / allStocks.length;
+    const base = allStocks.reduce((sum, s) => sum + demandOf(s), 0) / allStocks.length;
     return { index: 1000 * (1 + avg / 100), indexDelta: avg - base };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.demandAdj]);
@@ -418,22 +420,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
 
-  // 긴급 지원금: 보유 포인트가 시작 금액의 10% 이하로 떨어졌을 때 하루 한 번 50,000점을 지급한다.
-  // 총 자산이 아니라 바로 쓸 수 있는 보유 포인트 기준이라, 종목에 묶인 경우에도 회복할 수 있다.
-  const claimRelief = (): number => {
-    const today = localDateKey();
-    if (!ready || state.cash > RELIEF_THRESHOLD || state.relief.lastDate === today) return 0;
-    setState((st) => st.cash > RELIEF_THRESHOLD || st.relief.lastDate === today ? st : touchActivity({
-      ...st, cash: st.cash + RELIEF_AMOUNT,
-      relief: { lastDate: today, total: st.relief.total + 1, lastAmount: RELIEF_AMOUNT },
-    }));
-    celebrate();
-    say(`긴급 지원금 ${RELIEF_AMOUNT.toLocaleString("ko-KR")}점 지급 완료`);
-    return RELIEF_AMOUNT;
-  };
 
   // 초기화: 보유 포인트를 시작 금액으로 되돌리고 보유 종목·거래·배당 기록을 비운다.
-  // 출석·퀴즈·긴급 지원금의 하루 제한과 시즌 기록은 악용 방지와 기록 보존을 위해 유지한다.
+  // 출석·퀴즈의 하루 제한과 시즌 기록은 악용 방지와 기록 보존을 위해 유지한다.
   const resetGame = (options: { keepNickname: boolean; keepRoom: boolean }): boolean => {
     if (!ready) return false;
     setState((st) => touchActivity({
@@ -449,7 +438,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       lastResetAt: Date.now(),
       ...(options.keepRoom ? {} : {
         roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0,
-        wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true,
+        wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true, roomBackground: "room", ownedBackgrounds: ["room"],
       }),
     }));
     say(`초기화 완료 · 시작 포인트 ${START.toLocaleString("ko-KR")}점으로 다시 시작해요`);
@@ -518,6 +507,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return null;
   };
 
+  const buyBackground = (id: string): string | null => {
+    if (!ready) return "기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
+    const bg = ROOM_BACKGROUNDS.find((b) => b.id === id);
+    if (!bg) return "배경을 찾을 수 없어요.";
+    if (bg.price > 0 && !state.ownedBackgrounds.includes(id)) {
+      if (bg.price > state.cash) return `포인트가 ${(bg.price - state.cash).toLocaleString("ko-KR")}점 부족해요.`;
+      setState((st) => touchActivity({ ...st, cash: st.cash - bg.price, roomSpent: st.roomSpent + bg.price,
+        ownedBackgrounds: [...st.ownedBackgrounds, id], roomBackground: id }));
+      say(`${bg.name} 배경 구매·적용 완료 · 잔여 포인트 ${(state.cash - bg.price).toLocaleString("ko-KR")}점`);
+    } else {
+      setState((st) => ({ ...st, roomBackground: id }));
+      say(`${bg.name} 배경으로 바꿨어요`);
+    }
+    return null;
+  };
+
   const toggleMascot = () => setState((st) => ({ ...st, mascotInRoom: !st.mascotInRoom }));
 
   // 시즌 기록: 현재 측정 주의 최고 자산·수익률·리그 순위를 내 기록으로 남긴다.
@@ -551,7 +556,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, claimRelief, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyTheme, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyTheme, buyBackground, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
       {children}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>

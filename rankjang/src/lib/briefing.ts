@@ -1,52 +1,24 @@
 import { Stock, weekStart } from "./market";
+import { signalFactors, briefingSignalPct, SignalFactor } from "./signal";
 
-export type Factor = { title: string; detail: string };
+export type Factor = SignalFactor;
 
-// 실제 데이터(순위·점수·합의도·격차·수요)만으로 호재/악재 요인 산출
+// 호재/악재는 signal.ts의 같은 계산을 쓴다. 각 요인에 가격 영향(%p)이 붙어 있어
+// 브리핑 문구와 가격 움직임이 어긋나지 않는다. 수요 과열/저평가는 현재 수요 기준
+// 평균회귀 요인으로, 과열이면 매도 압력(-), 저평가면 매수 압력(+)으로 표시한다.
 export function factors(s: Stock, demandPct: number): { good: Factor[]; bad: Factor[] } {
-  const good: Factor[] = [], bad: Factor[] = [];
-  const hist = s.history;
-  const prev = hist.length >= 2 ? hist[hist.length - 2] : null;
-  const monthAgo = hist.length >= 5 ? hist[hist.length - 5] : hist[0];
-
-  if (s.previousRank != null) {
-    const d = s.previousRank - s.rank;
-    if (d > 0) good.push({ title: "전주 대비 순위 상승", detail: `${s.previousRank}위 → ${s.rank}위 (${d}계단 상승)` });
-    else if (d < 0) bad.push({ title: "전주 대비 순위 하락", detail: `${s.previousRank}위 → ${s.rank}위 (${-d}계단 하락)` });
-    else if (s.rank === 1) good.push({ title: "1위 유지", detail: "전주에 이어 이번 주도 1위, 배당 대상 종목이에요" });
-  }
-  if (monthAgo && monthAgo !== hist[hist.length - 1]) {
-    const rankMove = monthAgo.rank - s.rank;
-    if (rankMove >= 2) good.push({ title: "상승 추세", detail: `${monthAgo.week} ${monthAgo.rank}위에서 ${s.rank}위까지 올랐어요` });
-    else if (rankMove <= -2) bad.push({ title: "하락 추세", detail: `${monthAgo.week} ${monthAgo.rank}위에서 ${s.rank}위로 내려왔어요` });
-    const scoreMove = ((s.score - monthAgo.score) / Math.max(1, monthAgo.score)) * 100;
-    if (scoreMove >= 10) good.push({ title: "점수 증가", detail: `4주 전 ${monthAgo.score.toFixed(1)}점 → ${s.score}점 (+${scoreMove.toFixed(0)}%)` });
-    else if (scoreMove <= -10) bad.push({ title: "점수 감소", detail: `4주 전 ${monthAgo.score.toFixed(1)}점 → ${s.score}점 (${scoreMove.toFixed(0)}%)` });
-  }
-  if (s.consensusCount >= 5) good.push({ title: "AI 합의도 높음", detail: `AI 서비스 6곳 중 ${s.consensusCount}곳이 언급, 언급률 ${s.mentionRate}%` });
-  else if (s.consensusCount <= 2) bad.push({ title: "AI 합의도 낮음", detail: `AI 서비스 6곳 중 ${s.consensusCount}곳만 언급, 언급률 ${s.mentionRate}%` });
-
-  if (s.gapAbove != null && s.score > 0 && s.gapAbove / s.score < 0.08)
-    good.push({ title: "역전 가능 구간", detail: `위 종목과 점수 격차 ${s.gapAbove}점뿐이에요` });
-  if (s.gapBelow != null && s.score > 0 && s.gapBelow / s.score < 0.08)
-    bad.push({ title: "추월 위험 구간", detail: `아래 종목과 점수 격차 ${s.gapBelow}점뿐이에요` });
-  if (s.gapBelow != null && s.score > 0 && s.gapBelow / s.score >= 0.25)
-    good.push({ title: "아래와 격차 큼", detail: `아래 종목보다 ${s.gapBelow}점 앞서 있어요` });
-
-  if (demandPct >= 9) bad.push({ title: "수요 과열", detail: `수요 변동 +${demandPct.toFixed(1)}%로 기준가보다 비싸게 거래 중이에요` });
+  const { good, bad } = signalFactors(s);
+  const g = [...good], b = [...bad];
+  if (demandPct >= 9) b.push({ title: "수요 과열", detail: `수요 변동 +${demandPct.toFixed(1)}%로 기준가보다 비싸게 거래 중이에요`, impactPct: -0.8 });
   else if (demandPct <= -9 && s.momentum >= 0)
-    good.push({ title: "수요 저평가 구간", detail: `수요 변동 ${demandPct.toFixed(1)}%인데 순위는 버티고 있어요` });
-  if (s.volatility >= 2) bad.push({ title: "순위 변동성 큼", detail: `주당 평균 ${s.volatility}계단씩 순위가 흔들려요` });
-  else if (s.volatility <= 0.5 && s.rank <= 5) good.push({ title: "순위 안정적", detail: `주당 평균 순위 변동 ${s.volatility}계단으로 안정적이에요` });
-  if (prev && s.score > prev.score && s.rank === prev.rank)
-    good.push({ title: "점수만 상승 중", detail: `순위는 ${s.rank}위 유지, 점수는 ${prev.score.toFixed(1)} → ${s.score}점으로 올랐어요` });
-
-  return { good: good.slice(0, 4), bad: bad.slice(0, 4) };
+    g.push({ title: "수요 저평가 구간", detail: `수요 변동 ${demandPct.toFixed(1)}%인데 순위는 버티고 있어요`, impactPct: 0.8 });
+  const byImpact = (x: Factor, y: Factor) => Math.abs(y.impactPct) - Math.abs(x.impactPct);
+  return { good: g.sort(byImpact).slice(0, 4), bad: b.sort(byImpact).slice(0, 4) };
 }
 
-// 데이터 자동 생성 기사형 브리핑
-export function briefing(s: Stock, demandPct: number): { headline: string; body: string[] } {
+export function briefing(s: Stock, demandPct: number): { headline: string; body: string[]; signalPct: number } {
   const { good, bad } = factors(s, demandPct);
+  const signalPct = briefingSignalPct(s);
   const d = s.previousRank != null ? s.previousRank - s.rank : 0;
   let headline: string;
   if (s.rank === 1 && s.previousRank === 1) headline = `${s.name}, ${s.categoryName} 1위 굳히기… 배당 기대감`;
@@ -66,6 +38,8 @@ export function briefing(s: Stock, demandPct: number): { headline: string; body:
   ];
   if (good.length) body.push(`호재로는 ${good.map((f) => f.title).join(", ")}이(가) 꼽혀요.`);
   if (bad.length) body.push(`주의할 점은 ${bad.map((f) => f.title).join(", ")}이에요.`);
-  body.push(`현재 수요 변동은 ${demandPct >= 0 ? "+" : ""}${demandPct.toFixed(1)}%로, 다음 주 순위 발표 때 기준가가 재평가돼요.`);
-  return { headline, body };
+  // 신호와 가격 연동을 문구로 명시: 부호가 곧 압력 방향이다.
+  const pressure = signalPct > 0.3 ? "매수 압력이 우세해요" : signalPct < -0.3 ? "매도 압력이 우세해요" : "매수·매도 압력이 비슷해요";
+  body.push(`브리핑 신호는 ${signalPct >= 0 ? "+" : ""}${signalPct.toFixed(1)}%p로 ${pressure}. 이 신호가 수요 변동에 그대로 반영돼 현재 수요 변동은 ${demandPct >= 0 ? "+" : ""}${demandPct.toFixed(1)}%예요. 다음 주 순위 발표 때 기준가가 재평가돼요.`);
+  return { headline, body, signalPct };
 }
