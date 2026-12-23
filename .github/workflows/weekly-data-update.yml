@@ -27,6 +27,10 @@ on:
         description: "제품 질문 검색어(쉼표로 구분). 적으면 검색만 하고 끝냄"
         type: string
         default: ""
+      only:
+        description: "raw_only에서 받을 제품군 이름(쉼표로 구분, 비우면 전체)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -67,6 +71,7 @@ jobs:
         working-directory: rankjang
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          ONLY: ${{ inputs.only }}
         run: node scripts/fetch-situations.mjs
       - uses: actions/upload-artifact@v4
         with:

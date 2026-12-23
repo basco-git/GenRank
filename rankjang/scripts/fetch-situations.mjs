@@ -10,6 +10,9 @@ export const GROUPS = [
   { key: "products-home-coffee-machines", name: "커피머신" },
   { key: "products-home-water-purifiers", name: "정수기" },
   { key: "products-home-air", name: "공기청정기" },
+  { key: "products-electronics-tvs", name: "TV" },
+  { key: "products-electronics-computers", name: "노트북" },
+  { key: "products-electronics-audio", name: "이어폰" },
 ];
 
 const BASE = "https://www.genrank.com/api/v2";
@@ -35,7 +38,9 @@ async function main() {
   if (!process.env.GENRANK_API_KEY) throw new Error("GENRANK_API_KEY가 없습니다.");
   mkdirSync(RAW, { recursive: true });
   const expected = process.env.EXPECTED_WEEK || null;
-  for (const g of GROUPS) {
+  // ONLY를 주면 그 제품군만 받는다(새 제품군을 시험할 때 호출량 절약).
+  const only = (process.env.ONLY || "").split(",").filter(Boolean);
+  for (const g of GROUPS.filter((x) => !only.length || only.includes(x.name))) {
     const rankings = await get(`/categories/${g.key}/rankings?language=ko&limit=100`);
     if (expected && rankings.week_start !== expected) throw new Error(`${g.key}: ${rankings.week_start} != ${expected}`);
     const questions = await get(`/categories/${g.key}/questions?language=ko`);
