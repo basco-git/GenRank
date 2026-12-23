@@ -103,3 +103,25 @@ create table if not exists challenger_trades (
   created_at timestamptz not null default now()
 );
 create index if not exists challenger_trades_week_idx on challenger_trades (week, created_at desc);
+
+-- 챌린저 시즌 기록: 진행 중에는 현재 순위·수익률 미리보기를 남기고,
+-- 측정 주가 바뀌면 지난 시즌 행을 finalized=true로 확정한다.
+-- 앱이 첫 사용 때 자동 생성하므로 다시 실행하지 않아도 된다.
+create table if not exists challenger_season_results (
+  week text not null,
+  user_id text not null,
+  nickname text not null,
+  final_rank int,
+  league_size int,
+  profit_pct double precision,
+  total_value bigint,
+  cash bigint,
+  trades_count int not null default 0,
+  dividend_claims int not null default 0,
+  finalized boolean not null default false,
+  finalized_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (week, user_id)
+);
+create index if not exists challenger_season_results_week_idx
+  on challenger_season_results (week, final_rank);

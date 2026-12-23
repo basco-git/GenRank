@@ -709,3 +709,14 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
 @media(max-width:640px){.discovery-grid{grid-template-columns:1fr}.discovery-trade{width:100%}}
 .data-freshness{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge-stale{background:#fde68a;color:#92400e;white-space:normal}
+
+/* 주간 결산 카드: 판정 배지와 손익 열이 모바일에서도 잘리지 않게 한다.
+   전역 모바일 규칙(표 마지막 열 숨김)을 결산 표에서는 되돌리고 보유 열만 숨긴다. */
+.settlement-card{border-top:3px solid var(--accent)}
+.table-wrap table.settlement-table{min-width:520px}
+@media(max-width:640px){
+  .table-wrap table.settlement-table{min-width:0}
+  table.settlement-table th:last-child,table.settlement-table td:last-child{display:table-cell}
+  table.settlement-table .settle-qty{display:none}
+  table.settlement-table td{font-size:13px}
+}

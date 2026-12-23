@@ -10,6 +10,7 @@ import { STAGE_NAMES, STAGE_COLORS, fmtBadgeValue, BadgeProgress } from "@/lib/b
 import { BadgeArt } from "./badge-art";
 import { useBadgeProgress } from "./use-badges";
 import { ChallengerPanel, ChallengerPreview } from "./challenger";
+import { SettlementCard } from "./settlement";
 import type { ReactNode } from "react";
 import { StockRowsHead, StockTradeRow, LeagueTable } from "./market-rows";
 import { QtyStepper } from "./qty-stepper";
@@ -1025,6 +1026,8 @@ export function PortfolioView() {
   const g = useGame();
   const myGrade = useMyGrade();
   const router = useRouter();
+  const practiceRows = practiceLeagueRows(g);
+  const myPracticeRank = practiceRows.findIndex((r) => r.me) + 1;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rows = Object.entries(g.state.holdings).map(([id, h]) => {
     const s = stockById.get(id)!; const p = g.price(s);
@@ -1062,6 +1065,12 @@ export function PortfolioView() {
         <div className="kpi"><div className="v">{fmt(g.state.cash)}점</div><div className="l">보유 포인트</div></div>
         <div className="kpi"><div className="v">{fmt(g.dividendDue)}점</div><div className="l">받을 배당 (1위 유지 종목 2%)</div></div>
       </div>
+      <SettlementCard leagueLabel="연습 리그" nickname={g.state.nickname} week={weekStart}
+        holdings={g.state.holdings} priceOf={g.price}
+        totalValue={g.totalValue} profitPct={g.profitPct}
+        leagueRank={myPracticeRank > 0 ? myPracticeRank : null}
+        leagueSize={practiceRows.length}
+        dividendClaimed={g.state.dividendWeek === weekStart} />
       <PointRecoveryPanel />
       <MyGradePanel />
       <SeasonRecords />

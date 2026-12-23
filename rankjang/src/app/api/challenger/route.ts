@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   if (!databaseEnabled) {
     return NextResponse.json({ mode: "simulation", week: weekStart, googleLoginEnabled,
-      databaseEnabled, loggedIn: false, entries: [], feed: [], demandAdj: {}, me: null });
+      databaseEnabled, loggedIn: false, entries: [], feed: [], demandAdj: {}, me: null, history: [] });
   }
   try {
     await ensureChallengerTables();
@@ -24,7 +24,7 @@ export async function GET() {
   } catch (e) {
     console.error("challenger snapshot failed", e);
     return NextResponse.json({ mode: "error", week: weekStart, googleLoginEnabled,
-      databaseEnabled, loggedIn: false, entries: [], feed: [], demandAdj: {}, me: null,
+      databaseEnabled, loggedIn: false, entries: [], feed: [], demandAdj: {}, me: null, history: [],
       error: "challenger-market-failed" }, { status: 500 });
   }
 }

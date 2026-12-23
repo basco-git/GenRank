@@ -3,9 +3,10 @@
 // 연습 리그와 분리된 서버 포트폴리오로, 로그인 유저와 봇이 같은 시장에서 거래한다.
 // 5초 폴링으로 공유 수요·다른 유저 체결·순위를 받아 가격에 반영한다.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { categories, stockById, currentPrice, demandOf, fmt, pct, Stock } from "@/lib/market";
+import { categories, stockById, currentPrice, demandOf, fmt, pct, weekStart, Stock } from "@/lib/market";
 import { useGame } from "./game";
 import { StockRowsHead, StockTradeRow, StockPriceRow, LeagueTable } from "./market-rows";
+import { SettlementCard } from "./settlement";
 
 type Entry = {
   name: string; bot: boolean; me: boolean; style: string; fav: string;
@@ -14,13 +15,55 @@ type Entry = {
 };
 type FeedItem = { who: string; isBot: boolean; stockId: string; name: string; category: string;
   side: "buy" | "sell"; qty: number; price: number; at: number };
+type SeasonResult = {
+  week: string; nickname: string; finalRank: number | null; leagueSize: number | null;
+  profitPct: number | null; totalValue: number | null; finalized: boolean;
+};
 type Snapshot = {
   mode: string; week?: string; googleLoginEnabled?: boolean; databaseEnabled?: boolean;
   loggedIn?: boolean; humanCount?: number; botCount?: number;
   demandAdj: Record<string, number>; entries: Entry[]; feed: FeedItem[];
+  history?: SeasonResult[];
   me: null | { nickname: string; cash: number; holdings: Record<string, { qty: number; avg: number }>;
-    tradesCount: number; dividendClaims: number; totalValue: number; profitPct: number; dividendDue: number };
+    tradesCount: number; dividendClaims: number; dividendWeek?: string | null;
+    totalValue: number; profitPct: number; dividendDue: number };
 };
+
+// 역대 챌린저 시즌 기록: 서버(challenger_season_results)에 저장된 내 기록.
+// 진행 중 시즌은 현재 순위 미리보기, 지난 시즌은 확정된 최종 순위·수익률이다.
+function ChallengerSeasonHistory({ history }: { history: SeasonResult[] }) {
+  return (
+    <section className="panel" aria-label="역대 챌린저 시즌 기록" style={{ marginTop: 16 }}>
+      <h2>역대 챌린저 시즌 기록 <span className="sub">서버 저장</span></h2>
+      {history.length ? (
+        <div className="table-wrap">
+          <table className="stocks settlement-table">
+            <thead><tr>
+              <th style={{ textAlign: "left" }}>시즌 측정 주</th><th>최종 순위</th>
+              <th>수익률</th><th className="settle-qty">총 자산</th><th>상태</th>
+            </tr></thead>
+            <tbody>{history.map((r) => (
+              <tr key={r.week}>
+                <td style={{ textAlign: "left" }}><b>{r.week}</b></td>
+                <td>{r.finalRank ? `${r.finalRank}위${r.leagueSize ? ` / ${r.leagueSize}명` : ""}` : "기록 없음"}</td>
+                <td className={r.profitPct != null && r.profitPct >= 0 ? "up" : "down"}>
+                  {r.profitPct == null ? "-" : pct(r.profitPct)}</td>
+                <td className="settle-qty">{r.totalValue == null ? "-" : `${fmt(r.totalValue)}점`}</td>
+                <td>{r.finalized
+                  ? <span className="badge badge-up">확정</span>
+                  : <span className="badge badge-flat">진행 중 · 미리보기</span>}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="sub">아직 저장된 챌린저 시즌 기록이 없어요. 시즌이 진행되는 동안
+          현재 순위와 수익률이 서버에 기록되고, 새 측정 주로 바뀌면 최종 기록으로 확정돼요.</p>
+      )}
+      <p className="sub">시즌 기록은 서버에 저장돼 기기를 바꿔도 남고, 확정된 지난 시즌
+        기록은 다시 바뀌지 않아요.</p>
+    </section>
+  );
+}
 
 // 챌린저 가격 흐름 미니 차트. 연습 시장 Spark와 같은 방식(시드 곡선 + 실시간 누적)이다.
 function ChallengerSpark({ points }: { points: number[] }) {
@@ -251,6 +294,12 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
                 () => "챌린저 닉네임을 현재 닉네임으로 맞췄어요.")}>닉네임 동기화</button>
           </p>
 
+          <SettlementCard leagueLabel="챌린저 리그" nickname={me.nickname}
+            week={data.week ?? weekStart} holdings={me.holdings} priceOf={price}
+            totalValue={me.totalValue} profitPct={me.profitPct}
+            leagueRank={myRank >= 0 ? myRank + 1 : null} leagueSize={data.entries.length}
+            dividendClaimed={me.dividendWeek === (data.week ?? weekStart)} />
+
           {holdingRows.length > 0 && (
             <section className="panel" aria-label="챌린저 보유 종목" style={{ marginTop: 16 }}>
               <h2>내 챌린저 보유 종목</h2>
@@ -298,6 +347,8 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
           </section>
         </>
       )}
+
+      <ChallengerSeasonHistory history={data.history ?? []} />
 
       <div className="grid" style={{ marginTop: 16 }}>
         <section className="panel" aria-label="챌린저 체결 피드">

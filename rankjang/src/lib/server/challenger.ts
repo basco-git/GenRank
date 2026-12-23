@@ -14,6 +14,12 @@
 //   체결 한 건의 수요 영향 = 방향 × clamp(수량 × 0.04, 0.1, 1.5)%p.
 // - 측정 주(weekStart)가 바뀌면 새 시즌: 계정·봇 포트폴리오가 시작 포인트로
 //   초기화되고 수요 조정도 0부터 다시 쌓인다.
+// - 시즌 기록(challenger_season_results): 시즌 진행 중에는 스냅샷마다 사람
+//   전원의 현재 순위·수익률을 미리보기 기록으로 남기고(30초 간격 제한),
+//   측정 주가 바뀌면 지난 시즌 기록을 최종 기록으로 확정한다. 확정은
+//   시즌 전환 후 첫 스냅샷/참가 때 자동 실행되며, 확정된 기록은 다시
+//   덮어쓰지 않는다. 새 주 가격으로 옛 시즌을 재계산하지 않으므로 최종
+//   기록은 전환 직전 마지막 스냅샷 기준이다.
 import { sql, databaseEnabled } from "./db";
 import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
 import { briefingSignalPct, signalBuyBias } from "@/lib/signal";
@@ -65,6 +71,16 @@ export function ensureChallengerTables(): Promise<void> {
         qty int not null, price bigint not null, created_at timestamptz not null default now())`;
       await sql!`create index if not exists challenger_trades_week_idx
         on challenger_trades (week, created_at desc)`;
+      await sql!`create table if not exists challenger_season_results (
+        week text not null, user_id text not null, nickname text not null,
+        final_rank int, league_size int,
+        profit_pct double precision, total_value bigint, cash bigint,
+        trades_count int not null default 0, dividend_claims int not null default 0,
+        finalized boolean not null default false, finalized_at timestamptz,
+        updated_at timestamptz not null default now(),
+        primary key (week, user_id))`;
+      await sql!`create index if not exists challenger_season_results_week_idx
+        on challenger_season_results (week, final_rank)`;
     })().catch((e) => { tablesReady = null; throw e; });
   }
   return tablesReady;
@@ -109,6 +125,76 @@ function cleanHoldings(raw: unknown): Record<string, Holding> {
   return out;
 }
 
+// ---- 챌린저 시즌 기록: 진행 중 미리보기 저장 + 시즌 전환 시 확정 ----
+export type SeasonResult = {
+  week: string; nickname: string; finalRank: number | null; leagueSize: number | null;
+  profitPct: number | null; totalValue: number | null; finalized: boolean;
+};
+type Standing = {
+  userId: string; nickname: string; rank: number; leagueSize: number;
+  profitPct: number; totalValue: number; cash: number;
+  tradesCount: number; dividendClaims: number;
+};
+
+let lastStandingsWriteAt = 0;
+let lastFinalizeCheckAt = 0;
+
+// 지난 시즌 기록을 최종 기록으로 확정한다. 미리보기 기록이 없는 지난 시즌
+// 계정(기록 기능 도입 전 등)은 순위·수익률을 지어내지 않고 참가 사실만
+// 남긴다(final_rank/profit_pct null). 계정이 새 시즌 참가로 덮어써지기
+// 전에 불러야 하므로 joinChallenger에서도 강제 실행한다.
+export async function finalizePastSeasons(force = false): Promise<void> {
+  const now = Date.now();
+  if (!force && now - lastFinalizeCheckAt < 60_000) return;
+  lastFinalizeCheckAt = now;
+  await sql!`insert into challenger_season_results (week, user_id, nickname, finalized, finalized_at)
+    select week, user_id, nickname, true, now()
+    from challenger_accounts where week <> ${weekStart}
+    on conflict (week, user_id) do nothing`;
+  await sql!`update challenger_season_results
+    set finalized = true, finalized_at = now(), updated_at = now()
+    where week <> ${weekStart} and not finalized`;
+}
+
+// 현재 시즌 사람 전원의 순위·수익률을 미리보기 기록으로 남긴다.
+// 폴링(5초)마다 쓰지 않도록 인스턴스당 30초 간격으로 제한하고,
+// 확정된 기록은 덮어쓰지 않는다.
+async function recordProvisionalStandings(standings: Standing[]): Promise<void> {
+  const now = Date.now();
+  if (!standings.length || now - lastStandingsWriteAt < 30_000) return;
+  lastStandingsWriteAt = now;
+  for (const s of standings) {
+    await sql!`insert into challenger_season_results
+      (week, user_id, nickname, final_rank, league_size, profit_pct, total_value,
+       cash, trades_count, dividend_claims)
+      values (${weekStart}, ${s.userId}, ${s.nickname}, ${s.rank}, ${s.leagueSize},
+        ${s.profitPct}, ${s.totalValue}, ${s.cash}, ${s.tradesCount}, ${s.dividendClaims})
+      on conflict (week, user_id) do update set
+        nickname = excluded.nickname, final_rank = excluded.final_rank,
+        league_size = excluded.league_size, profit_pct = excluded.profit_pct,
+        total_value = excluded.total_value, cash = excluded.cash,
+        trades_count = excluded.trades_count,
+        dividend_claims = excluded.dividend_claims, updated_at = now()
+      where not challenger_season_results.finalized`;
+  }
+}
+
+export async function mySeasonHistory(userId: string): Promise<SeasonResult[]> {
+  const rows = await sql!`select week, nickname, final_rank as "finalRank",
+    league_size as "leagueSize", profit_pct as "profitPct",
+    total_value as "totalValue", finalized
+    from challenger_season_results where user_id = ${userId}
+    order by week desc limit 24`;
+  return rows.map((r: any) => ({
+    week: r.week, nickname: r.nickname,
+    finalRank: r.finalRank == null ? null : Number(r.finalRank),
+    leagueSize: r.leagueSize == null ? null : Number(r.leagueSize),
+    profitPct: r.profitPct == null ? null : Math.round(Number(r.profitPct) * 10) / 10,
+    totalValue: r.totalValue == null ? null : Number(r.totalValue),
+    finalized: Boolean(r.finalized),
+  }));
+}
+
 // ---- 사람 계정 ----
 export async function getAccount(userId: string): Promise<Account | null> {
   const rows = await sql!`select user_id as "userId", week, nickname, cash, holdings,
@@ -123,6 +209,8 @@ export async function getAccount(userId: string): Promise<Account | null> {
 }
 
 export async function joinChallenger(userId: string, email: string | null, nickname: string): Promise<Account> {
+  // 새 시즌 참가가 지난 시즌 계정을 덮어쓰기 전에 지난 시즌 기록을 확정한다
+  await finalizePastSeasons(true);
   await sql!`insert into users (id, email, nickname) values (${userId}, ${email}, ${nickname})
     on conflict (id) do update set email = excluded.email, nickname = excluded.nickname`;
   // 새 시즌이면 시작 포인트로 초기화, 같은 시즌 재참가는 기존 포트폴리오 유지
@@ -334,8 +422,10 @@ export async function claimChallengerDividend(userId: string) {
   return { ok: true as const, due, account };
 }
 
-// ---- 시장 스냅샷: 수요, 체결 피드, 순위, 내 계정 ----
+// ---- 시장 스냅샷: 수요, 체결 피드, 순위, 내 계정, 시즌 기록 ----
 export async function challengerSnapshot(userId: string | null) {
+  // 시즌이 바뀌었으면 지난 시즌 기록부터 확정한다 (실패해도 스냅샷은 반환)
+  await finalizePastSeasons().catch((e) => console.error("season finalize failed", e));
   const adj = await demandMap();
   const humans = await humanCount();
   const count = botCountFor(humans);
@@ -343,22 +433,34 @@ export async function challengerSnapshot(userId: string | null) {
   const accountRows = await sql!`select user_id as "userId", nickname, cash, holdings,
     trades_count as "tradesCount", dividend_claims as "dividendClaims"
     from challenger_accounts where week = ${weekStart}`;
-  const entry = (name: string, bot: boolean, me: boolean, cash: number,
+  const entry = (id: string | null, name: string, bot: boolean, me: boolean, cash: number,
     holdings: Record<string, Holding>, trades: number, dividends: number, style = "", fav = "") => {
     const total = valueOf(cash, holdings, adj);
     const profitPct = profitOf(total);
     const score = gradeScore({ profitPct, trades, holdings: Object.keys(holdings).length, dividendClaims: dividends });
     const grade = gradeFor(score.total);
-    return { name, bot, me, style, fav, profitPct: Math.round(profitPct * 10) / 10,
+    return { id, cash, trades, dividends, name, bot, me, style, fav,
+      profitPct: Math.round(profitPct * 10) / 10,
       totalValue: Math.round(total), gradeName: grade.name, gradeTitle: grade.title,
       gradeColor: grade.color, gradeBg: grade.bg, gradeFrame: grade.frame, score: score.total };
   };
-  const entries = [
-    ...accountRows.map((r: any) => entry(r.nickname, false, userId !== null && r.userId === userId,
+  const ranked = [
+    ...accountRows.map((r: any) => entry(r.userId, r.nickname, false,
+      userId !== null && r.userId === userId,
       Number(r.cash), cleanHoldings(r.holdings), Number(r.tradesCount), Number(r.dividendClaims))),
-    ...bots.map((b) => entry(botName(PLAYERS[b.botId].name), true, false, b.cash, b.holdings,
+    ...bots.map((b) => entry(null, botName(PLAYERS[b.botId].name), true, false, b.cash, b.holdings,
       b.tradesCount, b.dividendClaims, PLAYERS[b.botId].style, PLAYERS[b.botId].favCategoryName)),
   ].sort((a, b) => b.profitPct - a.profitPct || b.totalValue - a.totalValue);
+  // 유저 ID·현금 등 내부 필드는 클라이언트 응답에서 제외한다
+  const entries = ranked.map(({ id: _id, cash: _cash, trades: _trades, dividends: _div, ...rest }) => rest);
+  // 현재 시즌 순위·수익률을 시즌 기록 미리보기로 서버에 남긴다
+  const standings: Standing[] = ranked.flatMap((e, i) => e.id ? [{
+    userId: e.id, nickname: e.name, rank: i + 1, leagueSize: ranked.length,
+    profitPct: e.profitPct, totalValue: e.totalValue, cash: e.cash,
+    tradesCount: e.trades, dividendClaims: e.dividends,
+  }] : []);
+  await recordProvisionalStandings(standings)
+    .catch((e) => console.error("season standings record failed", e));
 
   const feedRows = await sql!`select actor_name as "who", is_bot as "isBot", stock_id as "stockId",
     side, qty, price, extract(epoch from created_at) * 1000 as at
@@ -378,10 +480,16 @@ export async function challengerSnapshot(userId: string | null) {
         return s && s.rank === 1 && s.previousRank === 1 ? sum + Math.round(priceWith(s, adj) * h.qty * 0.02) : sum;
       }, 0)
     : 0;
+  const history = userId
+    ? await mySeasonHistory(userId).catch((e) => {
+        console.error("season history failed", e); return [] as SeasonResult[]; })
+    : [];
   return {
     week: weekStart, humanCount: humans, botCount: count, demandAdj: adj, entries, feed,
+    history,
     me: me ? { nickname: me.nickname, cash: me.cash, holdings: me.holdings,
       tradesCount: me.tradesCount, dividendClaims: me.dividendClaims,
+      dividendWeek: me.dividendWeek,
       totalValue: Math.round(myTotal!), profitPct: Math.round(profitOf(myTotal!) * 10) / 10,
       dividendDue } : null,
   };
