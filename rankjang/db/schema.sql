@@ -71,8 +71,10 @@ create table if not exists challenger_accounts (
   trades_count int not null default 0,
   dividend_claims int not null default 0,
   dividend_week text,
+  version int not null default 0,  -- 동시성 제어: 거래·배당·참가 때마다 증가
   updated_at timestamptz not null default now()
 );
+-- 기존 DB에는 앱이 첫 사용 때 alter table로 version 컬럼을 추가한다.
 create table if not exists challenger_bots (
   week text not null,
   bot_id int not null,
@@ -125,3 +127,24 @@ create table if not exists challenger_season_results (
 );
 create index if not exists challenger_season_results_week_idx
   on challenger_season_results (week, final_rank);
+
+-- 챌린저 거래 멱등 키 선점: 같은 키 재요청은 중복 체결 없이 기존 결과를
+-- 돌려준다. 검증 실패 시 선점 행은 같은 트랜잭션에서 지워지고, 완료 행은
+-- 30일 뒤 앱이 정리한다. 앱이 첫 사용 때 자동 생성한다.
+create table if not exists challenger_idempotency (
+  user_id text not null,
+  idem_key text not null,
+  week text not null,
+  action text not null check (action in ('trade','dividend')),
+  stock_id text,
+  side text,
+  qty int,
+  price bigint,
+  due bigint,
+  status text not null default 'pending' check (status in ('pending','completed')),
+  attempt_id text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, idem_key)
+);
+create index if not exists challenger_idempotency_created_idx
+  on challenger_idempotency (created_at);

@@ -10,7 +10,9 @@
     "build-data": "node scripts/build-data.mjs",
     "check-new-week": "node scripts/check-new-week.mjs",
     "test-weekly": "node --test scripts/test-weekly-update.mjs",
-    "test-settlement": "node --test scripts/test-settlement.mjs"
+    "test-settlement": "node --test scripts/test-settlement.mjs",
+    "test-concurrency": "node --test scripts/test-concurrency.mjs",
+    "test-concurrency-db": "node --test scripts/test-concurrency-db.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

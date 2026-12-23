@@ -14,6 +14,13 @@
 //   체결 한 건의 수요 영향 = 방향 × clamp(수량 × 0.04, 0.1, 1.5)%p.
 // - 측정 주(weekStart)가 바뀌면 새 시즌: 계정·봇 포트폴리오가 시작 포인트로
 //   초기화되고 수요 조정도 0부터 다시 쌓인다.
+// - 거래 동시성: Neon HTTP 드라이버는 대화형 트랜잭션이 없어
+//   sql.transaction 배치 트랜잭션 안에서 멱등 키 선점
+//   (challenger_idempotency) + 조건부·상대 업데이트로 확정한다.
+//   두 탭/연타 동시 거래는 계정 행 잠금으로 직렬화되고, 같은 멱등 키
+//   재요청은 중복 체결 없이 저장된 기존 결과를 돌려준다. 배당은
+//   version 조건부 업데이트로 한 번만 지급한다. 상세 설계와 SQL 빌더는
+//   src/lib/concurrency.mjs 참고.
 // - 시즌 기록(challenger_season_results): 시즌 진행 중에는 스냅샷마다 사람
 //   전원의 현재 순위·수익률을 미리보기 기록으로 남기고(30초 간격 제한),
 //   측정 주가 바뀌면 지난 시즌 기록을 최종 기록으로 확정한다. 확정은
@@ -21,7 +28,12 @@
 //   덮어쓰지 않는다. 새 주 가격으로 옛 시즌을 재계산하지 않으므로 최종
 //   기록은 전환 직전 마지막 스냅샷 기준이다.
 import { sql, databaseEnabled } from "./db";
-import { allStocks, stockById, currentPrice, clampDemand, weekStart, Stock } from "@/lib/market";
+import { allStocks, stockById, weekStart, Stock } from "@/lib/market";
+import {
+  impactPct, demandBounds, accumulateDemandAdj, priceFromAdj,
+  isValidIdempotencyKey, newIdempotencyKey, classifyStoredIdempotency,
+  buildTradeQueries, buildDividendQueries, StoredIdempotency,
+} from "@/lib/concurrency.mjs";
 import { briefingSignalPct, signalBuyBias } from "@/lib/signal";
 import { PLAYERS, Player, botName } from "@/lib/players";
 import { gradeScore, gradeFor } from "@/lib/grade";
@@ -34,6 +46,7 @@ export type Holding = { qty: number; avg: number };
 export type Account = {
   userId: string; nickname: string; cash: number; holdings: Record<string, Holding>;
   tradesCount: number; dividendClaims: number; dividendWeek: string | null;
+  version: number; // 동시성 제어용: 거래·배당·참가 때마다 1씩 증가
 };
 type BotRow = {
   botId: number; cash: number; holdings: Record<string, Holding>;
@@ -81,22 +94,40 @@ export function ensureChallengerTables(): Promise<void> {
         primary key (week, user_id))`;
       await sql!`create index if not exists challenger_season_results_week_idx
         on challenger_season_results (week, final_rank)`;
+      // 동시성: 계정 version(배당 조건부 업데이트)과 멱등 키 선점 테이블
+      await sql!`alter table challenger_accounts
+        add column if not exists version int not null default 0`;
+      await sql!`create table if not exists challenger_idempotency (
+        user_id text not null, idem_key text not null,
+        week text not null, action text not null check (action in ('trade','dividend')),
+        stock_id text, side text, qty int, price bigint, due bigint,
+        status text not null default 'pending' check (status in ('pending','completed')),
+        attempt_id text not null,
+        created_at timestamptz not null default now(),
+        primary key (user_id, idem_key))`;
+      await sql!`create index if not exists challenger_idempotency_created_idx
+        on challenger_idempotency (created_at)`;
+      // 오래된 멱등 키는 정리한다. 30일 지난 같은 키 재요청은 새 거래로 본다.
+      await sql!`delete from challenger_idempotency
+        where created_at < now() - interval '30 days'`;
     })().catch((e) => { tablesReady = null; throw e; });
   }
   return tablesReady;
 }
 
-const impactPct = (qty: number) => Math.max(0.1, Math.min(1.5, qty * 0.04));
-
-// 공유 수요 조정을 원자적으로 누적한다. 총 수요 변동이 ±20%를 넘지 않게
-// 종목별 브리핑 신호를 감안한 조정 범위로 제한한다.
+// 공유 수요 조정을 원자적으로 누적한다(upsert 한 문장). 총 수요 변동이
+// ±20%를 넘지 않게 종목별 브리핑 신호를 감안한 조정 범위로 SQL 안에서
+// 제한하므로 동시 누적에도 상한을 넘거나 덮어써지지 않는다.
+// 사람 거래는 같은 누적을 멱등 선점 가드와 함께 배치 트랜잭션에 넣는다
+// (concurrency.mjs buildTradeQueries), 봇 거래는 이 함수를 쓴다.
 async function applyDemand(stock: Stock, side: "buy" | "sell", qty: number) {
   const signal = briefingSignalPct(stock);
   const delta = impactPct(qty) * (side === "buy" ? 1 : -1);
+  const { lo, hi } = demandBounds(signal);
   await sql!`insert into challenger_demand (week, stock_id, adj)
-    values (${weekStart}, ${stock.id}, ${Math.max(-20 - signal, Math.min(20 - signal, delta))})
+    values (${weekStart}, ${stock.id}, ${accumulateDemandAdj(signal, 0, delta)})
     on conflict (week, stock_id) do update
-    set adj = least(${20 - signal}, greatest(${-20 - signal}, challenger_demand.adj + ${delta})),
+    set adj = least(${hi}, greatest(${lo}, challenger_demand.adj + ${delta})),
         updated_at = now()`;
 }
 
@@ -105,7 +136,9 @@ export async function demandMap(): Promise<Record<string, number>> {
   return Object.fromEntries(rows.map((r: any) => [r.stockId, Number(r.adj)]));
 }
 
-const priceWith = (s: Stock, adj: Record<string, number>) => currentPrice(s, adj[s.id] || 0);
+// priceFromAdj는 SQL 체결가 식의 JS 거울이라 화면 가격과 체결가가 같은 공식을 쓴다
+const priceWith = (s: Stock, adj: Record<string, number>) =>
+  priceFromAdj(s.basePrice, briefingSignalPct(s), adj[s.id] || 0);
 const valueOf = (cash: number, holdings: Record<string, Holding>, adj: Record<string, number>) =>
   cash + Object.entries(holdings).reduce((sum, [id, h]) => {
     const s = stockById.get(id);
@@ -196,16 +229,22 @@ export async function mySeasonHistory(userId: string): Promise<SeasonResult[]> {
 }
 
 // ---- 사람 계정 ----
+function accountFromRow(userId: string, r: any): Account {
+  return { userId, nickname: r.nickname, cash: Number(r.cash),
+    holdings: cleanHoldings(r.holdings), tradesCount: Number(r.tradesCount),
+    dividendClaims: Number(r.dividendClaims), dividendWeek: r.dividendWeek,
+    version: Number(r.version ?? 0) };
+}
+
 export async function getAccount(userId: string): Promise<Account | null> {
   const rows = await sql!`select user_id as "userId", week, nickname, cash, holdings,
-    trades_count as "tradesCount", dividend_claims as "dividendClaims", dividend_week as "dividendWeek"
+    trades_count as "tradesCount", dividend_claims as "dividendClaims",
+    dividend_week as "dividendWeek", version
     from challenger_accounts where user_id = ${userId}`;
   if (!rows.length) return null;
   const r: any = rows[0];
   if (r.week !== weekStart) return null; // 지난 시즌 계정은 새 시즌 참가 전 상태
-  return { userId: r.userId, nickname: r.nickname, cash: Number(r.cash),
-    holdings: cleanHoldings(r.holdings), tradesCount: Number(r.tradesCount),
-    dividendClaims: Number(r.dividendClaims), dividendWeek: r.dividendWeek };
+  return accountFromRow(r.userId, r);
 }
 
 export async function joinChallenger(userId: string, email: string | null, nickname: string): Promise<Account> {
@@ -223,6 +262,7 @@ export async function joinChallenger(userId: string, email: string | null, nickn
       trades_count = case when challenger_accounts.week = ${weekStart} then challenger_accounts.trades_count else 0 end,
       dividend_claims = case when challenger_accounts.week = ${weekStart} then challenger_accounts.dividend_claims else 0 end,
       dividend_week = case when challenger_accounts.week = ${weekStart} then challenger_accounts.dividend_week else null end,
+      version = challenger_accounts.version + 1,
       week = ${weekStart}, updated_at = now()`;
   return (await getAccount(userId))!;
 }
@@ -299,7 +339,10 @@ function stockForBot(p: Player, bot: BotRow): Stock {
 }
 
 // 봇 시장 전진: 마지막 틱에서 BOT_TICK_MS가 지났을 때만, 한 요청이 선점해 실행한다.
-// 오래 비었으면 그만큼 더 거래하되 한 번에 최대 12건으로 제한한다.
+// 선점은 조건부 업데이트 한 문장이라 동시 폴링 중 한 요청만 returning 행을 받는다.
+// 봇 포트폴리오를 쓰는 쪽은 이 선점자뿐이라 봇 현금·보유 덮어쓰기 경합이 없다
+// (단, 틱 실행이 BOT_TICK_MS를 넘기면 다음 틱과 겹칠 수 있어 틱당 체결 수를
+// 6건으로 제한해 실행 시간을 간격보다 훨씬 짧게 유지한다).
 export async function advanceBots(): Promise<void> {
   const humans = await humanCount();
   const count = botCountFor(humans);
@@ -353,7 +396,8 @@ export async function advanceBots(): Promise<void> {
       bot.cash += price * qty;
     }
     bot.tradesCount += 1;
-    adj[s.id] = clampDemand(briefingSignalPct(s) + (adj[s.id] || 0) + impactPct(qty) * (side === "buy" ? 1 : -1)) - briefingSignalPct(s);
+    adj[s.id] = accumulateDemandAdj(briefingSignalPct(s), adj[s.id] || 0,
+      impactPct(qty) * (side === "buy" ? 1 : -1));
     trades.push({ bot, stock: s, side, qty, price });
   }
   if (!trades.length) return;
@@ -371,56 +415,119 @@ export async function advanceBots(): Promise<void> {
   }
 }
 
-// ---- 사람 거래 ----
-export async function tradeChallenger(userId: string, stockId: string, side: "buy" | "sell", qty: number) {
-  const stock = stockById.get(stockId);
-  if (!stock) return { ok: false as const, message: "종목을 찾을 수 없어요." };
-  const account = await getAccount(userId);
-  if (!account) return { ok: false as const, message: "먼저 챌린저 리그에 참가해 주세요." };
-  const adj = await demandMap();
-  const price = priceWith(stock, adj);
-  if (side === "buy") {
-    const cost = price * qty;
-    if (cost > account.cash) return { ok: false as const,
-      message: `챌린저 포인트가 ${(cost - account.cash).toLocaleString("ko-KR")}점 부족해요. 최대 ${Math.floor(account.cash / price)}주까지 매수할 수 있어요.` };
-    const h = account.holdings[stockId] || { qty: 0, avg: 0 };
-    account.holdings[stockId] = { qty: h.qty + qty, avg: (h.avg * h.qty + cost) / (h.qty + qty) };
-    account.cash -= cost;
-  } else {
-    const h = account.holdings[stockId];
-    if (!h || qty > h.qty) return { ok: false as const, message: "보유 수량보다 많이 팔 수 없어요." };
-    if (h.qty - qty <= 0) delete account.holdings[stockId];
-    else account.holdings[stockId] = { ...h, qty: h.qty - qty };
-    account.cash += price * qty;
-  }
-  account.tradesCount += 1;
-  await sql!`update challenger_accounts set cash = ${account.cash},
-    holdings = ${JSON.stringify(account.holdings)}::jsonb,
-    trades_count = ${account.tradesCount}, updated_at = now()
-    where user_id = ${userId} and week = ${weekStart}`;
-  await applyDemand(stock, side, qty);
-  await sql!`insert into challenger_trades (week, actor_id, actor_name, is_bot, stock_id, side, qty, price)
-    values (${weekStart}, ${userId}, ${account.nickname}, false, ${stockId}, ${side}, ${qty}, ${price})`;
-  return { ok: true as const, price, account };
+// ---- 사람 거래 (원자화 + 멱등 키) ----
+// 클라이언트가 거래마다 멱등 키를 만들어 보낸다. 같은 키 재요청(타임아웃
+// 후 재전송 등)은 중복 체결 없이 저장된 기존 체결가를 돌려준다.
+// 키가 없거나 형식이 틀리면 서버가 새 키를 만들어 원자 경로만 보장한다
+// (라우트는 형식 오류 키를 400으로 먼저 거른다).
+async function storedIdempotency(userId: string, idemKey: string): Promise<StoredIdempotency | null> {
+  const rows = await sql!`select action, stock_id as "stockId", side, qty, price, due,
+    status, attempt_id as "attemptId", week
+    from challenger_idempotency where user_id = ${userId} and idem_key = ${idemKey}`;
+  return rows.length ? (rows[0] as StoredIdempotency) : null;
 }
 
-export async function claimChallengerDividend(userId: string) {
+const IDEMPOTENCY_CONFLICT = "같은 멱등 키로 다른 요청이 이미 처리됐어요. 새로고침한 뒤 다시 시도해 주세요.";
+const MAX_ATTEMPTS = 3;
+
+export async function tradeChallenger(userId: string, stockId: string, side: "buy" | "sell",
+  qty: number, idempotencyKey?: string) {
+  const stock = stockById.get(stockId);
+  if (!stock) return { ok: false as const, message: "종목을 찾을 수 없어요." };
+  const idemKey = isValidIdempotencyKey(idempotencyKey) ? idempotencyKey : newIdempotencyKey();
+  const request = { action: "trade" as const, stockId, side, qty };
+  // 이미 완료된 같은 키면 트랜잭션 없이 기존 결과 반환 (시즌이 바뀌었어도)
+  const priorStored = await storedIdempotency(userId, idemKey);
+  const prior = classifyStoredIdempotency(priorStored, request);
+  if (prior === "duplicate") {
+    return { ok: true as const, price: Number(priorStored!.price), duplicate: true,
+      account: await getAccount(userId) };
+  }
+  if (prior === "conflict") return { ok: false as const, message: IDEMPOTENCY_CONFLICT };
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const queries = buildTradeQueries({
+      userId, idemKey, attemptId: newIdempotencyKey(), week: weekStart,
+      stockId, side, qty, basePrice: stock.basePrice, signal: briefingSignalPct(stock),
+    });
+    // 선점 → 조건부 계정 업데이트 → 수요 누적 → 체결 기록 → 정리 → 저장 행 조회.
+    // 한 배치 트랜잭션이라 전부 확정되거나 전부 롤백된다.
+    const results = await sql!.transaction(queries.map((q) => sql!.query(q.text, q.params)));
+    const execRow: any = results[1][0];
+    if (Number(execRow?.executed) === 1) {
+      return { ok: true as const, price: Number(execRow.price), duplicate: false,
+        account: accountFromRow(userId, execRow) };
+    }
+    const stored = (results[5][0] ?? null) as StoredIdempotency | null;
+    const outcome = classifyStoredIdempotency(stored, request);
+    if (outcome === "duplicate") {
+      return { ok: true as const, price: Number(stored!.price), duplicate: true,
+        account: await getAccount(userId) };
+    }
+    if (outcome === "conflict") return { ok: false as const, message: IDEMPOTENCY_CONFLICT };
+    if (outcome === "pending") continue; // 다른 시도가 확정 중이면 같은 키로 재시도
+    // none: 검증 실패로 선점이 지워진 상태. 최신 계정으로 이유를 안내한다.
+    const account = await getAccount(userId);
+    if (!account) return { ok: false as const, message: "먼저 챌린저 리그에 참가해 주세요." };
+    if (side === "sell") return { ok: false as const, message: "보유 수량보다 많이 팔 수 없어요." };
+    const price = priceWith(stock, await demandMap());
+    const cost = price * qty;
+    return { ok: false as const,
+      message: `챌린저 포인트가 ${Math.max(0, cost - account.cash).toLocaleString("ko-KR")}점 부족해요. 최대 ${Math.floor(account.cash / price)}주까지 매수할 수 있어요.` };
+  }
+  return { ok: false as const,
+    message: "동시에 들어온 거래와 겹쳐 처리하지 못했어요. 체결됐는지 확인한 뒤 다시 시도해 주세요." };
+}
+
+export async function claimChallengerDividend(userId: string, idempotencyKey?: string) {
+  const idemKey = isValidIdempotencyKey(idempotencyKey) ? idempotencyKey : newIdempotencyKey();
+  const request = { action: "dividend" as const };
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    // 같은 키로 이미 지급됐으면 중복 지급 없이 기존 지급액 반환
+    const priorStored = await storedIdempotency(userId, idemKey);
+    const prior = classifyStoredIdempotency(priorStored, request);
+    if (prior === "duplicate") {
+      return { ok: true as const, due: Number(priorStored!.due), duplicate: true,
+        account: await getAccount(userId) };
+    }
+    if (prior === "conflict") return { ok: false as const, message: IDEMPOTENCY_CONFLICT };
+    const account = await getAccount(userId);
+    if (!account) return { ok: false as const, message: "먼저 챌린저 리그에 참가해 주세요." };
+    if (account.dividendWeek === weekStart) {
+      return { ok: false as const, message: "이번 주 배당은 이미 받았어요." };
+    }
+    const adj = await demandMap();
+    const due = Object.entries(account.holdings).reduce((sum, [id, h]) => {
+      const s = stockById.get(id);
+      return s && s.rank === 1 && s.previousRank === 1 ? sum + Math.round(priceWith(s, adj) * h.qty * 0.02) : sum;
+    }, 0);
+    if (due <= 0) return { ok: false as const, message: "받을 배당이 없어요. 1위를 유지한 종목 보유자에게 지급돼요." };
+    // version 조건부 업데이트: 읽은 뒤 동시 거래/배당이 끼면 실패하고,
+    // 선점이 지워진 상태로 다음 시도에서 다시 읽어 재계산한다.
+    const queries = buildDividendQueries({
+      userId, idemKey, attemptId: newIdempotencyKey(), week: weekStart,
+      due, version: account.version,
+    });
+    const results = await sql!.transaction(queries.map((q) => sql!.query(q.text, q.params)));
+    const execRow: any = results[1][0];
+    if (Number(execRow?.executed) === 1) {
+      return { ok: true as const, due, duplicate: false, account: accountFromRow(userId, execRow) };
+    }
+    const stored = (results[3][0] ?? null) as StoredIdempotency | null;
+    const outcome = classifyStoredIdempotency(stored, request);
+    if (outcome === "duplicate") {
+      return { ok: true as const, due: Number(stored!.due), duplicate: true,
+        account: await getAccount(userId) };
+    }
+    if (outcome === "conflict") return { ok: false as const, message: IDEMPOTENCY_CONFLICT };
+    // pending/none: 상태가 바뀌었으므로 다시 읽어 판단한다
+  }
   const account = await getAccount(userId);
-  if (!account) return { ok: false as const, message: "먼저 챌린저 리그에 참가해 주세요." };
-  if (account.dividendWeek === weekStart) return { ok: false as const, message: "이번 주 배당은 이미 받았어요." };
-  const adj = await demandMap();
-  const due = Object.entries(account.holdings).reduce((sum, [id, h]) => {
-    const s = stockById.get(id);
-    return s && s.rank === 1 && s.previousRank === 1 ? sum + Math.round(priceWith(s, adj) * h.qty * 0.02) : sum;
-  }, 0);
-  if (due <= 0) return { ok: false as const, message: "받을 배당이 없어요. 1위를 유지한 종목 보유자에게 지급돼요." };
-  account.cash += due;
-  account.dividendClaims += 1;
-  account.dividendWeek = weekStart;
-  await sql!`update challenger_accounts set cash = ${account.cash},
-    dividend_claims = ${account.dividendClaims}, dividend_week = ${weekStart}, updated_at = now()
-    where user_id = ${userId} and week = ${weekStart}`;
-  return { ok: true as const, due, account };
+  if (account?.dividendWeek === weekStart) {
+    return { ok: false as const, message: "이번 주 배당은 이미 받았어요." };
+  }
+  return { ok: false as const,
+    message: "동시에 들어온 거래와 겹쳐 배당을 처리하지 못했어요. 잠시 후 다시 시도해 주세요." };
 }
 
 // ---- 시장 스냅샷: 수요, 체결 피드, 순위, 내 계정, 시즌 기록 ----

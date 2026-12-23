@@ -4,6 +4,7 @@
 // 5초 폴링으로 공유 수요·다른 유저 체결·순위를 받아 가격에 반영한다.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { categories, stockById, currentPrice, demandOf, fmt, pct, weekStart, Stock } from "@/lib/market";
+import { newIdempotencyKey } from "@/lib/concurrency.mjs";
 import { useGame } from "./game";
 import { StockRowsHead, StockTradeRow, StockPriceRow, LeagueTable } from "./market-rows";
 import { SettlementCard } from "./settlement";
@@ -137,6 +138,11 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
   const [authExpired, setAuthExpired] = useState(false);
   const [lastOkAt, setLastOkAt] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  // 응답을 확인하지 못한 거래/배당 요청. 같은 멱등 키로 재전송하면
+  // 서버가 중복 체결 없이 기존 결과를 돌려준다.
+  const [retryRequest, setRetryRequest] = useState<null | {
+    url: string; body: Record<string, unknown>; okMessage: (json: any) => string;
+  }>(null);
   const [catKey, setCatKey] = useState(initialCatKey && categories.some((c) => c.key === initialCatKey) ? initialCatKey : categories[1]?.key ?? categories[0].key);
   const [qtyByStock, setQtyByStock] = useState<Record<string, number>>({});
   const [priceHist, setPriceHist] = useState<Record<string, number[]>>({});
@@ -189,27 +195,42 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
     });
   }, [data, catKey]);
 
-  const post = async (url: string, body: unknown, okMessage: (json: any) => string) => {
+  // idempotent=true인 거래/배당은 요청마다 멱등 키를 새로 만들어 보낸다.
+  // 응답을 확인하지 못하면(타임아웃·네트워크·5xx) 같은 키로 재전송할 수
+  // 있게 요청을 보관하고, 서버는 중복 체결 없이 기존 결과를 돌려준다.
+  const post = async (url: string, body: Record<string, unknown>,
+    okMessage: (json: any) => string, idempotent = false) => {
     if (busy) return;
+    const payload = idempotent && !body.idempotencyKey
+      ? { ...body, idempotencyKey: newIdempotencyKey() } : body;
     setBusy(true);
     try {
       const res = await fetchWithTimeout(url, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify(body) });
+        body: JSON.stringify(payload) });
       const json = await res.json().catch(() => ({}));
       if (json.ok) {
-        setData(json); setMessage(okMessage(json));
+        setData(json);
+        setMessage(okMessage(json) + (json.duplicate
+          ? " (이미 처리된 요청이라 중복 체결 없이 기존 결과를 보여줘요.)" : ""));
+        setRetryRequest(null);
         setPollError(null); setAuthExpired(false); setLastOkAt(Date.now());
       } else if (res.status === 401) {
         setAuthExpired(true);
+        setRetryRequest(null);
         setMessage("로그인이 만료됐어요. 다시 로그인하면 챌린저 기록 그대로 이어서 거래할 수 있어요.");
       } else if (res.status >= 500) {
-        setMessage(json.message || "서버 처리가 늦어 거래를 마치지 못했어요. 체결됐는지 새로고침으로 확인한 뒤 다시 시도해 주세요.");
-      } else setMessage(json.message || "처리에 실패했어요. 입력값을 확인해 주세요.");
+        if (idempotent) setRetryRequest({ url, body: payload, okMessage });
+        setMessage(json.message || "서버 처리가 늦어 거래를 마치지 못했어요. 같은 요청으로 다시 보내면 중복 체결 없이 결과를 확인할 수 있어요.");
+      } else {
+        setRetryRequest(null);
+        setMessage(json.message || "처리에 실패했어요. 입력값을 확인해 주세요.");
+      }
     } catch (e) {
       const err = classifyError(e);
+      if (idempotent) setRetryRequest({ url, body: payload, okMessage });
       setMessage(err.kind === "timeout"
-        ? "서버 응답이 늦어 거래 결과를 확인하지 못했어요. 체결됐는지 새로고침으로 확인한 뒤 다시 시도해 주세요."
-        : "네트워크 연결이 끊겨 거래를 보내지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.");
+        ? "서버 응답이 늦어 거래 결과를 확인하지 못했어요. 같은 요청으로 다시 보내면 중복 체결 없이 결과를 확인할 수 있어요."
+        : "네트워크 연결이 끊겨 거래를 보내지 못했어요. 연결을 확인한 뒤 같은 요청으로 다시 보내 주세요.");
     }
     setBusy(false);
   };
@@ -346,6 +367,14 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
         연습 리그 기록과 점수는 반영되지 않아요. 가격은 5초마다 새로 받아요.</p>
       {staleBanner}
       {message && <p className="recovery-message" role="status">{message}</p>}
+      {retryRequest && (
+        <div className="recovery-actions">
+          <button className="btn ghost small" disabled={busy}
+            onClick={() => post(retryRequest.url, retryRequest.body, retryRequest.okMessage, true)}>
+            같은 요청으로 다시 보내기 (중복 체결 방지)
+          </button>
+        </div>
+      )}
       {authExpired && (
         <div className="recovery-actions">
           <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 다시 로그인하기</button>
@@ -378,7 +407,7 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
           <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
             <button className="btn ghost small" disabled={busy || me.dividendDue <= 0}
               onClick={() => post("/api/challenger/trade", { action: "dividend" },
-                (json) => `챌린저 배당 ${fmt(json.due)}점 지급 완료`)}>챌린저 배당 받기</button>
+                (json) => `챌린저 배당 ${fmt(json.due)}점 지급 완료`, true)}>챌린저 배당 받기</button>
             <button className="btn ghost small" disabled={busy}
               onClick={() => post("/api/challenger/join", { nickname: g.state.nickname },
                 () => "챌린저 닉네임을 현재 닉네임으로 맞췄어요.")}>닉네임 동기화</button>
@@ -435,9 +464,9 @@ export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/lea
                     spark={<ChallengerSpark points={priceHist[s.id] ?? seedChallengerHistory(s, price(s))} />}
                     onQty={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))}
                     onBuy={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
-                      (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}
+                      (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`, true)}
                     onSell={() => post("/api/challenger/trade", { stockId: s.id, side: "sell", qty },
-                      (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`)} />
+                      (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`, true)} />
                 );
               })}
             </div>
