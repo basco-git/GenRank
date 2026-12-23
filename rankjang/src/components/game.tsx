@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactN
 import { allStocks, stockById, currentPrice, clampDemand, demandOf, weekStart, Stock } from "@/lib/market";
 import { signalBuyBias } from "@/lib/signal";
 import { pickPlayer, Player, PLAYERS } from "@/lib/players";
-import { roomItemById, defaultPlacement, ROOM_SIZES, WALLPAPERS, FLOORS, ROOM_BACKGROUNDS, Placement } from "@/lib/room";
+import { roomItemById, defaultPlacement, ROOM_SIZES, ROOM_BACKGROUNDS, Placement } from "@/lib/room";
 import { gradeFor, gradeScore } from "@/lib/grade";
 
 export type Holding = { qty: number; avg: number };
@@ -24,7 +24,7 @@ type State = {
   resetCount: number; lastResetAt: number | null;
   seasonRecords: SeasonRecord[];
   roomItems: string[]; roomEquipped: Record<string, string>; roomSpent: number;
-  roomPlaced: Record<string, Placement>; roomSize: number; wallpaper: string; floor: string; ownedThemes: string[]; mascotInRoom: boolean;
+  roomPlaced: Record<string, Placement>; roomSize: number; mascotInRoom: boolean;
   roomBackground: string; ownedBackgrounds: string[];
 };
 const START = 1_000_000;
@@ -33,7 +33,7 @@ const initial: State = { nickname: DEFAULT_NICKNAME, cash: START, holdings: {}, 
   attendance: { lastDate: null, streak: 0, total: 0, lastReward: 0 },
   quiz: { lastDate: null, selectedId: null, correct: null, total: 0, correctCount: 0, streak: 0 },
 resetCount: 0, lastResetAt: null,
-  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0, wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true, roomBackground: "room", ownedBackgrounds: ["room"] };
+  seasonRecords: [], roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0, mascotInRoom: true, roomBackground: "room", ownedBackgrounds: ["room"] };
 export const ATTENDANCE_BASE = 5000;
 export const QUIZ_REWARD = 10000;
 export const START_POINTS = START;
@@ -65,7 +65,6 @@ type Ctx = {
   placeRoomItem: (itemId: string, patch: Partial<Placement>) => void;
   removeRoomItem: (itemId: string) => void;
   buyRoomSize: () => string | null;
-  buyTheme: (kind: "wallpaper" | "floor", id: string) => string | null;
   buyBackground: (id: string) => string | null;
   toggleMascot: () => void;
   celebrate: () => void;
@@ -102,6 +101,8 @@ const touchActivity = (st: State): State => {
 function parseSaved(raw: string): State {
   const parsed = JSON.parse(raw);
   delete parsed._savedAt;
+  // 벽지/바닥 테마는 제거됨: 예전 구매 기록이 있어도 무시하고 화면이 깨지지 않게 한다.
+  delete parsed.wallpaper; delete parsed.floor; delete parsed.ownedThemes;
   const clampNum = (v: unknown, min: number, max: number, fallback: number) =>
     typeof v === "number" && Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback;
   const placed: Record<string, Placement> = {};
@@ -135,9 +136,6 @@ function parseSaved(raw: string): State {
     roomSpent: parsed.roomSpent || 0,
     roomPlaced: placed,
     roomSize: clampNum(parsed.roomSize, 0, ROOM_SIZES.length - 1, 0),
-    wallpaper: WALLPAPERS.some((t) => t.id === parsed.wallpaper) ? parsed.wallpaper : "cream",
-    floor: FLOORS.some((t) => t.id === parsed.floor) ? parsed.floor : "oak",
-    ownedThemes: Array.isArray(parsed.ownedThemes) ? parsed.ownedThemes : [],
     mascotInRoom: parsed.mascotInRoom !== false,
     roomBackground: ROOM_BACKGROUNDS.some((b) => b.id === parsed.roomBackground) ? parsed.roomBackground : "room",
     ownedBackgrounds: [...new Set(["room", ...(Array.isArray(parsed.ownedBackgrounds) ? parsed.ownedBackgrounds.filter((id: string) => ROOM_BACKGROUNDS.some((b) => b.id === id)) : [])])] } as State;
@@ -438,7 +436,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       lastResetAt: Date.now(),
       ...(options.keepRoom ? {} : {
         roomItems: [], roomEquipped: {}, roomSpent: 0, roomPlaced: {}, roomSize: 0,
-        wallpaper: "cream", floor: "oak", ownedThemes: [], mascotInRoom: true, roomBackground: "room", ownedBackgrounds: ["room"],
+        mascotInRoom: true, roomBackground: "room", ownedBackgrounds: ["room"],
       }),
     }));
     say(`초기화 완료 · 시작 포인트 ${START.toLocaleString("ko-KR")}점으로 다시 시작해요`);
@@ -486,24 +484,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setState((st) => touchActivity({ ...st, cash: st.cash - next.price, roomSpent: st.roomSpent + next.price, roomSize: st.roomSize + 1 }));
     celebrate();
     say(`${next.name}(으)로 확장 완료 · 잔여 포인트 ${(state.cash - next.price).toLocaleString("ko-KR")}점`);
-    return null;
-  };
-
-  const buyTheme = (kind: "wallpaper" | "floor", id: string): string | null => {
-    if (!ready) return "기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
-    const list = kind === "wallpaper" ? WALLPAPERS : FLOORS;
-    const theme = list.find((t) => t.id === id);
-    if (!theme) return "테마를 찾을 수 없어요.";
-    const key = `${kind}:${id}`;
-    if (theme.price > 0 && !state.ownedThemes.includes(key)) {
-      if (theme.price > state.cash) return `포인트가 ${(theme.price - state.cash).toLocaleString("ko-KR")}점 부족해요.`;
-      setState((st) => touchActivity({ ...st, cash: st.cash - theme.price, roomSpent: st.roomSpent + theme.price,
-        ownedThemes: [...st.ownedThemes, key], [kind]: id }));
-      say(`${theme.name} 구매·적용 완료 · 잔여 포인트 ${(state.cash - theme.price).toLocaleString("ko-KR")}점`);
-    } else {
-      setState((st) => ({ ...st, [kind]: id }));
-      say(`${theme.name} 적용했어요`);
-    }
     return null;
   };
 
@@ -556,7 +536,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyTheme, buyBackground, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyBackground, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
       {children}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>

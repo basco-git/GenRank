@@ -314,7 +314,7 @@ export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
           </label>
           <label className="recovery-check">
             <input type="checkbox" checked={keepRoom} onChange={(e) => setKeepRoom(e.target.checked)} />
-            방 꾸미기 유지하기 (물건 {g.state.roomItems.length}개·배경·방 크기·벽지·바닥)
+            방 꾸미기 유지하기 (물건 {g.state.roomItems.length}개·배경·방 크기)
           </label>
           <p className="sub">유지하지 않으면 닉네임은 기본값으로, 방은 빈 작은 방으로 돌아가요.</p>
           <div className="recovery-actions">

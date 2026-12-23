@@ -88,31 +88,6 @@ export const ROOM_SIZES = [
   { name: "큰 방", price: 300000, scale: 0.66, desc: "넓은 거실 크기예요. 가구와 소품을 마음껏 배치하세요." },
 ] as const;
 
-// 벽지/바닥 테마: 배경 이미지 오버레이가 아니라 벽과 바닥 영역을 CSS로 직접 그린다.
-// 테마를 바꾸면 색과 패턴(줄무늬·도트·별·나무결·타일·체커)이 즉시 또렷하게 바뀐다.
-export const WALLPAPERS = [
-  { id: "cream", name: "크림 줄무늬 벽지", price: 0, swatch: "#f6ead2",
-    background: "repeating-linear-gradient(90deg,#fff4dc 0 34px,#f7dfba 34px 52px,#fff8e8 52px 86px)", backgroundSize: "86px 100%" },
-  { id: "mint", name: "민트 도트 벽지", price: 20000, swatch: "#63d6ae",
-    background: "radial-gradient(circle at 14px 14px,#ffffff 0 6px,transparent 7px),radial-gradient(circle at 42px 42px,#d9fff0 0 5px,transparent 6px),linear-gradient(180deg,#8ff0c9,#54cfa5)", backgroundSize: "56px 56px,56px 56px,100% 100%" },
-  { id: "rose", name: "로즈 하트 벽지", price: 20000, swatch: "#f78fb3",
-    background: "radial-gradient(circle at 16px 18px,#fff0f6 0 7px,transparent 8px),radial-gradient(circle at 48px 48px,#ffd6e7 0 6px,transparent 7px),repeating-linear-gradient(45deg,#ffb3cd 0 18px,#ff9fbe 18px 36px)", backgroundSize: "64px 64px,64px 64px,52px 52px" },
-  { id: "sky", name: "하늘 구름 벽지", price: 30000, swatch: "#6fc3ff",
-    background: "radial-gradient(ellipse 54px 24px at 44px 34px,#ffffff 0 58%,transparent 62%),radial-gradient(ellipse 70px 28px at 118px 82px,#eaf7ff 0 58%,transparent 62%),linear-gradient(180deg,#8fd4ff,#4aa8ef)", backgroundSize: "150px 110px,170px 130px,100% 100%" },
-  { id: "night", name: "밤하늘 별 벽지", price: 40000, swatch: "#232a5e",
-    background: "radial-gradient(circle at 18px 22px,#fff7ae 0 3px,transparent 4px),radial-gradient(circle at 54px 58px,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 82px 18px,#ffe066 0 2px,transparent 3px),linear-gradient(180deg,#303a7d,#171d4d)", backgroundSize: "96px 96px,76px 76px,118px 118px,100% 100%" },
-] as const;
-export const FLOORS = [
-  { id: "oak", name: "오크 나무 바닥", price: 0, swatch: "#d99a55",
-    background: "repeating-linear-gradient(90deg,rgba(112,63,20,.28) 0 3px,transparent 3px 118px),repeating-linear-gradient(0deg,#eebd7d 0 30px,#dda45e 30px 58px,#c98b42 58px 62px)", backgroundSize: "118px 100%,100% 62px" },
-  { id: "walnut", name: "월넛 나무 바닥", price: 20000, swatch: "#5d351d",
-    background: "repeating-linear-gradient(90deg,rgba(255,220,180,.16) 0 3px,transparent 3px 118px),repeating-linear-gradient(0deg,#7a4a24 0 30px,#5d351d 30px 58px,#3f2110 58px 62px)", backgroundSize: "118px 100%,100% 62px" },
-  { id: "white", name: "화이트 타일 바닥", price: 20000, swatch: "#f8fbff",
-    background: "linear-gradient(90deg,rgba(110,140,170,.35) 2px,transparent 2px),linear-gradient(0deg,rgba(110,140,170,.35) 2px,transparent 2px),linear-gradient(135deg,#ffffff,#e8f2fb)", backgroundSize: "64px 64px,64px 64px,100% 100%" },
-  { id: "gray", name: "그레이 체커 바닥", price: 30000, swatch: "#697386",
-    background: "conic-gradient(#f2f4f8 25%,#697386 0 50%,#f2f4f8 0 75%,#697386 0)", backgroundSize: "72px 72px" },
-] as const;
-
 // 배경: 랭크를 먼저 확인한 뒤 선정했다. 실제 GenRank 카테고리가 있는 공간만 넣는다.
 // (측정 주 2026-12-20 API 확인: 해변/국립공원/엔터테인먼트 이벤트/엔터테인먼트 시설/
 //  캠핑장 및 글램핑/스포츠 및 레크리에이션/가구 카테고리 실재, 스키장 전용 카테고리는

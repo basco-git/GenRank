@@ -235,7 +235,6 @@ tr.league-me td{border-bottom-color:var(--gold)}
 .room-size-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .room-size-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
 .room-size-card.on{border-color:var(--accent);box-shadow:inset 0 0 0 2px #cdeadd}
-.room-theme-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .room-tab{flex:0 0 auto;border:1px solid var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;background:var(--paper);cursor:pointer}
 .room-tab.on{background:var(--ink);color:#fff}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
@@ -500,14 +499,6 @@ tr.league-me td{border-bottom-color:var(--gold)}
   .profile-frame{min-width:0;width:100%}
 }
 
-/* 벽지·바닥 테마: 벽/바닥 영역에 또렷하게 보이도록 강한 오버레이를 쓴다.
-   벽은 상단 영역, 바닥은 배경 이미지의 원근 바닥 모양 폴리곤에만 입힌다. */
-.room-wall-overlay{position:absolute;left:0;right:0;top:0;height:73%;pointer-events:none;mix-blend-mode:multiply;transition:background .25s}
-.room-floor-overlay{position:absolute;inset:0;height:auto;pointer-events:none;transition:background .25s;
-  clip-path:polygon(0 84%,47% 72.5%,100% 76.5%,100% 100%,0 100%)}
-.theme-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35);margin-right:7px;vertical-align:-2px}
-
-
 /* 포인트 회복·초기화 */
 .recovery-panel{border-color:var(--gold);background:#fffdf4}
 .recovery-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
@@ -537,15 +528,12 @@ tr.league-me td{border-bottom-color:var(--gold)}
 .shop-card{border-radius:16px}
 .shop-art{background:radial-gradient(circle at 16px 16px,#fff 0 5px,transparent 6px),linear-gradient(180deg,#fff7fb,#f3ecff);background-size:34px 34px,100% 100%;padding:14px}
 .shop-art .item-art{height:190px;filter:drop-shadow(0 8px 7px rgba(70,45,25,.22))}
-.theme-swatch{width:28px;height:22px;border-radius:6px;border:2px solid rgba(60,40,20,.35);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
 .room-tab.on{box-shadow:0 0 0 3px #ffd6e7}
 @media(max-width:640px){.room-scene{min-height:390px;aspect-ratio:1/1;border-width:4px}.room-window{left:5%;top:7%;width:34%;height:36%;border-width:6px}.shop-art .item-art{height:180px}}
 
 /* 내 방 개선: 배경 이미지, 스크롤/드래그 분리, 고정 도구 모음, 가로 스크롤 상점 */
 .room-scene{touch-action:pan-y;aspect-ratio:4/3;min-height:0}
 .room-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.room-wall-tint{position:absolute;left:0;right:0;top:0;height:66%;opacity:.28;mix-blend-mode:multiply;pointer-events:none}
-.room-floor-tint{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:.3;mix-blend-mode:multiply;pointer-events:none}
 .room-piece{touch-action:pan-y}
 .room-piece.selected{touch-action:none}
 .room-toolbar{position:sticky;bottom:8px;z-index:90;box-shadow:0 10px 26px rgba(60,45,20,.2)}

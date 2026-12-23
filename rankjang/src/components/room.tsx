@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { fmt, weekStart } from "@/lib/market";
-import { ROOM_ITEMS, ROOM_SIZES, WALLPAPERS, FLOORS, ROOM_BACKGROUNDS, RoomGroup, RoomItem } from "@/lib/room";
+import { ROOM_ITEMS, ROOM_SIZES, ROOM_BACKGROUNDS, RoomGroup, RoomItem } from "@/lib/room";
 import { useGame } from "./game";
 import { GradeBadge, useMyGrade } from "./views";
 
@@ -21,8 +21,6 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
   const sceneRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: string; dx: number; dy: number } | null>(null);
   const size = ROOM_SIZES[g.state.roomSize] || ROOM_SIZES[0];
-  const wallpaper = WALLPAPERS.find((t) => t.id === g.state.wallpaper) || WALLPAPERS[0];
-  const floor = FLOORS.find((t) => t.id === g.state.floor) || FLOORS[0];
   const placed = Object.entries(g.state.roomPlaced)
     .map(([id, p]) => ({ item: ROOM_ITEMS.find((i) => i.id === id)!, p }))
     .filter((e) => e.item)
@@ -57,14 +55,6 @@ function RoomScene({ selected, setSelected, snap }: { selected: string | null; s
       onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="room-bg-img" src={`/room/backgrounds/${g.state.roomBackground}.webp`} alt="" draggable={false} aria-hidden="true" />
-      {g.state.roomBackground === "room" && (
-        <>
-          <div className="room-wall-tint" data-wallpaper={wallpaper.id}
-            style={{ background: wallpaper.background, backgroundSize: wallpaper.backgroundSize }} aria-hidden="true" />
-          <div className="room-floor-tint" data-floor={floor.id}
-            style={{ background: floor.background, backgroundSize: floor.backgroundSize }} aria-hidden="true" />
-        </>
-      )}
       {placed.map(({ item, p }) => (
         <div key={item.id}
           className={`room-piece${selected === item.id ? " selected" : ""}`}
@@ -214,31 +204,6 @@ export function RoomView() {
                 ) : <span className="sub">이전 단계 확장 후 구매 가능</span>}
             </div>
           ))}
-        </div>
-        <h2>벽지와 바닥</h2>
-        <div className="room-theme-row">
-          {WALLPAPERS.map((t) => {
-            const owned = t.price === 0 || g.state.ownedThemes.includes(`wallpaper:${t.id}`);
-            return (
-              <button key={t.id} className={`room-tab${g.state.wallpaper === t.id ? " on" : ""}`}
-                onClick={() => setError(g.buyTheme("wallpaper", t.id) || "")}>
-                <span className="theme-swatch" style={{ background: t.background, backgroundSize: t.backgroundSize }} aria-hidden="true" />
-                {t.name}{owned ? "" : ` · ${fmt(t.price)}점`}
-              </button>
-            );
-          })}
-        </div>
-        <div className="room-theme-row">
-          {FLOORS.map((t) => {
-            const owned = t.price === 0 || g.state.ownedThemes.includes(`floor:${t.id}`);
-            return (
-              <button key={t.id} className={`room-tab${g.state.floor === t.id ? " on" : ""}`}
-                onClick={() => setError(g.buyTheme("floor", t.id) || "")}>
-                <span className="theme-swatch" style={{ background: t.background, backgroundSize: t.backgroundSize }} aria-hidden="true" />
-                {t.name}{owned ? "" : ` · ${fmt(t.price)}점`}
-              </button>
-            );
-          })}
         </div>
       </section>
 
