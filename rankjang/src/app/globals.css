@@ -691,3 +691,19 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
 .challenger-cats .btn.on{background:var(--ink);color:#fff}
 .challenger-cats a.btn{text-decoration:none}
 .ch-spark-cell .spark{width:72px;height:24px}
+
+/* 발견 사실 (첫 화면 SSR 섹션) */
+.discoveries{margin-top:18px}
+.discoveries-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.discoveries-head h2{font-size:20px;margin:0;letter-spacing:-.3px}
+.discoveries-head p{margin:0;font-size:13px;color:var(--muted)}
+.discovery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.discovery-card{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);padding:14px}
+.discovery-label{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--accent)}
+.discovery-card h3{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.3px;word-break:keep-all}
+.discovery-detail{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+.discovery-evidence{margin:0;font-size:13px;line-height:1.55;background:#faf6ea;border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+.discovery-meta{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.discovery-meta a{text-decoration:underline;text-underline-offset:2px}
+.discovery-trade{align-self:flex-start;margin-top:auto;text-align:center}
+@media(max-width:640px){.discovery-grid{grid-template-columns:1fr}.discovery-trade{width:100%}}
