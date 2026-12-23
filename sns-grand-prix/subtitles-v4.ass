@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Noto Sans CJK KR,54,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,2,2,36,36,110,1
+Style: Big,Noto Sans CJK KR,84,&H0000E5FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,36,36,150,1
+Style: Credit,Noto Sans CJK KR,44,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,2,2,36,36,96,1
+Style: Title,Noto Sans CJK KR,96,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,4,8,36,36,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.80,0:00:04.50,Title,,0,0,0,,{\fad(500,500)}SNS 그랑프리
+Dialogue: 0,0:00:04.50,0:00:07.50,Main,,0,0,0,,AI가 뽑은 SNS 순위로\N레이스를 펼치면?
+Dialogue: 0,0:00:08.00,0:00:12.00,Main,,0,0,0,,열 대 동시 출발!\N유튜브 선두, 인스타그램 바짝!
+Dialogue: 0,0:00:12.00,0:00:16.00,Main,,0,0,0,,트위터·스레즈·틱톡도\N선두권 대결!
+Dialogue: 0,0:00:17.00,0:00:20.00,Main,,0,0,0,,코너에서 추월!
+Dialogue: 0,0:00:20.00,0:00:23.50,Big,,0,0,0,,역전!
+Dialogue: 0,0:00:24.50,0:00:28.00,Main,,0,0,0,,유튜브 피트 스톱...\N틱톡 스핀아웃!
+Dialogue: 0,0:00:28.00,0:00:31.50,Main,,0,0,0,,스레즈 막판 스퍼트!\N카카오톡은 8위까지 상승
+Dialogue: 0,0:00:34.50,0:00:38.00,Main,,0,0,0,,인스타그램 우승!\N유튜브 2위 회복
+Dialogue: 0,0:00:38.00,0:00:44.00,Credit,,0,0,0,,다음 주 순위는 GenRank에서

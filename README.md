@@ -13,3 +13,10 @@ AI가 추천하는 브랜드 순위를 주식처럼 사고파는 모의투자 �
 실행하려면 `rankjang` 폴더로 이동해 `npm install` 후 `npm run dev`를 실행하세요.
 
 순위는 AI 추천 순위이며, 품질이나 판매 순위가 아닙니다. 출처: GenRank.com
+
+## SNS 그랑프리: AI 추천 순위 레이스
+
+AI가 추천하는 SNS 순위 데이터를 F1 레이싱 애니메이션으로 표현한 영상입니다.
+
+- 소스와 파일: [`sns-grand-prix/`](sns-grand-prix/) 폴더
+- 자세한 설명: [`sns-grand-prix/README.md`](sns-grand-prix/README.md)
