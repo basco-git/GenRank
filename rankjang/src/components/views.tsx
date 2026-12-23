@@ -9,7 +9,8 @@ import { GRADES, gradeScore, gradeFor, nextGrade, Grade } from "@/lib/grade";
 import { STAGE_NAMES, STAGE_COLORS, fmtBadgeValue, BadgeProgress } from "@/lib/badges";
 import { BadgeArt } from "./badge-art";
 import { useBadgeProgress } from "./use-badges";
-import { ChallengerPanel } from "./challenger";
+import { ChallengerPanel, googleLogin } from "./challenger";
+import { QtyStepper } from "./qty-stepper";
 import { factors, briefing } from "@/lib/briefing";
 import { PLAYERS, PLAYER_COUNT, pickPlayerForCategory, botName } from "@/lib/players";
 
@@ -449,12 +450,16 @@ export function MarketView({ catKey }: { catKey: string }) {
   const myGrade = useMyGrade();
   return (
     <>
+      <div className="market-kind">
+        <span className="market-kind-badge practice">연습 시장</span>
+        <span className="sub">게스트로 바로 거래하는 보조 시장이에요. 봇과 겨루는 로컬 기록이라 챌린저 시장 가격·포트폴리오와는 별개예요.</span>
+      </div>
       <GuideBanner />
       <DailyPanel />
       <IndexBar />
       <div className="tabs" role="tablist" aria-label="카테고리">
         {categories.map((c) => (
-          <Link key={c.key} href={`/?cat=${c.key}`} className={c.key === cat.key ? "on" : ""}>{c.name}</Link>
+          <Link key={c.key} href={`/?market=practice&cat=${c.key}`} className={c.key === cat.key ? "on" : ""}>{c.name}</Link>
         ))}
       </div>
       {alerts.length > 0 && (
@@ -525,6 +530,71 @@ export function MarketView({ catKey }: { catKey: string }) {
   );
 }
 
+// 메인 화면: 챌린저 시장이 메인, 연습 시장은 보조다.
+// 로그인 유저는 챌린저 시장이 먼저 열리고, 게스트는 연습 시장을 보며
+// 상단 안내로 챌린저 리그(구글 로그인)에 유도된다.
+// ?market=practice|challenger 로 명시하면 그 탭을 유지한다.
+export function HomeView({ catKey, initialTab }: { catKey: string; initialTab?: "practice" | "challenger" }) {
+  const [tab, setTab] = useState<"practice" | "challenger">(initialTab ?? "practice");
+  const [auth, setAuth] = useState<"loading" | "guest" | "member" | "off">("loading");
+  const picked = useRef(Boolean(initialTab));
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/challenger", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (!alive) return;
+        if (!json.googleLoginEnabled || !json.databaseEnabled) { setAuth("off"); return; }
+        if (json.loggedIn) {
+          setAuth("member");
+          if (!picked.current) setTab("challenger");
+        } else setAuth("guest");
+      })
+      .catch(() => { if (alive) setAuth("off"); });
+    return () => { alive = false; };
+  }, []);
+
+  const pick = (next: "practice" | "challenger") => { picked.current = true; setTab(next); };
+
+  return (
+    <>
+      {auth === "guest" && tab === "practice" && (
+        <section className="panel challenger-cta" aria-label="챌린저 리그 안내">
+          <h2>메인은 챌린저 리그예요</h2>
+          <p className="sub">지금 보는 시장은 게스트 연습 시장이에요. 구글 로그인하면 실제 유저와 봇이
+            같은 시장에서 거래하는 챌린저 시장이 메인으로 열리고, 그 거래가 가격에 반영돼요.
+            연습 기록과 챌린저 포트폴리오는 분리돼 있어요.</p>
+          <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button className="btn" onClick={() => googleLogin("/")}>구글 로그인하고 챌린저 시장 열기</button>
+            <button className="btn ghost" onClick={() => pick("challenger")}>챌린저 리그 먼저 보기</button>
+          </p>
+        </section>
+      )}
+      {auth === "member" && tab === "practice" && (
+        <p className="sub">연습 시장(보조)을 보고 있어요. 메인 챌린저 시장은 위 탭에서 열어요.</p>
+      )}
+      <div className="side-toggle" role="tablist" aria-label="시장 선택" style={{ marginBottom: 12 }}>
+        <button className={`btn ghost small${tab === "challenger" ? " on" : ""}`} role="tab"
+          aria-selected={tab === "challenger"} onClick={() => pick("challenger")}>챌린저 시장 (메인)</button>
+        <button className={`btn ghost small${tab === "practice" ? " on" : ""}`} role="tab"
+          aria-selected={tab === "practice"} onClick={() => pick("practice")}>연습 시장 (보조)</button>
+      </div>
+      {tab === "challenger" ? (
+        <>
+          <div className="market-kind">
+            <span className="market-kind-badge challenger">챌린저 시장</span>
+            <span className="sub">실제 유저와 봇이 같은 시장에서 거래하는 메인 시장이에요. 연습 시장 가격·포트폴리오와는 별개예요.</span>
+          </div>
+          <ChallengerPanel onPractice={() => pick("practice")} initialCatKey={catKey} callbackUrl="/" />
+        </>
+      ) : (
+        <MarketView catKey={catKey} />
+      )}
+    </>
+  );
+}
+
 function TradePanel({ s }: { s: Stock }) {
   const g = useGame();
   const [qty, setQty] = useState(10);
@@ -539,7 +609,8 @@ function TradePanel({ s }: { s: Stock }) {
   const maxBuy = Math.floor(cash / price);
   return (
     <div className="panel">
-      <h2>주문</h2>
+      <h2>연습 시장 주문</h2>
+      <p className="sub">이 주문은 연습 리그 포트폴리오에 반영돼요. 챌린저 거래는 메인 챌린저 시장에서 해요.</p>
       <p style={{ fontSize: 28, fontWeight: 900, margin: "4px 0" }}><FlashPrice s={s} />{" "}
         <span className={g.demand(s) >= 0 ? "up" : "down"} style={{ fontSize: 16 }}>{pct(g.demand(s))}</span></p>
       <p className="sub">기준가 {fmt(s.basePrice)}점 (순위 기반) · 수요 변동 {pct(g.demand(s))} (상한 ±20%)</p>
@@ -551,9 +622,9 @@ function TradePanel({ s }: { s: Stock }) {
       </div>
       {cantBuy && <p className="warn">포인트가 부족해요. 최대 {fmt(maxBuy)}주까지 매수할 수 있어요.</p>}
       {h && qty > h.qty && <p className="warn">보유 수량({h.qty}주)보다 많이 팔 수 없어요.</p>}
-      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-        <input className="qty" type="number" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))} aria-label="수량" />
-        <span>주</span>
+      <QtyStepper qty={qty} onChange={setQty} label="수량" />
+      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 8 }}>
+        <span className="sub">{qty}주 주문</span>
         <button className="btn ghost small" onClick={() => setQty(Math.max(1, Math.floor(maxBuy / 2)))}>절반</button>
         <button className="btn ghost small" onClick={() => setQty(Math.max(1, maxBuy))}>최대</button>
       </div>
@@ -833,9 +904,9 @@ export function StockView({ s }: { s: Stock }) {
   const myFeed = g.feed.filter((t) => t.stockId === s.id);
   return (
     <>
-      <p className="meta-line"><Link href={`/?cat=${s.categoryKey}`}>← {s.categoryName} 시장</Link></p>
+      <p className="meta-line"><Link href={`/?market=practice&cat=${s.categoryKey}`}>← 연습 시장 {s.categoryName}</Link>{" · "}<Link href={`/?market=challenger&cat=${s.categoryKey}`}>챌린저 시장으로 가기</Link></p>
       <h1 style={{ fontSize: 36, margin: "6px 0 4px", letterSpacing: -1 }}>{s.name} <span className="sub" style={{ fontSize: 16 }}>{s.categoryName} {s.rank}위 {rankDelta(s)}</span></h1>
-      <p className="meta-line">측정 주 {weekStart} · GenRank 점수 {s.score} ·{" "}
+      <p className="meta-line"><span className="market-kind-badge practice">연습 시장 가격</span> 종목 분석은 두 시장 공통이고, 아래 가격·주문은 연습 리그 기준이에요. 챌린저 가격은 메인 챌린저 시장에서 확인해요.<br />측정 주 {weekStart} · GenRank 점수 {s.score} ·{" "}
         <a href={`https://www.genrank.com/ko-kr/c/${s.categoryKey}`} target="_blank" rel="noreferrer">GenRank.com 원본 보기</a> · 출처: GenRank.com</p>
       <div className="grid" style={{ marginTop: 16 }}>
         <section>
@@ -931,7 +1002,8 @@ export function PortfolioView() {
 
   return (
     <>
-      <h1 style={{ letterSpacing: -1 }}>내 포트폴리오</h1>
+      <h1 style={{ letterSpacing: -1 }}>내 포트폴리오 <span className="market-kind-badge practice">연습 리그</span></h1>
+      <p className="sub">이 포트폴리오는 연습 리그 기록이에요. 챌린저 포트폴리오는 분리돼 있어 <Link href="/?market=challenger">메인 챌린저 시장</Link>에서 확인해요.</p>
       <div className="kpis">
         <div className="kpi"><div className="v"><Rolling value={g.totalValue} />점</div><div className="l">총 자산</div></div>
         <div className="kpi"><div className={`v ${g.profitPct >= 0 ? "up" : "down"}`}>{pct(g.profitPct)}</div><div className="l">수익률 (시작 100만 점)</div></div>
@@ -945,7 +1017,7 @@ export function PortfolioView() {
       <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
         <button className="btn" onClick={g.claimDividend} disabled={g.dividendDue <= 0}>배당 받기</button>
         <button className="btn ghost" onClick={shareCard}>포트폴리오 공유 카드 만들기</button>
-        <Link className="btn ghost" href="/">시장으로 가기</Link>
+        <Link className="btn ghost" href="/?market=challenger">챌린저 시장으로 가기</Link>
         <Link className="btn ghost" href="/room">내 방 꾸미기</Link>
       </p>
       <canvas ref={canvasRef} width={800} height={450} style={{ display: "none" }} />
@@ -987,7 +1059,7 @@ export function PortfolioView() {
 export function LeagueView() {
   const g = useGame();
   const myGrade = useMyGrade();
-  const [tab, setTab] = useState<"practice" | "challenger">("practice");
+  const [tab, setTab] = useState<"practice" | "challenger">("challenger");
 
   const botRow = (p: (typeof PLAYERS)[number]) => {
     const score = gradeScore({ profitPct: p.profitPct, trades: p.trades, holdings: p.holdings, dividendClaims: p.dividendClaims });
@@ -1001,8 +1073,8 @@ export function LeagueView() {
     <>
       <h1 style={{ letterSpacing: -1 }}>리그</h1>
       <div className="side-toggle" role="tablist" aria-label="리그 선택" style={{ marginBottom: 12 }}>
-        <button className={`btn ghost small${tab === "practice" ? " on" : ""}`} role="tab" aria-selected={tab === "practice"} onClick={() => setTab("practice")}>연습 리그</button>
-        <button className={`btn ghost small${tab === "challenger" ? " on" : ""}`} role="tab" aria-selected={tab === "challenger"} onClick={() => setTab("challenger")}>챌린저 리그</button>
+        <button className={`btn ghost small${tab === "challenger" ? " on" : ""}`} role="tab" aria-selected={tab === "challenger"} onClick={() => setTab("challenger")}>챌린저 리그 (메인)</button>
+        <button className={`btn ghost small${tab === "practice" ? " on" : ""}`} role="tab" aria-selected={tab === "practice"} onClick={() => setTab("practice")}>연습 리그 (보조)</button>
       </div>
       {tab === "practice" ? (
         <>
@@ -1083,7 +1155,8 @@ export function FeedView() {
   const items = useMemo(() => (onlyMine ? g.state.myTrades : g.feed), [onlyMine, g.feed, g.state.myTrades]);
   return (
     <>
-      <h1 style={{ letterSpacing: -1 }}>체결 피드</h1>
+      <h1 style={{ letterSpacing: -1 }}>체결 피드 <span className="market-kind-badge practice">연습 시장</span></h1>
+      <p className="sub">연습 시장 체결이에요. 챌린저 체결은 메인 챌린저 시장에서 확인해요.</p>
       <p style={{ display: "flex", gap: 8 }}>
         <button className={`btn ${onlyMine ? "ghost" : ""}`} onClick={() => setOnlyMine(false)}>전체 체결</button>
         <button className={`btn ${onlyMine ? "" : "ghost"}`} onClick={() => setOnlyMine(true)}>내 체결</button>

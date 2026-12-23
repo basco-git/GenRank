@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { categories, stockById, currentPrice, demandOf, fmt, pct, Stock } from "@/lib/market";
 import { useGame } from "./game";
+import { QtyStepper } from "./qty-stepper";
 
 type Entry = {
   name: string; bot: boolean; me: boolean; style: string; fav: string;
@@ -51,13 +52,13 @@ function seedChallengerHistory(s: Stock, end: number): number[] {
   return pts;
 }
 
-async function googleLogin() {
+export async function googleLogin(callbackUrl = "/league") {
   const res = await fetch("/api/auth/csrf");
   const { csrfToken } = await res.json();
   const form = document.createElement("form");
   form.method = "POST";
   form.action = "/api/auth/signin/google";
-  for (const [name, value] of [["csrfToken", csrfToken], ["callbackUrl", "/league"]] as const) {
+  for (const [name, value] of [["csrfToken", csrfToken], ["callbackUrl", callbackUrl]] as const) {
     const input = document.createElement("input");
     input.type = "hidden"; input.name = name; input.value = value;
     form.appendChild(input);
@@ -66,12 +67,14 @@ async function googleLogin() {
   form.submit();
 }
 
-export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
+export function ChallengerPanel({ onPractice, initialCatKey, callbackUrl = "/league" }: {
+  onPractice: () => void; initialCatKey?: string; callbackUrl?: string;
+}) {
   const g = useGame();
   const [data, setData] = useState<Snapshot | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [catKey, setCatKey] = useState(categories[1]?.key ?? categories[0].key);
+  const [catKey, setCatKey] = useState(initialCatKey && categories.some((c) => c.key === initialCatKey) ? initialCatKey : categories[1]?.key ?? categories[0].key);
   const [qtyByStock, setQtyByStock] = useState<Record<string, number>>({});
   const [priceHist, setPriceHist] = useState<Record<string, number[]>>({});
   const alive = useRef(true);
@@ -158,7 +161,7 @@ export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
           별도 시작 포인트 1,000,000점으로 시작해요. 사람이 적을 때는 봇이 빈자리를 채워 전체 51명을
           유지하고, 사람이 한 명 늘 때마다 봇이 한 명씩 빠져요.</p>
         <div className="recovery-actions">
-          <button className="btn" onClick={googleLogin}>구글 로그인하고 참여하기</button>
+          <button className="btn" onClick={() => googleLogin(callbackUrl)}>구글 로그인하고 참여하기</button>
           <button className="btn ghost" onClick={onPractice}>게스트로 연습 리그 하기</button>
         </div>
       </section>
@@ -223,7 +226,7 @@ export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
           <section className="panel" aria-label="챌린저 시장" style={{ marginTop: 16 }}>
             <h2>챌린저 시장</h2>
             <p className="sub">여기서 거래하면 공유 수요에 반영돼 다른 유저와 봇 화면 가격도 움직여요.
-              종목 분석은 연습 시장 상세에서 보고, 거래는 이 시장에서 해요.</p>
+              종목 분석은 종목 상세에서 보고, 챌린저 거래는 이 시장에서 해요. 연습 시장 가격·포트폴리오와는 별개예요.</p>
             <div className="challenger-cats" role="tablist" aria-label="챌린저 카테고리">
               {categories.map((c) => (
                 <button key={c.key} role="tab" aria-selected={c.key === catKey}
@@ -253,14 +256,16 @@ export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
                     <span className="ch-demand"><span className={`badge ${d > 0 ? "badge-up" : d < 0 ? "badge-down" : "badge-flat"}`}>{pct(d)}</span></span>
                     <span className="ch-trade-cell">
                       <span className="challenger-trade">
-                        <input type="number" min={1} max={100000} value={qty} aria-label={`${s.name} 수량`}
-                          onChange={(e) => setQtyByStock((m) => ({ ...m, [s.id]: Math.max(1, Math.floor(Number(e.target.value) || 1)) }))} />
+                        <QtyStepper qty={qty} max={100000} label={`${s.name} 수량`}
+                          onChange={(n) => setQtyByStock((m) => ({ ...m, [s.id]: n }))} />
+                        <span className="challenger-trade-btns">
                         <button className="btn small" disabled={busy || p * qty > me.cash}
                           onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
                             (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}>매수</button>
                         <button className="btn ghost small" disabled={busy || held < qty}
                           onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "sell", qty },
                             (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`)}>매도</button>
+                        </span>
                       </span>
                     </span>
                   </div>

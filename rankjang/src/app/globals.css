@@ -649,3 +649,32 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
   .challenger-trade .btn.small{flex:1;padding:8px 0}
   .ch-spark{width:72px}
 }
+
+/* 수량 스테퍼: -10/-5/-1 입력 +1/+5/+10. 버튼이 너비를 나눠 가져 모바일에서도 잘리지 않는다 */
+.qty-stepper{display:flex;gap:4px;align-items:stretch;width:100%}
+.qty-step{flex:1 1 0;min-width:0;padding:10px 0;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:4px;font-variant-numeric:tabular-nums}
+.qty-step:active{background:#f3ead2}
+.qty-stepper input{flex:0 0 56px;width:56px;box-sizing:border-box;padding:9px 4px;border:1px solid var(--ink);border-radius:4px;font:inherit;font-size:16px;font-weight:700;text-align:center;background:#fff}
+/* 챌린저 거래 칸: 스테퍼 한 줄 + 매수/매도 한 줄로 쌓는다 */
+.ch-row{grid-template-columns:38px minmax(110px,1fr) 72px 104px 72px 264px}
+.challenger-trade{display:flex;flex-direction:column;gap:4px;width:100%}
+.challenger-trade-btns{display:flex;gap:4px;width:100%}
+.challenger-trade-btns .btn.small{flex:1;padding:8px 0}
+@media(max-width:860px){
+  .ch-head{display:none}
+  .ch-row{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"rank name price" "rank spark demand" "trade trade trade";row-gap:6px;padding:10px}
+  .ch-rank{grid-area:rank;align-self:start;padding-top:2px}
+  .ch-name{grid-area:name}
+  .ch-price{grid-area:price;font-size:15px}
+  .ch-spark-cell{grid-area:spark}
+  .ch-demand{grid-area:demand}
+  .ch-trade-cell{grid-area:trade}
+  .ch-spark{width:72px}
+}
+
+/* 시장 구분 배지: 챌린저(메인)와 연습(보조)을 화면마다 표시한다 */
+.market-kind{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.market-kind-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;vertical-align:middle}
+.market-kind-badge.challenger{background:#0d5c46;color:#fff}
+.market-kind-badge.practice{background:#e9e2cf;color:#5c5340;border:1px solid var(--line)}
+.challenger-cta{border:2px solid #0d5c46}
