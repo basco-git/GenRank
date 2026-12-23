@@ -4,7 +4,8 @@ import { readdirSync, readFileSync, writeFileSync, rmSync, statSync } from "node
 import { join } from "node:path";
 
 function walk(dir) {
-  for (const name of readdirSync(dir)) {
+  for (const name of [...readdirSync(dir)]) {
+    if (/\.part[1-9]\d*$/.test(name)) continue; // part0 조립 때 함께 지워진다
     const path = join(dir, name);
     if (statSync(path).isDirectory()) {
       if (name !== "node_modules" && name !== ".next") walk(path);
