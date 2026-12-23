@@ -1,0 +1,15 @@
+export const SAVE_VERSION: number;
+export const PRIMARY_KEY: string;
+export const BACKUP_KEY: string;
+export const COMMENTS_KEY: string;
+export const COMMENTS_BACKUP_KEY: string;
+export type Envelope = { version: number; savedAt: number; state: Record<string, unknown>; migrated: boolean };
+export function parseEnvelope(raw: unknown): Envelope | null;
+export function serializeEnvelope(state: unknown, savedAt?: number): string;
+export function readWithFallback(storage: Storage, primaryKey?: string, backupKey?: string): { envelope: Envelope | null; source: string; corruptRaw: string | null };
+export function writeWithBackup(storage: Storage, state: unknown, savedAt?: number, primaryKey?: string, backupKey?: string): { ok: boolean; reason?: string; savedAt: number };
+export function quarantine(storage: Storage, raw: string | null, primaryKey?: string): boolean;
+export const EXPORT_FORMAT: string;
+export function buildExport(args: { game: unknown; comments?: unknown; exportedAt?: number }): string;
+export function parseExport(raw: string): { ok: boolean; reason?: string; game?: Record<string, unknown>; comments?: unknown; exportedAt?: number | null };
+export function shouldAcceptRemote(remoteRaw: string, lastSavedAt: number): Envelope | null;

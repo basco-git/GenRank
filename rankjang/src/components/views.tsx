@@ -324,6 +324,29 @@ export function PointRecoveryPanel({ compact = false }: { compact?: boolean }) {
         </div>
       )}
       {message && <p className="recovery-message" role="status">{message}</p>}
+      <div className="record-backup">
+        <h3>기록 백업</h3>
+        <p className="sub">기록은 이 브라우저에 저장돼요. 기기를 바꾸거나 기록이 손상될 때를 대비해 파일로 내보내 두세요. 가져오면 현재 기록을 덮어쓰고, 덮기 전 기록은 백업으로 남겨요.</p>
+        <div className="recovery-actions">
+          <button className="btn ghost" disabled={!g.ready} onClick={() => {
+            const blob = new Blob([g.exportRecord()], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = `rankjang-record-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+            URL.revokeObjectURL(url); setMessage("기록 파일을 내보냈어요.");
+          }}>기록 내보내기</button>
+          <label className="btn ghost" style={{ cursor: "pointer" }}>
+            기록 가져오기
+            <input type="file" accept="application/json,.json" style={{ display: "none" }} onChange={async (e) => {
+              const file = e.target.files?.[0]; e.target.value = "";
+              if (!file) return;
+              if (!window.confirm("가져온 기록으로 현재 기록을 덮어쓸까요?")) return;
+              const err = g.importRecord(await file.text());
+              setMessage(err || "기록을 가져왔어요. 토론 글은 새로고침하면 반영돼요.");
+            }} />
+          </label>
+        </div>
+      </div>
       {!compact && <p className="sub">초기화 결과는 이 브라우저에 저장돼 새로고침해도 유지돼요.</p>}
     </section>
   );
@@ -732,7 +755,11 @@ export function Discussion({ s }: { s: Stock }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem("rankjang-comments-v1");
-      if (raw) { const all = JSON.parse(raw); setMine(all[s.id] || []); setLiked(all.__liked || []); }
+      const backup = localStorage.getItem("rankjang-comments-v1-backup");
+      let all: Record<string, any> | null = null;
+      try { all = raw ? JSON.parse(raw) : null; } catch { if (raw) localStorage.setItem("rankjang-comments-v1-corrupt", raw); }
+      if (!all && backup) { try { all = JSON.parse(backup); } catch {} }
+      if (all) { setMine(Array.isArray(all[s.id]) ? all[s.id] : []); setLiked(Array.isArray(all.__liked) ? all.__liked : []); }
     } catch {}
     setSim(simPosts(s));
     // 시뮬레이션 글이 가끔씩 올라옴 (눈 편하게 느린 간격)
@@ -749,10 +776,12 @@ export function Discussion({ s }: { s: Stock }) {
   const save = (nextMine: Post[], nextLiked: string[]) => {
     try {
       const raw = localStorage.getItem("rankjang-comments-v1");
-      const all = raw ? JSON.parse(raw) : {};
+      let all: Record<string, unknown> = {};
+      if (raw) { try { all = JSON.parse(raw); } catch { localStorage.setItem("rankjang-comments-v1-corrupt", raw); } }
+      if (raw && all && typeof all === "object") { try { localStorage.setItem("rankjang-comments-v1-backup", raw); } catch {} }
       all[s.id] = nextMine; all.__liked = nextLiked;
       localStorage.setItem("rankjang-comments-v1", JSON.stringify(all));
-    } catch {}
+    } catch { alert("토론 기록 저장에 실패했어요. 브라우저 저장 공간을 확인해 주세요."); }
   };
 
   const submit = () => {
@@ -962,6 +991,37 @@ export function PortfolioView() {
   );
 }
 
+// 실제 유저 리그: 서버(DB)가 연결되면 실제 순위를, 아니면 게스트/시뮬레이션 안내를 보여준다.
+function LiveLeaguePanel() {
+  const g = useGame();
+  const [data, setData] = useState<{ mode: string; entries: { nickname: string; profitPct: number; totalValue: number }[] } | null>(null);
+  const [message, setMessage] = useState("");
+  useEffect(() => { fetch("/api/league").then((r) => r.json()).then(setData).catch(() => setData({ mode: "simulation", entries: [] })); }, []);
+  const migrate = async () => {
+    const res = await fetch("/api/migrate", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ state: g.state, profitPct: g.profitPct, totalValue: g.totalValue }) });
+    const json = await res.json().catch(() => ({}));
+    setMessage(json.ok ? "내 기록을 계정에 저장했어요. 실제 유저 리그에 반영돼요." : (json.message || "아직 서버 저장이 설정되지 않았어요."));
+    if (json.ok) fetch("/api/league").then((r) => r.json()).then(setData).catch(() => {});
+  };
+  return (
+    <section className="panel" aria-label="실제 유저 리그" style={{ marginTop: 16 }}>
+      <h2>실제 유저 리그</h2>
+      {data?.mode === "live" && data.entries.length ? (
+        <ol>{data.entries.slice(0, 20).map((e, i) => (
+          <li key={i}>{e.nickname} · {pct(e.profitPct)} · {fmt(e.totalValue)}점</li>))}</ol>
+      ) : (
+        <p className="sub">지금은 게스트 기록으로 플레이 중이라 아래 순위는 시뮬레이션 참여자 50명과의 경쟁이에요. 구글 로그인과 서버 저장이 연결되면 다른 유저들과 같은 리그에서 겨루고, 기록이 기기가 바뀌어도 이어져요.</p>
+      )}
+      <div className="recovery-actions">
+        <a className="btn ghost" href="/api/auth/signin/google">구글 로그인</a>
+        <button className="btn ghost" onClick={migrate}>내 기록 계정에 저장</button>
+      </div>
+      {message && <p className="recovery-message" role="status">{message}</p>}
+    </section>
+  );
+}
+
 export function LeagueView() {
   const g = useGame();
   const myGrade = useMyGrade();
@@ -978,6 +1038,7 @@ export function LeagueView() {
       <h1 style={{ letterSpacing: -1 }}>리그</h1>
       <p className="sub">이번 주 시즌 수익률 순위예요. 시뮬레이션 참여자 {PLAYER_COUNT}명과 내가 함께 겨뤄요. 내 순위는 {rows.length}명 중 {myRank}위예요. 주간 순위 발표가 정산 시점이에요. 등급은 누적 수익률과 활동으로 매겨요.</p>
       <NicknameEditor />
+      <LiveLeaguePanel />
       <SeasonRecords />
       <div className="table-wrap" style={{ marginTop: 16 }}>
       <table className="stocks">

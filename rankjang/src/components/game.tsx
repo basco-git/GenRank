@@ -5,6 +5,7 @@ import { signalBuyBias } from "@/lib/signal";
 import { pickPlayer, Player, PLAYERS } from "@/lib/players";
 import { roomItemById, defaultPlacement, ROOM_SIZES, ROOM_BACKGROUNDS, Placement } from "@/lib/room";
 import { gradeFor, gradeScore } from "@/lib/grade";
+import { readWithFallback, writeWithBackup, quarantine, shouldAcceptRemote, buildExport, parseExport, PRIMARY_KEY, COMMENTS_KEY, COMMENTS_BACKUP_KEY } from "@/lib/persistence.mjs";
 
 export type Holding = { qty: number; avg: number };
 export type Trade = { id: string; who: string; stockId: string; name: string; category: string; side: "buy" | "sell"; qty: number; price: number; at: number; mine?: boolean };
@@ -69,6 +70,7 @@ type Ctx = {
   toggleMascot: () => void;
   celebrate: () => void;
   totalValue: number; profitPct: number; dividendDue: number;
+  saveError: string; exportRecord: () => string; importRecord: (raw: string) => string | null;
 };
 const GameCtx = createContext<Ctx | null>(null);
 export const useGame = () => { const c = useContext(GameCtx); if (!c) throw new Error("game"); return c; };
@@ -98,8 +100,8 @@ const touchActivity = (st: State): State => {
 
 // 저장된 상태를 안전하게 복원한다. 방 물품은 보유 목록과 배치 기록의 합집합으로
 // 되살려, 어느 한쪽만 남아 있어도 산 물품이 사라지지 않게 한다.
-function parseSaved(raw: string): State {
-  const parsed = JSON.parse(raw);
+function parseSaved(input: unknown): State {
+  const parsed: Record<string, any> = input && typeof input === "object" && !Array.isArray(input) ? { ...(input as object) } : {};
   delete parsed._savedAt;
   // 벽지/바닥 테마는 제거됨: 예전 구매 기록이 있어도 무시하고 화면이 깨지지 않게 한다.
   delete parsed.wallpaper; delete parsed.floor; delete parsed.ownedThemes;
@@ -125,7 +127,30 @@ function parseSaved(raw: string): State {
     ...(Array.isArray(parsed.roomItems) ? parsed.roomItems.filter((id: string) => roomItemById.has(id)) : []),
     ...Object.keys(placed),
   ])];
+  const num = (v: unknown, fallback: number) => typeof v === "number" && Number.isFinite(v) ? v : fallback;
+  const strArr = (v: unknown) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  const holdings: Record<string, Holding> = {};
+  if (parsed.holdings && typeof parsed.holdings === "object") {
+    for (const [id, h] of Object.entries(parsed.holdings as Record<string, any>)) {
+      if (stockById.has(id) && h && num(h.qty, 0) > 0) holdings[id] = { qty: Math.floor(h.qty), avg: Math.max(0, num(h.avg, 0)) };
+    }
+  }
+  const demandAdj: Record<string, number> = {};
+  if (parsed.demandAdj && typeof parsed.demandAdj === "object") {
+    for (const [id, v] of Object.entries(parsed.demandAdj as Record<string, unknown>)) {
+      if (stockById.has(id) && typeof v === "number" && Number.isFinite(v)) demandAdj[id] = clampDemand(v);
+    }
+  }
+  const myTrades = (Array.isArray(parsed.myTrades) ? parsed.myTrades : [])
+    .filter((t: any) => t && typeof t === "object" && typeof t.at === "number" && stockById.has(t.stockId)).slice(0, 100);
   const loadedState = { ...initial, ...parsed,
+    nickname: typeof parsed.nickname === "string" && parsed.nickname.trim() ? parsed.nickname.slice(0, 12) : DEFAULT_NICKNAME,
+    cash: Math.max(0, num(parsed.cash, START)), holdings, demandAdj, myTrades,
+    watch: strArr(parsed.watch).filter((id) => stockById.has(id)),
+    dividendWeek: typeof parsed.dividendWeek === "string" ? parsed.dividendWeek : null,
+    dividendClaims: Math.max(0, Math.floor(num(parsed.dividendClaims, 0))),
+    dividendClaimWeeks: strArr(parsed.dividendClaimWeeks), activeWeeks: strArr(parsed.activeWeeks),
+    joinedAt: typeof parsed.joinedAt === "number" && Number.isFinite(parsed.joinedAt) ? parsed.joinedAt : null,
     attendance: { ...initial.attendance, ...(parsed.attendance || {}) },
     quiz: { ...initial.quiz, ...(parsed.quiz || {}) },
     resetCount: clampNum(parsed.resetCount, 0, 100000, 0),
@@ -133,7 +158,7 @@ function parseSaved(raw: string): State {
     seasonRecords: Array.isArray(parsed.seasonRecords) ? parsed.seasonRecords : [],
     roomItems,
     roomEquipped: Object.fromEntries(Object.entries(parsed.roomEquipped || {}).filter(([, v]) => roomItemById.has(v as string))),
-    roomSpent: parsed.roomSpent || 0,
+    roomSpent: Math.max(0, num(parsed.roomSpent, 0)),
     roomPlaced: placed,
     roomSize: clampNum(parsed.roomSize, 0, ROOM_SIZES.length - 1, 0),
     mascotInRoom: parsed.mascotInRoom !== false,
@@ -159,6 +184,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const lastSavedAt = useRef(0);
   const [ready, setReady] = useState(false);
   const [celebration, setCelebration] = useState(0);
+  const [saveError, setSaveError] = useState("");
   const stateRef = useRef(state); stateRef.current = state;
 
   const priceOf = (s: Stock, adj = stateRef.current.demandAdj[s.id] || 0) => currentPrice(s, adj);
@@ -201,14 +227,17 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("rankjang-v1");
-      if (raw) {
-        lastSavedAt.current = JSON.parse(raw)._savedAt || 0;
-        setState(parseSaved(raw));
+      const read = readWithFallback(localStorage);
+      if (read.corruptRaw) quarantine(localStorage, read.corruptRaw);
+      if (read.envelope) {
+        lastSavedAt.current = read.envelope.savedAt;
+        setState(parseSaved(read.envelope.state));
+        if (read.source === "backup") setSaveError("저장 기록 일부가 손상돼 백업본에서 복원했어요. 기록 내보내기로 백업해 두는 걸 권해요.");
       } else {
+        if (read.corruptRaw) setSaveError("저장 기록을 읽을 수 없어 새 기록으로 시작해요. 손상된 원본은 브라우저에 따로 보관해 뒀어요.");
         setState((st) => ({ ...st, joinedAt: Date.now() }));
       }
-    } catch {}
+    } catch { setSaveError("저장 기록을 불러오지 못했어요. 브라우저 저장 공간을 확인해 주세요."); }
     // 복원된 상태와 같은 커밋에서 hydrated를 켜야 저장 이펙트가 초기 상태를 쓰지 않는다
     setHydrated(true);
     setReady(true);
@@ -256,10 +285,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
   // 저장: 복원이 끝난 뒤에만, 저장 시각과 함께 기록한다
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      lastSavedAt.current = Date.now();
-      localStorage.setItem("rankjang-v1", JSON.stringify({ ...state, _savedAt: lastSavedAt.current }));
-    } catch {}
+    const result = writeWithBackup(localStorage, state);
+    if (result.ok) { lastSavedAt.current = result.savedAt; setSaveError((prev) => prev.startsWith("기록 저장에 실패") ? "" : prev); }
+    else setSaveError(result.reason === "quota"
+      ? "기록 저장에 실패했어요. 브라우저 저장 공간이 부족해요. 기록을 내보내 백업해 주세요."
+      : "기록 저장에 실패했어요. 기록을 내보내 백업해 주세요.");
   }, [state, hydrated]);
 
   // 다른 탭에서 저장한 최신 상태를 받아들인다.
@@ -268,19 +298,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     const onStorage = (e: StorageEvent) => {
-      if (e.key !== "rankjang-v1" || !e.newValue) return;
-      try {
-        const savedAt = JSON.parse(e.newValue)._savedAt || 0;
-        if (savedAt <= lastSavedAt.current) return;
-        lastSavedAt.current = savedAt;
-        setState(parseSaved(e.newValue));
-      } catch {}
+      if (e.key !== PRIMARY_KEY || !e.newValue) return;
+      const env = shouldAcceptRemote(e.newValue, lastSavedAt.current);
+      if (!env) return;
+      lastSavedAt.current = env.savedAt;
+      setState(parseSaved(env.state));
     };
     const flush = () => {
-      try {
-        lastSavedAt.current = Date.now();
-        localStorage.setItem("rankjang-v1", JSON.stringify({ ...stateRef.current, _savedAt: lastSavedAt.current }));
-      } catch {}
+      const result = writeWithBackup(localStorage, stateRef.current);
+      if (result.ok) lastSavedAt.current = result.savedAt;
     };
     window.addEventListener("storage", onStorage);
     window.addEventListener("pagehide", flush);
@@ -505,6 +531,31 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const toggleMascot = () => setState((st) => ({ ...st, mascotInRoom: !st.mascotInRoom }));
 
+  // 기록 내보내기/가져오기: 브라우저가 바뀌거나 기록이 손상될 때를 대비한 수동 백업
+  const exportRecord = (): string => {
+    let comments: unknown = null;
+    try { const raw = localStorage.getItem(COMMENTS_KEY); comments = raw ? JSON.parse(raw) : null; } catch {}
+    return buildExport({ game: stateRef.current, comments });
+  };
+  const importRecord = (raw: string): string | null => {
+    const parsed = parseExport(raw);
+    if (!parsed.ok) return parsed.reason || "가져오기에 실패했어요.";
+    const next = parseSaved(parsed.game);
+    // 가져오기 전 현재 기록을 백업으로 밀어 둬 되돌릴 수 있게 한다
+    const backup = writeWithBackup(localStorage, stateRef.current);
+    if (backup.ok) lastSavedAt.current = backup.savedAt;
+    if (parsed.comments) {
+      try {
+        const prev = localStorage.getItem(COMMENTS_KEY);
+        if (prev) localStorage.setItem(COMMENTS_BACKUP_KEY, prev);
+        localStorage.setItem(COMMENTS_KEY, JSON.stringify(parsed.comments));
+      } catch { return "토론 기록을 저장하지 못했어요. 저장 공간을 확인해 주세요."; }
+    }
+    setState(next);
+    say("기록을 가져왔어요");
+    return null;
+  };
+
   // 시즌 기록: 현재 측정 주의 최고 자산·수익률·리그 순위를 내 기록으로 남긴다.
   useEffect(() => {
     if (!ready) return;
@@ -536,8 +587,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
 
   return (
-    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyBackground, toggleMascot, celebrate, totalValue, profitPct, dividendDue }}>
+    <GameCtx.Provider value={{ state, feed, toast, tick, ready, celebration, price, demand, flash, history, index, indexDelta, buy, sell, toggleWatch, claimDividend, setNickname, claimAttendance, resetGame, answerQuiz, buyRoomItem, equipRoomItem, placeRoomItem, removeRoomItem, buyRoomSize, buyBackground, toggleMascot, celebrate, totalValue, profitPct, dividendDue, saveError, exportRecord, importRecord }}>
       {children}
+      {saveError && <div className="save-error" role="alert">{saveError}</div>}
       {toast && <div className="toast">{toast}</div>}
     </GameCtx.Provider>
   );
