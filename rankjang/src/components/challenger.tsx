@@ -22,6 +22,35 @@ type Snapshot = {
     tradesCount: number; dividendClaims: number; totalValue: number; profitPct: number; dividendDue: number };
 };
 
+// 챌린저 가격 흐름 미니 차트. 연습 시장 Spark와 같은 방식(시드 곡선 + 실시간 누적)이다.
+function ChallengerSpark({ points }: { points: number[] }) {
+  const w = 72, h = 24;
+  const pts = points.length > 1 ? points : [points[0] ?? 0, points[0] ?? 0];
+  const min = Math.min(...pts), max = Math.max(...pts), span = Math.max(1, max - min);
+  const d = pts.map((v, i) => `${(i / (pts.length - 1)) * w},${h - 3 - ((v - min) / span) * (h - 6)}`).join(" ");
+  const up = pts[pts.length - 1] >= pts[0];
+  const last = d.split(" ").pop()!.split(",");
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-label="챌린저 가격 흐름" className="spark ch-spark">
+      <polyline points={d} fill="none" stroke={up ? "#c92a2a" : "#1c5fd6"} strokeWidth="2" />
+      <circle cx={last[0]} cy={last[1]} r="2.5" fill={up ? "#c92a2a" : "#1c5fd6"} className="spark-dot" />
+    </svg>
+  );
+}
+
+// 처음 보는 종목의 시드 곡선: 기준가에서 현재 챌린저 가격까지 완만히 이어진다.
+function seedChallengerHistory(s: Stock, end: number): number[] {
+  let seed = 0; for (const ch of s.id) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const pts: number[] = [];
+  for (let i = 0; i < 24; i++) {
+    const t = i / 23;
+    pts.push(Math.max(10, Math.round(s.basePrice + (end - s.basePrice) * t + (rnd() - 0.5) * s.basePrice * 0.012)));
+  }
+  pts[23] = end;
+  return pts;
+}
+
 async function googleLogin() {
   const res = await fetch("/api/auth/csrf");
   const { csrfToken } = await res.json();
@@ -44,6 +73,7 @@ export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
   const [busy, setBusy] = useState(false);
   const [catKey, setCatKey] = useState(categories[1]?.key ?? categories[0].key);
   const [qtyByStock, setQtyByStock] = useState<Record<string, number>>({});
+  const [priceHist, setPriceHist] = useState<Record<string, number[]>>({});
   const alive = useRef(true);
 
   const load = useCallback(async () => {
@@ -62,6 +92,22 @@ export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
     const t = setInterval(() => { if (!document.hidden) load(); }, 5000);
     return () => { alive.current = false; clearInterval(t); };
   }, [load]);
+
+  // 폴링마다 현재 카테고리 종목의 챌린저 가격을 누적해 미니 차트에 반영한다.
+  useEffect(() => {
+    if (!data) return;
+    const cat = categories.find((c) => c.key === catKey) ?? categories[0];
+    setPriceHist((prev) => {
+      const next = { ...prev };
+      for (const raw of cat.stocks) {
+        const s = raw as Stock;
+        const p = currentPrice(s, data.demandAdj[s.id] || 0);
+        const old = next[s.id];
+        next[s.id] = old ? [...old.slice(-23), p] : seedChallengerHistory(s, p);
+      }
+      return next;
+    });
+  }, [data, catKey]);
 
   const post = async (url: string, body: unknown, okMessage: (json: any) => string) => {
     if (busy) return;
@@ -185,42 +231,41 @@ export function ChallengerPanel({ onPractice }: { onPractice: () => void }) {
                   onClick={() => setCatKey(c.key)}>{c.name}</button>
               ))}
             </div>
-            <div className="table-wrap league-wrap">
-              <table className="stocks challenger-table">
-                <colgroup><col className="col-rank" /><col /><col className="col-price" /><col className="col-demand" /><col className="col-trade" /></colgroup>
-                <thead><tr><th>순위</th><th style={{ textAlign: "left" }}>종목</th><th>챌린저 현재가</th><th>수요</th><th>거래</th></tr></thead>
-                <tbody>
-                  {category.stocks.map((raw) => {
-                    const s = { ...raw, categoryKey: category.key, categoryName: category.name } as Stock;
-                    const p = price(s), d = demand(s);
-                    const held = me.holdings[s.id]?.qty || 0;
-                    const qty = qtyByStock[s.id] ?? 10;
-                    return (
-                      <tr key={s.id}>
-                        <td className="rank">{s.rank}</td>
-                        <td style={{ textAlign: "left" }}>
-                          <Link href={`/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`}><b>{s.name}</b></Link>
-                          <div className="sub">{held ? `보유 ${held}주` : `기준가 ${fmt(s.basePrice)}점`}</div>
-                        </td>
-                        <td>{fmt(p)}점</td>
-                        <td><span className={`badge ${d > 0 ? "badge-up" : d < 0 ? "badge-down" : "badge-flat"}`}>{pct(d)}</span></td>
-                        <td>
-                          <span className="challenger-trade">
-                            <input type="number" min={1} max={100000} value={qty} aria-label={`${s.name} 수량`}
-                              onChange={(e) => setQtyByStock((m) => ({ ...m, [s.id]: Math.max(1, Math.floor(Number(e.target.value) || 1)) }))} />
-                            <button className="btn small" disabled={busy || p * qty > me.cash}
-                              onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
-                                (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}>매수</button>
-                            <button className="btn ghost small" disabled={busy || held < qty}
-                              onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "sell", qty },
-                                (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`)}>매도</button>
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            <div className="ch-rows" role="table" aria-label={`${category.name} 챌린저 종목`}>
+              <div className="ch-row ch-head" role="row">
+                <span>순위</span><span className="ch-name">종목</span><span>흐름</span>
+                <span className="ch-price">챌린저 현재가</span><span className="ch-demand">수요</span><span className="ch-trade-cell">거래</span>
+              </div>
+              {category.stocks.map((raw) => {
+                const s = { ...raw, categoryKey: category.key, categoryName: category.name } as Stock;
+                const p = price(s), d = demand(s);
+                const held = me.holdings[s.id]?.qty || 0;
+                const qty = qtyByStock[s.id] ?? 10;
+                return (
+                  <div className="ch-row" role="row" key={s.id}>
+                    <span className="rank ch-rank">{s.rank}</span>
+                    <span className="ch-name">
+                      <Link href={`/stock/${s.categoryKey}/${encodeURIComponent(s.slug)}`}><b>{s.name}</b></Link>
+                      <span className="sub">{held ? `보유 ${held}주` : `기준가 ${fmt(s.basePrice)}점`}</span>
+                    </span>
+                    <span className="ch-spark-cell"><ChallengerSpark points={priceHist[s.id] ?? seedChallengerHistory(s, p)} /></span>
+                    <span className="ch-price">{fmt(p)}점</span>
+                    <span className="ch-demand"><span className={`badge ${d > 0 ? "badge-up" : d < 0 ? "badge-down" : "badge-flat"}`}>{pct(d)}</span></span>
+                    <span className="ch-trade-cell">
+                      <span className="challenger-trade">
+                        <input type="number" min={1} max={100000} value={qty} aria-label={`${s.name} 수량`}
+                          onChange={(e) => setQtyByStock((m) => ({ ...m, [s.id]: Math.max(1, Math.floor(Number(e.target.value) || 1)) }))} />
+                        <button className="btn small" disabled={busy || p * qty > me.cash}
+                          onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "buy", qty },
+                            (json) => `${s.name} ${qty}주 매수 완료 · 체결가 ${fmt(json.price)}점`)}>매수</button>
+                        <button className="btn ghost small" disabled={busy || held < qty}
+                          onClick={() => post("/api/challenger/trade", { stockId: s.id, side: "sell", qty },
+                            (json) => `${s.name} ${qty}주 매도 완료 · 체결가 ${fmt(json.price)}점`)}>매도</button>
+                      </span>
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </section>
         </>

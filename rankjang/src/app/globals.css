@@ -618,3 +618,34 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
 @keyframes badge-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.confetti i{animation:none;display:none}.badge-celebration-card{animation:none}}
 @media(max-width:640px){table.challenger-table th:last-child,table.challenger-table td:last-child{display:table-cell}}
+
+/* 챌린저 시장 행: 표 대신 그리드 행이라 모바일에서 이름 열이 접히거나 거래 칸이 잘리지 않는다 */
+.ch-rows{border:1px solid var(--line);background:var(--paper)}
+.ch-row{display:grid;grid-template-columns:38px minmax(130px,1fr) 80px 104px 72px 196px;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ch-row:last-child{border-bottom:none}
+.ch-row:not(.ch-head):hover{background:#faf6ea}
+.ch-head{font-size:12px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink);padding-top:10px;padding-bottom:10px}
+.ch-head .ch-price,.ch-head .ch-demand,.ch-head .ch-trade-cell{text-align:right}
+.ch-rank{font-weight:900;font-size:16px}
+.ch-name{min-width:0;display:flex;flex-direction:column;gap:1px}
+.ch-name b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-name .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-spark-cell{display:flex;align-items:center}
+.ch-price{text-align:right;white-space:nowrap;font-weight:700}
+.ch-demand{text-align:right;white-space:nowrap}
+.ch-trade-cell{text-align:right}
+.challenger-trade input{box-sizing:border-box}
+@media(max-width:640px){
+  .ch-head{display:none}
+  .ch-row{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"rank name price" "rank spark demand" "trade trade trade";row-gap:6px;padding:10px}
+  .ch-rank{grid-area:rank;align-self:start;padding-top:2px}
+  .ch-name{grid-area:name}
+  .ch-price{grid-area:price;font-size:15px}
+  .ch-spark-cell{grid-area:spark}
+  .ch-demand{grid-area:demand}
+  .ch-trade-cell{grid-area:trade}
+  .challenger-trade{display:flex;width:100%}
+  .challenger-trade input{flex:0 0 72px;width:72px;padding:8px}
+  .challenger-trade .btn.small{flex:1;padding:8px 0}
+  .ch-spark{width:72px}
+}
