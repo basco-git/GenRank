@@ -1,10 +1,23 @@
 import type { MetadataRoute } from "next";
-import { categories } from "@/lib/market";
+import { categories, generatedAt } from "@/lib/market";
+import { siteUrl, categoryPath, stockPath } from "@/lib/site";
+
+// 전용 주소 기준 sitemap: 주요 페이지 + 카테고리 20 + 종목 400.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const lastModified = new Date(generatedAt);
+  const main = ["", "/portfolio", "/league", "/achievements", "/room", "/feed", "/guide"];
   return [
-    { url: base }, { url: `${base}/portfolio` }, { url: `${base}/league` }, { url: `${base}/achievements` }, { url: `${base}/room` }, { url: `${base}/feed` }, { url: `${base}/guide` },
-    ...categories.map((c) => ({ url: `${base}/?cat=${c.key}` })),
-    ...categories.flatMap((c) => c.stocks.map((s) => ({ url: `${base}/stock/${c.key}/${encodeURIComponent(s.slug)}` }))),
+    ...main.map((p) => ({
+      url: `${siteUrl}${p}`, lastModified,
+      changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.6,
+    })),
+    ...categories.map((c) => ({
+      url: `${siteUrl}${categoryPath(c.key)}`, lastModified,
+      changeFrequency: "weekly" as const, priority: 0.9,
+    })),
+    ...categories.flatMap((c) => c.stocks.map((s) => ({
+      url: `${siteUrl}${stockPath(c.key, s.slug)}`, lastModified,
+      changeFrequency: "weekly" as const, priority: 0.7,
+    }))),
   ];
 }

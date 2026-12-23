@@ -8,6 +8,9 @@ import { PLAYER_COUNT } from "@/lib/players";
 export const metadata: Metadata = {
   title: "가이드 — 연습 리그에서 챌린저 리그까지, 가격·배당·등급·배지 설명",
   description: "랭크장 게임 방법: 게스트 연습 리그에서 구글 로그인 챌린저 리그 전용 시장까지의 흐름, 기준가와 브리핑 신호, 수량 버튼 매매, 주간 재평가, 배당, 등급·성장형 배지, 일일 퀴즈·출석, 주간 결산 카드와 역대 챌린저 시즌 기록, 내 방 꾸미기, 기록 보호와 첫 화면 발견 사실을 설명합니다.",
+  alternates: { canonical: "/guide" },
+  openGraph: { title: "랭크장 가이드", description: "연습 리그에서 챌린저 리그까지, 가격·배당·등급·배지 설명", type: "website", locale: "ko_KR", siteName: "랭크장", url: "/guide" },
+  twitter: { card: "summary_large_image", title: "랭크장 가이드", description: "연습 리그에서 챌린저 리그까지, 가격·배당·등급·배지 설명" },
 };
 
 export default function GuidePage() {
@@ -34,6 +37,14 @@ export default function GuidePage() {
         카드마다 근거 수치, 측정 주, 출처(GenRank.com)와 GenRank 원본 순위 링크가 함께 있고,
         &ldquo;연습 시장에서 바로 거래&rdquo; 버튼을 누르면 그 종목 상세(연습 시장 주문 패널)로 이동해 바로 매수·매도할 수 있어요.
         수치는 지어낸 값이 아니라 캐시된 실제 순위 데이터에서 계산하며, 데이터가 갱신되면 자동으로 다시 계산돼요.
+      </p>
+      <p>
+        <b>카테고리 전용 주소</b>: 카테고리마다 <code>/category/&lt;카테고리 키&gt;</code> 전용 주소가 있어요
+        (예: <Link href={`/category/${categories[0].key}`}>{categories[0].name} 순위</Link>).
+        그 주소에서 해당 카테고리의 AI 추천 순위 상위 20개(1위·점수·기준가·전주 대비)와
+        GenRank 원본 링크, 측정 주, 출처를 바로 보고 그 카테고리 시장에서 거래할 수 있어요.
+        공유하면 카테고리명과 1위가 담긴 미리보기 카드가 뜨고, 종목 상세 주소도 종목명·순위·카테고리가 담긴 카드로 공유돼요.
+        옛 <code>/?cat=</code> 주소도 계속 열리지만 기준 주소는 전용 주소예요.
       </p>
 
       <h2>2. 연습 리그와 챌린저 리그, 뭐가 다른가요?</h2>

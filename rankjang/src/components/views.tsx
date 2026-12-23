@@ -473,7 +473,7 @@ export function MarketView({ catKey, afterMarket }: { catKey: string; afterMarke
         <div className="challenger-cats" role="tablist" aria-label="연습 카테고리">
           {categories.map((c) => (
             <Link key={c.key} role="tab" aria-selected={c.key === cat.key}
-              href={`/?market=practice&cat=${c.key}`}
+              href={`/category/${c.key}?market=practice`}
               className={`btn ghost small${c.key === cat.key ? " on" : ""}`}>{c.name}</Link>
           ))}
         </div>
@@ -499,7 +499,8 @@ export function MarketView({ catKey, afterMarket }: { catKey: string; afterMarke
         </div>
         <p className="meta-line">
           측정 주 {cat.weekStart} · 전체 {cat.total}개 브랜드 중 상위 20개 상장 ·{" "}
-          <a href={cat.genrankUrl} target="_blank" rel="noreferrer">GenRank.com 원본 순위 보기</a> · 출처: GenRank.com
+          <a href={cat.genrankUrl} target="_blank" rel="noreferrer">GenRank.com 원본 순위 보기</a> · 출처: GenRank.com ·{" "}
+          <Link href={`/category/${cat.key}`}>{cat.name} 전용 주소</Link>
         </p>
       </section>
       {afterMarket}
@@ -597,7 +598,7 @@ function practiceLeagueRows(g: ReturnType<typeof useGame>) {
 // 로그인 유저는 챌린저 시장이 먼저 열리고, 게스트는 연습 시장을 보며
 // 상단 안내로 챌린저 리그(구글 로그인)에 유도된다.
 // ?market=practice|challenger 로 명시하면 그 탭을 유지한다.
-export function HomeView({ catKey, initialTab }: { catKey: string; initialTab?: "practice" | "challenger" }) {
+export function HomeView({ catKey, initialTab, callbackUrl = "/" }: { catKey: string; initialTab?: "practice" | "challenger"; callbackUrl?: string }) {
   const [tab, setTab] = useState<"practice" | "challenger">(initialTab ?? "practice");
   const [auth, setAuth] = useState<"loading" | "guest" | "member" | "off">("loading");
   const picked = useRef(Boolean(initialTab));
@@ -637,11 +638,11 @@ export function HomeView({ catKey, initialTab }: { catKey: string; initialTab?: 
             <span className="market-kind-badge challenger">챌린저 시장</span>
             <span className="sub">실제 유저와 봇이 같은 시장에서 거래하는 메인 시장이에요. 연습 시장 가격·포트폴리오와는 별개예요.</span>
           </div>
-          <ChallengerPanel onPractice={() => pick("practice")} initialCatKey={catKey} callbackUrl="/" />
+          <ChallengerPanel onPractice={() => pick("practice")} initialCatKey={catKey} callbackUrl={callbackUrl} />
         </>
       ) : (
         <MarketView catKey={catKey} afterMarket={auth === "guest" ? (
-          <ChallengerPreview catKey={catKey} onOpen={() => pick("challenger")} callbackUrl="/" />
+          <ChallengerPreview catKey={catKey} onOpen={() => pick("challenger")} callbackUrl={callbackUrl} />
         ) : undefined} />
       )}
     </>
@@ -957,7 +958,7 @@ export function StockView({ s }: { s: Stock }) {
   const myFeed = g.feed.filter((t) => t.stockId === s.id);
   return (
     <>
-      <p className="meta-line"><Link href={`/?market=practice&cat=${s.categoryKey}`}>← 연습 시장 {s.categoryName}</Link>{" · "}<Link href={`/?market=challenger&cat=${s.categoryKey}`}>챌린저 시장으로 가기</Link></p>
+      <p className="meta-line"><Link href={`/category/${s.categoryKey}`}>← {s.categoryName} AI 추천 순위</Link>{" · "}<Link href={`/category/${s.categoryKey}?market=practice`}>연습 시장</Link>{" · "}<Link href={`/category/${s.categoryKey}?market=challenger`}>챌린저 시장으로 가기</Link></p>
       <h1 style={{ fontSize: 36, margin: "6px 0 4px", letterSpacing: -1 }}>{s.name} <span className="sub" style={{ fontSize: 16 }}>{s.categoryName} {s.rank}위 {rankDelta(s)}</span></h1>
       <p className="meta-line"><span className="market-kind-badge practice">연습 시장 가격</span> 종목 분석은 두 시장 공통이고, 아래 가격·주문은 연습 리그 기준이에요. 챌린저 가격은 메인 챌린저 시장에서 확인해요.<br />측정 주 {weekStart} · GenRank 점수 {s.score} ·{" "}
         <a href={`https://www.genrank.com/ko-kr/c/${s.categoryKey}`} target="_blank" rel="noreferrer">GenRank.com 원본 보기</a> · 출처: GenRank.com</p>
