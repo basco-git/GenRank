@@ -1,23 +1,18 @@
 {
-  "name": "rankjang",
-  "version": "0.1.0",
+  "name": "only-first",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "fetch-data": "node scripts/fetch-data.mjs",
-    "build-data": "node scripts/build-data.mjs",
+    "fetch-data": "node scripts/fetch-situations.mjs",
+    "build-data": "node scripts/build-products.mjs",
     "check-new-week": "node scripts/check-new-week.mjs",
-    "test-weekly": "node --test scripts/test-weekly-update.mjs",
-    "test-settlement": "node --test scripts/test-settlement.mjs",
-    "test-concurrency": "node --test scripts/test-concurrency.mjs",
-    "test-concurrency-db": "node --test scripts/test-concurrency-db.mjs"
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2",
     "next": "^15.3.0",
-    "next-auth": "^5.0.0-beta.32",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

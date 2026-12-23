@@ -1,0 +1,61 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { decodeWeights, encodeWeights, rerank, situationScore, tippingPoint } from "../src/lib/engine.mjs";
+import { aliasesOf, extractEvidence } from "./evidence.mjs";
+
+const P = [
+  { id: "a", base: 1, s: { x: 0.2 } },
+  { id: "b", base: 2, s: { x: 1, y: 0.1 } },
+  { id: "c", base: 3, s: { y: 1 } },
+];
+
+test("조건이 없으면 종합 순위 그대로다", () => assert.deepEqual(rerank(P, { x: 0, y: 0 }).map((r) => r.id), ["a", "b", "c"]));
+test("조건을 고르면 그 상황 점수로 다시 매기고, 언급이 없는 제품은 뺀다", () => {
+  assert.deepEqual(rerank(P, { x: 2, y: 0 }).map((r) => r.id), ["b", "a"]);
+  assert.equal(rerank(P, { x: 2, y: 0 })[0].score, 100);
+});
+test("중요도를 올리면 순위가 뒤집힌다", () => {
+  assert.equal(rerank(P, { x: 2, y: 2 })[0].id, "b");
+  assert.equal(rerank(P, { x: 1, y: 3 })[0].id, "c");
+});
+test("뒤집히는 조건으로 바꾸면 실제로 그 제품이 1등이 된다", () => {
+  const w = { x: 2, y: 2 };
+  const t = tippingPoint(P, w);
+  assert.equal(rerank(P, { ...w, [t.key]: t.to })[0].id, t.id);
+  assert.notEqual(t.id, "b");
+});
+test("언급률은 1을 넘지 않고 먼저 나올수록 점수가 높다", () => {
+  const cell = (mentions, rank) => [{ model: "m", trials: 4, mentions, rank }];
+  assert.equal(situationScore(cell(9, 1), { m: 1 }), 1);
+  assert.ok(situationScore(cell(2, 1), { m: 1 }) > situationScore(cell(2, 4), { m: 1 }));
+  assert.equal(situationScore(cell(2, 1), {}), 0);
+});
+test("공유 주소는 되돌릴 수 있고 잘못된 값은 무시한다", () => {
+  assert.deepEqual(decodeWeights(["x", "y"], encodeWeights(["x", "y"], { x: 3, y: 1 })), { x: 3, y: 1 });
+  for (const bad of ["9", "4 ", "<b>", null, ["1", "2"], "123"]) assert.deepEqual(decodeWeights(["x", "y"], bad), { x: 0, y: 0 });
+});
+test("다른 제품을 함께 말한 문장은 이유로 쓰지 않는다", () => {
+  const map = new Map([["a", aliasesOf("파나소닉 MC-DC10W")], ["b", aliasesOf("한경희 HEVS-D100")]]);
+  const r = extractEvidence("- **파나소닉 MC-DC10W**: 열풍 기능이 있어 이불을 말리기 좋습니다.\n- 파나소닉 MC-DC10W는 한경희 HEVS-D100보다 흡입력이 강합니다.", map);
+  assert.equal(r.get("a").length, 1);
+  assert.equal(r.has("b"), false);
+});
+test("부담을 줄인다는 말은 아쉬운 점이 아니다", () => {
+  const map = new Map([["a", aliasesOf("LG전자 코드제로 A5")]]);
+  const r = extractEvidence("- LG전자 코드제로 A5: 무게를 줄여 손목 부담을 최소화한 모델입니다.\n  - 비슷한 다른 제품보다 가격이 높은 편입니다.", map).get("a");
+  assert.deepEqual(r.map((x) => x.con), [false, true]);
+});
+test("화면 데이터: 모든 상황에 1등이 있고 문장은 AI 이름을 달고 있다", () => {
+  const d = JSON.parse(readFileSync(new URL("../src/data/products.json", import.meta.url), "utf8"));
+  for (const g of d.groups) {
+    assert.equal(new Set(g.products.map((p) => p.id)).size, g.products.length);
+    for (const s of g.situations) assert.equal(rerank(g.products, { [s.key]: 1 })[0].score, 100);
+    for (const p of g.products) for (const q of [...Object.values(p.why).flat(), ...p.but]) assert.ok(q.text && q.ai);
+  }
+});
+test("모든 상황에 푸념·주인·대사가 있다", () => {
+  const d = JSON.parse(readFileSync(new URL("../src/data/products.json", import.meta.url), "utf8"));
+  const lines = readFileSync(new URL("../src/lib/lines.ts", import.meta.url), "utf8");
+  for (const s of d.groups.flatMap((g) => g.situations)) assert.ok(lines.includes(`"${s.key}": { me: "`), s.key);
+});

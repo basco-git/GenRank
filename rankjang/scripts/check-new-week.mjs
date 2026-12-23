@@ -1,5 +1,5 @@
 // GenRank /runs?language=ko 로 새 측정 주 완료 여부를 확인한다.
-// 완료(completed)된 가장 최근 주의 week_start가 현재 캐시(src/data/market.json)의
+// 완료(completed)된 가장 최근 주의 week_start가 현재 캐시(src/data/products.json)의
 // weekStart보다 뒤면 has_new=true. 새 주가 없으면 아무것도 바꾸지 않고 종료한다.
 // 사용법:
 //   GENRANK_API_KEY=... node scripts/check-new-week.mjs
@@ -33,7 +33,7 @@ export function decideUpdate(currentWeek, runs) {
 
 function currentCacheWeek() {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const data = JSON.parse(readFileSync(join(root, "src/data/market.json"), "utf8"));
+  const data = JSON.parse(readFileSync(join(root, "src/data/products.json"), "utf8"));
   return data.weekStart || null;
 }
 

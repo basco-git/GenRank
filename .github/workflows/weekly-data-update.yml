@@ -1,14 +1,8 @@
-# 주간 데이터 자동 갱신 파이프라인
-# GenRank /runs?language=ko 로 새 측정 주 완료를 확인하고, 새 주가 있을 때만
-# fetch-data → build-data → 빌드 검증 → market.json 커밋/푸시 → (선택) Vercel 배포를 한다.
-# 새 주가 없으면 아무것도 바꾸지 않고 종료한다. 실패하면 잡이 빨갛게 끝나고,
-# 화면에는 측정 주 기준 신선도 판정으로 "갱신 지연" 배지가 뜬다(src/lib/freshness.mjs).
-#
-# 필요한 GitHub Secrets (Settings → Secrets and variables → Actions):
-#   GENRANK_API_KEY  (필수) GenRank API 키. 코드·저장소에 값을 넣지 않는다.
-#   VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID (선택)
-#     셋 다 넣으면 커밋 후 Vercel CLI로 프로덕션 배포한다.
-#     Vercel Git 연동으로 푸시 시 자동 배포가 켜져 있으면 셋을 비워 이중 배포를 막는다.
+# 주간 데이터 자동 갱신
+# GenRank /runs?language=ko 로 새 측정 주가 끝났는지 확인하고, 새 주가 있을 때만
+# 수집 → 정리 → 시험·빌드 → 데이터 커밋을 한다. 푸시하면 Vercel Git 연동이 배포한다.
+# 하나라도 실패하면 커밋하지 않으므로 사이트는 이전 주 데이터를 유지하고, 화면에 "갱신 지연"이 뜬다.
+# 필요한 Secret: GENRANK_API_KEY
 name: Weekly data update
 
 on:
@@ -95,50 +89,30 @@ jobs:
           EXPECTED_WEEK: ${{ steps.check.outputs.latest_week }}
         run: npm run fetch-data
 
-      - name: market.json 재생성 (build-data)
+      - name: 화면용 데이터 정리 (build-data)
         if: steps.check.outputs.has_new == 'true' || inputs.force == true
         env:
           EXPECTED_WEEK: ${{ steps.check.outputs.latest_week }}
-          ALLOW_SAME_WEEK: ${{ inputs.force == true && '1' || '' }}
         run: npm run build-data
 
-      - name: 빌드 검증
+      - name: 시험과 빌드 검증
         if: steps.check.outputs.has_new == 'true' || inputs.force == true
         run: |
           npm ci
+          npm test
           npm run build
 
-      - name: market.json 커밋·푸시
+      - name: 데이터 커밋·푸시
         if: steps.check.outputs.has_new == 'true' || inputs.force == true
         working-directory: .
         run: |
-          if git diff --quiet -- rankjang/src/data/market.json; then
-            echo "market.json 변경 없음. 커밋 생략." >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- rankjang/src/data; then
+            echo "데이터 변경 없음. 커밋 생략." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rankjang/src/data/market.json
+          git add rankjang/src/data
           git commit -m "주간 데이터 자동 갱신: 측정 주 ${{ steps.check.outputs.latest_week }}"
           git push
           echo "측정 주 ${{ steps.check.outputs.latest_week }} 데이터 커밋·푸시 완료." >> "$GITHUB_STEP_SUMMARY"
-
-      # Vercel CLI 배포는 파일 전체를 올리므로 청크(.part) 조립이 필요 없다.
-      # rankjang/vercel.json의 buildCommand(vercel-assemble + build)는 .part 파일이
-      # 없으면 조립 단계가 아무 일도 하지 않아 그대로 동작한다. .part 파일은 커밋 금지(.gitignore).
-      - name: Vercel 프로덕션 배포 (VERCEL_* secret 있을 때만)
-        if: steps.check.outputs.has_new == 'true' || inputs.force == true
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "::notice::VERCEL_* secret이 없어 CLI 배포를 건너뜁니다. Vercel Git 연동 자동 배포를 쓰거나 secret 3개를 넣으세요."
-            echo "Vercel CLI 배포 건너뜀 (secret 없음). Git 연동 자동 배포 또는 수동 배포 필요." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          npm install --global vercel@latest
-          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          vercel build --prod --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

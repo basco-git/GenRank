@@ -1,0 +1,7482 @@
+{
+ "weekStart": "2026-12-20",
+ "generatedAt": "2026-12-23T14:13:51.615Z",
+ "groups": [
+  {
+   "key": "products-home-vacuums",
+   "slug": "vacuum",
+   "name": "청소기",
+   "shopping": "청소기",
+   "situations": [
+    {
+     "key": "home-vacuums-best-cordless-stick",
+     "label": "흡입력",
+     "need": "먼지를 확실히 빨아들였으면",
+     "question": "흡입력 좋은 무선청소기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-vacuums-best-cordless-stick-2",
+     "label": "가벼움",
+     "need": "손목이 덜 아팠으면",
+     "question": "가벼운 무선청소기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "budget-friendly-vacuum-cleaners-ko",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 청소기는?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-vacuums-best-bed-cleaning",
+     "label": "침구",
+     "need": "침대 먼지가 신경 쓰이면",
+     "question": "침구 청소기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-vacuums-best-wet-dry-mop",
+     "label": "물걸레",
+     "need": "바닥을 닦기까지 했으면",
+     "question": "물걸레 청소기 괜찮은 거 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-vacuums-best-robot-vacuum",
+     "label": "로봇",
+     "need": "나 대신 알아서 했으면",
+     "question": "물걸레까지 되는 올인원 로봇청소기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-vacuums-transactional-cordless-stick",
+     "label": "핸디",
+     "need": "차나 책상에서 쓰려면",
+     "question": "가성비 좋은 핸디 청소기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "로보락-s10-maxv-ultra",
+     "name": "로보락 S10 MaxV Ultra",
+     "base": 1,
+     "genrank": 1,
+     "link": "로보락-s10-maxv-ultra",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.4718,
+      "home-vacuums-best-robot-vacuum": 1
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 5,
+       "ais": 4
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 17,
+       "ais": 6
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "로봇청소기에 스팀 기능까지 원한다면 S10 MaxV Ultra Steam이 후보예요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "안정적인 S/W(앱 연동성), 고온수 물걸레 세척 및 꼼꼼한 마감 등 전체적인 완성도를 중요하게 생각하신다면 실패 없는 선택입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "물걸레 스팀 살균이 필요한 경우에 맞는 제품이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg전자-코드제로-a5",
+     "name": "LG전자 코드제로 A5",
+     "base": 2,
+     "genrank": 5,
+     "link": "lg전자-코드제로-a5",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1344,
+      "home-vacuums-best-cordless-stick-2": 1,
+      "budget-friendly-vacuum-cleaners-ko": 0.5528,
+      "home-vacuums-best-wet-dry-mop": 0.0335
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 11,
+       "ais": 4
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "LG 코드제로 A5: 무게 1.97kg입니다. 30만 원대 중후반 가격으로 LG 코드제로의 빌드 퀄리티와 전국 A/S를 누릴 수 있다고 평가됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "LG 청소기의 핵심 성능은 유지하면서 무게를 대폭 줄여 손목 부담을 최소화한 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-비스포크-ai-스팀-울트라",
+     "name": "삼성 비스포크 AI 스팀 울트라",
+     "base": 3,
+     "genrank": 6,
+     "link": "삼성-비스포크-ai-스팀-울트라",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.2839,
+      "home-vacuums-best-robot-vacuum": 0.665
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 13,
+       "ais": 7
+      }
+     },
+     "why": {
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "삼성 비스포크 AI 스팀 울트라(VR90F01AAG): 판매 페이지 기준 평점 4.85점, 리뷰 2,400건 이상인 프리미엄 모델입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "삼성전자 비스포크 AI 스팀 울트라 : 회전식 물걸레와 고온 스팀 살균 콘셉트, 국내 서비스 접근성을 중시할 때 많이 비교되는 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "파나소닉-mc-dc10w",
+     "name": "파나소닉 MC-DC10W",
+     "base": 4,
+     "genrank": 7,
+     "link": "파나소닉-mc-dc10w",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 1
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 15,
+       "ais": 7
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "분당 60,000회 고주파 타격과 13,000Pa 흡입을 결합한 제품으로, 후기가 많은 편입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "약 55도의 따뜻한 열풍 기능이 탑재되어 있어 청소와 동시에 이불을 뽀송하게 말려주는 효과가 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-비스포크-ai-제트-시리즈",
+     "name": "삼성 비스포크 AI 제트 시리즈",
+     "base": 5,
+     "genrank": 8,
+     "link": "삼성-비스포크-ai-제트-시리즈",
+     "s": {
+      "home-vacuums-best-cordless-stick": 1,
+      "home-vacuums-best-bed-cleaning": 0.0433
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 15,
+       "ais": 6
+      },
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick": [
+       {
+        "text": "최대 280W~400W대의 매우 강력한 흡입력을 자랑하며, 바닥 환경을 인식해 흡입력을 조절해 주는 AI 기능이 탑재되어 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샤오미-미지아-무선-핸디-청소기",
+     "name": "샤오미 미지아 무선 핸디 청소기",
+     "base": 6,
+     "genrank": 9,
+     "link": "샤오미-미지아-무선-핸디-청소기",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 1
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 11,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "로보락-f25-ultra",
+     "name": "로보락 F25 Ultra",
+     "base": 7,
+     "genrank": 10,
+     "link": "로보락-f25-ultra",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 1
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 13,
+       "ais": 7
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "스팀 분사와 온풍 걸레 건조를 함께 원한다면 이 모델이 잘 맞아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "디베아-allnew22000",
+     "name": "디베아 ALLNEW22000+",
+     "base": 8,
+     "genrank": 11,
+     "link": "디베아-allnew22000",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0184,
+      "budget-friendly-vacuum-cleaners-ko": 1
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 10,
+       "ais": 6
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "DIBEA ALLNEW22000+: 20만 원 이내의 가격에 물걸레키트와 침구 브러시까지 포함된 구성으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "한경희-hevs-d100",
+     "name": "한경희 HEVS-D100",
+     "base": 9,
+     "genrank": 12,
+     "link": "한경희-hevs-d100",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.6277
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 10,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "10만 원대 가성비: 한경희 HEVS-D100. 11,000Pa 흡입력과 3,000RPM 회전 브러시, UV 살균과 H10 헤파필터 적용, 먼지통과 필터 물세척 가능이 특징입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "오랜 기간 사랑받아 온 스테디셀러로, 가성비 좋은 가격대에 확실한 먼지 포집력과 UV 살균 기능을 제공합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샤오미-g20-lite",
+     "name": "샤오미 G20 Lite",
+     "base": 10,
+     "genrank": 13,
+     "link": "샤오미-g20-lite",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0471,
+      "home-vacuums-best-cordless-stick-2": 0.0584,
+      "budget-friendly-vacuum-cleaners-ko": 0.7567
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "무난한 가성비 한 대를 고르라면 샤오미 G20 Lite를 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "아이닉-i50-아이타워",
+     "name": "아이닉 i50 아이타워",
+     "base": 11,
+     "genrank": 15,
+     "link": "아이닉-i50-아이타워",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0301,
+      "home-vacuums-best-cordless-stick-2": 0.0246,
+      "budget-friendly-vacuum-cleaners-ko": 0.6541
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 10,
+       "ais": 5
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "자동 먼지 비움을 원하면 고려할 만합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "한경희-uv-침구청소기",
+     "name": "한경희 UV 침구청소기",
+     "base": 12,
+     "genrank": 16,
+     "link": "한경희-uv-침구청소기",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.6116
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 9,
+       "ais": 6
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "dreame-l40s-pro-ultra",
+     "name": "Dreame L40s Pro Ultra",
+     "base": 13,
+     "genrank": 17,
+     "link": "dreame-l40s-pro-ultra",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.1685,
+      "home-vacuums-best-robot-vacuum": 0.316
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 8,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "60만 원대 예산에서 강력한 흡입력과 꼼꼼한 사물 인식, 로봇팔을 이용한 모서리 엣지 청소 기능을 지원합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "미니센-무선-미니-청소기",
+     "name": "미니센 무선 미니 청소기",
+     "base": 14,
+     "genrank": 18,
+     "link": "미니센-무선-미니-청소기",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0471,
+      "budget-friendly-vacuum-cleaners-ko": 0.0991,
+      "home-vacuums-transactional-cordless-stick": 0.6118
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "미니센 무선 미니 청소기는 약 332g의 가벼운 무게와 10,000PA의 강력한 흡입력을 갖춘 핸디 청소기입니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ],
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "가성비 제품으로는 루민 무선 미니 청소기와 미니센 무선 미니 청소기를 추천해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "레이캅-코드리스-uv-레니-무선-침구청소기-rjs2-100",
+     "name": "레이캅 코드리스 UV 레니 무선 침구청소기 (RJS2-100)",
+     "base": 15,
+     "genrank": 19,
+     "link": "레이캅-코드리스-uv-레니-무선-침구청소기-rjs2-100",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.519
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 11,
+       "ais": 6
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "레이캅 레니 RJS2-100: 무선에 약 1.03kg 수준의 가벼운 무게, 분당 79,000회 타격과 12,000Pa 흡입력을 갖춘 모델로 손목 부담을 줄이고 침대 여러 곳을 돌 때 무난합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에코백스-t50-프로-옴니",
+     "name": "에코백스 T50 프로 옴니",
+     "base": 16,
+     "genrank": 20,
+     "link": "에코백스-t50-프로-옴니",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.1486,
+      "home-vacuums-best-robot-vacuum": 0.3118
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-코드제로-오브제컬렉션-a9s",
+     "name": "LG 코드제로 오브제컬렉션 A9S",
+     "base": 17,
+     "genrank": 22,
+     "link": "lg-코드제로-오브제컬렉션-a9s",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.3898,
+      "home-vacuums-best-bed-cleaning": 0.0399,
+      "home-vacuums-best-wet-dry-mop": 0.0373
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 10,
+       "ais": 4
+      },
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "비브르-스톰파워-v50",
+     "name": "비브르 스톰파워 V50",
+     "base": 18,
+     "genrank": 25,
+     "link": "비브르-스톰파워-v50",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1477,
+      "home-vacuums-best-cordless-stick-2": 0.0291,
+      "budget-friendly-vacuum-cleaners-ko": 0.3763
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "10만 원대 초중반 가격대에 UV 침구 살균 브러시, 자동 먼지 비움(클린스테이션) 기능까지 탑재한 모델들이 좋은 반응을 얻고 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "다이슨-v15-detect",
+     "name": "다이슨 V15 Detect",
+     "base": 19,
+     "genrank": 26,
+     "link": "dyson-v15-detect",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.2426,
+      "home-vacuums-best-cordless-stick-2": 0.0584
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 6,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick": [
+       {
+        "text": "V15 Detect는 레이저 먼지 감지 기능과 업계 최고 수준 흡입력을 강조합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "홈플래닛-무선-핸디-청소기",
+     "name": "홈플래닛 무선 핸디 청소기",
+     "base": 20,
+     "genrank": 27,
+     "link": "홈플래닛-무선-핸디-청소기",
+     "s": {
+      "budget-friendly-vacuum-cleaners-ko": 0.2142,
+      "home-vacuums-transactional-cordless-stick": 0.3324
+     },
+     "seen": {
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "홈플래닛 무선 핸디 청소기: 2만 원대 초가성비와 빠른 로켓배송을 강점으로 내세우는 제품입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "디베아-dibea-the-new",
+     "name": "디베아 (DIBEA) THE NEW",
+     "base": 21,
+     "genrank": 29,
+     "link": "디베아-dibea-the-new",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0677,
+      "home-vacuums-best-cordless-stick-2": 0.1211,
+      "budget-friendly-vacuum-cleaners-ko": 0.3934
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "10만 원대 예산으로 초경량 무게와 다양한 구성품을 챙길 수 있는 대표 가성비 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드리미-x1-slim",
+     "name": "드리미 X1 Slim",
+     "base": 22,
+     "genrank": 30,
+     "link": "드리미-x1-slim",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.4567,
+      "budget-friendly-vacuum-cleaners-ko": 0.125
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "드리미 X1 Slim: 무게 1.4kg, 최대 사용시간 60분이며 자동 먼지비움 스테이션은 없습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "약 1.4kg으로 가벼운 편이고, 확인 가격은 약 22만 원대예요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "홈리아-차이슨-초경량-무선청소기",
+     "name": "홈리아 차이슨 초경량 무선청소기",
+     "base": 23,
+     "genrank": 32,
+     "link": "홈리아-차이슨-초경량-무선청소기",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.4803,
+      "budget-friendly-vacuum-cleaners-ko": 0.08,
+      "home-vacuums-transactional-cordless-stick": 0.0256
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-비스포크-ai-스팀-로봇청소기",
+     "name": "삼성 비스포크 AI 스팀 로봇청소기",
+     "base": 24,
+     "genrank": 33,
+     "link": "삼성-비스포크-ai-스팀-로봇청소기",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.1396,
+      "home-vacuums-best-robot-vacuum": 0.2655
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "보아르-딥슬립클린",
+     "name": "보아르 딥슬립클린",
+     "base": 25,
+     "genrank": 34,
+     "link": "보아르-딥슬립클린",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.4032
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 8,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "가성비 좋은 무선 침구청소기로 유명하며, UV-C 살균과 진동 패드가 함께 작동해 가벼운 무게 대비 알찬 성능을 보여줍니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "보아르 딥슬링클링 침구 청소기 VCL-021WH는 4만 원대이며, 한 비교 글에서는 9,000Pa 흡입력과 UV 램프를 갖춘 것으로 소개됩니다(온풍 기능은 없음).",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "파나소닉-mc-dc25w",
+     "name": "파나소닉 MC-DC25W",
+     "base": 26,
+     "genrank": 36,
+     "link": "파나소닉-mc-dc25w",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.5249
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "유선이라 충전 걱정이 없고, 타격·흡입·UV-C·약 55℃ 열풍 기능을 갖췄습니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-제트-핏",
+     "name": "삼성 제트 핏",
+     "base": 27,
+     "genrank": 37,
+     "link": "삼성-제트-핏",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.7664
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "홈마블-h80",
+     "name": "홈마블 H80",
+     "base": 28,
+     "genrank": 38,
+     "link": "홈마블-h80",
+     "s": {
+      "budget-friendly-vacuum-cleaners-ko": 0.095,
+      "home-vacuums-transactional-cordless-stick": 0.5431
+     },
+     "seen": {
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "하나만 고르면 홈마블 H80을 추천해요. 640g으로 가볍고, 먼지통이 0.5L라 차 안이나 책상 주변, 머리카락·부스러기처럼 틈틈이 치우는 용도에 무난합니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드리미-h12-pro-flexreach",
+     "name": "드리미 H12 Pro FlexReach",
+     "base": 29,
+     "genrank": 39,
+     "link": "드리미-h12-pro-flexreach",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.5722
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 7,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "드리미 H12 Pro FlexReach는 소파나 침대 밑처럼 손이 닿지 않던 공간까지 흡입과 물걸레를 함께 처리하려는 사용자에게 추천됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "고온수 세척과 고속 열풍 건조 기능이 있어 롤러 걸레의 쉰내나 곰팡이 걱정을 덜어줍니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "디에스가추몰-충전식-무선-멀티-핸디-청소기",
+     "name": "디에스가추몰 충전식 무선 멀티 핸디 청소기",
+     "base": 30,
+     "genrank": 40,
+     "link": "디에스가추몰-충전식-무선-멀티-핸디-청소기",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 0.4431
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "디에스가추몰 충전식 무선 멀티 핸디 청소기: 손목 부담을 줄이며 책상·키보드·서랍 틈새를 가볍게 털어내는 용도에 맞습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 대용량 먼지통이나 강한 카펫 흡입은 기대하기 어렵습니다.",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "신일-svc-bcl20",
+     "name": "신일 SVC-BCL20",
+     "base": 31,
+     "genrank": 41,
+     "link": "신일-svc-bcl20",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.3491
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "신일 SVC-BCL20: 국내 AS 접근성과 5만~6만 원대 가격대가 강점인 유선 핸디형 모델로, 가성비 위주로 가볍게 입문할 때 무난합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "다이슨-디지털-슬림",
+     "name": "다이슨 디지털 슬림",
+     "base": 32,
+     "genrank": 42,
+     "link": "다이슨-디지털-슬림",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0271,
+      "home-vacuums-best-cordless-stick-2": 0.3239,
+      "budget-friendly-vacuum-cleaners-ko": 0.0619
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드리미-아쿠아10-울트라-롤러",
+     "name": "드리미 아쿠아10 울트라 롤러",
+     "base": 33,
+     "genrank": 43,
+     "link": "드리미-아쿠아10-울트라-롤러",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.1486,
+      "home-vacuums-best-robot-vacuum": 0.1394
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "dreame-l10s-ultra-gen3",
+     "name": "Dreame L10s Ultra Gen3",
+     "base": 34,
+     "genrank": 44,
+     "link": "dreame-l10s-ultra-gen3",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.2659
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "아이룸-제트클린",
+     "name": "아이룸 제트클린",
+     "base": 35,
+     "genrank": 45,
+     "link": "아이룸-제트클린",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.011,
+      "home-vacuums-best-cordless-stick-2": 0.2601,
+      "budget-friendly-vacuum-cleaners-ko": 0.0505,
+      "home-vacuums-transactional-cordless-stick": 0.0792
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드리미-x60-ultra",
+     "name": "드리미 X60 Ultra",
+     "base": 36,
+     "genrank": 46,
+     "link": "드리미-x60-ultra",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.2939
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "압도적인 흡입력과 뛰어난 등반 능력을 자랑하는 하이엔드 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg전자-코드제로-오브제컬렉션-a9-무선청소기",
+     "name": "LG전자 코드제로 오브제컬렉션 A9 무선청소기",
+     "base": 37,
+     "genrank": 47,
+     "link": "lg전자-코드제로-오브제컬렉션-a9-무선청소기",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.195,
+      "home-vacuums-best-cordless-stick-2": 0.0545
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "다이슨-v16-피스톤-애니멀",
+     "name": "다이슨 V16 피스톤 애니멀",
+     "base": 38,
+     "genrank": 48,
+     "link": "다이슨-v16-피스톤-애니멀",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1985
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "미닉스-더슬림",
+     "name": "미닉스 더슬림",
+     "base": 39,
+     "genrank": 49,
+     "link": "미닉스-더슬림",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.5392
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 8,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "미닉스 더슬림: 실사용 무게 1.1kg, 흡입력 18,000Pa, 일반 45분/강력 12분, 원터치 먼지비움으로 정리돼 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "미닉스 더 슬림 MNVC-100G: 슬림한 형태와 손목 부담 완화를 노리는 경량 랭킹에 이름이 오릅니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에어르-더-그램",
+     "name": "에어르 더 그램",
+     "base": 40,
+     "genrank": 50,
+     "link": "에어르-더-그램",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.413,
+      "budget-friendly-vacuum-cleaners-ko": 0.0267
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 6,
+       "ais": 2
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "에어르 더그램은 500g으로 매우 가벼우며 C타입 충전을 지원하고, 다양한 노즐로 다용도로 활용 가능합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "mova-p70-pro-ultra",
+     "name": "MOVA P70 Pro Ultra",
+     "base": 41,
+     "genrank": 51,
+     "link": "mova-p70-pro-ultra",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.0298,
+      "home-vacuums-best-robot-vacuum": 0.2136
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "흡입과 물걸레질을 함께 하며, 온수 걸레 세척과 고온 건조를 지원합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "모바 P70 Pro Ultra: 온수세척+온풍건조 스테이션과 회전 물걸레, 카펫 리프팅 기능을 갖췄고, 판매 페이지 기준 평점은 4.94점입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "가성비 입문용/실속형 올인원으로 매우 인기가 높은 모델입니다. 50만 원대 체감 가격임에도 불구하고 자동 먼지 비움, 물걸레 자동 세척/건조 등 올인원의 핵심 기능을 빠짐없이 갖추고 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "이노웰-차이슨-hc-2000r",
+     "name": "이노웰 차이슨 HC-2000R",
+     "base": 42,
+     "genrank": 52,
+     "link": "이노웰-차이슨-hc-2000r",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.5484
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "이노웰 차이슨 HC-2000R은 가격이 6만 원대라 부담이 적고, 복잡한 기능 없이 걸레질만 필요한 1~2인 가구에 맞는다고 소개되어 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "클래파-bvc-h10",
+     "name": "클래파 BVC-H10",
+     "base": 43,
+     "genrank": 53,
+     "link": "클래파-bvc-h10",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.1942,
+      "home-vacuums-transactional-cordless-stick": 0.2286
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "다이슨-펜슬백-플러피콘",
+     "name": "다이슨 펜슬백 플러피콘",
+     "base": 44,
+     "genrank": 54,
+     "link": "다이슨-펜슬백-플러피콘",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.3943
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "로보락-f25-ace",
+     "name": "로보락 F25 ACE",
+     "base": 45,
+     "genrank": 55,
+     "link": "로보락-f25-ace",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.4123
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "주요 특징 : 20,000Pa의 강력한 흡입력과 스마트 오염 감지 센서를 탑재했으며, 사용 후 도크에서 자동 브러시 세척 및 열풍 건조까지 지원합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "레이캅-rs5-기본-모델",
+     "name": "레이캅 RS5 (기본 모델)",
+     "base": 46,
+     "genrank": 56,
+     "link": "레이캅-rs5-기본-모델",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.2403
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "자외선 살균과 진동 기능을 갖췄고, 사용 시간은 40분입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에어르-슬릭",
+     "name": "에어르 슬릭",
+     "base": 47,
+     "genrank": 57,
+     "link": "에어르-슬릭",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.3621
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "에어르 슬릭: 제품명에 800g이라고 표기돼 있고, 자동 먼지비움 기능이 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "에어르 슬릭과 캐치웰 CX PRO와 같은 일부 모델은 자동 먼지 비움 기능이 있어 먼지통을 직접 비우는 번거로움을 줄여줍니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "캐치웰-cx-pro-매직타워-n",
+     "name": "캐치웰 CX PRO 매직타워 N",
+     "base": 48,
+     "genrank": 59,
+     "link": "캐치웰-cx-pro-매직타워-n",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1301,
+      "home-vacuums-best-cordless-stick-2": 0.0783,
+      "home-vacuums-transactional-cordless-stick": 0.0455
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick": [
+       {
+        "text": "흡입과 물걸레를 한 대로 할 수 있고, 자동 먼지 비움 기능도 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "299,000원에 판매되며, 자동 먼지 비움이 특징입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "클래파-미니-핸디스틱-청소기",
+     "name": "클래파 미니 핸디스틱 청소기",
+     "base": 49,
+     "genrank": 60,
+     "link": "클래파-미니-핸디스틱-청소기",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.1517,
+      "budget-friendly-vacuum-cleaners-ko": 0.0619,
+      "home-vacuums-transactional-cordless-stick": 0.1048
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "에코백스-t50s-물걸레-로봇청소기",
+     "name": "에코백스 T50S 물걸레 로봇청소기",
+     "base": 50,
+     "genrank": 62,
+     "link": "에코백스-t50s-물걸레-로봇청소기",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.2874
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-코드제로-a9-ai-320w",
+     "name": "LG 코드제로 A9 AI 320W",
+     "base": 51,
+     "genrank": 63,
+     "link": "lg-코드제로-a9-ai-320w",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1889
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-비스포크-제트-ai-lite",
+     "name": "삼성 비스포크 제트 AI Lite",
+     "base": 52,
+     "genrank": 64,
+     "link": "삼성-비스포크-제트-ai-lite",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1324,
+      "home-vacuums-best-cordless-stick-2": 0.0817,
+      "budget-friendly-vacuum-cleaners-ko": 0.1067
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "레이캅-rs5-펫플러스2",
+     "name": "레이캅 RS5 펫플러스2",
+     "base": 53,
+     "genrank": 65,
+     "link": "레이캅-rs5-펫플러스2",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.2768
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "UV나 살균 기능만 보기보다는 브러시·흡입력·필터 관리와 무게를 함께 비교하세요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "romin-미니청소기",
+     "name": "ROMIN 미니청소기",
+     "base": 54,
+     "genrank": 66,
+     "link": "romin-미니청소기",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 0.2793
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "2세대 ROMIN 미니 청소기: 3만 원대이며 에어건 겸용이라는 점이 장점으로 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "프리티케어-l1-pro",
+     "name": "프리티케어 L1 Pro",
+     "base": 55,
+     "genrank": 67,
+     "link": "프리티케어-l1-pro",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.2124
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "프리티케어 L1 Pro: 20만 원대에 흡입, 물걸레, 먼지 자동비움을 갖췄습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "아토케어-듀얼스톰",
+     "name": "아토케어 듀얼스톰",
+     "base": 56,
+     "genrank": 69,
+     "link": "아토케어-듀얼스톰",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.2204
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "홈리아-무선-청소기-90d",
+     "name": "홈리아 무선 청소기 90D",
+     "base": 57,
+     "genrank": 70,
+     "link": "홈리아-무선-청소기-90d",
+     "s": {
+      "budget-friendly-vacuum-cleaners-ko": 0.2787
+     },
+     "seen": {
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "홈리아 무선 청소기 90D: 10만원대 초반, 로켓배송 가성비 입문템으로 소개됩니다. 1인 가구나 자취생용 메인 청소기로 무난합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "무궁화전자-무선-핸디형-청소기",
+     "name": "무궁화전자 무선 핸디형 청소기",
+     "base": 58,
+     "genrank": 72,
+     "link": "무궁화전자-무선-핸디형-청소기",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 0.3141
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "헤몬-파워쎈-무선-핸디-미니청소기-st-6655",
+     "name": "헤몬 파워쎈 무선 핸디 미니청소기 (ST-6655)",
+     "base": 59,
+     "genrank": 73,
+     "link": "헤몬-파워쎈-무선-핸디-미니청소기-st-6655",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 0.3125
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "만원 대라는 부담 없는 가격에 높은 스펙(흡입력 약 12,000Pa 등)을 내세워 가성비 커뮤니티에서 인기가 높습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "필모어-무선-진공청소기",
+     "name": "필모어 무선 진공청소기",
+     "base": 60,
+     "genrank": 74,
+     "link": "필모어-무선-진공청소기",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 0.2971
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "아이룸-i30",
+     "name": "아이룸 i30",
+     "base": 61,
+     "genrank": 75,
+     "link": "아이룸-i30",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0229,
+      "home-vacuums-best-cordless-stick-2": 0.1032,
+      "budget-friendly-vacuum-cleaners-ko": 0.0593,
+      "home-vacuums-transactional-cordless-stick": 0.0471
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "v12-디텍트-슬림",
+     "name": "V12 디텍트 슬림",
+     "base": 62,
+     "genrank": 76,
+     "link": "v12-디텍트-슬림",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1018,
+      "home-vacuums-best-cordless-stick-2": 0.11
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "에어메이드-글라이드s-amc-2500",
+     "name": "에어메이드 글라이드S (AMC-2500)",
+     "base": 63,
+     "genrank": 77,
+     "link": "에어메이드-글라이드s-amc-2500",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.3353
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "디클-원샷클린",
+     "name": "디클 원샷클린",
+     "base": 64,
+     "genrank": 82,
+     "link": "디클-원샷클린",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.1678
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "물 분사 → 브러시 세척 → 오수 흡입을 한 번에 하는 패브릭 전용 습식 청소기입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "클래파-cvc-h15",
+     "name": "클래파 CVC-H15",
+     "base": 65,
+     "genrank": 84,
+     "link": "클래파-cvc-h15",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.1294,
+      "home-vacuums-transactional-cordless-stick": 0.1303
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "제 추천은: 가벼움과 사용 편의성을 우선하면 H80, 가격을 최대한 낮추고 싶으면 CVC-H15예요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "신일-wc450",
+     "name": "신일 WC450",
+     "base": 66,
+     "genrank": 86,
+     "link": "신일-wc450",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.2494
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "신일 WC450은 듀얼 회전 방식에 물분사 기능이 있는 모델로 11만 원대에 판매되고 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에어메이드-스마트타워x",
+     "name": "에어메이드 스마트타워X",
+     "base": 67,
+     "genrank": 87,
+     "link": "에어메이드-스마트타워x",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1374
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick": [
+       {
+        "text": "먼지 감지 센서와 4단계 흡입 조절을 갖췄고, 먼지봉투 방식이라 자동 먼지 비움 기능을 원할 때 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "아이룸-ux7",
+     "name": "아이룸 UX7",
+     "base": 68,
+     "genrank": 88,
+     "link": "아이룸-ux7",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.2436
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "홈리아-스마트-로봇청소기",
+     "name": "홈리아 스마트 로봇청소기",
+     "base": 69,
+     "genrank": 89,
+     "link": "홈리아-스마트-로봇청소기",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.0577,
+      "home-vacuums-best-robot-vacuum": 0.1241
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "로보락-f25",
+     "name": "로보락 F25",
+     "base": 70,
+     "genrank": 92,
+     "link": "로보락-f25",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.3001
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "디베아-x30-pro",
+     "name": "디베아 X30 Pro",
+     "base": 71,
+     "genrank": 93,
+     "link": "디베아-x30-pro",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.1083
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick": [
+       {
+        "text": "디베아 X30 Pro: 19만 원대 가격에 22,000Pa 흡입력을 제공합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "로보락-f25-ace-pro-거품-진공-물걸레청소기",
+     "name": "로보락 F25 Ace Pro 거품 진공 물걸레청소기",
+     "base": 72,
+     "genrank": 95,
+     "link": "로보락-f25-ace-pro-거품-진공-물걸레청소기",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.2063
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "온수 걸레 세척을 원한다면 Ultra보다 이 모델이 적합해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "홈리아-무선-bldc-청소기",
+     "name": "홈리아 무선 BLDC 청소기",
+     "base": 73,
+     "genrank": 96,
+     "link": "홈리아-무선-bldc-청소기",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.0516,
+      "budget-friendly-vacuum-cleaners-ko": 0.16,
+      "home-vacuums-transactional-cordless-stick": 0.0731
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샤오미-무선-미니-청소기-ssxcq01xy",
+     "name": "샤오미 무선 미니 청소기 SSXCQ01XY",
+     "base": 74,
+     "genrank": 97,
+     "link": "샤오미-무선-미니-청소기-ssxcq01xy",
+     "s": {
+      "budget-friendly-vacuum-cleaners-ko": 0.1408,
+      "home-vacuums-transactional-cordless-stick": 0.0607
+     },
+     "seen": {
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "샤오미 무선 미니 청소기 SSXCQ01XY: 5만 원대 가격에 책상 위나 선반 먼지를 빠르게 치우기 좋은 슬림형으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "샤오미 미니 청소기(SSXCQ01XY): 슬림한 원통형이라 차량이나 원룸 서브 청소기로 많이 추천됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "캐치웰-에이센스",
+     "name": "캐치웰 에이센스",
+     "base": 75,
+     "genrank": null,
+     "link": "캐치웰-에이센스-vc234-mj35-7s20",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.1092,
+      "budget-friendly-vacuum-cleaners-ko": 0.1578,
+      "home-vacuums-transactional-cordless-stick": 0.0199
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "루민-미니-무선핸디청소기",
+     "name": "루민 미니 무선핸디청소기",
+     "base": 76,
+     "genrank": null,
+     "link": "루민-미니-무선핸디청소기",
+     "s": {
+      "budget-friendly-vacuum-cleaners-ko": 0.0231,
+      "home-vacuums-transactional-cordless-stick": 0.1611
+     },
+     "seen": {
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "에브리봇-x1",
+     "name": "에브리봇 X1",
+     "base": 77,
+     "genrank": null,
+     "link": "에브리봇-x1",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.1417
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "신일-svc-499ws",
+     "name": "신일 SVC-499WS",
+     "base": 78,
+     "genrank": null,
+     "link": "신일-svc-499ws",
+     "s": {
+      "home-vacuums-transactional-cordless-stick": 0.157
+     },
+     "seen": {
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "신일 핸디형 무선청소기(SVC-499WS): 7만 원 안팎으로 조금 높지만 국내 생활가전 브랜드라 A/S 면에서 안심하고 고를 수 있다는 평가가 많습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "홈리아-더스트제로-슬림",
+     "name": "홈리아 더스트제로 슬림",
+     "base": 79,
+     "genrank": null,
+     "link": "홈리아-더스트제로-슬림",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.0272,
+      "budget-friendly-vacuum-cleaners-ko": 0.08,
+      "home-vacuums-transactional-cordless-stick": 0.0661
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "가성비 청소기로는 홈리아 더스트제로 슬림을 추천해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "다이슨-v8-싸이클론",
+     "name": "다이슨 V8 싸이클론",
+     "base": 80,
+     "genrank": null,
+     "link": "다이슨-v8-싸이클론",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0655,
+      "home-vacuums-best-cordless-stick-2": 0.0492
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "다이슨-v8-플러피",
+     "name": "다이슨 V8 플러피",
+     "base": 81,
+     "genrank": null,
+     "link": "다이슨-v8-플러피",
+     "s": {
+      "budget-friendly-vacuum-cleaners-ko": 0.1857
+     },
+     "seen": {
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "비브르-v25000",
+     "name": "비브르 V25000",
+     "base": 82,
+     "genrank": null,
+     "link": "비브르-v25000",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0115,
+      "budget-friendly-vacuum-cleaners-ko": 0.1599
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "에브리봇-q11-프레스티지",
+     "name": "에브리봇 Q11 프레스티지",
+     "base": 83,
+     "genrank": null,
+     "link": "에브리봇-q11-프레스티지",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.107
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "온수 세척과 온풍 건조를 지원하면서도 비교적 낮은 가격대를 찾는다면 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샤크-에보파워시스템-부스트",
+     "name": "샤크 에보파워시스템 부스트+",
+     "base": 84,
+     "genrank": null,
+     "link": "샤크-에보파워시스템-부스트",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.019,
+      "home-vacuums-best-cordless-stick-2": 0.138
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드리미-l10s-ultra-gen2",
+     "name": "드리미 L10s Ultra GEN2",
+     "base": 85,
+     "genrank": null,
+     "link": "드리미-l10s-ultra-gen2",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.0997
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "에코백스-디봇-t90-프로-오무니",
+     "name": "에코백스 디봇 T90 프로 오무니",
+     "base": 86,
+     "genrank": null,
+     "link": "에코백스-디봇-t90-프로-오무니",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.0965
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "비브르-v17",
+     "name": "비브르 V17",
+     "base": 87,
+     "genrank": null,
+     "link": "비브르-v17",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.0356,
+      "budget-friendly-vacuum-cleaners-ko": 0.1257
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick-2": [
+       {
+        "text": "비브르 V17: 10만 원대 초반 가격대의 자취방·세컨드용 후보로 비교되는 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "budget-friendly-vacuum-cleaners-ko": [
+       {
+        "text": "비브르 V17 : 10만 원 안팎 예산에서 가볍게 쓰기 좋은 후보로 꼽힙니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "홈리아-차이슨-초경량",
+     "name": "홈리아 차이슨 초경량",
+     "base": 88,
+     "genrank": null,
+     "link": "홈리아-차이슨-초경량",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0136,
+      "home-vacuums-best-cordless-stick-2": 0.0632,
+      "budget-friendly-vacuum-cleaners-ko": 0.0345,
+      "home-vacuums-transactional-cordless-stick": 0.0209
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "디베아-one-step-클린스테이션",
+     "name": "디베아 ONE STEP 클린스테이션",
+     "base": 89,
+     "genrank": null,
+     "link": "디베아-one-step-클린스테이션",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0429,
+      "budget-friendly-vacuum-cleaners-ko": 0.0493
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "디베아-allnew29000",
+     "name": "디베아 ALLNEW29000",
+     "base": 90,
+     "genrank": null,
+     "link": "디베아-allnew29000-2",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.024,
+      "budget-friendly-vacuum-cleaners-ko": 0.08
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "신일-무선-핸디형-진공-청소기-초경량",
+     "name": "신일 무선 핸디형 진공 청소기 초경량",
+     "base": 91,
+     "genrank": null,
+     "link": "신일-무선-핸디형-진공-청소기-초경량",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.0632,
+      "budget-friendly-vacuum-cleaners-ko": 0.0285,
+      "home-vacuums-transactional-cordless-stick": 0.0256
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "디베아-차이슨-deep-clean",
+     "name": "디베아 차이슨 DEEP CLEAN+",
+     "base": 92,
+     "genrank": null,
+     "link": "디베아-차이슨-deep-clean",
+     "s": {
+      "home-vacuums-best-wet-dry-mop": 0.1164
+     },
+     "seen": {
+      "home-vacuums-best-wet-dry-mop": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-wet-dry-mop": [
+       {
+        "text": "걸레 자동 세척과 세워두기가 중요하다면 이 모델이 실용적이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에어르-아크네샷-무선-침구-청소기",
+     "name": "에어르 아크네샷 무선 침구 청소기",
+     "base": 93,
+     "genrank": null,
+     "link": "에어르-아크네샷-무선-침구-청소기",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.0794
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-bed-cleaning": [
+       {
+        "text": "흡입력 조절이 2단계이고, 자외선 살균과 열풍 기능을 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 제품 사양에 표시된 흡입력 단위가 15,000KPA로, 일반적인 Pa 표기와 달라 실제 흡입 성능을 비교하기 어렵습니다.",
+       "ai": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "id": "xiaomi-로봇청소기-h50-pro",
+     "name": "Xiaomi 로봇청소기 H50 Pro",
+     "base": 94,
+     "genrank": null,
+     "link": "xiaomi-로봇청소기-h50-pro",
+     "s": {
+      "home-vacuums-best-robot-vacuum": 0.067
+     },
+     "seen": {
+      "home-vacuums-best-robot-vacuum": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-robot-vacuum": [
+       {
+        "text": "50만 원 안팎에서 자동 세척과 건조를 원한다면 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "신일-500w-bldc",
+     "name": "신일 500W BLDC",
+     "base": 95,
+     "genrank": null,
+     "link": "신일-500w-bldc",
+     "s": {
+      "home-vacuums-best-cordless-stick": 0.0532
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-best-cordless-stick": [
+       {
+        "text": "3단계 흡입 조절과 회전 브러시를 갖춘 핸디스틱형이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "보아르-컴포트클링",
+     "name": "보아르 컴포트클링",
+     "base": 96,
+     "genrank": null,
+     "link": "보아르-컴포트클링",
+     "s": {
+      "home-vacuums-best-bed-cleaning": 0.0752
+     },
+     "seen": {
+      "home-vacuums-best-bed-cleaning": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "핸딕스-가벼운-차이슨-무선-청소기",
+     "name": "핸딕스 가벼운 차이슨 무선 청소기",
+     "base": 97,
+     "genrank": null,
+     "link": "핸딕스-가벼운-차이슨-무선-청소기",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.0582,
+      "home-vacuums-transactional-cordless-stick": 0.0285
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-vacuums-transactional-cordless-stick": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-vacuums-transactional-cordless-stick": [
+       {
+        "text": "분리형 손잡이와 틈새 브러시가 있어 손에 들고 쓰는 용도와 스틱형으로 쓰는 용도를 나눠 쓸 수 있습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "738g으로 위 세 제품보다 무겁지만, 흡입과 송풍을 모두 지원해요.",
+       "ai": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "id": "홈리아-무선-청소기-차이슨-원룸-bldc-가벼운-초경량-핸디-화이트-단품",
+     "name": "홈리아 무선 청소기 차이슨 원룸 BLDC 가벼운 초경량 핸디 화이트 단품",
+     "base": 98,
+     "genrank": null,
+     "link": "홈리아-무선-청소기-차이슨-원룸-bldc-가벼운-초경량-핸디-화이트-단품",
+     "s": {
+      "home-vacuums-best-cordless-stick-2": 0.0582,
+      "budget-friendly-vacuum-cleaners-ko": 0.0285
+     },
+     "seen": {
+      "home-vacuums-best-cordless-stick-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-friendly-vacuum-cleaners-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-home-coffee-machines",
+   "slug": "coffee",
+   "name": "커피머신",
+   "shopping": "커피머신",
+   "situations": [
+    {
+     "key": "home-coffee-machines-best-fully-automatic",
+     "label": "관리 쉬움",
+     "need": "세척이 귀찮으면",
+     "question": "관리 쉬운 전자동 커피머신 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "budget-coffee-machines-ko",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 커피머신은?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-coffee-machines-transactional-capsule",
+     "label": "캡슐값",
+     "need": "캡슐값이 부담되면",
+     "question": "캡슐값 부담 적은 캡슐 커피머신 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-coffee-machines-best-semi-automatic",
+     "label": "반자동 입문",
+     "need": "처음 배워 보려면",
+     "question": "입문용 반자동 에스프레소 머신 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "espresso-machines-home-baristas-ko",
+     "label": "홈바리스타",
+     "need": "제대로 내려 마시려면",
+     "question": "홈바리스타에게 좋은 에스프레소 머신은?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-coffee-machines-best-drip-filter",
+     "label": "드립",
+     "need": "연하게 많이 마시면",
+     "question": "드립 커피머신 괜찮은 거 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-coffee-machines-best-office-use",
+     "label": "사무실",
+     "need": "여럿이 같이 쓰려면",
+     "question": "사무실용 커피머신 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "breville-barista-express",
+     "name": "Breville Barista Express",
+     "base": 1,
+     "genrank": 1,
+     "link": "breville-barista-express",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.4682,
+      "espresso-machines-home-baristas-ko": 0.7407
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 16,
+       "ais": 6
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 12,
+       "ais": 6
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "좋은 머신이라도 성능이 떨어지는 그라인더와 함께 쓰면 결과가 실망스럽기 마련입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "브레빌 바리스타 익스프레스 (BES870): 원두 분쇄용 그라인더가 본체에 내장된 올인원 머신으로, 별도의 그라인더를 추가로 구매하거나 세팅할 번거로움이 없습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "breville-bambino-plus",
+     "name": "Breville Bambino Plus",
+     "base": 2,
+     "genrank": 2,
+     "link": "breville-bambino-plus-2",
+     "s": {
+      "budget-coffee-machines-ko": 0.1225,
+      "home-coffee-machines-best-semi-automatic": 0.7838,
+      "espresso-machines-home-baristas-ko": 1
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 22,
+       "ais": 6
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 16,
+       "ais": 6
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "브레빌 밤비노: 슬림한 크기와 빠른 예열이 강점으로 꼽히며, 별도 그라인더를 곁들이면 맛 조절 폭이 넓습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "브레빌 밤비노 플러스: 3초 만에 완료되는 빠른 예열과 자동 우유 스티밍 기능을 갖추어 바쁜 아침에도 라떼까지 손쉽게 완성할 수 있는 제품입니다.",
+        "ai": "Google AI Overviews"
+       },
+       {
+        "text": "조작부는 1컵·2컵·스팀 버튼으로 구성돼 있고, 추출량 조절 기능이 있어 원하는 양만큼 뽑기 편합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "홈바리스타 입문자~중급자에게 가장 추천받는 머신 중 하나입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "브레빌 밤비노 플러스: 공간을 덜 차지하면서도 밀크 베리에이션용 스팀 활용도가 높아 입문·실속형으로 거론됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "필립스-1200-시리즈",
+     "name": "필립스 1200 시리즈",
+     "base": 3,
+     "genrank": 3,
+     "link": "필립스-1200-시리즈",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 1,
+      "budget-coffee-machines-ko": 1,
+      "espresso-machines-home-baristas-ko": 0.0448,
+      "home-coffee-machines-best-office-use": 0.0659
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 18,
+       "ais": 6
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 13,
+       "ais": 8
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "100% 세라믹 그라인더: 금속 그라인더보다 열 발생이 적어 원두 본연의 맛을 지켜주며, 내구성이 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "필립스 1200시리즈는 추출 유닛을 통째로 분리하여 물로 헹굴 수 있어 세척이 간편하며, 아메리카노 위주 사용자에게 적합합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "전자동 머신인 필립스 1200 시리즈는 12단계 그라인더가 내장되어 있고, 분쇄부터 추출까지 자동화되며 수동 스팀 완드가 제공됩니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드롱기-데디카",
+     "name": "드롱기 데디카",
+     "base": 4,
+     "genrank": 4,
+     "link": "드롱기-데디카",
+     "s": {
+      "budget-coffee-machines-ko": 0.5869,
+      "home-coffee-machines-best-semi-automatic": 1,
+      "espresso-machines-home-baristas-ko": 0.0552
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 11,
+       "ais": 5
+      },
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 24,
+       "ais": 8
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "분쇄 원두를 쓰거나 그라인더를 따로 준비해야 하고, 추출·세척에 손이 더 가요.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "가로 폭이 매우 좁고 슬림하여 주방 공간을 거의 차지하지 않습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "드롱기 데디카 EC685: 15cm의 슬림한 폭으로 좁은 주방에 두기 좋고, 부담 없는 가격으로 에스프레소 추출의 기본기를 익히기 좋은 베스트셀러 입문기입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "네스카페-돌체구스토-지니오s",
+     "name": "네스카페 돌체구스토 지니오S",
+     "base": 5,
+     "genrank": 5,
+     "link": "네스카페-돌체구스토-지니오s",
+     "s": {
+      "budget-coffee-machines-ko": 0.9637,
+      "home-coffee-machines-transactional-capsule": 0.8297,
+      "home-coffee-machines-best-office-use": 0.3271
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 9,
+       "ais": 5
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 14,
+       "ais": 6
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "돌체구스토 지니오S 베이직: 가격이 6만 원대 초반에서 7만 원 안팎으로 형성되어 있다는 목록이 여러 곳에서 확인됩니다. 10만 원이 안 되는 가격대와 콤팩트한 사이즈 덕분에 작은 주방에 잘 맞습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-coffee-machines-transactional-capsule": [
+       {
+        "text": "본체 가격이 6만 원대라 진입 비용이 낮습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "머신 자체의 가격도 10만 원 안팎이거나 행사를 자주 해 초기 구입 비용 부담이 적습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "한 자료에서는 10만 원이 안 되는 가성비 좋은 가격대와 콤팩트한 사이즈를 장점으로 꼽았습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "단점은 캡슐 호환 시장이 좁아 정품 위주로 사야 한다는 점입니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "네스프레소-에센자-미니",
+     "name": "네스프레소 에센자 미니",
+     "base": 6,
+     "genrank": 6,
+     "link": "네스프레소-에센자-미니",
+     "s": {
+      "budget-coffee-machines-ko": 0.8686,
+      "home-coffee-machines-transactional-capsule": 1,
+      "espresso-machines-home-baristas-ko": 0.0612,
+      "home-coffee-machines-best-office-use": 0.0316
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 9,
+       "ais": 5
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 18,
+       "ais": 7
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "스타벅스 등 다양한 호환 캡슐을 저렴하게 즐길 수 있어 유지비 부담을 줄이기 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "버튼 한 번이면 되지만 캡슐값이 계속 들어요.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "home-coffee-machines-transactional-capsule": [
+       {
+        "text": "오리지널 규격이라 여러 회사의 호환 캡슐을 쓸 수 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "네스프레소 오리지널은 전 세계에서 가장 대중적인 규격이라 스타벅스, 이디야, 투썸플레이스뿐만 아니라 수많은 중소 브랜드와 해외 가성비 브랜드에서 호환 캡슐을 쏟아내고 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "breville-barista-express-impress",
+     "name": "Breville Barista Express Impress",
+     "base": 7,
+     "genrank": 7,
+     "link": "breville-barista-express-impress-2",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.1695,
+      "espresso-machines-home-baristas-ko": 0.3923
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 5,
+       "ais": 3
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 9,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "원두 분쇄부터 추출까지 한 대에서 하고 싶다면 고려할 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "원두 분쇄 굵기를 25단계로 조절할 수 있고, 우유 거품은 수동 스팀 노즐로 만들 수 있습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드롱기-마그니피카-s",
+     "name": "드롱기 마그니피카 S",
+     "base": 8,
+     "genrank": 9,
+     "link": "드롱기-마그니피카-s",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.3472,
+      "budget-coffee-machines-ko": 0.3591,
+      "home-coffee-machines-best-office-use": 0.171
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 9,
+       "ais": 3
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 4,
+       "ais": 4
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "우유 거품을 자주 안 드신다면 기본 스팀 노즐형(마그니피카 S)이 관리가 가장 단순합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "드롱기 마그니피카 S: 추출 유닛을 빼서 물로 씻어내는 방식이라 내부 상태를 직접 확인하며 관리하기 좋고, 에스프레소·아메리카노 위주 사용자에게 무난합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "브레빌-bes878",
+     "name": "브레빌 BES878",
+     "base": 9,
+     "genrank": 10,
+     "link": "브레빌-bes878",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.0375,
+      "espresso-machines-home-baristas-ko": 0.5326
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 11,
+       "ais": 4
+      }
+     },
+     "why": {
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "그라인더가 내장돼 있어 별도 장비 없이 시작할 수 있고, 한국 공식몰 기준 140만 원입니다.",
+        "ai": "GPT-6 Luna"
+       },
+       {
+        "text": "브레빌 바리스타 프로: 가정용 에스프레소 머신 추천 순위에서 자주 상위에 오르는 인기 모델로, 세팅을 조절하며 맛을 잡아가기 좋습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "네스프레소-오리지널-라인",
+     "name": "네스프레소 오리지널 라인",
+     "base": 10,
+     "genrank": 11,
+     "link": "네스프레소-오리지널-라인",
+     "s": {
+      "home-coffee-machines-transactional-capsule": 0.5833
+     },
+     "seen": {
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "유라-we6",
+     "name": "유라 WE6",
+     "base": 11,
+     "genrank": 12,
+     "link": "유라-we6",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.0465,
+      "home-coffee-machines-best-office-use": 1
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 12,
+       "ais": 7
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "유라 WE6: 3L 물통과 500g 원두통을 갖춘 블랙 커피 중심(일 50잔 이하 권장 기준) 사무실용 모델로, 우유 라인 관리를 피하고 아메리카노·에스프레소 위주로 깔끔하게 운영할 때 많이 선택됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "일렉트로룩스-얼티밋-테이스트-500",
+     "name": "일렉트로룩스 얼티밋 테이스트 500",
+     "base": 12,
+     "genrank": 13,
+     "link": "일렉트로룩스-얼티밋-테이스트-500",
+     "s": {
+      "budget-coffee-machines-ko": 0.1905,
+      "home-coffee-machines-best-drip-filter": 0.8382,
+      "home-coffee-machines-best-office-use": 0.2533
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "일렉트로룩스 얼티밋 테이스트 500: 6만 원대에 스테인리스 소재로 대용량 드립을 편하게 즐길 수 있다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "일렉트로룩스 얼티밋 테이스트 500: 6만 원대이고 스테인리스 본체라 대용량 드립을 자주 하는 가정이나 사무실에 맞는다고 소개됩니다. 6만 원대 부담 없는 가격에 내구성 좋은 스테인리스스틸 디자인을 갖추어, 사무실이나 가정에서 대용량 드립 커피를 편하게 즐기기에 최적입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "일렉트로룩스 얼티밋 테이스트 500은 6만 원대 부담 없는 가격에 내구성 좋은 스테인리스스틸 디자인을 갖췄다고 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "가찌아-클래식-프로",
+     "name": "가찌아 클래식 프로",
+     "base": 13,
+     "genrank": 14,
+     "link": "가찌아-클래식-프로",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.0673,
+      "espresso-machines-home-baristas-ko": 0.2654
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 8,
+       "ais": 5
+      }
+     },
+     "why": {
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "전통적인 아날로그 감성의 클래식한 반자동 머신입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "가찌아 클래식 프로: 정통 반자동 느낌과 관리·업그레이드 여지를 중시하는 쪽에서 꾸준히 언급됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "de-longhi-rivelia",
+     "name": "De’Longhi Rivelia",
+     "base": 14,
+     "genrank": 15,
+     "link": "de-longhi-rivelia-2",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1405,
+      "espresso-machines-home-baristas-ko": 0.0844
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "technivorm-moccamaster",
+     "name": "Technivorm Moccamaster",
+     "base": 15,
+     "genrank": 16,
+     "link": "technivorm-moccamaster-kbgv-select-2",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.9544,
+      "home-coffee-machines-best-office-use": 0.0667
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 10,
+       "ais": 4
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "모카마스터 KBGV 셀렉트: 복잡한 설정 대신 안정적인 온도·추출과 튼튼한 기본기로 오래 쓰는 쪽을 선호할 때 거론됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "필립스-라떼고-2300-ep2330-19",
+     "name": "필립스 라떼고 2300 EP2330/19",
+     "base": 16,
+     "genrank": 19,
+     "link": "필립스-라떼고-2300-ep2330-19",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.5076,
+      "home-coffee-machines-best-office-use": 0.178
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "관리 편의성 우선이면 필립스 라떼고 2300(EP2330/19)을 먼저 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "카누-바리스타-페블",
+     "name": "카누 바리스타 페블",
+     "base": 17,
+     "genrank": 20,
+     "link": "카누-바리스타-페블",
+     "s": {
+      "budget-coffee-machines-ko": 0.2444,
+      "home-coffee-machines-transactional-capsule": 0.1092,
+      "espresso-machines-home-baristas-ko": 0.0541,
+      "home-coffee-machines-best-office-use": 0.1102
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "한국인의 입맛에 맞춘 대용량 추출이 가능하며, 캡슐 호환성과 가성비가 좋아 최근 인기가 높습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "home-coffee-machines-transactional-capsule": [
+       {
+        "text": "캡슐값 부담을 줄이려면 카누 바리스타 페블을 추천해요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "캡슐 커피머신 중 카누 바리스타 페블은 듀얼 노즐 바이패스 기술로 버튼 하나로 아메리카노를 완성할 수 있으며, 3단계로 추출 용량 조절이 가능합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "nescaf-dolce-gusto-genio-s-plus",
+     "name": "Nescafé Dolce Gusto Genio S Plus",
+     "base": 18,
+     "genrank": 21,
+     "link": "nescafé-dolce-gusto-genio-s-plus",
+     "s": {
+      "budget-coffee-machines-ko": 0.1697,
+      "home-coffee-machines-transactional-capsule": 0.2877
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드롱기-마그니피카-에보",
+     "name": "드롱기 마그니피카 에보",
+     "base": 19,
+     "genrank": 22,
+     "link": "드롱기-마그니피카-에보",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.2084,
+      "espresso-machines-home-baristas-ko": 0.0723,
+      "home-coffee-machines-best-office-use": 0.1334
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 8,
+       "ais": 4
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "자동 세척 기능이 있고, 물탱크는 분리형입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "직관적인 터치 디스플레이로 에스프레소, 아메리카노, 라떼 등 다양한 메뉴를 손쉽게 내릴 수 있는 인기 전자동 머신입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "네스프레소-프로페셔널-제니우스",
+     "name": "네스프레소 프로페셔널 제니우스",
+     "base": 20,
+     "genrank": 23,
+     "link": "네스프레소-프로페셔널-제니우스",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.8775
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "네스프레소 프로페셔널 제니우스: 소규모 오피스용 컴팩트 캡슐 머신으로, 2L 물통과 25캡슐 컨테이너를 갖춰 원두 머신보다 청소·관리 부담을 줄이기 좋습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "유라-we8",
+     "name": "유라 WE8",
+     "base": 21,
+     "genrank": 24,
+     "link": "유라-we8",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.6668
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "원두 맛과 잔당 비용을 더 중시하고 관리할 수 있다면 유라 WE8을 보세요.",
+        "ai": "GPT-6 Luna"
+       },
+       {
+        "text": "유라 WE8: WE6와 비슷한 용량대(물통 3L·원두통 500g)에서 원터치 카푸치노·라떼 마키아토·플랫화이트 등 우유 메뉴를 추가한 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "philips-daily-collection-hd7461-20",
+     "name": "Philips Daily Collection HD7461/20",
+     "base": 22,
+     "genrank": 25,
+     "link": "philips-daily-collection-hd7461-20",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 1
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "조작이 단순하고 가격이 저렴하며, 한 번에 넉넉한 양(약 4~7잔 정도)을 내릴 수 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "네스프레소-버츄오-팝",
+     "name": "네스프레소 버츄오 팝",
+     "base": 23,
+     "genrank": 26,
+     "link": "네스프레소-버츄오-팝",
+     "s": {
+      "budget-coffee-machines-ko": 0.2634,
+      "home-coffee-machines-transactional-capsule": 0.1125,
+      "home-coffee-machines-best-office-use": 0.0753
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "네스프레소 버츄오 팝: 30만 원 이하권 추천 리스트에 자주 오르는 캡슐 머신으로, 세척·추출 부담이 적은 대신 캡슐 단가가 누적됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "home-coffee-machines-transactional-capsule": [
+       {
+        "text": "캡슐 바코드를 읽어 추출량을 자동으로 조절하는 방식이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "닥터커피-f2",
+     "name": "닥터커피 F2",
+     "base": 24,
+     "genrank": 27,
+     "link": "닥터커피-f2",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.8238
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "라마르조코-리네아-미크라",
+     "name": "라마르조코 리네아 미크라",
+     "base": 25,
+     "genrank": 28,
+     "link": "라마르조코-리네아-미크라",
+     "s": {
+      "espresso-machines-home-baristas-ko": 0.2388
+     },
+     "seen": {
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드롱기-디나미카",
+     "name": "드롱기 디나미카",
+     "base": 26,
+     "genrank": 30,
+     "link": "드롱기-디나미카",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.0581,
+      "budget-coffee-machines-ko": 0.0268
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "펠로우-에이든",
+     "name": "펠로우 에이든",
+     "base": 27,
+     "genrank": 31,
+     "link": "펠로우-에이든",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.6456
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "드립 커피머신은 온도·추출 제어 정밀도와 한 번에 내리는 양, 그리고 내구성 중 어디에 무게를 두느냐에 따라 고르면 됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 본체 휠·화면 조작감이 아쉽다는 지적도 있어 세팅은 앱 위주로 쓰는 편이 낫습니다.",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "보아르-모노-20bar",
+     "name": "보아르 모노 (20bar)",
+     "base": 28,
+     "genrank": 33,
+     "link": "보아르-모노-20bar",
+     "s": {
+      "budget-coffee-machines-ko": 0.4096,
+      "home-coffee-machines-best-semi-automatic": 0.0799,
+      "espresso-machines-home-baristas-ko": 0.0639
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "보아르 모노 반자동(20bar): 9만~10만 원대 가격에 20bar 압력과 스팀 기능을 갖춘 제품으로 여러 목록에 올라 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "profitec-go",
+     "name": "Profitec Go",
+     "base": 29,
+     "genrank": 34,
+     "link": "profitec-go-2",
+     "s": {
+      "espresso-machines-home-baristas-ko": 0.2178
+     },
+     "seen": {
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "듀얼 보일러 구조로 추출과 스팀을 동시에 할 수 있는 Breville Dual Boiler는 약 1,400~1,600달러 대의 선택지로, 우유 스팀을 동시에 쓰는 홈바리스타에게 적합하다고 정리됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-더크레마",
+     "name": "쿠쿠 더크레마",
+     "base": 30,
+     "genrank": 36,
+     "link": "쿠쿠-더크레마",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1073,
+      "budget-coffee-machines-ko": 0.0924,
+      "home-coffee-machines-best-office-use": 0.099
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-2200-시리즈",
+     "name": "필립스 2200 시리즈",
+     "base": 31,
+     "genrank": 38,
+     "link": "필립스-2200-시리즈",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1068,
+      "budget-coffee-machines-ko": 0.1007,
+      "home-coffee-machines-best-office-use": 0.0689
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "필립스 1200/2200 시리즈: 30만 원대 중반 안팎으로, 장기적으로 원두 음료 비용을 줄이고 싶은 분께 적합하다는 평가가 많습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "사용 만족도가 높다는 리뷰도 있지만 예산 부담이 큽니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "gaggia-classic-espresso-machine",
+     "name": "Gaggia Classic espresso machine",
+     "base": 32,
+     "genrank": 40,
+     "link": "gaggia-classic-espresso-machine",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.088,
+      "espresso-machines-home-baristas-ko": 0.1029
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드롱기-icm12011-미니",
+     "name": "드롱기 ICM12011 미니",
+     "base": 33,
+     "genrank": 41,
+     "link": "드롱기-icm12011-미니",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.489
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 7,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "현대큐밍-hqcb300b0b",
+     "name": "현대큐밍 HQCB300B0B",
+     "base": 34,
+     "genrank": 43,
+     "link": "현대큐밍-hqcb300b0b",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.3131
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "렌탈은 방문 관리가 포함되는지가 핵심입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "크룹스-커피크러쉬",
+     "name": "크룹스 커피크러쉬",
+     "base": 35,
+     "genrank": 44,
+     "link": "크룹스-커피크러쉬",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1376
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "크룹스 커피크러쉬는 폭 15cm의 슬림한 크기와 1.8L 대용량 물탱크를 갖추고 있으며, 퍽 분리 세척이 용이합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "balmuda-the-brew",
+     "name": "Balmuda The Brew",
+     "base": 36,
+     "genrank": 47,
+     "link": "balmuda-the-brew",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.6733
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 9,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "혼자 마신다면 작은 용량이면 충분하고, 여럿이 마신다면 큰 용량이 필요합니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "원터치 버튼과 자동 세척이 있어 조작을 단순하게 하고 싶을 때 살펴볼 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "오픈 드리퍼로 추출 과정을 눈으로 볼 수 있지만 드립 전용이라 에스프레소는 못 만들고, 한 번에 3컵 이상 내리기 어렵다는 단점이 있습니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "필립스-3200-라떼고",
+     "name": "필립스 3200 라떼고",
+     "base": 37,
+     "genrank": 50,
+     "link": "필립스-3200-라떼고",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.158,
+      "budget-coffee-machines-ko": 0.0377,
+      "home-coffee-machines-best-office-use": 0.1123
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 4,
+       "ais": 4
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "scishare-s1201",
+     "name": "SCISHARE S1201",
+     "base": 38,
+     "genrank": 52,
+     "link": "scishare-s1201",
+     "s": {
+      "budget-coffee-machines-ko": 0.1267,
+      "home-coffee-machines-transactional-capsule": 0.4479
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 9,
+       "ais": 6
+      }
+     },
+     "why": {
+      "home-coffee-machines-transactional-capsule": [
+       {
+        "text": "다만 마감이나 AS 측면에서 아쉬움이 있다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "필립스-라떼고-5500-시리즈",
+     "name": "필립스 라떼고 5500 시리즈",
+     "base": 39,
+     "genrank": 54,
+     "link": "필립스-라떼고-5500-시리즈",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1324,
+      "budget-coffee-machines-ko": 0.0291,
+      "espresso-machines-home-baristas-ko": 0.0418,
+      "home-coffee-machines-best-office-use": 0.0562
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "메뉴를 다양하게 즐긴다면: 라떼고 5500(EP5547/93). 20가지 메뉴와 여러 사용자 설정을 지원하지만, 관리 방식은 2300과 비슷해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "일리-y3-3",
+     "name": "일리 Y3.3",
+     "base": 40,
+     "genrank": 56,
+     "link": "일리-y3-3",
+     "s": {
+      "budget-coffee-machines-ko": 0.0324,
+      "home-coffee-machines-transactional-capsule": 0.0838
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "브레빌-듀얼보일러-bes920",
+     "name": "브레빌 듀얼보일러 (BES920)",
+     "base": 41,
+     "genrank": 58,
+     "link": "브레빌-듀얼보일러-bes920",
+     "s": {
+      "espresso-machines-home-baristas-ko": 0.1825
+     },
+     "seen": {
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "닥터커피-f11",
+     "name": "닥터커피 F11",
+     "base": 42,
+     "genrank": 59,
+     "link": "닥터커피-f11",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.3586
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "닥터커피 F11: 직수 연결과 7인치 터치스크린을 지원해 중소~중견 규모(일 100잔 이하 권장 기준) 사무실에서 메뉴 커스터마이징과 셀프 사용이 편하다는 평가가 많습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "유라-giga-x3-g2",
+     "name": "유라 GIGA X3 G2",
+     "base": 43,
+     "genrank": 61,
+     "link": "유라-giga-x3-g2",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.0465,
+      "home-coffee-machines-best-office-use": 0.2559
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "스메그-dcf02",
+     "name": "스메그 DCF02",
+     "base": 44,
+     "genrank": 62,
+     "link": "스메그-dcf02",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.4258
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "디자인·예약 추출 중시: 스메그 DCF02 — 최대 10잔, 4잔 추출, 예약 시작 기능이 있어요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "유라-ena4",
+     "name": "유라 ENA4",
+     "base": 45,
+     "genrank": 64,
+     "link": "유라-ena4",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1028,
+      "espresso-machines-home-baristas-ko": 0.1012
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "추출기 탈착이 필요 없는 시스템: 유라 상급 모델들은 머신 내부의 추출 그룹을 사용자가 직접 빼서 씻지 않도록 설계되어 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "유라 ENA 4: 블랙 커피 중심에 자동 세척·알림 흐름을 선호하는 쪽에 어울립니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 내부 추출기를 직접 꺼내 씻는 방식이 아니므로 소모품·정기 세척 안내를 따르는 전제가 필요합니다.",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "필립스-라떼고-5400",
+     "name": "필립스 라떼고 5400",
+     "base": 46,
+     "genrank": 66,
+     "link": "라떼고-5400-시리즈",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.2074,
+      "budget-coffee-machines-ko": 0.0324,
+      "home-coffee-machines-best-office-use": 0.0593
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 5,
+       "ais": 3
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "우유통 구조가 비교적 단순해 관리 부담이 낮은 편이라고 소개되며, 라떼·카푸치노를 자주 마시는 집에서 많이 비교되는 모델입니다(라떼 메뉴를 자주 마시는 집에서 많이 비교됩니다).",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠잉-ecm-1300s",
+     "name": "쿠잉 ECM-1300S",
+     "base": 47,
+     "genrank": 67,
+     "link": "쿠잉-ecm-1300s",
+     "s": {
+      "budget-coffee-machines-ko": 0.0259,
+      "home-coffee-machines-best-semi-automatic": 0.0975
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "쿠잉 ECM-1300S는 9만 9천 원에 원두를 사용하는 반자동 모델로, 추출량을 조절할 수 있고 스팀 노즐도 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "물탱크는 1.2L이고, 추출량 조절 기능과 수동 스팀 노즐을 갖췄습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "테라-te-201u",
+     "name": "테라 TE-201U",
+     "base": 48,
+     "genrank": 69,
+     "link": "테라-te-201u",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.4436
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "테라 (TERRA, 예: TE-201U 등): 월 2만 원대 가성비 렌탈로 인기가 높으며, 에스프레소와 아메리카노 등 핵심 기능에 집중해 누구나 쉽게 사용 가능합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "네스프레소-모멘토-100",
+     "name": "네스프레소 모멘토 100",
+     "base": 49,
+     "genrank": 71,
+     "link": "네스프레소-모멘토-100",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.3465
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "네스프레소 프로페셔널 모멘토 100 : 터치 디스플레이와 직수 연결을 지원해 캡슐 인식 기반 추출과 관리 편의성을 동시에 챙긴 오피스 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드롱기-스틸로사",
+     "name": "드롱기 스틸로사",
+     "base": 50,
+     "genrank": 72,
+     "link": "드롱기-스틸로사",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.0699,
+      "espresso-machines-home-baristas-ko": 0.0519
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "위즈웰-그라인드앤드립",
+     "name": "위즈웰 그라인드앤드립",
+     "base": 51,
+     "genrank": 73,
+     "link": "위즈웰-그라인드앤드립",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.68
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "위즈웰 그라인드 앤 드립 (WC4131C): 10만~30만 원대로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "그라인더가 내장되어 있어 홀콩(원두)을 넣으면 알아서 갈고 드립까지 원스톱으로 해주는 머신입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "칼렘-e20t",
+     "name": "칼렘 E20T",
+     "base": 52,
+     "genrank": 76,
+     "link": "칼렘-e20t",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.2547
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "테팔-미니-커피메이커",
+     "name": "테팔 미니 커피메이커",
+     "base": 53,
+     "genrank": 80,
+     "link": "테팔-미니-커피메이커",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.334
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "공간을 적게 차지하는 콤팩트한 사이즈의 미니 머신입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "필립스-그라인드-앤-브루-hd7997",
+     "name": "필립스 그라인드 앤 브루 HD7997",
+     "base": 54,
+     "genrank": 81,
+     "link": "필립스-그라인드-앤-브루-hd7997",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.3272
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "원두를 바로 갈아 쓰고 싶다면: 필립스 Grind & Brew HD7997/20 — 그라인더가 내장돼 원두와 분쇄 커피 모두 쓸 수 있고, 1.25L 용량이에요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "오르테-ock-351a",
+     "name": "오르테 OCK-351A",
+     "base": 55,
+     "genrank": 82,
+     "link": "오르테-ock-351a",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.0533,
+      "espresso-machines-home-baristas-ko": 0.0419
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "물탱크는 1L이고, 추출구는 2개라 두 잔을 동시에 뽑을 수 있습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "반자동 머신 중 오르테 OCK-351A는 20bar 압력을 가지며, 스팀 노즐을 갖추고 있어 홈카페 취미용으로 적합합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "jura-x6",
+     "name": "JURA X6",
+     "base": 56,
+     "genrank": 89,
+     "link": "jura-x6",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.226
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 4,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-라떼고-3000-시리즈",
+     "name": "필립스 라떼고 3000 시리즈",
+     "base": 57,
+     "genrank": 92,
+     "link": "philips-3000-series-lattego",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.1571,
+      "espresso-machines-home-baristas-ko": 0.0156,
+      "home-coffee-machines-best-office-use": 0.0317
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "우유 음료를 자주 마신다면 우유통을 분리해 씻을 수 있는 라떼고 3000시리즈가 편해요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "우유통이 분리되는 전자동 모델이라 라떼를 자주 마신다면 관리가 편해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "위즈웰-dl-310",
+     "name": "위즈웰 DL-310",
+     "base": 58,
+     "genrank": 95,
+     "link": "위즈웰-dl-310",
+     "s": {
+      "budget-coffee-machines-ko": 0.1607
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "위즈웰 에스프레소 DL-310: 한 가이드에서 8만 원대에 스팀 기능이 있다고 소개했지만, 해당 글이 수년 전 것이라 현재 가격과 재고는 확인이 필요합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "바리스티나",
+     "name": "바리스티나",
+     "base": 59,
+     "genrank": null,
+     "link": "바리스티나",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.049,
+      "home-coffee-machines-best-office-use": 0.0818
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 4,
+       "ais": 4
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-office-use": [
+       {
+        "text": "한 자료에서는 A/S가 확실하고, 청소가 간편한 사무실 최적화 모델로 묶었습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "솔리스-type1020",
+     "name": "솔리스 TYPE1020",
+     "base": 60,
+     "genrank": null,
+     "link": "솔리스-type1020",
+     "s": {
+      "budget-coffee-machines-ko": 0.1418
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "필립스-바리스타-브루",
+     "name": "필립스 바리스타 브루",
+     "base": 61,
+     "genrank": null,
+     "link": "필립스-바리스타-브루",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.0115,
+      "espresso-machines-home-baristas-ko": 0.0731
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "분쇄 굵기는 15단계로 조절할 수 있고, 뜸들이기와 추출량 조절 기능도 갖췄습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "분쇄기 내장형으로, 원두를 넣고 추출량을 조절할 수 있어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "제니퍼룸-스팀라떼-pro",
+     "name": "제니퍼룸 스팀라떼 Pro",
+     "base": 62,
+     "genrank": null,
+     "link": "제니퍼룸-스팀라떼-pro",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.0535,
+      "budget-coffee-machines-ko": 0.0422
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "브리엘-a3",
+     "name": "브리엘 A3",
+     "base": 63,
+     "genrank": null,
+     "link": "브리엘-a3",
+     "s": {
+      "home-coffee-machines-best-semi-automatic": 0.0534
+     },
+     "seen": {
+      "home-coffee-machines-best-semi-automatic": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "멜리타-아로마보이",
+     "name": "멜리타 아로마보이",
+     "base": 64,
+     "genrank": null,
+     "link": "멜리타-아로마보이",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.1778
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "카누-바리스타-브리즈",
+     "name": "카누 바리스타 브리즈",
+     "base": 65,
+     "genrank": null,
+     "link": "카누-바리스타-브리즈",
+     "s": {
+      "budget-coffee-machines-ko": 0.0577,
+      "home-coffee-machines-transactional-capsule": 0.0352
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-transactional-capsule": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "캑터시-자동-회전-스핀-드립-cy-cm3025wh",
+     "name": "캑터시 자동 회전 스핀 드립 CY-CM3025WH",
+     "base": 66,
+     "genrank": null,
+     "link": "캑터시-자동-회전-스핀-드립-cy-cm3025wh",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.1636
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "자동 회전 방식을 내세운 모델이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드롱기-데디카-듀오",
+     "name": "드롱기 데디카 듀오",
+     "base": 67,
+     "genrank": null,
+     "link": "드롱기-데디카-듀오",
+     "s": {
+      "budget-coffee-machines-ko": 0.0324,
+      "espresso-machines-home-baristas-ko": 0.0453
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "드롱기 데디카 듀오: 슬림한 디자인과 접근성 덕분에 주방 공간이 빠듯한 홈카페에서 자주 비교되는 기종입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "유라-x4",
+     "name": "유라 X4",
+     "base": 68,
+     "genrank": null,
+     "link": "유라-x4",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.1329
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "플랜잇-텐더-pcm-nt11",
+     "name": "플랜잇 텐더 PCM-NT11",
+     "base": 69,
+     "genrank": null,
+     "link": "플랜잇-텐더-pcm-nt11",
+     "s": {
+      "home-coffee-machines-best-drip-filter": 0.1499
+     },
+     "seen": {
+      "home-coffee-machines-best-drip-filter": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-drip-filter": [
+       {
+        "text": "반영구 필터와 3단계 굵기 조절을 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "캑터시-바리스타-전자동-에스프레소-커피머신-cy-em3062bw",
+     "name": "캑터시 바리스타 전자동 에스프레소 커피머신 CY-EM3062BW",
+     "base": 70,
+     "genrank": null,
+     "link": "캑터시-바리스타-전자동-에스프레소-커피머신-cy-em3062bw",
+     "s": {
+      "home-coffee-machines-best-fully-automatic": 0.0401,
+      "budget-coffee-machines-ko": 0.0223
+     },
+     "seen": {
+      "home-coffee-machines-best-fully-automatic": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-coffee-machines-best-fully-automatic": [
+       {
+        "text": "자동 세척 기능이 있고, 세척 시기와 석회 제거 시기를 알려줘요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "동구전자-dsk-dm200",
+     "name": "동구전자 DSK-DM200",
+     "base": 71,
+     "genrank": null,
+     "link": "동구전자-dsk-dm200",
+     "s": {
+      "budget-coffee-machines-ko": 0.0211,
+      "home-coffee-machines-best-office-use": 0.089
+     },
+     "seen": {
+      "budget-coffee-machines-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-coffee-machines-best-office-use": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "budget-coffee-machines-ko": [
+       {
+        "text": "동구전자 DSK-DM200 에스프레소 전자동 원두커피머신 티타임",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "동구전자-xo-7",
+     "name": "동구전자 XO-7",
+     "base": 72,
+     "genrank": null,
+     "link": "동구전자-xo-7",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.1067
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "df64",
+     "name": "DF64",
+     "base": 73,
+     "genrank": null,
+     "link": "df64",
+     "s": {
+      "espresso-machines-home-baristas-ko": 0.0496
+     },
+     "seen": {
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "동구전자-xo-9",
+     "name": "동구전자 XO-9",
+     "base": 74,
+     "genrank": null,
+     "link": "동구전자-xo-9",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.0975
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "리큅-델리카토-프리미엄-반자동-커피머신",
+     "name": "리큅 델리카토 프리미엄 반자동 커피머신",
+     "base": 75,
+     "genrank": null,
+     "link": "리큅-델리카토-프리미엄-반자동-커피머신",
+     "s": {
+      "espresso-machines-home-baristas-ko": 0.0456
+     },
+     "seen": {
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드롱기-홈-바리스타-라스페셜리스타-아르떼-krec9155-mb",
+     "name": "드롱기 홈 바리스타 라스페셜리스타 아르떼 KREC9155.MB",
+     "base": 76,
+     "genrank": null,
+     "link": "드롱기-홈-바리스타-라스페셜리스타-아르떼-krec9155-mb",
+     "s": {
+      "espresso-machines-home-baristas-ko": 0.0403
+     },
+     "seen": {
+      "espresso-machines-home-baristas-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "espresso-machines-home-baristas-ko": [
+       {
+        "text": "두 잔을 동시에 추출할 수 있는 반자동 모델이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "닥터커피-h8",
+     "name": "닥터커피 H8",
+     "base": 77,
+     "genrank": null,
+     "link": "닥터커피-h8",
+     "s": {
+      "home-coffee-machines-best-office-use": 0.0814
+     },
+     "seen": {
+      "home-coffee-machines-best-office-use": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-home-water-purifiers",
+   "slug": "water",
+   "name": "정수기",
+   "shopping": "정수기",
+   "situations": [
+    {
+     "key": "home-water-purifiers-best-general-2",
+     "label": "얼음",
+     "need": "얼음을 자주 먹으면",
+     "question": "얼음정수기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-water-purifiers-best-general-3",
+     "label": "직수형",
+     "need": "고인 물이 싫으면",
+     "question": "직수형 정수기 어디 제품이 좋아?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-water-purifiers-best-general-4",
+     "label": "셀프관리",
+     "need": "방문 관리가 부담되면",
+     "question": "필터 직접 갈아 쓰는 셀프관리 정수기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-water-purifiers-transactional-general",
+     "label": "렌탈 말고",
+     "need": "약정 없이 사고 싶으면",
+     "question": "렌탈 말고 사서 쓰기 좋은 가성비 정수기 뭐 있어?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-water-purifiers-best-general-5",
+     "label": "원룸",
+     "need": "놓을 자리가 좁으면",
+     "question": "원룸에 두기 좋은 소형 냉온정수기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "코웨이-아이콘-정수기-3",
+     "name": "코웨이 아이콘 정수기 3",
+     "base": 1,
+     "genrank": 2,
+     "link": "코웨이-아이콘-정수기-3",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.9829,
+      "home-water-purifiers-best-general-4": 1,
+      "home-water-purifiers-transactional-general": 0.0965,
+      "home-water-purifiers-best-general-5": 0.4622
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 12,
+       "ais": 6
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 8,
+       "ais": 4
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "코웨이 아이콘3: 폭 16cm에 무게 6.6kg으로 5개 브랜드 중 가장 컴팩트하다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "주방 공간을 가장 적게 차지하는 초슬림 디자인(가로 약 16cm)으로 유명합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "필터 교체 편의성이 좋고, 냉수만 쓸지 온수도 쓸지에 따라 모델을 고르면 됩니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "가로 폭이 매우 좁아 좁은 싱크대나 선반 위에 두어도 공간을 거의 차지하지 않습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "퓨어발란스-무전원-직수-정수기",
+     "name": "퓨어발란스 무전원 직수 정수기",
+     "base": 2,
+     "genrank": 8,
+     "link": "퓨어발란스-무전원-직수-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0947,
+      "home-water-purifiers-best-general-4": 0.2081,
+      "home-water-purifiers-transactional-general": 0.9171,
+      "home-water-purifiers-best-general-5": 0.2151
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 4,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "퓨어발란스 무전원 직수 정수기: 탱크 없이 수도에서 바로 정수된 물이 나오는 방식이고, 자가설치가 가능하며 1년치 필터가 포함된 제품으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-water-purifiers-transactional-general": [
+       {
+        "text": "퓨어발란스 무전원 직수 정수기 (카운터탑): 전기가 필요 없어 전기세 걱정이 없고, 1년 필터 포함, 9단계 필터 구성입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "예를 들어 퓨어발란스 무전원 직수 정수기는 전기 연결이 필요 없는 카운터탑형 직수 정수기로, 1년치 교체 필터가 함께 구성되어 있다고 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-인스퓨어-mini100-정수기",
+     "name": "쿠쿠 인스퓨어 MINI100 정수기",
+     "base": 3,
+     "genrank": 9,
+     "link": "쿠쿠-인스퓨어-mini100-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.1114,
+      "home-water-purifiers-best-general-4": 0.1017,
+      "home-water-purifiers-best-general-5": 1
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 12,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "싱크대 아래에 설치하는 초슬림형으로, 냉수와 온수를 모두 지원해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sk매직-초소형-플러스-직수-정수기",
+     "name": "SK매직 초소형 플러스 직수 정수기",
+     "base": 4,
+     "genrank": 10,
+     "link": "sk매직-초소형-플러스-직수-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 1,
+      "home-water-purifiers-best-general-4": 0.8024,
+      "home-water-purifiers-transactional-general": 0.1628,
+      "home-water-purifiers-best-general-5": 0.5694
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 13,
+       "ais": 6
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 13,
+       "ais": 5
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "SK매직 초소형 플러스 직수 정수기는 스테인리스 직수관과 진공 시스템을 갖추고 있으며, 6단계 필터링과 UV 케어 기능을 제공합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ],
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "극상의 컴팩트함: 주방 공간을 거의 차지하지 않는 초소형 슬림 디자인으로 좁은 주방이나 1인 가구에 최적입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "위생 기능과 컴팩트함을 동시에 잡은 최신 초소형 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-아이콘-얼음정수기-스탠다드",
+     "name": "코웨이 아이콘 얼음정수기 스탠다드",
+     "base": 5,
+     "genrank": 11,
+     "link": "코웨이-아이콘-얼음정수기-스탠다드",
+     "s": {
+      "home-water-purifiers-best-general-2": 1
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 12,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-2": [
+       {
+        "text": "하나만 고르라면 코웨이 아이콘 얼음정수기 스탠다드(CHPI-7410N)를 먼저 추천해요.",
+        "ai": "GPT-6 Luna"
+       },
+       {
+        "text": "코웨이 아이콘 얼음정수기 스탠다드 CHPI-7410N: 가로 240mm 폭에 1.1kg 얼음 저장고, 5℃ 단위 온수(45~100℃)와 원터치 얼음·얼음물 추출을 지원합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "강점·주의점 : 세밀한 온수·용량 설정과 방문케어가 강점이지만, 약정 기간·관리주기에 따라 월 렌탈료 편차가 큽니다.",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "코웨이-아이콘-얼음정수기-미니",
+     "name": "코웨이 아이콘 얼음정수기 미니",
+     "base": 6,
+     "genrank": 12,
+     "link": "코웨이-아이콘-얼음정수기-미니",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.8076,
+      "home-water-purifiers-best-general-5": 0.455
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 15,
+       "ais": 6
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-2": [
+       {
+        "text": "직수형으로, 냉수·온수·정수를 모두 제공해요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "코웨이 아이콘 미니 CHPI-7430N: 너비 20cm, 깊이 43cm로 주방 선반 어디에 두어도 부담이 없는 크기이며, 얼음 기능도 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-오브제컬렉션-정수기",
+     "name": "LG 퓨리케어 오브제컬렉션 정수기",
+     "base": 7,
+     "genrank": 13,
+     "link": "lg-퓨리케어-오브제컬렉션-정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.1162,
+      "home-water-purifiers-best-general-3": 0.4216,
+      "home-water-purifiers-best-general-4": 0.1337,
+      "home-water-purifiers-best-general-5": 0.0639
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-3": {
+       "mentions": 10,
+       "ais": 6
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "코웨이-아이콘-2-정수기",
+     "name": "코웨이 아이콘 2 정수기",
+     "base": 8,
+     "genrank": 14,
+     "link": "코웨이-아이콘-2-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0411,
+      "home-water-purifiers-best-general-4": 0.3823,
+      "home-water-purifiers-best-general-5": 0.3588
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 7,
+       "ais": 4
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sk매직-초소형-직수-정수기",
+     "name": "SK매직 초소형 직수 정수기",
+     "base": 9,
+     "genrank": 15,
+     "link": "sk매직-초소형-직수-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.288,
+      "home-water-purifiers-best-general-4": 0.1562,
+      "home-water-purifiers-best-general-5": 0.3972
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 6,
+       "ais": 4
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-오브제컬렉션-냉동-맞춤-얼음정수기",
+     "name": "LG 퓨리케어 오브제컬렉션 냉동/맞춤 얼음정수기",
+     "base": 10,
+     "genrank": 17,
+     "link": "lg-퓨리케어-오브제컬렉션-냉동-맞춤-얼음정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.7218,
+      "home-water-purifiers-best-general-4": 0.1193
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 12,
+       "ais": 5
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-2": [
+       {
+        "text": "얼음을 냉동 보관하고 싶다면: LG 퓨리케어 WD723RH — 얼음을 약 -7℃에 보관하며, 하루 제빙량 3.8kg·저장량 1kg입니다.",
+        "ai": "GPT-6 Luna"
+       },
+       {
+        "text": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기 WD723RH: 냉동 보관 방식으로 얼음이 쉽게 뭉치거나 녹는 부담을 줄이고, 하루 최대 3,800g(345알) 제빙과 약 1,000g(90알) 보관을 지원합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "브리타-마렐라xl",
+     "name": "브리타 마렐라XL",
+     "base": 11,
+     "genrank": 18,
+     "link": "브리타-마렐라xl",
+     "s": {
+      "home-water-purifiers-best-general-4": 0.0242,
+      "home-water-purifiers-transactional-general": 1
+     },
+     "seen": {
+      "home-water-purifiers-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 9,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-water-purifiers-transactional-general": [
+       {
+        "text": "기기값 자체가 3~4만 원대로 압도적인 가성비를 자랑합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "대중적이고 여과 속도가 빠른 편이지만, 소비자원 시험에서는 비교한 정수 성능 항목 중 탁도 제거 기준은 충족하지 못했어요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "단점은 수동으로 물을 부어두고 걸러질 때까지 기다려야 하는 포트형 방식이라는 점입니다.",
+       "ai": "Gemini 3.5 Flash-Lite"
+      }
+     ]
+    },
+    {
+     "id": "삼성-비스포크-ai-정수기",
+     "name": "삼성 비스포크 AI 정수기",
+     "base": 12,
+     "genrank": 23,
+     "link": "삼성-비스포크-ai-정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.0714,
+      "home-water-purifiers-best-general-3": 0.0579,
+      "home-water-purifiers-best-general-4": 0.5599,
+      "home-water-purifiers-transactional-general": 0.1218
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 5,
+       "ais": 4
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "쿠쿠-제로100-슬림-얼음정수기",
+     "name": "쿠쿠 제로100 슬림 얼음정수기",
+     "base": 13,
+     "genrank": 26,
+     "link": "쿠쿠-제로100-슬림",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.5524,
+      "home-water-purifiers-best-general-4": 0.2536,
+      "home-water-purifiers-transactional-general": 0.3341
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 13,
+       "ais": 5
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-2": [
+       {
+        "text": "얼음 크기 선택이 가능하고 제빙 속도가 빠르며, 전 부위 살균을 적용한 슬림한 크기가 장점입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "가성비와 공간 활용도가 매우 뛰어난 인기 제품입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "다양한 라인업: 일반 직수형부터 얼음정수기까지 자가관리 패키지(3년치 필터 제공 등)가 잘 되어 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "편의성 : 직수관 및 코크 자동 살균 기능 탑재, 일시불 구매 시 3년치 자가관리 필터 포함 구성 선택 가능.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "주방 인테리어를 맞추기 좋은 디자인이 장점이지만, 다른 제품보다 가격대가 높은 편입니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "sk매직-원코크-플러스-얼음물-정수기",
+     "name": "SK매직 원코크 플러스 얼음물 정수기",
+     "base": 14,
+     "genrank": 29,
+     "link": "sk매직-원코크-플러스-얼음물-정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.348
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 7,
+       "ais": 3
+      },
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-2": [
+       {
+        "text": "냉수와 온수를 각각 6단계로 조절할 수 있고, 정해진 양만큼 물을 받는 정량 추출 기능이 있어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sk매직-미니-green41-무전원-정수기",
+     "name": "SK매직 미니 Green41 무전원 정수기",
+     "base": 15,
+     "genrank": 30,
+     "link": "sk매직-미니-green41-무전원-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.1065,
+      "home-water-purifiers-transactional-general": 0.4824
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "코웨이-아이콘-맥스-얼음정수기",
+     "name": "코웨이 아이콘 맥스 얼음정수기",
+     "base": 16,
+     "genrank": 31,
+     "link": "코웨이-아이콘-맥스-얼음정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.3745
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 5,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-오브제컬렉션-wd523v-계열",
+     "name": "LG 퓨리케어 오브제컬렉션 WD523V 계열",
+     "base": 17,
+     "genrank": 32,
+     "link": "lg-퓨리케어-오브제컬렉션-wd523v-계열",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.2825,
+      "home-water-purifiers-best-general-4": 0.1356
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 3,
+       "ais": 3
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "퓨리얼-퓨온-ppa-100",
+     "name": "퓨리얼 퓨온 PPA-100",
+     "base": 18,
+     "genrank": 33,
+     "link": "퓨리얼-퓨온-ppa-100",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.025,
+      "home-water-purifiers-transactional-general": 0.6274
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 7,
+       "ais": 6
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "누비아-미니냉온수기-nwd-cp522t",
+     "name": "누비아 미니냉온수기 NWD-CP522T",
+     "base": 19,
+     "genrank": 35,
+     "link": "누비아-미니냉온수기-nwd-cp522t",
+     "s": {
+      "home-water-purifiers-best-general-5": 0.3019
+     },
+     "seen": {
+      "home-water-purifiers-best-general-5": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "누비아 미니냉온수기 NWD-CP522T: 최저가 209,000원, 로켓배송으로 소형 규격이라 좁은 공간에 올려두고 쓰기 좋습니다. 1~2인 가구에도 특히 유용하다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-아이콘-정수기-자가관리형-chp-7211n-등-시리즈",
+     "name": "코웨이 아이콘 정수기 (자가관리형 / CHP-7211N 등 시리즈)",
+     "base": 20,
+     "genrank": 36,
+     "link": "코웨이-아이콘-정수기-자가관리형-chp-7211n-등-시리즈",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0252,
+      "home-water-purifiers-best-general-4": 0.3081
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "편의성 : 18cm의 콤팩트한 가로 폭으로 좁은 주방에 적합하며 필터 교체가 간편함.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "아쿠아트-미니-냉온수기-bdt-1162",
+     "name": "아쿠아트 미니 냉온수기 BDT-1162",
+     "base": 21,
+     "genrank": 37,
+     "link": "아쿠아트-미니-냉온수기-bdt-1162",
+     "s": {
+      "home-water-purifiers-best-general-5": 0.3029
+     },
+     "seen": {
+      "home-water-purifiers-best-general-5": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "아쿠아트 미니 냉온수기 BDT-1162: 원룸과 작은 주방에서 보기 좋은 8만원대 미니형으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-스팀-100-끓인-물-정수기",
+     "name": "쿠쿠 스팀 100℃ 끓인 물 정수기",
+     "base": 22,
+     "genrank": 40,
+     "link": "쿠쿠-스팀-100-끓인-물-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.3039,
+      "home-water-purifiers-best-general-4": 0.1813
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 8,
+       "ais": 5
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "쿠쿠 스팀100℃ (CP-ABS100G): 한 비교글에서 살균 기능 표에서 1위로 꼽혔고, 직수관과 유로관에 전해수 살균이 적용됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "리비온-초슬림-냉온정수기",
+     "name": "리비온 초슬림 냉온정수기",
+     "base": 23,
+     "genrank": 42,
+     "link": "리비온-초슬림-냉온정수기",
+     "s": {
+      "home-water-purifiers-best-general-5": 0.3122
+     },
+     "seen": {
+      "home-water-purifiers-best-general-5": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "원룸에는 리비온 초슬림 냉온정수기를 추천해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-나노직수-미니",
+     "name": "코웨이 나노직수 미니",
+     "base": 24,
+     "genrank": 43,
+     "link": "코웨이-나노직수-미니",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0905,
+      "home-water-purifiers-best-general-5": 0.1753
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "청호나이스-omni-얼음정수기",
+     "name": "청호나이스 OMNI+ 얼음정수기",
+     "base": 25,
+     "genrank": 45,
+     "link": "청호나이스-omni-얼음정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.1608,
+      "home-water-purifiers-best-general-5": 0.0476
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-wd523-정수기",
+     "name": "LG 퓨리케어 WD523 정수기",
+     "base": 26,
+     "genrank": 46,
+     "link": "lg-퓨리케어-wd523-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.2174
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-듀얼-빌트인",
+     "name": "LG 퓨리케어 듀얼 빌트인",
+     "base": 27,
+     "genrank": 47,
+     "link": "lg-퓨리케어-듀얼-빌트인",
+     "s": {
+      "home-water-purifiers-best-general-4": 0.2906
+     },
+     "seen": {
+      "home-water-purifiers-best-general-4": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "원봉-워터피아-wfp-2320",
+     "name": "원봉 워터피아 WFP-2320",
+     "base": 28,
+     "genrank": 49,
+     "link": "원봉-워터피아-wfp-2320",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0224,
+      "home-water-purifiers-best-general-4": 0.1356,
+      "home-water-purifiers-transactional-general": 0.1479
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "냉수와 온수를 모두 쓰는 직수형으로, 터치식 조작부와 정량 추출 기능을 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-water-purifiers-transactional-general": [
+       {
+        "text": "원봉 워터피아 WFP-2320: 냉온수 직수형이며 필터를 직접 사서 갈아 유지비가 낮음, 코크를 분리해 세척할 수 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "위닉스-td-200",
+     "name": "위닉스 TD-200",
+     "base": 29,
+     "genrank": 51,
+     "link": "위닉스-td-200",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.1376,
+      "home-water-purifiers-transactional-general": 0.1412
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "청호나이스-뉴-러블리트리",
+     "name": "청호나이스 뉴 러블리트리",
+     "base": 30,
+     "genrank": 52,
+     "link": "뉴-러블리트리",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.2324,
+      "home-water-purifiers-best-general-5": 0.0451
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 4,
+       "ais": 3
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "청호나이스 직수 냉온정수기 뉴 러블리트리 (27년형): 냉·온·정수를 모두 지원하고 180×385×390mm 크기에 4개월·8개월 주기의 필터 구성을 갖춘 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sk매직-초소형-직수-냉온정수기-wpu-jac104s",
+     "name": "SK매직 초소형 직수 냉온정수기 WPU-JAC104S",
+     "base": 31,
+     "genrank": 53,
+     "link": "sk매직-초소형-직수-냉온정수기-wpu-jac104s",
+     "s": {
+      "home-water-purifiers-best-general-5": 0.2057
+     },
+     "seen": {
+      "home-water-purifiers-best-general-5": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "퓨리얼-ppa-2110",
+     "name": "퓨리얼 PPA-2110",
+     "base": 32,
+     "genrank": 58,
+     "link": "퓨리얼-ppa-2110",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0822,
+      "home-water-purifiers-best-general-4": 0.0483,
+      "home-water-purifiers-transactional-general": 0.069
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-4": [
+       {
+        "text": "가성비 끝판왕: 렌탈 계약 없이 기기를 일시불로 구매하고, 정해진 주기에 따라 네이버나 쿠팡 등에서 필터 세트를 직접 구매해 교체하는 방식입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ],
+      "home-water-purifiers-transactional-general": [
+       {
+        "text": "퓨리얼 직수형 냉온정수기 PPA-2110: 아이가 있는 집이라면 온수 키즈락 기능이 있는 쪽이 낫습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "chpi-7410n",
+     "name": "CHPI-7410N",
+     "base": 33,
+     "genrank": 61,
+     "link": "chpi-7410n",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.175
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성전자-비스포크-ai-직수얼음정수기",
+     "name": "삼성전자 비스포크 AI 직수얼음정수기",
+     "base": 34,
+     "genrank": 62,
+     "link": "삼성전자-비스포크-ai-직수얼음정수기",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.0222,
+      "home-water-purifiers-best-general-4": 0.131
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sk매직-초소형-직수정수기-일시불-셀프형-wpu-jcc104",
+     "name": "SK매직 초소형 직수정수기 일시불 셀프형 WPU-JCC104",
+     "base": 35,
+     "genrank": 65,
+     "link": "sk매직-초소형-직수정수기-일시불-셀프형-wpu-jcc104",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.1142,
+      "home-water-purifiers-best-general-4": 0.0381,
+      "home-water-purifiers-transactional-general": 0.0685
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "냉수·정수만, 작은 제품 우선: SK매직 초소형 직수 정수기 WPU-JCC104DWH — 폭 16.4cm, 스테인리스 직수관·UV 코크 살균 기능이 있지만 온수는 안 나와요.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "home-water-purifiers-transactional-general": [
+       {
+        "text": "SK매직 직수 초소형 정수기 WPU-JCC104: 온수 기능을 빼고 냉수와 정수 기능만 담아 크기를 줄이고 가격 부담을 낮춘 일시불 자가관리형 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "브리타-리켈리-정수기",
+     "name": "브리타 리켈리 정수기",
+     "base": 36,
+     "genrank": 68,
+     "link": "브리타-리켈리-정수기",
+     "s": {
+      "home-water-purifiers-transactional-general": 0.2972
+     },
+     "seen": {
+      "home-water-purifiers-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-비스포크-rwp54421bf",
+     "name": "삼성 비스포크 RWP54421BF",
+     "base": 37,
+     "genrank": 72,
+     "link": "삼성-비스포크-rwp54421bf",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.2264,
+      "home-water-purifiers-best-general-4": 0.0381,
+      "home-water-purifiers-transactional-general": 0.118
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "sk매직-초소형-라이트-직수-정수기",
+     "name": "SK매직 초소형 라이트 직수 정수기",
+     "base": 38,
+     "genrank": 80,
+     "link": "sk매직-초소형-라이트-직수-정수기",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0652,
+      "home-water-purifiers-best-general-5": 0.1153
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "SK매직 초소형 라이트 직수 정수기: 주방 상판 공간이 협소하거나 슬림한 직수형을 원할 때 무난한 선택지로 꼽히며, SK매직 공식 기준 렌탈 조건이 확인됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "sk매직-메가-아이스-얼음정수기-wpuiac506s",
+     "name": "SK매직 메가 아이스 얼음정수기 (WPUIAC506S)",
+     "base": 39,
+     "genrank": 81,
+     "link": "sk매직-메가-아이스-얼음정수기-wpuiac506s",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.087,
+      "home-water-purifiers-best-general-3": 0.0579
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 4,
+       "ais": 3
+      },
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-2": [
+       {
+        "text": "버튼 하나로 물과 얼음이 동시에 혹은 연속으로 나오는 편리함에 특화된 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "현대큐밍-더슬림-마이핏-직수-냉온정수기",
+     "name": "현대큐밍 더슬림 마이핏 직수 냉온정수기",
+     "base": 40,
+     "genrank": 92,
+     "link": "현대큐밍-더슬림-마이핏-직수-냉온정수기",
+     "s": {
+      "home-water-purifiers-best-general-5": 0.1254
+     },
+     "seen": {
+      "home-water-purifiers-best-general-5": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "위닉스-ts-200s",
+     "name": "위닉스 TS-200S",
+     "base": 41,
+     "genrank": 95,
+     "link": "위닉스-ts-200s",
+     "s": {
+      "home-water-purifiers-transactional-general": 0.089,
+      "home-water-purifiers-best-general-5": 0.0636
+     },
+     "seen": {
+      "home-water-purifiers-transactional-general": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "온수 탱크가 1.4L라 차를 자주 마신다면 고려할 만해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "루헨스-whp-3200",
+     "name": "루헨스 WHP-3200",
+     "base": 42,
+     "genrank": null,
+     "link": "루헨스-whp-3200",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0782,
+      "home-water-purifiers-transactional-general": 0.105
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "물받이는 자석식이라 분리하기 편합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "위닉스-pq-1000s",
+     "name": "위닉스 PQ-1000S",
+     "base": 43,
+     "genrank": null,
+     "link": "위닉스-pq-1000s",
+     "s": {
+      "home-water-purifiers-transactional-general": 0.178
+     },
+     "seen": {
+      "home-water-purifiers-transactional-general": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "브리타-큐브-쿨",
+     "name": "브리타 큐브 쿨",
+     "base": 44,
+     "genrank": null,
+     "link": "브리타-큐브-쿨",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.0166,
+      "home-water-purifiers-transactional-general": 0.0416,
+      "home-water-purifiers-best-general-5": 0.0517
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-5": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-5": [
+       {
+        "text": "온수 온도는 6단계로 조절할 수 있습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "무타공 설치를 내세운 제품으로, 벽에 구멍을 뚫기 어려운 원룸에서 살펴볼 만해요.",
+       "ai": "Naver AI Tab"
+      }
+     ]
+    },
+    {
+     "id": "청호나이스-wp-10c6500n",
+     "name": "청호나이스 WP-10C6500N",
+     "base": 45,
+     "genrank": null,
+     "link": "청호나이스-wp-10c6500n",
+     "s": {
+      "home-water-purifiers-best-general-3": 0.0635,
+      "home-water-purifiers-transactional-general": 0.0343
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-water-purifiers-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-water-purifiers-best-general-3": [
+       {
+        "text": "청호나이스 WP-10C6500N 무전원 직수정수기 무료설치 포함",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-뉴-제로100-미니",
+     "name": "쿠쿠 뉴 제로100 미니",
+     "base": 46,
+     "genrank": null,
+     "link": "쿠쿠-뉴-제로100-미니",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.0574,
+      "home-water-purifiers-best-general-4": 0.0226
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "코웨이-아이콘-프로-정수기-chp-7212n",
+     "name": "코웨이 아이콘 프로 정수기 (CHP-7212N)",
+     "base": 47,
+     "genrank": null,
+     "link": "코웨이-아이콘-프로-정수기-chp-7212n",
+     "s": {
+      "home-water-purifiers-best-general-4": 0.0898
+     },
+     "seen": {
+      "home-water-purifiers-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "쿠쿠-제로100s-끓인물-얼음정수기-cp-ss100wsv",
+     "name": "쿠쿠 제로100S 끓인물 얼음정수기 CP-SS100WSV",
+     "base": 48,
+     "genrank": null,
+     "link": "쿠쿠-제로100s-끓인물-얼음정수기-cp-ss100wsv",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.0287,
+      "home-water-purifiers-best-general-4": 0.0452
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-water-purifiers-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "쿠쿠-제로100-슬림-바리스타",
+     "name": "쿠쿠 제로100 슬림 바리스타",
+     "base": 49,
+     "genrank": null,
+     "link": "쿠쿠-제로100-슬림-바리스타",
+     "s": {
+      "home-water-purifiers-best-general-2": 0.0614
+     },
+     "seen": {
+      "home-water-purifiers-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-home-air",
+   "slug": "air",
+   "name": "공기청정기",
+   "shopping": "공기청정기",
+   "situations": [
+    {
+     "key": "air-purifiers-offer-value-money-ko",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 공기청정기는?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-air-best-pet",
+     "label": "반려동물",
+     "need": "털과 냄새가 고민이면",
+     "question": "강아지 털이나 냄새 잘 잡아주는 펫 공기청정기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-air-best-large-space",
+     "label": "넓은 거실",
+     "need": "거실에 크게 틀려면",
+     "question": "거실용 대형 공기청정기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "lg-퓨리케어-360-플러스-as305dwwa",
+     "name": "LG 퓨리케어 360° 플러스 AS305DWWA",
+     "base": 1,
+     "genrank": 10,
+     "link": "lg-퓨리케어-360-플러스-as305dwwa",
+     "s": {
+      "home-air-best-large-space": 1
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 14,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "30평(100㎡)형으로 설계되어 30~40평대 거실과 주방을 한 번에 커버할 수 있으며, 상단에서 바람을 사방으로 뿌리는 클린부스터가 적용되어 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "거실용 공기청정기의 부동의 강자입니다. 360도 전방위 흡입 및 상단 '클린부스터'가 오염된 공기를 멀리까지 빠르게 보내줍니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "위닉스-타워-프라임-플러스",
+     "name": "위닉스 타워 프라임 플러스",
+     "base": 2,
+     "genrank": 12,
+     "link": "위닉스-타워-프라임-플러스",
+     "s": {
+      "home-air-best-large-space": 0.8178
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 13,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "표준사용면적이 약 85.8㎡(약 26평형)에 달하는 대형 모델인데, 가격은 약 50~60만 원대로 보고되어 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "30만 원대 후반의 합리적인 가격대에 넓은 거실 면적을 커버하는 대표적인 타워형 공기청정기입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "위닉스-제로-s",
+     "name": "위닉스 제로 S",
+     "base": 3,
+     "genrank": 14,
+     "link": "위닉스-제로-s",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 1
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 12,
+       "ais": 6
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "위닉스 제로S (43.1㎡): 43.1㎡ 커버 면적이 확인된 위닉스의 스테디셀러 모델입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "공식몰 할인가 약 19만 9천 원, 청정면적 43㎡(13평)이고 CA 인증·제품 등록 시 2년 무상 A/S가 있어 가격과 기본기를 두루 챙기기 좋습니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-360-hit",
+     "name": "LG 퓨리케어 360° Hit",
+     "base": 4,
+     "genrank": 15,
+     "link": "lg-퓨리케어-360-hit",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.5582,
+      "home-air-best-large-space": 0.4745
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 10,
+       "ais": 5
+      },
+      "home-air-best-large-space": {
+       "mentions": 9,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "한편 LG 퓨리케어 360 Hit AS186HWWA는 약 18.7평(61.8㎡)의 청정 면적이라 20평 안팎 거실에 맞습니다. 30평 이상이라면 이보다 큰 모델을 고르세요.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "30만 원대 가격으로 퓨리케어 라인의 뛰어난 감지 센서와 품질을 누릴 수 있는 가성비 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-인스퓨어-헤리티지",
+     "name": "쿠쿠 인스퓨어 헤리티지",
+     "base": 5,
+     "genrank": 19,
+     "link": "쿠쿠-인스퓨어-헤리티지",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.1718,
+      "home-air-best-large-space": 0.4814
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-air-best-large-space": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성전자-블루스카이-3100",
+     "name": "삼성전자 블루스카이 3100",
+     "base": 6,
+     "genrank": 20,
+     "link": "삼성전자-블루스카이-3100",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.6064
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 9,
+       "ais": 5
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "H13 등급의 고성능 필터가 적용되어 있으며, 전면 흡입 구조라 벽에 바짝 붙여 배치하기 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "위닉스-타워-엣지",
+     "name": "위닉스 타워 엣지",
+     "base": 7,
+     "genrank": 22,
+     "link": "위닉스-타워-엣지",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.6609
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 8,
+       "ais": 5
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "복잡한 스마트폰 연동 기능 등을 빼고 가격을 낮춘 초실속형 모델입니다. 10만 원대 중후반 가격에 10평이 넘는 넉넉한 커버리지와 에너지 소비효율 1등급을 갖추어, 전기료 부담 없이 방에서 틀어놓기 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-t8700",
+     "name": "쿠쿠 T8700",
+     "base": 8,
+     "genrank": 24,
+     "link": "쿠쿠-t8700",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.6008,
+      "home-air-best-large-space": 0.1011
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 6,
+       "ais": 2
+      },
+      "home-air-best-large-space": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "쿠쿠 T8700 (53.8㎡): 15만 원대 실속 있는 가격으로 53.8㎡ 면적을 커버할 수 있어 거실과 주방을 함께 쓰는 가정에 맞습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-bespoke-큐브-air-펫케어",
+     "name": "삼성 BESPOKE 큐브 Air 펫케어",
+     "base": 9,
+     "genrank": 26,
+     "link": "삼성-bespoke-큐브-air-펫케어",
+     "s": {
+      "home-air-best-pet": 0.5394
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "거실 등 넓은 공간을 케어하기 좋은 강력한 청정 능력을 갖춘 제품입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "필립스-ac3360-11",
+     "name": "필립스 AC3360/11",
+     "base": 10,
+     "genrank": 30,
+     "link": "필립스-ac3360-11",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.0279,
+      "home-air-best-pet": 0.5527
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-air-best-pet": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "헤파필터와 탈취필터를 갖춰 털과 냄새를 함께 관리하기 좋아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-노블-공기청정기-플러스",
+     "name": "코웨이 노블 공기청정기 플러스",
+     "base": 11,
+     "genrank": 31,
+     "link": "코웨이-노블-공기청정기-플러스",
+     "s": {
+      "home-air-best-pet": 0.3256
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "코웨이 노블 공기청정기 플러스 AP-1726J — 냄새 관리 우선 추천",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샤오미-스마트-공기청정기-4-컴팩트",
+     "name": "샤오미 스마트 공기청정기 4 컴팩트",
+     "base": 12,
+     "genrank": 32,
+     "link": "샤오미-스마트-공기청정기-4-컴팩트",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.4481
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "가성비 모델로는 샤오미 스마트 공기청정기 4 컴팩트를 추천해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-360-알파-up-펫-전용-공기청정기",
+     "name": "LG 퓨리케어 360 알파 UP 펫 전용 공기청정기",
+     "base": 13,
+     "genrank": 33,
+     "link": "lg-퓨리케어-360-알파-up-펫전용-as204n",
+     "s": {
+      "home-air-best-pet": 1
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 10,
+       "ais": 6
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "펫 모드 및 광촉매 탈취 필터: 강아지 특유의 꼬릿한 체취와 배변 냄새를 강력하게 탈취해 줍니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "고려할 점: 성능이 매우 뛰어난 만큼 가격대와 렌탈 비용이 높은 편입니다.",
+       "ai": "Gemini 3.5 Flash-Lite"
+      }
+     ]
+    },
+    {
+     "id": "삼성-블루스카이-5500",
+     "name": "삼성 블루스카이 5500",
+     "base": 14,
+     "genrank": 38,
+     "link": "삼성-블루스카이-5500",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.3434
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "삼성전자 블루스카이 5500 AP70F06103RTD: 중형 공간(60㎡, 약 18평)을 커버하면서 SmartThings 연동과 AI+ 맞춤청정 기능을 챙긴 실속 라인업이에요.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-노블-공기청정기-2",
+     "name": "코웨이 노블 공기청정기 2",
+     "base": 15,
+     "genrank": 39,
+     "link": "코웨이-노블-공기청정기-2",
+     "s": {
+      "home-air-best-pet": 0.1829,
+      "home-air-best-large-space": 0.0254
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "home-air-best-large-space": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "오이키-원룸-공기청정기",
+     "name": "오이키 원룸 공기청정기",
+     "base": 16,
+     "genrank": 40,
+     "link": "오이키-원룸-공기청정기",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.3717
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-360-펫-플러스",
+     "name": "LG 퓨리케어 360 펫 플러스",
+     "base": 17,
+     "genrank": 41,
+     "link": "lg-퓨리케어-360-펫-플러스",
+     "s": {
+      "home-air-best-pet": 0.4641
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "펫 모드와 펫 필터: LG 퓨리케어 360 펫 플러스는 펫모드 및 펫 전용 필터가 있어 반려동물 털, 냄새 제거에 효과가 좋다고 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "에어라벨-미니-공기청정기",
+     "name": "에어라벨 미니 공기청정기",
+     "base": 18,
+     "genrank": 42,
+     "link": "에어라벨-미니-공기청정기",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.4619
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "air-purifiers-offer-value-money-ko": [
+       {
+        "text": "에어라벨 원룸 미니 공기청정기 (음이온 케어): 2만 원대 로켓배송 음이온 미니형으로, 저소음 설계와 음이온 케어 기능을 갖춰 좁은 원룸이나 침대 머리맡에 두고 쓰기 적합합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "라빌리-펫-전용-공기청정기",
+     "name": "라빌리 펫 전용 공기청정기",
+     "base": 19,
+     "genrank": 43,
+     "link": "라빌리-펫-전용-공기청정기",
+     "s": {
+      "home-air-best-pet": 0.2917
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "쿠쿠-w8300",
+     "name": "쿠쿠 W8300",
+     "base": 20,
+     "genrank": 48,
+     "link": "쿠쿠-w8300-ac-28w20fws",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.3083,
+      "home-air-best-large-space": 0.2382
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 4,
+       "ais": 4
+      },
+      "home-air-best-large-space": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "적용면적이 96.8㎡로 표기되어 있고, 대형 공기청정기인데도 30만 원 안쪽이라 넓은 거실에 부담이 적어요.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-w8200",
+     "name": "쿠쿠 W8200",
+     "base": 21,
+     "genrank": 51,
+     "link": "쿠쿠-w8200",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.0784,
+      "home-air-best-large-space": 0.104
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-air-best-large-space": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "쿠쿠 W8200 타워형 공기청정기 25평형: 25평형 타워형 구성으로, 30평대 풀커버까지는 아니더라도 중대형 거실이나 주방 오픈형 구조에서 세로 공간 활용을 우선할 때 대안이 됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "아이닉-펫-uv-살균",
+     "name": "아이닉 펫 UV 살균",
+     "base": 22,
+     "genrank": 52,
+     "link": "아이닉-펫-uv-살균",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.0981,
+      "home-air-best-pet": 0.2437
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-air-best-pet": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "아이지메이드-펫",
+     "name": "아이지메이드 펫",
+     "base": 23,
+     "genrank": 53,
+     "link": "아이지메이드-펫",
+     "s": {
+      "home-air-best-pet": 0.3316
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "드리미-pm10",
+     "name": "드리미 PM10",
+     "base": 24,
+     "genrank": 56,
+     "link": "드리미-pm10",
+     "s": {
+      "home-air-best-large-space": 0.1957
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "약 30평의 넓은 면적을 관리할 수 있는 청정 성능을 갖추고, 레이더 센서로 사람을 감지해 그쪽으로 정화된 공기를 보내는 방식입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-퓨리케어-ai-오브제컬렉션-360-m7",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 360˚ M7",
+     "base": 25,
+     "genrank": 60,
+     "link": "lg-퓨리케어-ai-오브제컬렉션-360-m7-114-형",
+     "s": {
+      "home-air-best-large-space": 0.3267
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "쿠쿠-ultra-12000",
+     "name": "쿠쿠 ULTRA 12000",
+     "base": 26,
+     "genrank": 63,
+     "link": "쿠쿠-ultra-12000",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.3836,
+      "home-air-best-large-space": 0.0373
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 6,
+       "ais": 2
+      },
+      "home-air-best-large-space": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "하니웰-펫",
+     "name": "하니웰 펫",
+     "base": 27,
+     "genrank": 69,
+     "link": "하니웰-펫",
+     "s": {
+      "home-air-best-pet": 0.2769
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "펫 전용 필터와 헤파필터를 갖췄고, 풍량을 9단계로 조절할 수 있어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "쿠쿠-인스퓨어-펫-전용-공기청정기",
+     "name": "쿠쿠 인스퓨어 펫 전용 공기청정기",
+     "base": 28,
+     "genrank": 82,
+     "link": "쿠쿠-인스퓨어-펫-전용-공기청정기-울트라-시리즈-등",
+     "s": {
+      "home-air-best-pet": 0.4148
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 8,
+       "ais": 4
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "성능과 가격의 균형이 좋은 가성비·가심비 모델입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샤오미-스마트-4-라이트",
+     "name": "샤오미 스마트 4 라이트",
+     "base": 29,
+     "genrank": 83,
+     "link": "샤오미-스마트-4-라이트",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.1687
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-infinite-ai-공기청정기",
+     "name": "삼성 Infinite AI 공기청정기",
+     "base": 30,
+     "genrank": 84,
+     "link": "삼성-infinite-ai-공기청정기",
+     "s": {
+      "home-air-best-pet": 0.0411,
+      "home-air-best-large-space": 0.2388
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-air-best-large-space": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-비스포크-큐브-air-인피니트-라인",
+     "name": "삼성 비스포크 큐브 Air 인피니트 라인",
+     "base": 31,
+     "genrank": null,
+     "link": "삼성-비스포크-큐브-에어-인피니트-라인-s필터",
+     "s": {
+      "home-air-best-pet": 0.0504,
+      "home-air-best-large-space": 0.152
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-air-best-large-space": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "삼성 비스포크 큐브 에어 인피니트 라인 공기청정기 30평형: 30평형대 거실에 맞춘 대형 모델로, 인테리어 조화와 대용량 청정 성능을 함께 찾는 경우에 자주 거론됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "드리미-fp10",
+     "name": "드리미 FP10",
+     "base": 32,
+     "genrank": null,
+     "link": "드리미-fp10",
+     "s": {
+      "home-air-best-pet": 0.2321
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 4,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "위닉스-공기청정기-타워엣지-컴팩트-at5m200-mwk",
+     "name": "위닉스 공기청정기 타워엣지 컴팩트 (AT5M200-MWK)",
+     "base": 33,
+     "genrank": null,
+     "link": "위닉스-공기청정기-타워엣지-컴팩트-at5m200-mwk",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.1288
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "인템-wac-7200",
+     "name": "인템 WAC-7200",
+     "base": 34,
+     "genrank": null,
+     "link": "인템-wac-7200",
+     "s": {
+      "home-air-best-large-space": 0.0875
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "사용면적은 99㎡이고, 먼지와 냄새를 감지하는 센서를 갖췄습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "발뮤다-더-퓨어-a01a",
+     "name": "발뮤다 더 퓨어 A01A",
+     "base": 35,
+     "genrank": null,
+     "link": "발뮤다-더-퓨어-a01a",
+     "s": {
+      "home-air-best-large-space": 0.081
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "자동 모드와 헤파필터를 갖춘 스탠드형 제품이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "페페-퍼캐쳐-af100",
+     "name": "페페 퍼캐쳐 AF100",
+     "base": 36,
+     "genrank": null,
+     "link": "페페-퍼캐쳐-af100",
+     "s": {
+      "home-air-best-pet": 0.0928
+     },
+     "seen": {
+      "home-air-best-pet": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-pet": [
+       {
+        "text": "탈취 강화 필터와 펫 전용 필터를 갖췄어요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "오아-퓨어-미니-공기청정기",
+     "name": "오아 퓨어 미니 공기청정기",
+     "base": 37,
+     "genrank": null,
+     "link": "오아-퓨어-미니-공기청정기",
+     "s": {
+      "air-purifiers-offer-value-money-ko": 0.092
+     },
+     "seen": {
+      "air-purifiers-offer-value-money-ko": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "대웅-엑설런트-공기청정기",
+     "name": "대웅 엑설런트 공기청정기",
+     "base": 38,
+     "genrank": null,
+     "link": "대웅-엑설런트-공기청정기",
+     "s": {
+      "home-air-best-large-space": 0.065
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-air-best-large-space": [
+       {
+        "text": "대웅 엑설런트 공기청정기 30평형 대형 가정용 사무실 헤파필터 저소음",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "피스넷-퓨어제로",
+     "name": "피스넷 퓨어제로",
+     "base": 39,
+     "genrank": null,
+     "link": "피스넷-퓨어제로",
+     "s": {
+      "home-air-best-large-space": 0.0504
+     },
+     "seen": {
+      "home-air-best-large-space": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  }
+ ]
+}
