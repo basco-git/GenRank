@@ -3,3 +3,6 @@ node_modules
 .env*.local
 .env
 *.log
+# Vercel 청크 업로드 조각 — 저장소에 커밋하지 않는다 (자동 배포와 충돌 방지)
+*.part[0-9]*
+tsconfig.tsbuildinfo

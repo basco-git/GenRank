@@ -94,6 +94,28 @@ for (const [key, label] of CATEGORIES) {
   });
 }
 
+// 검증: 불완전한 수집 결과로 기존 캐시를 덮지 않는다.
+const problems = [];
+if (categories.length !== CATEGORIES.length) problems.push(`categories ${categories.length} != ${CATEGORIES.length}`);
+for (const c of categories) {
+  if (c.stocks.length !== 20) problems.push(`${c.key} stocks ${c.stocks.length} != 20`);
+  if (c.weekStart !== weekStart) problems.push(`${c.key} weekStart ${c.weekStart} != ${weekStart}`);
+}
+if (!weekStart) problems.push("weekStart missing");
+const expectedWeek = process.env.EXPECTED_WEEK || null;
+if (expectedWeek && weekStart !== expectedWeek) problems.push(`weekStart ${weekStart} != EXPECTED_WEEK ${expectedWeek}`);
+const marketPath = join(root, "src/data/market.json");
+if (existsSync(marketPath) && process.env.ALLOW_SAME_WEEK !== "1") {
+  const prevWeek = JSON.parse(readFileSync(marketPath, "utf8")).weekStart;
+  if (prevWeek && weekStart <= prevWeek) {
+    problems.push(`weekStart ${weekStart} is not newer than cache ${prevWeek} (set ALLOW_SAME_WEEK=1 to rebuild same week)`);
+  }
+}
+if (problems.length) {
+  console.error("build-data validation failed, market.json unchanged:\n- " + problems.join("\n- "));
+  process.exit(1);
+}
+
 const out = { weekStart, generatedAt: new Date().toISOString(), source: "GenRank.com", categories };
-writeFileSync(join(root, "src/data/market.json"), JSON.stringify(out));
+writeFileSync(marketPath, JSON.stringify(out));
 console.log(`market.json: ${categories.length} categories, ${categories.reduce((a, c) => a + c.stocks.length, 0)} stocks, week ${weekStart}`);

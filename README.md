@@ -13,6 +13,8 @@ AI가 추천하는 브랜드 순위를 주식처럼 사고파는 모의투자 �
 
 실행하려면 `rankjang` 폴더로 이동해 `npm install` 후 `npm run dev`를 실행하세요.
 
+주간 순위 데이터는 `.github/workflows/weekly-data-update.yml`이 매주 월·화요일에 새 측정 주 완료를 확인해 자동으로 갱신합니다. 필요한 GitHub Secret(`GENRANK_API_KEY` 필수, `VERCEL_*` 선택)은 [`rankjang/README.md`](rankjang/README.md)의 "자동 갱신" 절을 참고하세요.
+
 순위는 AI 추천 순위이며, 품질이나 판매 순위가 아닙니다. 출처: GenRank.com
 
 ## SNS 그랑프리: AI 추천 순위 레이스

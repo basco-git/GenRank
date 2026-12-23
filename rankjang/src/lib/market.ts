@@ -4,6 +4,7 @@ export type Stock = (typeof data.categories)[number]["stocks"][number] & { categ
 export const market = data;
 export const categories = data.categories;
 export const weekStart = data.weekStart;
+export const generatedAt = data.generatedAt;
 export const allStocks: Stock[] = categories.flatMap((c) => c.stocks.map((s) => ({ ...s, categoryKey: c.key, categoryName: c.name })));
 export const stockById = new Map(allStocks.map((s) => [s.id, s]));
 export function findStock(cat: string, slug: string) {

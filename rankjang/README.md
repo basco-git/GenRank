@@ -99,6 +99,33 @@ npm run start   # 프로덕션 서버
 
 ## 데이터 갱신
 
+### 자동 갱신 (GitHub Actions)
+
+저장소 루트의 `.github/workflows/weekly-data-update.yml`이 매주 월요일 03:00·12:00·21:00, 화요일 12:00(KST)에 실행됩니다.
+
+1. `scripts/check-new-week.mjs`가 `GET /runs?language=ko`로 완료(completed)된 가장 최근 측정 주를 확인해 현재 캐시(`src/data/market.json`)의 측정 주와 비교합니다.
+2. 새 주가 없으면 아무것도 바꾸지 않고 종료합니다.
+3. 새 주가 있으면 `fetch-data`(카테고리 20개 × rankings·history·matrix, 분당 한도를 지키는 간격, `EXPECTED_WEEK` 검증) → `build-data`(20개 카테고리·종목 400개·측정 주 일치 검증, 검증 실패 시 기존 캐시 유지) → `npm run build` 검증 → `market.json`만 커밋·푸시 → Vercel 배포 순서로 진행합니다.
+4. 수집·검증·빌드 중 하나라도 실패하면 커밋·배포 없이 잡이 실패로 끝납니다. 화면은 측정 주와 데이터 생성일을 표시하고, 새 측정 주 시작 후 2일이 지나도 이전 주 데이터면 첫 화면과 푸터에 **"갱신 지연"** 배지를 띄웁니다(`src/lib/freshness.mjs`, `src/components/data-freshness.tsx`).
+5. 수동 실행은 Actions 탭의 "Weekly data update" → Run workflow. `force`를 켜면 새 주가 없어도 현재 주로 다시 수집·빌드·배포합니다.
+
+**사용자가 넣어야 할 GitHub Secrets** (저장소 Settings → Secrets and variables → Actions). 값은 코드·저장소에 넣지 않습니다.
+
+| Secret | 필수 여부 | 용도 |
+|---|---|---|
+| `GENRANK_API_KEY` | 필수 | `/runs` 확인과 데이터 수집. 없으면 확인 단계에서 실패하고 아무것도 바뀌지 않습니다. |
+| `VERCEL_TOKEN` | 선택 | Vercel CLI 프로덕션 배포용 토큰 |
+| `VERCEL_ORG_ID` | 선택 | Vercel 팀/계정 ID |
+| `VERCEL_PROJECT_ID` | 선택 | rankjang 프로젝트 ID |
+
+Vercel Git 연동으로 푸시 시 자동 배포가 켜져 있으면 `VERCEL_*` 3개를 비워 두세요. 그러면 워크플로는 커밋·푸시까지만 하고 배포는 Git 연동이 맡아 이중 배포를 막습니다. 반대로 Git 연동이 없으면 3개를 모두 넣어야 자동 배포까지 됩니다.
+
+**청크 조립과의 관계**: 로컬 수동 배포는 업로드 크기 제한 때문에 큰 파일을 `.part0`, `.part1`…로 나눠 올리고 빌드 명령 `node scripts/vercel-assemble.mjs && npm run build`로 조립합니다. GitHub Actions의 Vercel CLI 배포와 Git 연동 배포는 파일 전체를 올리므로 청크가 필요 없고, 조립 스크립트는 `.part` 파일이 없으면 아무 일도 하지 않아 같은 빌드 명령(`vercel.json`에 고정)을 그대로 써도 충돌하지 않습니다. `.part*` 파일은 `.gitignore`로 커밋이 막혀 있습니다.
+
+판정 로직 테스트(API 키 불필요): `npm run test-weekly`. 실제 확인만 해 보려면 `GENRANK_API_KEY=<발급받은 키> npm run check-new-week` 또는 fixture로 `node scripts/check-new-week.mjs --dry-run --fixture runs.json`.
+
+### 수동 갱신
+
 새 주간 순위가 발표되면 API 키를 환경변수로 넣어 캐시를 갱신합니다. 키는 코드나 저장소에 넣지 마세요.
 
 ```bash
@@ -107,12 +134,15 @@ npm run build-data                                  # src/data/market.json 재�
 npm run build
 ```
 
+같은 측정 주를 다시 만들려면 `ALLOW_SAME_WEEK=1 npm run build-data`로 실행하세요(기본값은 옛 주·같은 주로 덮어쓰는 것을 막습니다).
+
 ## 사용한 GenRank API
 
 베이스 URL: `https://www.genrank.com/api/v2`, 모든 요청에 `language=ko`와 `Authorization: Bearer <key>` 헤더를 보냅니다.
 
 | 경로 | 용도 |
 |---|---|
+| `GET /runs?language=ko` | 주간 측정 완료 여부 확인 (자동 갱신 파이프라인) |
 | `GET /categories/{key}/rankings?language=ko` | 카테고리별 브랜드 순위, 점수, 전주 순위 |
 | `GET /categories/{key}/history?language=ko` | 주차별 순위·점수 추세 그래프 |
 | `GET /categories/{key}/matrix?language=ko` | AI 서비스별 언급 매트릭스 (AI 합의도) |
@@ -123,7 +153,8 @@ npm run build
 
 ## 데이터 구조와 가격 산정
 
-- `scripts/fetch-data.mjs`: API에서 카테고리별 rankings·history·matrix 원본 수집 (분당 한도를 지키도록 간격 조절).
+- `scripts/check-new-week.mjs`: `/runs`로 새 측정 주 완료 여부 판정 (자동 갱신 첫 단계, fixture dry-run 지원).
+- `scripts/fetch-data.mjs`: API에서 카테고리별 rankings·history·matrix 원본 수집 (분당 한도를 지키도록 간격 조절, 실패 시 종료 코드 1).
 - `scripts/build-data.mjs`: 원본 응답을 앱용 `src/data/market.json`으로 변환하며 기준가와 지표를 계산합니다.
   - 기준가: `10000 × (점수 ÷ 카테고리 1위 점수)^0.7 ÷ (1 + (순위 − 1) × 0.04)`, 최소 100점.
   - 수요 변동: 캐시의 `demandPct` 시드값은 봇 성향 필터용으로만 남았고, 실제 가격은 브리핑 신호(`src/lib/signal.ts`, ±6%p 이내) + 실시간 체결 조정으로 계산해 ±20% 상한 안에서 움직입니다.
@@ -148,7 +179,8 @@ npm run build
 
 - 배포 주소: https://rankjang.vercel.app (Vercel, 무료 범위)
 - 배포 시 `NEXT_PUBLIC_SITE_URL=https://rankjang.vercel.app`을 설정합니다.
-- `GENRANK_API_KEY`는 배포 환경에 넣지 않았습니다. 캐시 데이터로 동작합니다.
+- `GENRANK_API_KEY`는 배포 환경에 넣지 않았습니다. 캐시 데이터로 동작합니다. 자동 갱신용 키는 GitHub Secret에만 넣습니다(위 "자동 갱신" 참고).
+- 빌드 명령은 `vercel.json`에 `node scripts/vercel-assemble.mjs && npm run build`로 고정했습니다. 청크(.part) 업로드 배포에서만 조립이 동작하고, Git 연동·CLI 배포에서는 조립 단계가 아무 일도 하지 않습니다.
 
 ## 공모전 제출 문서
 
@@ -209,6 +241,7 @@ npm run build
 
 | 날짜 | 내용 |
 |---|---|
+| 2026-12-23 | 주간 데이터 자동 갱신 파이프라인 추가: GitHub Actions가 월·화에 `/runs?language=ko`로 새 측정 주 완료를 확인해 새 주가 있을 때만 fetch-data→build-data(검증 포함)→빌드→market.json 커밋→Vercel 배포, 없으면 무변경 종료. 화면에 측정 주·데이터 생성일 표시와 새 주 시작+2일 경과 시 "갱신 지연" 배지, vercel.json 빌드 명령 고정으로 청크 조립·자동 배포 충돌 정리, 판정 로직 테스트 11건 |
 | 2026-12-23 | 데모 영상 시나리오와 작품 설명문 작성: 설명문은 누가 언제·첫 화면에서 바로 하는 일·데이터로 찾은 것·쓴 API 경로·안 될 때 구조로 `docs/submission-description.md`, 약 80초 데모 장면별 조작·자막·나레이션은 `docs/demo-scenario.md`에 정리 |
 | 2026-12-23 | 첫 화면 개편: 한 줄 소개(월요일 아침 새 AI 추천 순위가 발표된 날, 다음 주 오를 브랜드를 미리 사 두는 게임), 시장 거래 행 최상단 배치와 출석·퀴즈를 시장 아래로 이동, 게스트용 챌린저 실시간 미리보기(읽기 전용 가격·체결 피드·순위, 거래는 로그인 유도) 추가 |
 | 2026-12-23 | 첫 화면에 발견 사실 섹션 SSR 배치: 캐시 데이터(측정 주 2026-12-20)에서 계산한 사실 4개(가장 큰 순위 상승 갤럭시탭 S10 FE 27→10위, 1·2위 최소 격차 이커머스 Cafe24·쿠팡 0.6점 차, 점수 급증 Litter Robot 4 +34.1%, 1위 유지 20/20개 카테고리)를 근거 수치·GenRank 원본 링크·측정 주·출처·연습 시장 바로 거래 버튼과 함께 표시. 계산 로직 `src/lib/discoveries.ts`로 데이터 갱신 시 자동 재계산, 가이드·README 갱신 |

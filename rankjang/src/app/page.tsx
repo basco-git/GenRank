@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { categories, weekStart } from "@/lib/market";
+import { categories, weekStart, generatedAt } from "@/lib/market";
+import { DataFreshness } from "@/components/data-freshness";
 import { getDiscoveries } from "@/lib/discoveries";
 import { HomeView } from "@/components/views";
 
@@ -24,7 +25,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <h1>월요일 아침 새 AI 추천 순위가 발표된 날, 다음 주 오를 브랜드를 미리 사 두는 게임</h1>
         <p>로그인 없이 아래 연습 시장에서 가상 포인트 100만 점으로 바로 거래하세요.
           구글 로그인하면 실제 유저와 겨루는 <b>챌린저 시장</b>이 메인으로 열려요. 실돈은 오가지 않아요.</p>
-        <p className="meta-line">측정 주 {weekStart} · 인기 카테고리 20개 · 출처: GenRank.com</p>
+        <p className="meta-line"><DataFreshness weekStart={weekStart} generatedAt={generatedAt} /> · 인기 카테고리 20개 · 출처: GenRank.com</p>
       </section>
       <HomeView catKey={c.key} initialTab={initialTab} />
       <section className="discoveries" aria-label="이번 주 발견 사실">

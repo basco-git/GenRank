@@ -707,3 +707,5 @@ table.league-table td.league-name .sub,table.challenger-table td .sub{white-spac
 .discovery-meta a{text-decoration:underline;text-underline-offset:2px}
 .discovery-trade{align-self:flex-start;margin-top:auto;text-align:center}
 @media(max-width:640px){.discovery-grid{grid-template-columns:1fr}.discovery-trade{width:100%}}
+.data-freshness{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-stale{background:#fde68a;color:#92400e;white-space:normal}

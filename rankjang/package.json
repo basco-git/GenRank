@@ -1,1 +1,26 @@
-{"name":"rankjang","version":"0.1.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","fetch-data":"node scripts/fetch-data.mjs","build-data":"node scripts/build-data.mjs"},"dependencies":{"@neondatabase/serverless":"^1.2.2","next":"^15.3.0","next-auth":"^5.0.0-beta.32","react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"@types/node":"^22.0.0","@types/react":"^19.0.0","typescript":"^5.8.0"}}
+{
+  "name": "rankjang",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "fetch-data": "node scripts/fetch-data.mjs",
+    "build-data": "node scripts/build-data.mjs",
+    "check-new-week": "node scripts/check-new-week.mjs",
+    "test-weekly": "node --test scripts/test-weekly-update.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "next": "^15.3.0",
+    "next-auth": "^5.0.0-beta.32",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}

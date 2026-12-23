@@ -4,7 +4,8 @@ import "./globals.css";
 import { GameProvider } from "@/components/game";
 import { TopGradeChip } from "@/components/top-grade";
 import { BadgeCelebration } from "@/components/badge-celebration";
-import { categories, weekStart } from "@/lib/market";
+import { categories, weekStart, generatedAt } from "@/lib/market";
+import { DataFreshness } from "@/components/data-freshness";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <BadgeCelebration />
           <footer className="wrap">
             랭크장은 AI 추천 브랜드 순위를 소재로 한 모의투자 게임이에요. 실제 돈이 오가지 않고, 순위는 품질이나 판매 순위가 아니에요.<br />
-            순위 데이터 출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a> · 측정 주 {weekStart} · 출처: GenRank.com
+            순위 데이터 출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a> · <DataFreshness weekStart={weekStart} generatedAt={generatedAt} /> · 출처: GenRank.com
           </footer>
         </GameProvider>
       </body>
