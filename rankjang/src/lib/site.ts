@@ -1,4 +1,5 @@
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://1deungman.vercel.app").replace(/\/$/, "");
+// Vercel에 남은 옛 환경 변수가 덮어쓰지 않도록 주소를 여기서만 정한다.
+export const siteUrl = "https://1deungman.vercel.app";
 export const SITE = "1등만 추천하는 더러운 세상";
 export const groupPath = (g: string) => `/${g}`;
 export const productPath = (g: string, id: string) => `/${g}/${encodeURIComponent(id)}`;
