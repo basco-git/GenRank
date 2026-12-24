@@ -15,6 +15,7 @@ export const GROUPS = [
   { key: "products-electronics-audio", name: "이어폰" },
   { key: "products-electronics-phones", name: "휴대폰" },
   { key: "products-home-bidets", name: "비데" },
+  { key: "products-health-massage", name: "안마기" },
 ];
 
 const BASE = "https://www.genrank.com/api/v2";
