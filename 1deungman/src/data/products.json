@@ -1,6 +1,6 @@
 {
  "weekStart": "2026-12-20",
- "generatedAt": "2026-12-24T03:33:38.970Z",
+ "generatedAt": "2026-12-24T11:22:50.272Z",
  "groups": [
   {
    "key": "products-home-vacuums",
@@ -14140,6 +14140,1206 @@
       "home-bidets-transactional-general": {
        "mentions": 2,
        "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-health-massage",
+   "slug": "massage",
+   "name": "안마기",
+   "shopping": "안마기",
+   "situations": [
+    {
+     "key": "health-massage-best-neck-shoulder",
+     "label": "목·어깨",
+     "need": "목과 어깨가 자주 뭉치면",
+     "question": "목 어깨 마사지기 뭐가 좋아?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "health-massage-best-leg-massager",
+     "label": "종아리",
+     "need": "종아리가 무거우면",
+     "question": "종아리 마사지기 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "health-massage-transactional-massage-chair",
+     "label": "안마의자",
+     "need": "앉아서 온몸을 풀고 싶으면",
+     "question": "200만원 이하 가성비 안마의자 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "massage-guns-offer-value-money-ko",
+     "label": "가성비 마사지건",
+     "need": "작고 싼 것이면 충분하면",
+     "question": "가성비 좋은 마사지건은?",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "풀리오-종아리-마사지기-v3",
+     "name": "풀리오 종아리 마사지기 V3",
+     "base": 1,
+     "genrank": 3,
+     "link": "풀리오-종아리-마사지기-v3",
+     "s": {
+      "health-massage-best-leg-massager": 1
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 20,
+       "ais": 7
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "종아리 마사지기 열풍을 이끈 대표적인 스테디셀러이자 국민템입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "풀리오 종아리 마사지기 V3: 무선 착용형으로 에어백 압박감이 강한 편이라 오래 서 있거나 걸어서 뭉친 종아리를 꽉 잡아주는 스타일을 찾는 경우 많이 거론됩니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "홈플래닛-미니-무선-전동-마사지건",
+     "name": "홈플래닛 미니 무선 전동 마사지건",
+     "base": 2,
+     "genrank": 4,
+     "link": "홈플래닛-미니-무선-전동-마사지건",
+     "s": {
+      "massage-guns-offer-value-money-ko": 1
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 14,
+       "ais": 5
+      }
+     },
+     "why": {
+      "massage-guns-offer-value-money-ko": [
+       {
+        "text": "크기가 작고 가벼워서 가방에 넣고 다니거나, 가볍게 어깨나 팔다리를 두드려주는 용도로 부담 없이 쓰기 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "풀리오-목-어깨-두드림-마사지기-v3",
+     "name": "풀리오 목 어깨 두드림 마사지기 V3",
+     "base": 3,
+     "genrank": 6,
+     "link": "풀리오-목-어깨-두드림-마사지기-v3",
+     "s": {
+      "health-massage-best-neck-shoulder": 1
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 17,
+       "ais": 8
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "멜킨-어썸-미니",
+     "name": "멜킨 어썸 미니",
+     "base": 4,
+     "genrank": 10,
+     "link": "멜킨-어썸-미니",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.6864
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 16,
+       "ais": 6
+      }
+     },
+     "why": {
+      "massage-guns-offer-value-money-ko": [
+       {
+        "text": "5만 원 이하의 가격이면서도 20단계의 세밀한 세기 조절과 4종의 알찬 헤드를 제공합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "공식몰 기준 39,600원이고, 345g으로 가벼워서 집이나 사무실에서 쓰기 무난한 편입니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코지마-아르코-cmc-a250",
+     "name": "코지마 아르코 CMC-A250",
+     "base": 5,
+     "genrank": 11,
+     "link": "코지마-아르코-cmc-a250",
+     "s": {
+      "health-massage-transactional-massage-chair": 1
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 8,
+       "ais": 4
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "블루투스 스피커, 음성 인식, 휴대폰 주머니, 다리·발 커버 분리형을 갖췄고, 4D 마사지를 5단계 강도로 조절할 수 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "가격 확인: 코지마 공식몰 아르코 CMC-A250 페이지나 다나와 CMC-A250 가격비교에서 판매처별 할인가를 비교해 보세요.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코지마-테라팝-cmc-a200",
+     "name": "코지마 테라팝 CMC-A200",
+     "base": 6,
+     "genrank": 17,
+     "link": "코지마-테라팝-cmc-a200",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.6174
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "코지마 본사 기사 방문 설치가 제공되는 140만 원대 모델입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "설치와 운반이 부담스러운 분에게 맞습니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "코지마-에디스-cmc-x2700",
+     "name": "코지마 에디스 CMC-X2700",
+     "base": 7,
+     "genrank": 18,
+     "link": "코지마-에디스-cmc-x2700",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.6906
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "100만원 중반대의 가격으로 브랜드의 기술력을 경험할 수 있습니다.는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "풀리오-목-어깨-라이트-마사지기",
+     "name": "풀리오 목 어깨 라이트 마사지기",
+     "base": 8,
+     "genrank": 21,
+     "link": "풀리오-목-어깨-라이트-마사지기",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.4428
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 7,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "브람스-올인케어",
+     "name": "브람스 올인케어",
+     "base": 9,
+     "genrank": 22,
+     "link": "브람스-올인케어",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.582
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "200만 원 미만에서 안마의자를 처음 경험하려는 경우 현실적인 선택지로 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "다만 A/S나 체감 정밀도 면에서는 한계가 있다는 평가도 있어 가격 대비 기대치를 낮춰 보는 것이 좋습니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "코지마-테일러",
+     "name": "코지마 테일러",
+     "base": 10,
+     "genrank": 23,
+     "link": "코지마-테일러",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.6966
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 5,
+       "ais": 4
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "200만원 이하 신품 기준으로는 코지마 테일러를 1순위로 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "비타그램-미니-종아리-발마사지기",
+     "name": "비타그램 미니 종아리 발마사지기",
+     "base": 11,
+     "genrank": 24,
+     "link": "비타그램-미니-종아리-발마사지기",
+     "s": {
+      "health-massage-best-leg-massager": 0.2329
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "2만 원대 가격으로 마사지기를 처음 써 보려는 분에게 맞는 미니 제품입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "oyeah-k-705",
+     "name": "OYEAH K-705",
+     "base": 12,
+     "genrank": 25,
+     "link": "oyeah-k-705",
+     "s": {
+      "health-massage-best-leg-massager": 0.2187
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "OYEAH K-705 (6만 원대): 지퍼형 설계라 착용이 간편하고 무선 공기압과 온열 기능이 있습니다. 65cm 사이즈로 넉넉하고 6만 원대 실속형으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "브람스-올인케어-4d-brams-k8h805gad",
+     "name": "브람스 올인케어 4D BRAMS-K8H805GAD",
+     "base": 13,
+     "genrank": 26,
+     "link": "브람스-올인케어-4d-brams-k8h805gad",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.6232
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샤오미-미니-마사지건-2",
+     "name": "샤오미 미니 마사지건 2",
+     "base": 14,
+     "genrank": 27,
+     "link": "샤오미-미니-마사지건-2",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.2207
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "휴테크-컴마-l-ht-n10a",
+     "name": "휴테크 컴마 L HT-N10A",
+     "base": 15,
+     "genrank": 28,
+     "link": "휴테크-컴마-l-ht-n10a",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.5416
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "200만원대 가성비 입문, 4D·무중력 제품으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "마사지 강도와 소음은 스펙만으로 알기 어렵습니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "닥터웰-에어웨이브-dr-5180",
+     "name": "닥터웰 에어웨이브 DR-5180",
+     "base": 16,
+     "genrank": 30,
+     "link": "닥터웰-에어웨이브-dr-5180",
+     "s": {
+      "health-massage-best-leg-massager": 0.2095
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "브람스-올인-k7g777ba",
+     "name": "브람스 올인 K7G777BA",
+     "base": 17,
+     "genrank": 32,
+     "link": "브람스-올인-k7g777ba",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.5287
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "정가는 높지만 실제 결제선은 107만원 안팎으로 언급됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "인사이디-img-300",
+     "name": "인사이디 IMG-300",
+     "base": 18,
+     "genrank": 33,
+     "link": "인사이디-img-300",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.2282
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "제스파-바디볼트-zp2420",
+     "name": "제스파 바디볼트 ZP2420",
+     "base": 19,
+     "genrank": 34,
+     "link": "제스파-바디볼트-zp2420",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.2239
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "제스파-바디코어",
+     "name": "제스파 바디코어",
+     "base": 20,
+     "genrank": 37,
+     "link": "제스파-바디코어",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.0207,
+      "massage-guns-offer-value-money-ko": 0.0899
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "휴테크-n17a",
+     "name": "휴테크 N17A",
+     "base": 21,
+     "genrank": 38,
+     "link": "휴테크-n17a",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.3708
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "미룸-슬림케어-라이트v4",
+     "name": "미룸 슬림케어 라이트V4",
+     "base": 22,
+     "genrank": 39,
+     "link": "미룸-슬림케어-라이트v4",
+     "s": {
+      "health-massage-best-leg-massager": 0.1436
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "미룸 슬림케어 라이트V4 MAX-105 (약 8만 원): 양다리를 동시에 관리할 수 있는 좌우 세트 구성입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "오아-듀얼포켓건",
+     "name": "오아 듀얼포켓건",
+     "base": 23,
+     "genrank": 40,
+     "link": "오아-듀얼포켓건",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.1879
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "브람스-올인-안마의자",
+     "name": "브람스 올인 안마의자",
+     "base": 24,
+     "genrank": 41,
+     "link": "브람스-올인-안마의자",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.3827
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "health-massage-transactional-massage-chair": {
+       "mentions": 6,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "보아르-마사지건",
+     "name": "보아르 마사지건",
+     "base": 25,
+     "genrank": 42,
+     "link": "보아르-마사지건",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.1784
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "massage-guns-offer-value-money-ko": [
+       {
+        "text": "최근 가성비 가전 시장에서 평이 좋은 브랜드입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "테라건-릴리프",
+     "name": "테라건 릴리프",
+     "base": 26,
+     "genrank": 43,
+     "link": "테라건-릴리프",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.1518
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "massage-guns-offer-value-money-ko": [
+       {
+        "text": "테라건 릴리프는 10mm 진폭을 제공하여 깊은 근육까지 도달하는 것을 목표로 하며, 특허받은 삼각형 그립이 특징입니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "lg-힐링미-파타야-mh67br",
+     "name": "LG 힐링미 파타야 MH67BR",
+     "base": 27,
+     "genrank": 44,
+     "link": "lg-힐링미-파타야-mh67br",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.4061
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-transactional-massage-chair": [
+       {
+        "text": "대기업 브랜드의 탄탄한 마감, 사후관리(AS), 그리고 저소음 설계를 중요하게 생각하는 분들에게 알맞습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "스파알-포터블-목어깨-마사지기",
+     "name": "스파알 포터블 목어깨 마사지기",
+     "base": 28,
+     "genrank": 46,
+     "link": "스파알-포터블-목어깨-마사지기",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.3201
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 8,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-best-neck-shoulder": [
+       {
+        "text": "디자인이 깔끔하고 컴팩트하며, 승모근이나 목 라인을 밀착해서 집어주는 성능이 뛰어납니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "aoss-진동-핸디-마사지건-갈고리형",
+     "name": "AOSS 진동 핸디 마사지건 (갈고리형)",
+     "base": 29,
+     "genrank": 48,
+     "link": "aoss-진동-핸디-마사지건-갈고리형",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.1837
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "휴플러스-코드제로-750",
+     "name": "휴플러스 코드제로 750",
+     "base": 30,
+     "genrank": 49,
+     "link": "휴플러스-코드제로-750",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.2952
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "health-massage-best-neck-shoulder": [
+       {
+        "text": "Rotima 무선 온열 마사지기: 10만 원 이하의 무선 온열 제품으로 소개되며, 가격대는 2만 원대부터 확인됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "휴플러스-cordzero-3300",
+     "name": "휴플러스 Cordzero-3300",
+     "base": 31,
+     "genrank": 50,
+     "link": "휴플러스-cordzero-3300",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.2389
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "트라택-마사지건-액티브건-팟",
+     "name": "트라택 마사지건 액티브건 팟",
+     "base": 32,
+     "genrank": 54,
+     "link": "트라택-마사지건-액티브건-팟",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.0735
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "bruno-bcm-2127",
+     "name": "BRUNO BCM-2127",
+     "base": 33,
+     "genrank": 55,
+     "link": "bruno-bcm-2127",
+     "s": {
+      "health-massage-best-leg-massager": 0.1488
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "BRUNO BCM-2127 (8만 원대): 공기압, 온열, 진동 기능을 갖춘 좌우 무선 세트입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "노멀라이프-마사지건-sm-001",
+     "name": "노멀라이프 마사지건 SM-001",
+     "base": 34,
+     "genrank": 60,
+     "link": "노멀라이프-프리미엄-고출력-무선-전동-마사지건-sm-001",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.236
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "massage-guns-offer-value-money-ko": [
+       {
+        "text": "노멀라이프 SM-001 (가방 세트): 2만 원대이고 본체와 함께 전용 가방이 세트로 제공되어 휴대와 보관이 깔끔한 제품으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "미니 사이즈보다 모터 힘(출력)이 좋아서 어느 정도 시원한 타격감을 느낄 수 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "스파알-포터블-종아리-마사지기",
+     "name": "스파알 포터블 종아리 마사지기",
+     "base": 35,
+     "genrank": 61,
+     "link": "스파알-포터블-종아리-마사지기",
+     "s": {
+      "health-massage-best-leg-massager": 0.1126
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "디자인이 깔끔하고 세련되며, 무선이라 마사지를 받으면서 집안일을 하거나 돌아다니기 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코지마-슬릭-종아리-발마사지기-cmf-680",
+     "name": "코지마 슬릭 종아리 발마사지기 CMF-680",
+     "base": 36,
+     "genrank": 65,
+     "link": "코지마-슬릭-종아리-발마사지기-cmf-680",
+     "s": {
+      "health-massage-best-leg-massager": 0.1236
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "더툴-400-에어슈",
+     "name": "더툴 400 에어슈",
+     "base": 37,
+     "genrank": 67,
+     "link": "더툴-400-에어슈",
+     "s": {
+      "health-massage-best-leg-massager": 0.1228
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "릴렉서리-레그힐링-ing-01",
+     "name": "릴렉서리 레그힐링 ING-01",
+     "base": 38,
+     "genrank": 69,
+     "link": "릴렉서리-레그힐링-ing-01",
+     "s": {
+      "health-massage-best-leg-massager": 0.1417
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 7,
+       "ais": 2
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "서서 일하는 직장인이라면 발바닥뿐 아니라 종아리까지 감싸는 부츠형이나 복합형이 적합하다는 평가가 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "가격대가 가장 높은 프리미엄 모델로 소개되며, 종아리와 발을 함께 관리하려는 분께 추천됩니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "닥터라이프-v7max",
+     "name": "닥터라이프 V7MAX",
+     "base": 39,
+     "genrank": 74,
+     "link": "닥터라이프-v7max",
+     "s": {
+      "health-massage-best-leg-massager": 0.0617
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "비에이치-슬림-파워-온열미니",
+     "name": "비에이치 슬림 파워 온열미니",
+     "base": 40,
+     "genrank": 78,
+     "link": "비에이치-슬림-파워-온열미니",
+     "s": {
+      "health-massage-best-leg-massager": 0.1291
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "동국제약-센시안-에어슬리머",
+     "name": "동국제약 센시안 에어슬리머",
+     "base": 41,
+     "genrank": 93,
+     "link": "동국제약-센시안-에어슬리머",
+     "s": {
+      "health-massage-best-leg-massager": 0.0974
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "비욘드릴렉스-키란-안마의자",
+     "name": "비욘드릴렉스 키란 안마의자",
+     "base": 42,
+     "genrank": 99,
+     "link": "비욘드릴렉스-키란-안마의자",
+     "s": {
+      "health-massage-transactional-massage-chair": 0.2114
+     },
+     "seen": {
+      "health-massage-transactional-massage-chair": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "클로-넥앤프로-목-어깨-마사지기",
+     "name": "클로 넥앤프로 목 어깨 마사지기",
+     "base": 43,
+     "genrank": null,
+     "link": "클로-넥앤프로",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.1421
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "health-massage-best-neck-shoulder": [
+       {
+        "text": "클로 넥앤프로: 회전형 마사지 볼과 온열 기능, 분리형 커버 등 기본기를 챙긴 무선 모델로 후기가 많은 편입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "바디슨건-ai10plus",
+     "name": "바디슨건 Ai10plus",
+     "base": 44,
+     "genrank": null,
+     "link": "바디슨건-ai10plus",
+     "s": {
+      "massage-guns-offer-value-money-ko": 0.0865
+     },
+     "seen": {
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "코지마-러너블맥스-무선-목어깨-마사지기-cmn-135wl",
+     "name": "코지마 러너블맥스 무선 목어깨 마사지기 CMN-135WL",
+     "base": 45,
+     "genrank": null,
+     "link": "코지마-러너블맥스-무선-목어깨-마사지기-cmn-135wl",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.0854
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "닥터라이프-온열-공기압-돌기",
+     "name": "닥터라이프 온열 공기압 돌기",
+     "base": 46,
+     "genrank": null,
+     "link": "닥터라이프-온열-공기압-돌기",
+     "s": {
+      "health-massage-best-leg-massager": 0.0526
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "멜킨-엘프리",
+     "name": "멜킨 엘프리",
+     "base": 47,
+     "genrank": null,
+     "link": "멜킨스포츠-엘프리-종아리-마사지기",
+     "s": {
+      "health-massage-best-leg-massager": 0.0467
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "발란스핏-지퍼형",
+     "name": "발란스핏 지퍼형",
+     "base": 48,
+     "genrank": null,
+     "link": "발란스핏-지퍼형",
+     "s": {
+      "health-massage-best-leg-massager": 0.0422
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "health-massage-best-leg-massager": [
+       {
+        "text": "무선으로 종아리만 마사지하고 싶을 때 적합해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "빌라르-프리미엄-목-어깨-마사지기-안마기-승모근-마사지-기계",
+     "name": "빌라르 프리미엄 목 어깨 마사지기 안마기 승모근 마사지 기계",
+     "base": 49,
+     "genrank": null,
+     "link": "빌라르-프리미엄-목-어깨-마사지기-안마기-승모근-마사지-기계",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.0545
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "빌라르-목-어깨-베개-v2",
+     "name": "빌라르 목 어깨 베개 V2",
+     "base": 50,
+     "genrank": null,
+     "link": "빌라르-목-어깨-베개-v2",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.0534
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "휴닥터-휴대용-냉온열-마사지건",
+     "name": "휴닥터 휴대용 냉온열 마사지건",
+     "base": 51,
+     "genrank": null,
+     "link": "휴닥터-휴대용-냉온열-마사지건-미니-진동-초경량-어깨-목-마사지기-기계-bb-1",
+     "s": {
+      "health-massage-best-neck-shoulder": 0.0154,
+      "massage-guns-offer-value-money-ko": 0.0281
+     },
+     "seen": {
+      "health-massage-best-neck-shoulder": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "massage-guns-offer-value-money-ko": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "비타그램-에어그라운드-플러스",
+     "name": "비타그램 에어그라운드 플러스",
+     "base": 52,
+     "genrank": null,
+     "link": "비타그램-에어그라운드-플러스",
+     "s": {
+      "health-massage-best-leg-massager": 0.0302
+     },
+     "seen": {
+      "health-massage-best-leg-massager": {
+       "mentions": 3,
+       "ais": 1
       }
      },
      "why": {},

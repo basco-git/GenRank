@@ -8,6 +8,7 @@ import { LINES } from "@/lib/lines";
 import { shareLink } from "@/lib/share";
 import { danawaUrl, genrankEntity, genrankQuestion, shoppingUrl } from "@/lib/site";
 import { SourceNote, useLiveGroup } from "./live-group";
+import { DecideButton } from "./decide-button";
 import { PickButton } from "./pick-button";
 import { Stage } from "./stage";
 import { StoreFinder } from "./store-finder";
@@ -70,7 +71,7 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
       </section>
 
       <div className="actions">
-        <button type="button" className="go" onClick={ask}>{name}께 이걸로 여쭤보기</button>
+        <DecideButton slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} />
         <PickButton g={group.slug} id={best.id} w={code} rank={1} week={live.week} name={best.name} />
         <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
       </div>

@@ -55,6 +55,12 @@ const RULES = {
     "home-bidets-best-general-3": { yes: /설치|내가\s*(달|붙)|직접\s*(달|붙)|기사|사람\s*(이|을)?\s*(오|부르|불러)|누가\s*오/ },
     "home-bidets-transactional-general": { yes: CHEAP },
   },
+  massage: {
+    "health-massage-best-neck-shoulder": { yes: /어깨|(?<![발손골])목(?!욕|요일|소리|돈|적)|승모|뒷덜미/ },
+    "health-massage-best-leg-massager": { yes: /종아리|다리|발(?!매|견|코)|붓|부어|부었|쥐가/ },
+    "health-massage-transactional-massage-chair": { yes: /온\s*몸|전신|의자|앉아|누워|허리|등\s*(이|도|판)/, wish: true },
+    "massage-guns-offer-value-money-ko": { yes: new RegExp(CHEAP.source + "|작은\\s*(거|게|걸|것)|조그|마사지건|두드리는\\s*(거|게)") },
+  },
 };
 
 const pieces = (text) => text.split(/[,.!?~\n]+|(?<=지만|는데|은데|운데|인데|픈데|하고|프고|없고|좋고|싫고|되고|렵고|겁고|쁘고|니까|어서)\s+/).filter((s) => s.trim());

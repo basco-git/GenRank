@@ -84,6 +84,16 @@ export const ASK = {
       "home-bidets-transactional-general": "비싼 건 싫어",
     },
   },
+  massage: {
+    question: "어디를 풀면 제일 시원하시겠어요?",
+    example: "어깨가 돌덩이 같아",
+    says: {
+      "health-massage-best-neck-shoulder": "목이랑 어깨가 뭉쳐",
+      "health-massage-best-leg-massager": "종아리가 무거워",
+      "health-massage-transactional-massage-chair": "앉아서 온몸을 풀고 싶어",
+      "massage-guns-offer-value-money-ko": "작고 싼 거면 돼",
+    },
+  },
 };
 export const MAX_SAYS = 3;
 
@@ -112,5 +122,6 @@ export const CHECKS = {
   air: ["거실 넓이에 맞는 용량인지", "필터값과 바꾸는 때가 어떻게 되는지", "주무실 때 소리가 괜찮은지"],
   phone: ["통신사 약정인지, 기계만 사는 자급제인지", "지금 쓰시는 유심과 요금제를 그대로 쓸 수 있는지", "글씨를 크게 바꿔 보고 직접 쥐어 보셨는지"],
   bidet: ["댁의 변기 모양과 크기에 맞는지", "변기 옆에 콘센트가 있는지", "필터값과 바꾸는 때가 어떻게 되는지"],
+  massage: ["심장 박동기를 쓰시거나 골다공증, 혈전, 최근 수술이 있으면 의사와 먼저 상의했는지", "세기를 약하게 줄일 수 있는지", "혼자 차고 벗거나 앉고 일어서기 쉬운지"],
   coffee: ["캡슐이나 원두를 계속 사기 쉬운지", "물통과 받침을 꺼내 씻기 쉬운지", "놓을 자리의 높이를 쟀는지"],
 };

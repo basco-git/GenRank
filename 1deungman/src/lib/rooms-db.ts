@@ -1,8 +1,18 @@
 import { neon } from "@neondatabase/serverless";
+import { createDeals } from "./deal.mjs";
+import type { FamilyDeal, ParentDeal } from "./deal-types";
 import { createRooms } from "./rooms.mjs";
 
 export interface Room { grp: string; who: string; code: string | null }
 interface Rooms { create(grp: string, who: string): Promise<string | null>; get(id: string): Promise<Room | null>; answer(id: string, code: string): Promise<boolean> }
+type Deal = ParentDeal | FamilyDeal;
+interface Deals {
+  create(input: { grp: string; who: string; code: string; items: { id: string; name: string }[]; key: string }): Promise<string | null>;
+  get(id: string, key?: string | null): Promise<Deal | null>;
+  act(id: string, body: object, key: string | null): Promise<{ deal?: Deal; reason?: string }>;
+}
 const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const sql = url ? neon(url) : null;
 // 저장소가 없으면 null. 화면은 예전처럼 링크로 답을 주고받는다.
-export const rooms = url ? (createRooms(neon(url)) as unknown as Rooms) : null;
+export const rooms = sql ? (createRooms(sql) as unknown as Rooms) : null;
+export const deals = sql ? (createDeals(sql) as unknown as Deals) : null;

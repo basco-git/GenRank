@@ -1,0 +1,76 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { PGlite } from "@electric-sql/pglite";
+import { allAgreed, amounts, badOffer, createDeals, evenParts } from "../src/lib/deal.mjs";
+import { newId } from "../src/lib/rooms.mjs";
+
+const db = new PGlite();
+const sql = async (s, ...v) => (await db.query(s.reduce((a, x, i) => a + "$" + i + x), v)).rows;
+const deals = createDeals(sql);
+const items = ["가", "나", "다"].map((name) => ({ id: name, name }));
+const owner = newId();
+const start = async () => { const id = await deals.create({ grp: "vacuum", who: "m", code: "2000000", items, key: owner }); return { id, pid: (await deals.get(id, owner)).pid }; };
+const offer = (o = {}) => ({ do: "offer", pick: 0, price: 389_000, place: "다나와", parts: [50, 50], ...o });
+
+test("나눈 금액의 합은 언제나 값과 같다", () => {
+  for (const price of [1000, 389_001, 99_999_999]) for (const parts of [[50, 50], [70, 30], [34, 33, 33], [0, 100], [1, 99], evenParts(6)]) assert.equal(amounts(price, parts).reduce((a, b) => a + b, 0), price);
+  assert.deepEqual(amounts(1001, [0, 50, 50]), [0, 501, 500]);
+  for (let n = 2; n <= 6; n++) assert.equal(evenParts(n).reduce((a, b) => a + b, 0), 100);
+});
+test("잘못된 값과 비율은 거른다", () => {
+  assert.equal(badOffer(offer()), null);
+  assert.deepEqual([{ price: 999 }, { price: 1.5 }, { price: "389000" }, { place: "<b>" }, { parts: [100] }, { parts: [60, 50] }, { parts: [-10, 110] }].map((o) => badOffer(offer(o))), ["price", "price", "price", "place", "parts", "sum", "parts"]);
+});
+test("부모님이 다른 거를 누르면 다음 후보로 가고, 다 싫으면 멈추고, 처음부터 다시 볼 수 있다", async () => {
+  const { id, pid } = await start();
+  assert.equal((await deals.act(pid, { say: "other", pick: 0 }, null)).deal.pick, 1);
+  assert.equal((await deals.act(pid, { say: "other", pick: 0 }, null)).reason, "changed");
+  await deals.act(pid, { say: "other", pick: 1 }, null);
+  assert.equal((await deals.act(pid, { say: "other", pick: 2 }, null)).deal.parent, "none");
+  assert.equal((await deals.act(id, offer({ pick: 2 }), owner)).reason, "bad-request");
+  assert.deepEqual([(await deals.act(pid, { say: "again", pick: 2 }, null)).deal].map((d) => [d.pick, d.parent])[0], [0, null]);
+});
+test("부모님께는 값, 분담, 가족 주소가 나가지 않고, 누구에게도 열쇠가 나가지 않는다", async () => {
+  const { id, pid } = await start();
+  await deals.act(id, offer(), owner);
+  const parent = await deals.get(pid);
+  assert.equal("offer" in parent || JSON.stringify(parent).includes(id) || JSON.stringify(parent).includes("389000"), false);
+  assert.equal(JSON.stringify([parent, await deals.get(id, newId())]).includes(owner), false);
+  assert.equal((await deals.act(pid, offer(), owner)).reason, "bad-request");
+});
+test("만든 사람만 값을 정하고, 자리는 한 사람이 하나만 맡는다", async () => {
+  const { id } = await start();
+  const sister = newId();
+  assert.equal((await deals.act(id, offer(), sister)).reason, "not-owner");
+  await deals.act(id, offer(), owner);
+  await deals.act(id, { do: "vote", v: 1, seat: 0, ok: true }, owner);
+  assert.equal((await deals.act(id, { do: "vote", v: 1, seat: 0, ok: false }, sister)).reason, "taken");
+  const both = (await deals.act(id, { do: "vote", v: 1, seat: 1, ok: true }, sister)).deal.offer;
+  assert.equal(allAgreed(both), true);
+  assert.deepEqual(both.seats.map((s) => s.mine), [false, true]);
+  assert.equal(allAgreed((await deals.act(id, { do: "vote", v: 1, seat: 1, ok: false }, sister)).deal.offer), false);
+  for (const seat of [2, -1, "0", null]) assert.equal((await deals.act(id, { do: "vote", v: 1, seat, ok: true }, sister)).reason, "bad-request");
+});
+test("값이나 제품이 바뀌면 앞서 받은 동의는 사라진다", async () => {
+  const { id, pid } = await start();
+  await deals.act(id, offer(), owner);
+  await deals.act(id, { do: "vote", v: 1, seat: 0, ok: true }, owner);
+  const next = (await deals.act(id, offer({ price: 400_000 }), owner)).deal.offer;
+  assert.deepEqual([next.v, next.seats[0].ok], [2, null]);
+  assert.equal((await deals.act(id, { do: "vote", v: 1, seat: 0, ok: true }, owner)).reason, "changed");
+  await deals.act(pid, { say: "other", pick: 0 }, null);
+  assert.equal((await deals.get(id, owner)).offer, null);
+  assert.equal((await deals.act(id, offer({ pick: 1 }), owner)).deal.offer.v, 3);
+});
+test("동시에 눌러도 둘 다 남는다", async () => {
+  const { id } = await start();
+  await deals.act(id, offer({ parts: [34, 33, 33] }), owner);
+  await Promise.all([0, 1, 2].map((seat) => deals.act(id, { do: "vote", v: 1, seat, ok: true }, newId())));
+  assert.equal(allAgreed((await deals.get(id)).offer), true);
+});
+test("30일이 지나면 두 주소 모두 읽히지 않는다", async () => {
+  const { id, pid } = await start();
+  await db.query("update family_deals set created_at = now() - interval '31 days' where id = $1", [id]);
+  assert.deepEqual([await deals.get(id), await deals.get(pid)], [null, null]);
+  assert.equal((await deals.act(pid, { say: "yes", pick: 0 }, null)).reason, "not-found");
+});

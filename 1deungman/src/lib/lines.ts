@@ -44,5 +44,9 @@ export const LINES: Record<string, Line> = {
   "electronics-phones-best-general-2": { me: "전화기 값이 냉장고 값이에요", owner: "할부가 무서운 분", shout: "비싼 전화도 '여보세요'는 똑같습니다." },
   "home-bidets-best-general-2": { me: "노즐 속이 의심스러워요", owner: "노즐까지 들여다보는 분", shout: "저부터 씻고 모시겠습니다." },
   "home-bidets-best-general-3": { me: "화장실에 기사님은 좀…", owner: "화장실은 안 보여 주고 싶은 분", shout: "아무도 안 부르셔도 됩니다. 저만 들이세요." },
+  "health-massage-best-neck-shoulder": { me: "어깨에 돌이 앉아 있어요", owner: "어깨에 돌을 얹고 사는 분", shout: "어깨에 앉은 돌, 제가 자리 뺏겠습니다." },
+  "health-massage-best-leg-massager": { me: "저녁이면 종아리가 무 같아요", owner: "종아리가 저녁마다 무거운 분", shout: "종아리는 제가 꽉 안아 드립니다." },
+  "health-massage-transactional-massage-chair": { me: "그냥 앉아서 다 풀고 싶어요", owner: "앉은 자리에서 안 일어나는 분", shout: "앉으세요. 일어나기 싫어지실 겁니다." },
+  "massage-guns-offer-value-money-ko": { me: "두드리는 데 큰돈은 좀", owner: "서랍에 쏙 넣고 싶은 분", shout: "작아도 두드릴 땐 두드립니다." },
   "home-bidets-transactional-general": { me: "엉덩이에 큰돈은 못 써요", owner: "화장실 예산이 빠듯한 분", shout: "값은 낮아도 물줄기는 당당합니다." },
 };

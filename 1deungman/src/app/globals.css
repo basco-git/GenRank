@@ -231,3 +231,24 @@ footer p+p{margin-top:6px}
 .ask-words button:disabled{background:var(--line);color:var(--dim)}
 
 body{overflow-x:clip}
+.big.plain{background:var(--card);color:var(--ink);border:3px solid var(--ink)}
+.see-stage{background:var(--tape);display:flex;justify-content:center;padding:14px 0 0;margin-top:16px}.see-stage .char{width:120px;animation:hop .55s ease-out 3}
+.see blockquote{font-size:20px}.see cite{font-size:16px}
+.see-go{display:grid;gap:12px;margin-top:22px}.see-go .big{min-height:76px}
+.stamp{display:inline-block;margin-top:8px;padding:8px 14px;border:2px solid var(--ink);background:var(--card);font-weight:700}
+.stamp.yes{background:var(--tape)}.stamp.none{border-color:var(--red);color:var(--red)}
+.deal-price{margin-top:8px}.deal-price b{font:400 34px/1.2 var(--display),var(--body)}
+.deal-ask{margin-top:12px;font-weight:700}
+.seats{list-style:none;padding:0;margin-top:8px;display:grid;gap:8px}
+.seats button{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:10px 14px;min-height:60px}
+.seats b{font-size:18px}.seats span{grid-row:2}.seats em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;color:var(--dim)}
+.seats .yes{color:var(--green)}.seats .none{color:var(--red)}
+.seats [aria-pressed=true]{background:var(--tape)}.seats [aria-pressed=true] em{color:var(--ink)}
+.seats button:disabled{cursor:default;border-color:var(--line)}
+.offer{display:grid;gap:14px;margin-top:10px;background:var(--card);padding:16px}
+.offer>label{font-weight:700;display:grid;gap:6px}
+.offer input,.offer select{font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:4px;padding:8px 12px;min-height:48px;background:#fff;color:inherit;min-width:0;width:100%}
+.offer fieldset{border:0;margin:0;padding:0;min-width:0}.offer legend{font-weight:700;padding:0}
+.offer .pills{margin:6px 0 0}.offer .pills button{padding:8px 12px}
+.offer .fine{margin:0}
+.parts{display:grid;gap:8px}.parts label{display:grid;grid-template-columns:52px 76px 1em 1fr;gap:8px;align-items:center;font-weight:700}.parts b{text-align:right;font-variant-numeric:tabular-nums}
