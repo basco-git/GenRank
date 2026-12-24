@@ -7,12 +7,13 @@ name: Weekly data update
 
 on:
   schedule:
-    # 측정 주는 일요일 00:00 KST 시작. 완료 시점을 모르므로 월~화에 걸쳐 여러 번 확인한다.
-    # cron은 UTC 기준: 월 03:00 / 12:00 / 21:00 KST, 화 12:00 KST
+    # 측정 주는 일요일 00:00 KST 시작. 완료 시점을 모르므로 월~수에 걸쳐 여러 번 확인한다.
+    # cron은 UTC 기준: 월 03:00 / 12:00 / 21:00 KST, 화 12:00 KST, 수 12:00 KST
     - cron: "0 18 * * 0"
     - cron: "0 3 * * 1"
     - cron: "0 12 * * 1"
     - cron: "0 3 * * 2"
+    - cron: "0 3 * * 3"
   workflow_dispatch:
     inputs:
       force:
