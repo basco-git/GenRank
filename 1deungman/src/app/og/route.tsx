@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { ASK, WHO, whoOf } from "@/lib/family.mjs";
 import { findGroup, findProduct, situationRanks, toppled, upsets } from "@/lib/data";
 import { activeKeys, decodeWeights, rerank } from "@/lib/engine.mjs";
 
@@ -9,7 +10,11 @@ export function GET(req: Request) {
   let big = "1등만 추천하는 더러운 세상";
   let small = `상황 ${upsets.length}개 중 ${toppled.length}개에서 종합 1등이 밀려났어요`;
   const p = g && findProduct(g, q.get("p") || "");
-  if (g && p) {
+  const ask = findGroup(q.get("ask") || "");
+  if (ask && Object.hasOwn(ASK, ask.slug)) {
+    kicker = `${WHO[whoOf(q.get("who")) as keyof typeof WHO]}, ${ask.name} 고르기 전에 하나만요`;
+    big = ASK[ask.slug as keyof typeof ASK].question; small = "맞는 말만 눌러서 답장해 주세요";
+  } else if (g && p) {
     const best = situationRanks(g, p)[0];
     kicker = `${g.name} 종합 ${p.base}등`; big = p.name; small = `‘${best.situation.label}’을 물으면 ${best.rank}등`;
   } else if (g) {

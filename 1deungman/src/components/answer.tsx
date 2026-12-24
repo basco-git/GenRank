@@ -1,0 +1,88 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import type { Group } from "@/lib/data";
+import { decodeWeights, rerank } from "@/lib/engine.mjs";
+import { ASK, CHECKS, priceQuote, storesFor, topic, WHO } from "@/lib/family.mjs";
+import { LINES } from "@/lib/lines";
+import { shareLink } from "@/lib/share";
+import { danawaUrl, genrankEntity, genrankQuestion, mapUrl, shoppingUrl } from "@/lib/site";
+import { SourceNote, useLiveGroup } from "./live-group";
+import { PickButton } from "./pick-button";
+import { Stage } from "./stage";
+
+export function Answer({ group: stored, code, who }: { group: Group; code: string; who: keyof typeof WHO }) {
+  const live = useLiveGroup(stored);
+  const { group } = live;
+  const [notice, setNotice] = useState("");
+  const slug = group.slug as keyof typeof ASK;
+  const says = ASK[slug].says as Record<string, string>;
+  const weights = decodeWeights(group.situations.map((s) => s.key), code);
+  const chosen = group.situations.filter((s) => weights[s.key] > 0);
+  const ranked = rerank(group.products, weights);
+  const of = (id: string) => group.products.find((p) => p.id === id)!;
+  const best = of(ranked[0].id);
+  const favorite = group.products[0];
+  const favRank = ranked.find((r) => r.id === favorite.id)?.rank ?? null;
+  const same = best.id === favorite.id;
+  const lead = chosen.reduce((a, s) => ((best.s[s.key] || 0) > (best.s[a.key] || 0) ? s : a));
+  const why = chosen.flatMap((s) => (best.why[s.key] || []).map((q) => ({ ...q, s }))).slice(0, 2);
+  const price = priceQuote(best);
+  const name = WHO[who];
+  const missed = chosen.filter((s) => !best.s[s.key]);
+
+  const ask = async () => setNotice(await shareLink(`${name}, 이거 어때요?`, `${name}, ${topic(group.name)} ${best.name} 어때요?`, window.location.href));
+
+  return (
+    <article className="answer">
+      <h1 className="page-title">{topic(name)} {chosen.map((s, i) => <span key={s.key}>{i > 0 && ", "}“{says[s.key] || s.label}”</span>)}</h1>
+      <Stage kind={group.slug} favorite={favorite} champion={best} chosen shout={LINES[lead.key].shout} favRank={favRank} beat={best.id + code} />
+      <div className="answer-pick">
+        <p>{same ? `이번엔 AI 1등이 ${name}한테도 1등이에요.` : favRank ? <>AI 종합 1등 {favorite.name}, 이 얘기에서는 {favRank}등이에요.</> : <>AI 종합 1등 {favorite.name}, 이 얘기에서는 최근 4주 동안 한 번도 안 나왔어요.</>}</p>
+        <h2><small>{name} 1등</small> {best.name}</h2>
+        {missed.length > 0 && <p className="split">{missed.map((s) => `“${says[s.key] || s.label}”`).join(", ")} 얘기에서는 추천되지 않은 제품이에요. {name}께 이건 양보할 수 있는지 여쭤보세요.</p>}
+      </div>
+
+      <section>
+        <h2>AI가 이걸 고른 이유</h2>
+        {why.length ? why.map((q) => <blockquote key={q.text}>{q.text}<cite>{q.ai}, <a href={genrankQuestion(q.s.key)} target="_blank" rel="noreferrer">“{q.s.question}”</a>에 한 답</cite></blockquote>)
+          : <p className="none">추천은 받았는데, 이 제품만 콕 집어 설명한 문장은 못 찾았어요. <a href={genrankQuestion(lead.key)} target="_blank" rel="noreferrer">GenRank에서 답변 원문 보기</a></p>}
+        {best.but[0] && <p className="but"><b>{name}께 미리 말씀드릴 것</b>{best.but[0].text}<cite>{best.but[0].ai}</cite></p>}
+      </section>
+
+      <section className="buy">
+        <h2>얼마고, 어디서 사요?</h2>
+        <dl>
+          <dt>가격</dt>
+          <dd>
+            {price ? <>AI는 이렇게 말했어요. “{price.text}”<cite>{price.ai}. 지금 파는 값과 다를 수 있어요.</cite></> : "이번 주 AI 답변에는 가격 얘기가 없어요. 아래에서 지금 파는 값을 확인하세요."}
+            <span className="links"><a className="go" href={shoppingUrl(best.name)} target="_blank" rel="noreferrer">네이버 쇼핑 가격</a><a href={danawaUrl(best.name)} target="_blank" rel="noreferrer">다나와 가격 비교</a></span>
+          </dd>
+          <dt>가까운 매장</dt>
+          <dd>
+            {name} 모시고 직접 보시려면 카카오맵에서 가까운 곳을 찾으세요. 매장마다 있는 제품이 다르니 먼저 전화해 보세요.
+            <span className="links">{storesFor(best.name).map((s) => <a key={s} href={mapUrl(s)} target="_blank" rel="noreferrer">{s}</a>)}</span>
+          </dd>
+          <dt>결제 전에</dt>
+          <dd><ul>{CHECKS[slug].map((c) => <li key={c}>{c}</li>)}</ul></dd>
+        </dl>
+      </section>
+
+      <div className="actions">
+        <button type="button" className="go" onClick={ask}>{name}께 이걸로 여쭤보기</button>
+        <PickButton g={group.slug} id={best.id} w={code} rank={1} />
+        <Link href={`/ask/${slug}?who=${who}&call=1`}>다시 고르기</Link>
+      </div>
+      {notice && <p className="notice" role="status">{notice}</p>}
+
+      {ranked.length > 1 && (
+        <section>
+          <h2>{name}께서 마음에 안 드신다면</h2>
+          <ul className="next">{ranked.slice(1, 3).map((r) => { const p = of(r.id); return <li key={p.id}><b>{p.name}</b> <a className="origin" href={shoppingUrl(p.name)} target="_blank" rel="noreferrer">가격</a>{p.link && <> <a className="origin" href={genrankEntity(p.link)} target="_blank" rel="noreferrer">GenRank</a></>}</li>; })}</ul>
+        </section>
+      )}
+      <p className="asked">AI에게 물은 말: {chosen.map((s, i) => <span key={s.key}>{i > 0 && ", "}<a href={genrankQuestion(s.key)} target="_blank" rel="noreferrer">“{s.question}”</a></span>)}</p>
+      <SourceNote live={live} />
+    </article>
+  );
+}

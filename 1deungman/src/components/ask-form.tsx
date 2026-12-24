@@ -1,0 +1,37 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { encodeWeights } from "@/lib/engine.mjs";
+import { ASK, MAX_SAYS, toggleSay, WHO } from "@/lib/family.mjs";
+import { shareLink } from "@/lib/share";
+
+export function AskForm({ slug, name, keys, who, call }: { slug: keyof typeof ASK; name: string; keys: string[]; who: keyof typeof WHO; call: boolean }) {
+  const ask = ASK[slug] as { question: string; only?: string; says: Record<string, string> };
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [notice, setNotice] = useState("");
+  const [sent, setSent] = useState(false);
+  const path = `/answer/${slug}?who=${who}&w=${encodeWeights(keys, Object.fromEntries(chosen.map((k) => [k, 2])))}`;
+  const full = chosen.length >= MAX_SAYS;
+  const send = async () => {
+    const said = chosen.map((k) => `“${ask.says[k]}”`).join(", ");
+    const message = await shareLink(`${name} 답장`, `${name}, 나는 ${said}`, window.location.origin + path);
+    setNotice(message);
+    setSent(true);
+  };
+  return (
+    <section className="ask-form">
+      <p className="ask-hint">맞는 말을 모두 누르세요. {MAX_SAYS}개까지 돼요.</p>
+      <div className="ask-says">
+        {Object.entries(ask.says).map(([k, text]) => {
+          const on = chosen.includes(k);
+          return <button key={k} type="button" aria-pressed={on} disabled={!on && full && k !== ask.only} onClick={() => { setChosen(toggleSay(ask, chosen, k)); setNotice(""); setSent(false); }}>{text}</button>;
+        })}
+      </div>
+      {chosen.length === 0 ? <p className="ask-wait">하나를 누르면 보낼 수 있어요.</p>
+        : call ? <Link className="big" href={path}>{WHO[who]}한테 맞는 {name} 보기</Link>
+        : <button type="button" className="big" onClick={send}>{sent ? "다시 보내기" : "답장 보내기"}</button>}
+      {notice && <p className="notice" role="status">{notice}</p>}
+      {sent && !call && <p className="ask-wait"><Link href={path}>뭐가 나왔는지 나도 볼래</Link></p>}
+    </section>
+  );
+}

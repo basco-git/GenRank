@@ -8,3 +8,5 @@ export const genrankQuestion = (slug: string) => `https://www.genrank.com/ko-kr/
 export const genrankCategory = (key: string) => `https://www.genrank.com/ko-kr/c/${key}`;
 export const genrankEntity = (slug: string) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`;
 export const shoppingUrl = (name: string) => `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(name.replace(/[()]/g, " "))}`;
+export const danawaUrl = (name: string) => `https://search.danawa.com/dsearch.php?query=${encodeURIComponent(name.replace(/[()]/g, " "))}`;
+export const mapUrl = (place: string) => `https://map.kakao.com/link/search/${encodeURIComponent(place)}`;
