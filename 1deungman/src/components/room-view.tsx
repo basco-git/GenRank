@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Group } from "@/lib/data";
 import { WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
@@ -12,14 +12,15 @@ const EVERY_MS = 4000;
 
 export function RoomView({ id, group, who, first }: { id: string; group: Group; who: keyof typeof WHO; first: string | null }) {
   const [code, setCode] = useState(first);
+  const [changed, setChanged] = useState(false);
+  const known = useRef(first);
   const [trouble, setTrouble] = useState(false);
   const [notice, setNotice] = useState("");
   const name = WHO[who];
   useEffect(() => remember({ id, who, name: group.name }), [id, who, group.name]);
 
-  // 화면이 보이는 동안만 답이 왔는지 확인하고, 답이 오면 멈춘다.
+  // 화면이 보이는 동안 계속 확인한다. 답이 온 뒤에도 부모님이 다시 고르실 수 있어 멈추지 않는다.
   useEffect(() => {
-    if (code) return;
     let busy = false;
     const check = async () => {
       if (document.hidden || busy) return;
@@ -28,18 +29,32 @@ export function RoomView({ id, group, who, first }: { id: string; group: Group; 
         const res = await fetch(`/api/room/${id}`);
         const body = await res.json();
         setTrouble(!res.ok);
-        if (res.ok && body.code) { setCode(body.code); document.title = `${name} 답이 왔어요!`; window.scrollTo(0, 0); }
+        if (res.ok && body.code && body.code !== known.current) {
+          setChanged(known.current !== null);
+          known.current = body.code;
+          setCode(body.code);
+          document.title = `${name} 답이 왔어요!`;
+          window.scrollTo(0, 0);
+        }
       } catch { setTrouble(true); }
       busy = false;
     };
+    check(); // 뒤로 가기로 돌아오면 예전 화면이 남아 있을 수 있어 바로 확인한다.
     const t = setInterval(check, EVERY_MS);
     document.addEventListener("visibilitychange", check);
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", check); };
-  }, [code, id, name]);
+  }, [id, name]);
 
-  if (code) return <Answer key={code} group={group} code={code} who={who} />;
   const ask = `/ask/${group.slug}?who=${who}&r=${id}`;
   const send = async () => setNotice(await shareLink(`${name}, ${group.name} 고르기 전에 하나만요`, `${name}, ${group.name} 알아보고 있어요. 맞는 것만 눌러 주세요!`, window.location.origin + ask));
+  if (code) return (
+    <>
+      {changed && <p className="changed" role="status">{name}께서 다시 고르셨어요. 새 답으로 바꿨어요.</p>}
+      <Answer key={code} group={group} code={code} who={who} room={id} />
+      <p className="same-link">{name}께 드린 링크는 그대로 살아 있어요. 다시 고르시면 이 화면도 바뀌어요. <button type="button" className="textlink" onClick={send}>같은 링크 다시 보내기</button></p>
+      {notice && <p className="notice" role="status">{notice}</p>}
+    </>
+  );
   return (
     <article className="waiting">
       <h1 className="page-title">{name}께 링크를 보내세요</h1>

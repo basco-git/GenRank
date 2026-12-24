@@ -209,3 +209,17 @@ footer p+p{margin-top:6px}
 .wait-note{margin-top:14px}.bad{color:var(--red);font-weight:700}
 .ask-done{text-align:center;padding:26px 0}
 .ask-thanks{font:400 clamp(44px,13vw,68px)/1.1 var(--display),var(--body);color:var(--red)}
+
+.stores{margin-top:12px}
+.stores label{font-weight:700}
+.stores-row{display:flex;gap:8px;margin-top:6px}
+.stores input{flex:1;min-width:0;font:inherit;font-size:17px;border:2px solid var(--ink);border-radius:4px;padding:8px 12px;min-height:48px;background:#fff}
+.stores-row button{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:0 20px;font-weight:700}
+.buy .store-list{list-style:none;padding:0;margin-top:10px;border-top:2px solid var(--ink)}
+.store-list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.store-list small{display:block;color:var(--dim);font-size:14px}
+.far{margin-left:8px;color:var(--green);font-weight:700}
+.call{display:inline-block;padding:6px 0;font-weight:700}
+.stores .fine{margin-top:12px}
+.changed{background:var(--ink);color:var(--tape);font-weight:700;padding:12px 16px;margin-top:14px}
+.same-link{max-width:720px;margin:18px auto 0}

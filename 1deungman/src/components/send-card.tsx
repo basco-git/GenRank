@@ -5,6 +5,7 @@ import { useState } from "react";
 import { WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
 import { Character } from "./character";
+import { readMine } from "./my-rooms";
 
 type Who = keyof typeof WHO;
 
@@ -20,6 +21,9 @@ export function SendCard({ items }: { items: { slug: string; name: string }[] })
   const send = async () => {
     setBusy(true);
     try {
+      // 같은 분께 같은 가전을 이미 여쭤봤으면 새 링크를 만들지 않고 그 화면으로 돌아간다.
+      const old = readMine().find((r) => r.who === who && r.name === name);
+      if (old && (await fetch(`/api/room/${old.id}`)).ok) return router.push(`/room/${old.id}`);
       const res = await fetch("/api/room", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ group: slug, who }) });
       if (res.ok) return router.push(`/room/${(await res.json()).id}`);
     } catch { /* 아래의 링크 답장 방식으로 이어 간다 */ }

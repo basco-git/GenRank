@@ -18,7 +18,7 @@ export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typ
     try {
       const code = encodeWeights(keys, Object.fromEntries(chosen.map((k) => [k, 2])));
       const res = await fetch(`/api/room/${room}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
-      if (res.ok && call) return window.location.assign(`/room/${room}`); // 자녀가 대신 눌렀으면 바로 결과로
+      if (res.ok && call) return window.location.replace(`/room/${room}`); // 자녀가 대신 눌렀으면 바로 결과로
       setState(res.ok ? "done" : "failed");
       if (res.ok) window.scrollTo(0, 0);
     } catch { setState("failed"); }

@@ -6,12 +6,13 @@ import { decodeWeights, rerank } from "@/lib/engine.mjs";
 import { ASK, CHECKS, priceQuote, storesFor, topic, WHO } from "@/lib/family.mjs";
 import { LINES } from "@/lib/lines";
 import { shareLink } from "@/lib/share";
-import { danawaUrl, genrankEntity, genrankQuestion, mapUrl, shoppingUrl } from "@/lib/site";
+import { danawaUrl, genrankEntity, genrankQuestion, shoppingUrl } from "@/lib/site";
 import { SourceNote, useLiveGroup } from "./live-group";
 import { PickButton } from "./pick-button";
 import { Stage } from "./stage";
+import { StoreFinder } from "./store-finder";
 
-export function Answer({ group: stored, code, who }: { group: Group; code: string; who: keyof typeof WHO }) {
+export function Answer({ group: stored, code, who, room }: { group: Group; code: string; who: keyof typeof WHO; room?: string }) {
   const live = useLiveGroup(stored);
   const { group } = live;
   const [notice, setNotice] = useState("");
@@ -60,8 +61,8 @@ export function Answer({ group: stored, code, who }: { group: Group; code: strin
           </dd>
           <dt>가까운 매장</dt>
           <dd>
-            {name} 모시고 직접 보시려면 카카오맵에서 가까운 곳을 찾으세요. 매장마다 있는 제품이 다르니 먼저 전화해 보세요.
-            <span className="links">{storesFor(best.name).map((s) => <a key={s} href={mapUrl(s)} target="_blank" rel="noreferrer">{s}</a>)}</span>
+            모시고 가서 직접 들어 보고 만져 보세요. 매장마다 있는 제품이 다르니 먼저 전화해 보시고요.
+            <StoreFinder key={best.id} chains={storesFor(best.name)} name={name} />
           </dd>
           <dt>결제 전에</dt>
           <dd><ul>{CHECKS[slug].map((c) => <li key={c}>{c}</li>)}</ul></dd>
@@ -71,7 +72,7 @@ export function Answer({ group: stored, code, who }: { group: Group; code: strin
       <div className="actions">
         <button type="button" className="go" onClick={ask}>{name}께 이걸로 여쭤보기</button>
         <PickButton g={group.slug} id={best.id} w={code} rank={1} />
-        <Link href={`/ask/${slug}?who=${who}&call=1`}>다시 고르기</Link>
+        <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
       </div>
       {notice && <p className="notice" role="status">{notice}</p>}
 
