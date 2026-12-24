@@ -31,7 +31,7 @@ export function Answer({ group: stored, code, who }: { group: Group; code: strin
   const name = WHO[who];
   const missed = chosen.filter((s) => !best.s[s.key]);
 
-  const ask = async () => setNotice(await shareLink(`${name}, 이거 어때요?`, `${name}, ${topic(group.name)} ${best.name} 어때요?`, window.location.href));
+  const ask = async () => setNotice(await shareLink(`${name}, 이거 어때요?`, `${name}, ${topic(group.name)} ${best.name} 어때요?`, `${window.location.origin}/answer/${slug}?who=${who}&w=${code}`));
 
   return (
     <article className="answer">

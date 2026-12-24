@@ -12,11 +12,13 @@
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "typescript": "^5.8.0"

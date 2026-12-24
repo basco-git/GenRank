@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MyRooms } from "@/components/my-rooms";
 import { SendCard } from "@/components/send-card";
 import { UpsetList } from "@/components/upset-list";
 import { findGroup, upsets, weekStart } from "@/lib/data";
@@ -23,6 +24,7 @@ export default function Home() {
         <h1><span><s>1등</s>만 추천하는</span> <span>더러운 세상</span></h1>
         <p>AI는 엄마 손목을 몰라요. 링크로 여쭤보고, 우리 엄마한테 맞는 가전을 찾아 드리세요.</p>
       </div>
+      <MyRooms />
       <SendCard items={items} />
       <section className="finding example">
         <h2>엄마가 답하면 이렇게 와요</h2>

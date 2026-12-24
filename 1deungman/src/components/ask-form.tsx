@@ -5,12 +5,24 @@ import { encodeWeights } from "@/lib/engine.mjs";
 import { ASK, MAX_SAYS, toggleSay, WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
 
-export function AskForm({ slug, name, keys, who, call }: { slug: keyof typeof ASK; name: string; keys: string[]; who: keyof typeof WHO; call: boolean }) {
+export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typeof ASK; name: string; keys: string[]; who: keyof typeof WHO; call: boolean; room: string | null }) {
   const ask = ASK[slug] as { question: string; only?: string; says: Record<string, string> };
   const [chosen, setChosen] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [sent, setSent] = useState(false);
   const path = `/answer/${slug}?who=${who}&w=${encodeWeights(keys, Object.fromEntries(chosen.map((k) => [k, 2])))}`;
+  const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  // 답을 맡아 두는 곳으로 바로 보낸다. 부모님은 복사하거나 다시 보낼 필요가 없다.
+  const deliver = async () => {
+    setState("sending");
+    try {
+      const code = encodeWeights(keys, Object.fromEntries(chosen.map((k) => [k, 2])));
+      const res = await fetch(`/api/room/${room}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
+      if (res.ok && call) return window.location.assign(`/room/${room}`); // 자녀가 대신 눌렀으면 바로 결과로
+      setState(res.ok ? "done" : "failed");
+      if (res.ok) window.scrollTo(0, 0);
+    } catch { setState("failed"); }
+  };
   const full = chosen.length >= MAX_SAYS;
   const send = async () => {
     const said = chosen.map((k) => `“${ask.says[k]}”`).join(", ");
@@ -18,6 +30,14 @@ export function AskForm({ slug, name, keys, who, call }: { slug: keyof typeof AS
     setNotice(message);
     setSent(true);
   };
+  if (state === "done") return (
+    <section className="ask-form ask-done" role="status">
+      <p className="ask-thanks">잘 전해졌어요!</p>
+      <p className="ask-hint">{chosen.map((k) => `“${ask.says[k]}”`).join(", ")}</p>
+      <p className="ask-hint">이제 이 화면은 닫으셔도 돼요.</p>
+      <button type="button" className="textlink" onClick={() => setState("idle")}>다시 고를래</button>
+    </section>
+  );
   return (
     <section className="ask-form">
       <p className="ask-hint">맞는 말을 모두 누르세요. {MAX_SAYS}개까지 돼요.</p>
@@ -28,8 +48,10 @@ export function AskForm({ slug, name, keys, who, call }: { slug: keyof typeof AS
         })}
       </div>
       {chosen.length === 0 ? <p className="ask-wait">하나를 누르면 보낼 수 있어요.</p>
+        : room ? <button type="button" className="big" onClick={deliver} disabled={state === "sending"}>{state === "sending" ? "보내는 중…" : "다 골랐어"}</button>
         : call ? <Link className="big" href={path}>{WHO[who]}한테 맞는 {name} 보기</Link>
         : <button type="button" className="big" onClick={send}>{sent ? "다시 보내기" : "답장 보내기"}</button>}
+      {state === "failed" && <p className="ask-wait bad" role="alert">못 보냈어요. 한 번만 더 눌러 주세요.</p>}
       {notice && <p className="notice" role="status">{notice}</p>}
       {sent && !call && <p className="ask-wait"><Link href={path}>뭐가 나왔는지 나도 볼래</Link></p>}
     </section>

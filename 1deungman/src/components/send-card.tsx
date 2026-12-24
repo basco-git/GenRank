@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
@@ -11,9 +12,21 @@ export function SendCard({ items }: { items: { slug: string; name: string }[] })
   const [who, setWho] = useState<Who>("m");
   const [slug, setSlug] = useState(items[0].slug);
   const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [fallback, setFallback] = useState(false);
+  const router = useRouter();
   const name = items.find((i) => i.slug === slug)!.name;
   const path = `/ask/${slug}?who=${who}`;
-  const send = async () => setNotice(await shareLink(`${WHO[who]}, ${name} 고르기 전에 하나만요`, `${WHO[who]}, ${name} 알아보고 있어요. 맞는 것만 눌러서 다시 보내 주세요!`, window.location.origin + path));
+  const send = async () => {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/room", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ group: slug, who }) });
+      if (res.ok) return router.push(`/room/${(await res.json()).id}`);
+    } catch { /* 아래의 링크 답장 방식으로 이어 간다 */ }
+    setBusy(false);
+    setFallback(true);
+  };
+  const sendPlain = async () => setNotice(await shareLink(`${WHO[who]}, ${name} 고르기 전에 하나만요`, `${WHO[who]}, ${name} 알아보고 있어요. 맞는 것만 눌러서 다시 보내 주세요!`, window.location.origin + path));
   return (
     <section className="send" aria-label="부모님께 여쭤보기">
       <div className="send-pick">
@@ -24,7 +37,8 @@ export function SendCard({ items }: { items: { slug: string; name: string }[] })
       </div>
       <div className="send-go">
         <Character kind={slug} mood="joy" color="#8fdca6" />
-        <button type="button" className="big" onClick={send}>{WHO[who]}께 여쭤보기</button>
+        <button type="button" className="big" onClick={send} disabled={busy}>{busy ? "링크 만드는 중…" : `${WHO[who]}께 여쭤보기`}</button>
+        {fallback && <p className="notice" role="status">지금은 답을 자동으로 받을 수 없어요. <button type="button" className="textlink" onClick={sendPlain}>링크만 보내기</button>를 누르면 {WHO[who]}께서 답을 다시 보내 주셔야 해요.</p>}
         <Link href={`${path}&call=1`}>지금 통화 중이면, 들으면서 내가 누르기</Link>
         {notice && <p className="notice" role="status">{notice}</p>}
       </div>

@@ -3,14 +3,15 @@ import { notFound } from "next/navigation";
 import { AskForm } from "@/components/ask-form";
 import { findGroup } from "@/lib/data";
 import { ASK, WHO, whoOf } from "@/lib/family.mjs";
+import { ROOM_ID } from "@/lib/rooms.mjs";
 
-type Props = { params: Promise<{ group: string }>; searchParams: Promise<{ who?: string; call?: string }> };
+type Props = { params: Promise<{ group: string }>; searchParams: Promise<{ who?: string; call?: string; r?: string }> };
 
 async function load({ params, searchParams }: Props) {
   const group = findGroup((await params).group);
   if (!group || !Object.hasOwn(ASK, group.slug)) notFound();
-  const { who, call } = await searchParams;
-  return { group, slug: group.slug as keyof typeof ASK, who: whoOf(who) as keyof typeof WHO, call: call === "1" };
+  const { who, call, r } = await searchParams;
+  return { group, slug: group.slug as keyof typeof ASK, who: whoOf(who) as keyof typeof WHO, call: call === "1", room: typeof r === "string" && ROOM_ID.test(r) ? r : null };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -22,12 +23,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function AskPage(props: Props) {
-  const { group, slug, who, call } = await load(props);
+  const { group, slug, who, call, room } = await load(props);
   return (
     <div className="ask-page">
       <p className="ask-to">{call ? `${WHO[who]}께 이렇게 여쭤보세요` : `${WHO[who]}, ${group.name} 알아보고 있어요.`}</p>
       <h1>{ASK[slug].question}</h1>
-      <AskForm slug={slug} name={group.name} keys={group.situations.map((s) => s.key)} who={who} call={call} />
+      <AskForm slug={slug} name={group.name} keys={group.situations.map((s) => s.key)} who={who} call={call} room={room} />
     </div>
   );
 }
