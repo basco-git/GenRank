@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
-import { CODE, createRooms, newId, ROOM_ID } from "../src/lib/rooms.mjs";
+import { CODE, createRooms, fitCode, newId, ROOM_ID } from "../src/lib/rooms.mjs";
 
 const db = new PGlite();
 const sql = async (s, ...v) => (await db.query(s.reduce((a, x, i) => a + "$" + i + x), v)).rows;
@@ -31,4 +31,8 @@ test("30일이 지나면 읽히지 않고, 새 질문을 만들 때 지워진다
 test("번호는 겹치지 않고 답 형식이 아니면 거른다", () => {
   assert.equal(new Set(Array.from({ length: 1000 }, newId)).size, 1000);
   for (const bad of ["", "4", "2; drop", "0".repeat(13)]) assert.equal(CODE.test(bad), false);
+});
+test("상황 수가 바뀌기 전에 받은 답은 없는 것으로 본다", () => {
+  assert.equal(fitCode("0200", 4), "0200");
+  for (const bad of [null, "020", "02000", "0000", "0900"]) assert.equal(fitCode(bad, 4), null);
 });

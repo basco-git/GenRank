@@ -71,7 +71,7 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
 
       <div className="actions">
         <button type="button" className="go" onClick={ask}>{name}께 이걸로 여쭤보기</button>
-        <PickButton g={group.slug} id={best.id} w={code} rank={1} />
+        <PickButton g={group.slug} id={best.id} w={code} rank={1} week={live.week} name={best.name} />
         <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
       </div>
       {notice && <p className="notice" role="status">{notice}</p>}

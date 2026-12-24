@@ -1,6 +1,8 @@
 // 부모님의 답을 자녀 화면에 바로 띄우려고 잠깐 맡아 두는 곳. 이름·연락처는 받지 않고 30일이 지나면 지운다.
 export const ROOM_ID = /^[A-Za-z0-9_-]{16}$/;
 export const CODE = /^[0-3]{1,12}$/;
+// 답을 받은 뒤 제품군의 상황 수가 바뀌면 옛 답은 읽을 수 없다. 그때는 답이 없는 것으로 본다.
+export const fitCode = (code, count) => (typeof code === "string" && code.length === count && CODE.test(code) && /[1-3]/.test(code) ? code : null);
 const DAILY_MAX = 5000; // 장난으로 쌓이는 것을 막는 하루 한도
 
 export const newId = () => Buffer.from(crypto.getRandomValues(new Uint8Array(12))).toString("base64url");

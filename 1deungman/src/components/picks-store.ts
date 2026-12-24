@@ -1,9 +1,8 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { weekStart } from "@/lib/week";
 
 // 후보는 이 브라우저에만 저장한다. 담을 때의 순위와 측정 주를 남겨 다음 주 순위와 비교한다.
-export interface Pick { g: string; id: string; w: string; rank: number; week: string }
+export interface Pick { g: string; id: string; w: string; rank: number; week: string; name?: string }
 const KEY = "only-first:picks";
 const EMPTY: Pick[] = [];
 let cache: { raw: string | null; list: Pick[] } = { raw: null, list: EMPTY };
@@ -28,10 +27,10 @@ function subscribe(fn: () => void) {
 }
 export const usePicks = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
-export function togglePick(p: Omit<Pick, "week">) {
+export function togglePick(p: Pick) {
   const now = read();
   const has = now.some((x) => x.g === p.g && x.id === p.id);
-  const next = has ? now.filter((x) => !(x.g === p.g && x.id === p.id)) : [...now, { ...p, week: weekStart }];
+  const next = has ? now.filter((x) => !(x.g === p.g && x.id === p.id)) : [...now, p];
   const raw = JSON.stringify(next);
   try { localStorage.setItem(KEY, raw); } catch { /* 저장이 막힌 브라우저: 이번 방문 동안만 유지 */ cache = { raw: cache.raw, list: next }; }
   listeners.forEach((fn) => fn());

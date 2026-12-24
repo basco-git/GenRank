@@ -167,7 +167,7 @@ export function Ranker({ group: stored, initial }: { group: Group; initial?: str
           {nobodyCovers && <p className="split"><b>욕심이 좀 많으시네요.</b> 고른 조건 전부에서 추천된 제품은 없어요. 하나를 내려놓거나 두 대로 나눠 보세요.</p>}
           <div className="actions">
             <a className="go" href={shoppingUrl(champion.name)} target="_blank" rel="noreferrer">가격 보러 가기</a>
-            <button type="button" aria-pressed={picked} onClick={() => togglePick({ g: group.slug, id: champion.id, w: code, rank: 1 })}>{picked ? "찜 취소" : "찜하기"}</button>
+            <button type="button" aria-pressed={picked} onClick={() => togglePick({ g: group.slug, id: champion.id, w: code, rank: 1, week: live.week, name: champion.name })}>{picked ? "찜 취소" : "찜하기"}</button>
             <button type="button" onClick={share}>공유하기</button>
           </div>
           {notice && <p className="notice" role="status">{notice}</p>}

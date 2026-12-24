@@ -1,5 +1,5 @@
 import { findGroup } from "@/lib/data";
-import { CODE, ROOM_ID } from "@/lib/rooms.mjs";
+import { CODE, fitCode, ROOM_ID } from "@/lib/rooms.mjs";
 import { rooms } from "@/lib/rooms-db";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export async function GET(_req: Request, { params }: Props) {
   if (!ROOM_ID.test(id)) return reply({ reason: "not-found" }, 404);
   try {
     const room = await rooms.get(id);
-    return room ? reply({ code: room.code }) : reply({ reason: "not-found" }, 404);
+    return room ? reply({ code: fitCode(room.code, findGroup(room.grp)?.situations.length ?? 0) }) : reply({ reason: "not-found" }, 404);
   } catch (e) {
     console.error("답 저장소:", (e as Error).message);
     return reply({ reason: "failed" }, 503);

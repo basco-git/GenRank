@@ -10,7 +10,7 @@ import { remember } from "./my-rooms";
 
 const EVERY_MS = 4000;
 
-export function RoomView({ id, group, who, first }: { id: string; group: Group; who: keyof typeof WHO; first: string | null }) {
+export function RoomView({ id, group, who, first, outdated }: { id: string; group: Group; who: keyof typeof WHO; first: string | null; outdated: boolean }) {
   const [code, setCode] = useState(first);
   const [changed, setChanged] = useState(false);
   const known = useRef(first);
@@ -59,6 +59,7 @@ export function RoomView({ id, group, who, first }: { id: string; group: Group; 
     <article className="waiting">
       <h1 className="page-title">{name}께 링크를 보내세요</h1>
       <p className="lead">{name}께서 고르고 한 번만 누르시면 이 화면에 바로 떠요. 답장을 따로 받지 않아도 돼요.</p>
+      {outdated && <p className="notice" role="status">그사이 질문이 바뀌어 전에 받은 답을 쓸 수 없어요. 링크를 다시 보내 한 번 더 여쭤봐 주세요.</p>}
       <button type="button" className="big" onClick={send}>링크 보내기</button>
       {notice && <p className="notice" role="status">{notice}</p>}
       <div className="stage idle"><div className="actor king"><p className="bubble">{name} 말씀 기다리는 중…</p><Character kind={group.slug} mood="shy" color="#8fdca6" /></div></div>

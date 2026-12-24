@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: Props) {
         <p className="lead">찾는 주인: <b>{LINES[best.key].owner}</b></p>
         <div className="actions">
           <a className="go" href={shoppingUrl(product.name)} target="_blank" rel="noreferrer">가격 보러 가기</a>
-          <PickButton g={group.slug} id={product.id} w={encodeWeights(keys, { [best.key]: 2 })} rank={ranks[0].rank} />
+          <PickButton g={group.slug} id={product.id} w={encodeWeights(keys, { [best.key]: 2 })} rank={ranks[0].rank} week={weekStart} name={product.name} />
           <Link href={situationPath(group.slug, best.key)}>‘{best.label}’ 순위 보기</Link>
         </div>
 
