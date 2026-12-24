@@ -2,12 +2,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { WHO } from "@/lib/family.mjs";
-import { readDeals, type MyDeal } from "./deal-store";
+import { LIST as DEALS, readDeals, type MyDeal } from "./deal-store";
 
 // 이 브라우저에서 보낸 질문. 화면을 닫았다가 와도 답을 찾을 수 있게 한다.
 export interface Mine { id: string; who: keyof typeof WHO; name: string }
 const KEY = "only-first:rooms";
 const MAX = 5;
+const LISTS = [KEY, DEALS];
 
 export function readMine(): Mine[] {
   try {
@@ -22,6 +23,7 @@ export function remember(r: Mine) {
 export function MyRooms() {
   const [list, setList] = useState<(Mine & { done: boolean })[]>([]);
   const [deals, setDeals] = useState<MyDeal[]>([]);
+  const [undo, setUndo] = useState<{ list: typeof list; deals: MyDeal[]; saved: (string | null)[] } | null>(null);
   useEffect(() => {
     let gone = false;
     setDeals(readDeals());
@@ -33,15 +35,34 @@ export function MyRooms() {
           return { ...r, done: res.ok && Boolean((await res.json()).code) };
         } catch { return { ...r, done: false }; }
       }));
-      if (!gone) setList(found.filter((r) => r !== null));
+      const kept = new Set(readMine().map((r) => r.id)); // 확인하는 사이에 지운 것은 다시 띄우지 않는다
+      if (!gone) setList(found.filter((r) => r !== null).filter((r) => kept.has(r.id)));
     })();
     return () => { gone = true; };
   }, []);
-  if (!list.length && !deals.length) return null;
+  // 이 브라우저의 목록에서만 지운다. 부모님께 드린 링크와 받은 답은 그대로라서 바로 되돌릴 수 있다.
+  const drop = (gone: (id: string) => boolean) => {
+    setUndo({ list, deals, saved: LISTS.map((k) => localStorage.getItem(k)) });
+    for (const k of LISTS) try { localStorage.setItem(k, JSON.stringify((JSON.parse(localStorage.getItem(k) || "[]") as { id: string }[]).filter((x) => !gone(x.id)))); } catch { /* 저장이 막히면 화면에서만 지운다 */ }
+    setList(list.filter((r) => !gone(r.id)));
+    setDeals(deals.filter((d) => !gone(d.id)));
+  };
+  const back = () => {
+    if (!undo) return;
+    LISTS.forEach((k, i) => { const v = undo.saved[i]; try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* 위와 같음 */ } });
+    setList(undo.list);
+    setDeals(undo.deals);
+    setUndo(null);
+  };
+  const count = list.length + deals.length;
+  if (!count && !undo) return null;
+  const x = (id: string, label: string) => <button type="button" className="drop" aria-label={`${label} 목록에서 지우기`} onClick={() => drop((v) => v === id)}>지우기</button>;
   return (
     <section className="mine" aria-label="여쭤본 것">
-      {list.map((r) => <Link key={r.id} href={`/room/${r.id}`} className={r.done ? "done" : ""}><span>{WHO[r.who]} {r.name}</span><b>{r.done ? "답 왔어요! 보기" : "답 기다리는 중"}</b></Link>)}
-      {deals.map((d) => <Link key={d.id} href={`/deal/${d.id}`}><span>{WHO[d.who]} {d.name}</span><b>같이 정하는 중</b></Link>)}
+      {count > 0 && <div className="mine-top"><h2>여쭤본 것 {count}개</h2><button type="button" className="textlink" onClick={() => drop(() => true)}>전부 지우기</button></div>}
+      {list.map((r) => <div key={r.id} className="mine-row"><Link href={`/room/${r.id}`} className={r.done ? "done" : ""}><span>{WHO[r.who]} {r.name}</span><b>{r.done ? "답 왔어요! 보기" : "답 기다리는 중"}</b></Link>{x(r.id, `${WHO[r.who]} ${r.name}`)}</div>)}
+      {deals.map((d) => <div key={d.id} className="mine-row"><Link href={`/deal/${d.id}`}><span>{WHO[d.who]} {d.name}</span><b>같이 정하는 중</b></Link>{x(d.id, `${WHO[d.who]} ${d.name}, 같이 정하는 중`)}</div>)}
+      {undo && <p className="mine-undo" role="status">목록에서 지웠어요. 보낸 링크는 그대로 열려요. <button type="button" className="textlink" onClick={back}>되돌리기</button></p>}
     </section>
   );
 }

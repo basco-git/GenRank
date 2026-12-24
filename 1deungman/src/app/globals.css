@@ -287,3 +287,10 @@ body:has(.ask-page){background:#fff6c4}
 .bar .home,.bar nav a{white-space:nowrap}
 @media(max-width:420px){.bar{gap:6px}.bar .home{font-size:13px}.bar nav{gap:8px;font-size:12.5px}}
 @media(max-width:374px){.bar{padding-inline:10px}.bar .home{font-size:12px}.bar nav{gap:7px;font-size:12px}}
+
+/* 여쭤본 것 목록 지우기 */
+.mine{padding-top:8px}
+.mine-top{display:flex;justify-content:space-between;align-items:center}.mine-top h2{font-size:17px}
+.mine-top .textlink,.mine-undo .textlink{min-height:44px}
+.mine-row{display:flex;gap:6px}.mine-row a{flex:1;min-width:0}
+.drop{flex:none;background:none;border:2px solid var(--ink);border-radius:4px;padding:0 10px;min-height:48px;font-size:14px;font-weight:700}
