@@ -13,6 +13,8 @@ export const GROUPS = [
   { key: "products-electronics-tvs", name: "TV" },
   { key: "products-electronics-computers", name: "노트북" },
   { key: "products-electronics-audio", name: "이어폰" },
+  { key: "products-electronics-phones", name: "휴대폰" },
+  { key: "products-home-bidets", name: "비데" },
 ];
 
 const BASE = "https://www.genrank.com/api/v2";
