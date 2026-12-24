@@ -14,7 +14,7 @@ const WRIST = "home-vacuums-best-cordless-stick-2";
 const example = upsets.find((u) => u.situation.key === WRIST)!;
 const quote = example.winner.why[WRIST]?.at(-1);
 const exampleCode = example.group.situations.map((s) => (s.key === WRIST ? 2 : 0)).join("");
-const asked = upsets.filter((u) => Object.hasOwn(ASK, u.group.slug));
+const asked = upsets.filter((u) => Object.hasOwn(ASK, u.group.slug) && Object.hasOwn(ASK[u.group.slug as keyof typeof ASK].says, u.situation.key));
 const fallen = asked.filter((u) => u.winner.id !== u.favorite.id).length;
 
 export default function Home() {

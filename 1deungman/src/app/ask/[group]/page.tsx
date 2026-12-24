@@ -17,7 +17,7 @@ async function load({ params, searchParams }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { group, slug, who } = await load(props);
   const title = `${WHO[who]}, ${group.name} 고르기 전에 하나만요`;
-  const description = `${ASK[slug].question} 맞는 말만 눌러서 답장해 주세요.`;
+  const description = `${ASK[slug].question} 맞는 말만 눌러 주세요.`;
   const images = [`/og?ask=${slug}&who=${who}`];
   return { title, description, alternates: { canonical: `/ask/${slug}` }, openGraph: { title, description, images }, twitter: { card: "summary_large_image", title, description, images } };
 }

@@ -1,6 +1,6 @@
 {
  "weekStart": "2026-12-20",
- "generatedAt": "2026-12-23T14:38:23.644Z",
+ "generatedAt": "2026-12-24T03:33:38.970Z",
  "groups": [
   {
    "key": "products-home-vacuums",
@@ -1238,7 +1238,7 @@
      "why": {
       "home-vacuums-best-wet-dry-mop": [
        {
-        "text": "흡입과 물걸레질을 함께 하며, 온수 걸레 세척과 고온 건조를 지원합니다.",
+        "text": "직접 청소하는 대신 로봇에게 맡기고 싶다면 P70 Pro Ultra가 잘 맞아요.",
         "ai": "Naver AI Tab"
        }
       ],
@@ -2766,7 +2766,7 @@
      "why": {
       "home-coffee-machines-best-semi-automatic": [
        {
-        "text": "좋은 머신이라도 성능이 떨어지는 그라인더와 함께 쓰면 결과가 실망스럽기 마련입니다.",
+        "text": "그라인더, PID 온도 제어 등이 내장되어 있어 초보자에게 적합하다는 평가를 받습니다.",
         "ai": "Claude Haiku 5.5"
        },
        {
@@ -2811,26 +2811,31 @@
       ],
       "home-coffee-machines-best-semi-automatic": [
        {
-        "text": "브레빌 밤비노 플러스: 3초 만에 완료되는 빠른 예열과 자동 우유 스티밍 기능을 갖추어 바쁜 아침에도 라떼까지 손쉽게 완성할 수 있는 제품입니다.",
-        "ai": "Google AI Overviews"
+        "text": "빠르게 예열되고, 포타필터를 제대로 사용하며, 샷 양을 조절할 수 있고, 우유를 자동 또는 수동으로 스팀할 수 있습니다.",
+        "ai": "Claude Haiku 5.5"
        },
        {
-        "text": "조작부는 1컵·2컵·스팀 버튼으로 구성돼 있고, 추출량 조절 기능이 있어 원하는 양만큼 뽑기 편합니다.",
-        "ai": "Naver AI Tab"
+        "text": "머신 자체는 작고, 자동 스팀 기능이 있어 카푸치노·라테를 만들기 편합니다.",
+        "ai": "GPT-6 Luna"
        }
       ],
       "espresso-machines-home-baristas-ko": [
        {
-        "text": "홈바리스타 입문자~중급자에게 가장 추천받는 머신 중 하나입니다.",
-        "ai": "Gemini 3.5 Flash-Lite"
+        "text": "예열이 3초 만에 끝나고 PID 온도 제어로 샷의 일관성을 잡으며, 가격은 약 499달러로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
        },
        {
-        "text": "브레빌 밤비노 플러스: 공간을 덜 차지하면서도 밀크 베리에이션용 스팀 활용도가 높아 입문·실속형으로 거론됩니다.",
-        "ai": "Google AI Overviews"
+        "text": "홈바리스타 입문자~중급자에게 가장 추천받는 머신 중 하나입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
        }
       ]
      },
-     "but": []
+     "but": [
+      {
+       "text": "다만 그라인더가 없으므로 별도 구매가 필요합니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
     },
     {
      "id": "필립스-1200-시리즈",
@@ -2916,12 +2921,12 @@
       ],
       "home-coffee-machines-best-semi-automatic": [
        {
-        "text": "가로 폭이 매우 좁고 슬림하여 주방 공간을 거의 차지하지 않습니다.",
-        "ai": "Gemini 3.5 Flash-Lite"
+        "text": "한국 기준 입문 반자동의 대표 모델입니다.",
+        "ai": "Claude Haiku 5.5"
        },
        {
-        "text": "드롱기 데디카 EC685: 15cm의 슬림한 폭으로 좁은 주방에 두기 좋고, 부담 없는 가격으로 에스프레소 추출의 기본기를 익히기 좋은 베스트셀러 입문기입니다.",
-        "ai": "Google AI Overviews"
+        "text": "가로 폭이 매우 좁고 슬림하여 주방 공간을 거의 차지하지 않습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
        }
       ]
      },
@@ -3059,6 +3064,10 @@
      },
      "why": {
       "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "그라인더가 내장되어 있고, 분쇄량 조절과 탬핑을 도와줘서 입문자가 처음부터 준비물을 따로 맞추는 부담이 적습니다.",
+        "ai": "GPT-6 Luna"
+       },
        {
         "text": "원두 분쇄부터 추출까지 한 대에서 하고 싶다면 고려할 만해요.",
         "ai": "Naver AI Tab"
@@ -3720,6 +3729,12 @@
       "budget-coffee-machines-ko": [
        {
         "text": "보아르 모노 반자동(20bar): 9만~10만 원대 가격에 20bar 압력과 스팀 기능을 갖춘 제품으로 여러 목록에 올라 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ],
+      "home-coffee-machines-best-semi-automatic": [
+       {
+        "text": "국내 쿠팡 등에서 많이 팔리는 저가 모델로, 라떼와 아메리카노를 모두 직접 만들어보고 싶은 홈카페 입문자에게 추천됩니다.",
         "ai": "Claude Haiku 5.5"
        }
       ]
@@ -6872,6 +6887,10 @@
        {
         "text": "펫 모드 및 광촉매 탈취 필터: 강아지 특유의 꼬릿한 체취와 배변 냄새를 강력하게 탈취해 줍니다.",
         "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "표준 사용 면적 66㎡(약 20평)이며 G펫 필터와 펫 모드를 갖췄어요.",
+        "ai": "GPT-6 Luna"
        }
       ]
      },
@@ -8439,6 +8458,12 @@
         "text": "휴대성과 화면 크기 균형이 좋은 LG 그램 시리즈는 캠퍼스 생활에 적합하며, 문서 작업이나 분할 화면 사용에 편리합니다.",
         "ai": "Naver AI Briefing"
        }
+      ],
+      "laptops-everyday-productivity-ko": [
+       {
+        "text": "가벼움과 배터리를 중시하는 사람에게 가장 많이 추천되는 모델입니다. 15.6인치에 1.29kg이며 충전기 없이 종일 쓸 수 있다는 평가가 있고, 발열이나 고성능 면에서는 다른 고성능 라인에 비해 뒤처진다는 지적도 있습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
       ]
      },
      "but": []
@@ -9975,10 +10000,6 @@
        {
         "text": "SoundGuys는 측정 시 외부 소음의 체감 크기를 평균 90% 줄였다고 전했습니다.",
         "ai": "Claude Haiku 5.5"
-       },
-       {
-        "text": "Apple AirPods Pro 3: 아이폰 생태계 연동성과 주변음 허용 자연스러움, 노캔 성능을 고루 챙기고 싶을 때 무난합니다.",
-        "ai": "Google AI Overviews"
        }
       ],
       "electronics-audio-best-general-4": [
@@ -10275,14 +10296,7 @@
        "ais": 1
       }
      },
-     "why": {
-      "noise-cancelling-headphones-available-ko": [
-       {
-        "text": "TechRadar는 ANC와 공간 음향 성능을 최우선으로 본다면 이 제품이 최선이라고 했지만, 아이폰 사용자를 전제로 한 평가입니다.",
-        "ai": "Claude Haiku 5.5"
-       }
-      ]
-     },
+     "why": {},
      "but": []
     },
     {
@@ -10478,6 +10492,10 @@
      },
      "why": {
       "electronics-audio-best-general-2": [
+       {
+        "text": "노이즈 캔슬링이 필요하면 이 가격대에서 고를 만합니다. 2만원대 부담 없는 가격에 액티브 노이즈캔슬링(ANC)을 지원하는 가성비 모델입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
        {
         "text": "노이즈 캔슬링 기능이 필요하다면, 2만 원대 후반의 브리츠 MUSEPOP3와 같이 ANC 기능이 탑재된 제품을 고려해 볼 수 있습니다.",
         "ai": "Naver AI Briefing"
@@ -11750,6 +11768,2378 @@
       "headphones-sound-quality-ko": {
        "mentions": 1,
        "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-electronics-phones",
+   "slug": "phone",
+   "name": "휴대폰",
+   "shopping": "휴대폰",
+   "situations": [
+    {
+     "key": "electronics-phones-best-general-4",
+     "label": "효도폰",
+     "need": "쓰기 쉬웠으면",
+     "question": "부모님 쓰시기 좋은 효도폰 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-phones-best-general-3",
+     "label": "카메라",
+     "need": "사진이 잘 나왔으면",
+     "question": "카메라 좋은 스마트폰 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-phones-best-general-5",
+     "label": "접는 폰",
+     "need": "접어서 쓰고 싶으면",
+     "question": "폴더블폰 뭐가 좋아?",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "electronics-phones-best-general-2",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 스마트폰 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "삼성-갤럭시-s26-울트라",
+     "name": "삼성 갤럭시 S26 울트라",
+     "base": 1,
+     "genrank": 1,
+     "link": "삼성-갤럭시-s26-울트라",
+     "s": {
+      "electronics-phones-best-general-3": 1
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 26,
+       "ais": 8
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "줌 기능이 특히 좋습니다. 3배와 5배 망원 렌즈를 따로 갖춰 flexible zoom을 원하는 사용자에게 적합합니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "삼성 갤럭시 S26 울트라여행, 공연, 일상 줌까지 폭넓게 챙기면서 국내 사후지원과 생태계를 중시할 때 무난합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "애플-아이폰-18-프로-맥스",
+     "name": "애플 아이폰 18 프로 맥스",
+     "base": 2,
+     "genrank": 2,
+     "link": "애플-아이폰-18-프로-맥스",
+     "s": {
+      "electronics-phones-best-general-3": 0.4456
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 11,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a37",
+     "name": "삼성 갤럭시 A37",
+     "base": 3,
+     "genrank": 4,
+     "link": "삼성-갤럭시-a37",
+     "s": {
+      "electronics-phones-best-general-4": 1,
+      "electronics-phones-best-general-2": 1
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 11,
+       "ais": 5
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 20,
+       "ais": 8
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "하나만 고르면 갤럭시 A37 5G를 추천해요. 6.7형 큰 화면이라 글씨를 키워 쓰기 좋고, 카톡·전화·사진·영상 같은 일상용으로 무난합니다.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "electronics-phones-best-general-2": [
+       {
+        "text": "약 57만 원 — 갤럭시 A37 5G: 제일 무난한 종합 추천. 5G와 120Hz 화면을 지원하고, 삼성닷컴 혜택가는 568,400원으로 표시돼요.",
+        "ai": "GPT-6 Luna"
+       },
+       {
+        "text": "삼성전자 갤럭시 A37: 삼성페이와 방수·방진 등 실생활 필수 기능을 갖추어 무난하게 쓰기 좋은 보급형 스마트폰입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a17",
+     "name": "삼성 갤럭시 A17",
+     "base": 4,
+     "genrank": 5,
+     "link": "삼성-갤럭시-a17",
+     "s": {
+      "electronics-phones-best-general-4": 0.4749,
+      "electronics-phones-best-general-2": 0.8786
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 7,
+       "ais": 4
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 15,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "애플-아이폰-18-프로",
+     "name": "애플 아이폰 18 프로",
+     "base": 5,
+     "genrank": 6,
+     "link": "iphone-18-pro",
+     "s": {
+      "electronics-phones-best-general-3": 0.4051
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 11,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "사진과 영상을 모두 잘 찍는 올라운더로 가장 많이 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-z-폴드8",
+     "name": "삼성 갤럭시 Z 폴드8",
+     "base": 6,
+     "genrank": 7,
+     "link": "z-폴드8",
+     "s": {
+      "electronics-phones-best-general-3": 0.0111,
+      "electronics-phones-best-general-5": 1
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-5": {
+       "mentions": 21,
+       "ais": 7
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-5": [
+       {
+        "text": "가볍고 강력하며 7년간의 업데이트 지원을 받는다는 점 때문에 대부분 사람에게 가장 안전한 선택으로 평가됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "Z 폴드8 — 큰 화면을 자주 쓸 때: 펼치면 7.6형 화면이라 영상·독서·문서 작업에 유리해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "대신 가격과 크기가 부담될 수 있어요.",
+       "ai": "GPT-6 Luna"
+      },
+      {
+       "text": "아쉬운 점 : 폴드8 울트라와 달리 별도의 망원 카메라가 빠져 있음",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "삼성-갤럭시-z-플립8",
+     "name": "삼성 갤럭시 Z 플립8",
+     "base": 7,
+     "genrank": 8,
+     "link": "갤럭시-z플립8",
+     "s": {
+      "electronics-phones-best-general-3": 0.0124,
+      "electronics-phones-best-general-5": 0.6025
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-5": {
+       "mentions": 17,
+       "ais": 6
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-5": [
+       {
+        "text": "핵심 특징 : 접으면 손바닥만 해지고 무게가 180g으로 가벼워 주머니나 작은 가방에 넣기 편함",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "아쉬운 점: 망원 카메라가 없으며, 국내 모델 기준 엑시노스 2600 칩셋이 탑재되어 고사양 게임에서는 폴드 시리즈보다 성능이 다소 낮음",
+       "ai": "Google AI Overviews"
+      }
+     ]
+    },
+    {
+     "id": "삼성-갤럭시-z-폴드-8-울트라",
+     "name": "삼성 갤럭시 Z 폴드 8 울트라",
+     "base": 8,
+     "genrank": 9,
+     "link": "삼성-갤럭시-z-폴드-8-울트라",
+     "s": {
+      "electronics-phones-best-general-3": 0.0096,
+      "electronics-phones-best-general-5": 0.4965
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-5": {
+       "mentions": 14,
+       "ais": 7
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a17-lte",
+     "name": "삼성 갤럭시 A17 LTE",
+     "base": 9,
+     "genrank": 11,
+     "link": "삼성-갤럭시-a17-lte",
+     "s": {
+      "electronics-phones-best-general-4": 0.3975,
+      "electronics-phones-best-general-2": 0.4673
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "30만 원 안팎 — 갤럭시 A17 LTE: 일상적인 앱·영상·메신저용으로 충분한 실속형. 128GB, 5,000mAh 배터리, AMOLED 화면이고, 삼성닷컴에는 혜택가 30만 원으로 표시돼 있어요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "google-pixel-10a",
+     "name": "Google Pixel 10a",
+     "base": 10,
+     "genrank": 12,
+     "link": "google-pixel-10a-2",
+     "s": {
+      "electronics-phones-best-general-3": 0.1081,
+      "electronics-phones-best-general-2": 0.1542
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": [
+      {
+       "text": "픽셀 10a는 No dedicated telephoto camera라는 단점이 있지만, 예산이 한정된 분에게는 무난한 선택입니다.",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "xiaomi-17-ultra",
+     "name": "Xiaomi 17 Ultra",
+     "base": 11,
+     "genrank": 13,
+     "link": "xiaomi-17-ultra-2",
+     "s": {
+      "electronics-phones-best-general-3": 0.203
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 9,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "애플-아이폰-듀오",
+     "name": "애플 아이폰 듀오",
+     "base": 12,
+     "genrank": 15,
+     "link": "iphone-duo",
+     "s": {
+      "electronics-phones-best-general-3": 0.0102,
+      "electronics-phones-best-general-5": 0.3698
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-5": {
+       "mentions": 11,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a36",
+     "name": "삼성 갤럭시 A36",
+     "base": 13,
+     "genrank": 17,
+     "link": "갤럭시-a36",
+     "s": {
+      "electronics-phones-best-general-4": 0.301,
+      "electronics-phones-best-general-2": 0.283
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 6,
+       "ais": 4
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 7,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "갤럭시 A36 / A37: A36은 가격과 구성이 “딱 중간”이라서 추천이 쉽습니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "큰 화면과 방수·방진을 갖춘 삼성폰을 찾는다면 적합해요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a35-5g",
+     "name": "삼성 갤럭시 A35 5G",
+     "base": 14,
+     "genrank": 19,
+     "link": "삼성-갤럭시-a35-5g",
+     "s": {
+      "electronics-phones-best-general-4": 0.4064,
+      "electronics-phones-best-general-2": 0.1851
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 8,
+       "ais": 4
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "전반적인 성능과 화면 크기, 가격 균형이 가장 잘 잡힌 모델은 삼성전자 갤럭시 A35 5G 자급제 1agma-y0OeCw5NoPy9OMoAk31 이며, 가성비나 물리 버튼 등 사용 패턴에 맞춘 추천 모델은 다음과 같습니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "electronics-phones-best-general-2": [
+       {
+        "text": "갤럭시 A35 5G: 20만 원대의 합리적인 가격대를 갖췄습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a18-lte",
+     "name": "삼성 갤럭시 A18 LTE",
+     "base": 15,
+     "genrank": 20,
+     "link": "갤럭시-a18-lte",
+     "s": {
+      "electronics-phones-best-general-4": 0.4169,
+      "electronics-phones-best-general-2": 0.2287
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 6,
+       "ais": 3
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "조금 더 저렴하게: 갤럭시 A18 LTE — 삼성닷컴에 현재 혜택가 40만 5,700원으로 안내돼 있어요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-s23",
+     "name": "삼성 갤럭시 S23",
+     "base": 16,
+     "genrank": 21,
+     "link": "갤럭시-s23",
+     "s": {
+      "electronics-phones-best-general-4": 0.0955,
+      "electronics-phones-best-general-2": 0.2225
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 8,
+       "ais": 6
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "애플-아이폰-17-프로-맥스",
+     "name": "애플 아이폰 17 프로 맥스",
+     "base": 17,
+     "genrank": 22,
+     "link": "아이폰-17-프로-맥스",
+     "s": {
+      "electronics-phones-best-general-3": 0.2503
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 11,
+       "ais": 6
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "후면 트리플 48MP Fusion 센서와 18MP 전면 카메라 조합으로 사진과 영상 전반의 균형을 잡았습니다 .",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "샤오미-포코-m8-5g",
+     "name": "샤오미 포코 M8 5G",
+     "base": 18,
+     "genrank": 24,
+     "link": "샤오미-포코-m8-5g",
+     "s": {
+      "electronics-phones-best-general-2": 0.4003
+     },
+     "seen": {
+      "electronics-phones-best-general-2": {
+       "mentions": 9,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "사진과 영상을 많이 저장한다면 이 모델이 잘 맞아요. 256GB 저장 공간에 마이크로SD 카드를 추가할 수 있고, 배터리 용량도 5,520mAh로 비교 모델 중 가장 큽니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "oppo-find-x9-ultra",
+     "name": "Oppo Find X9 Ultra",
+     "base": 19,
+     "genrank": 26,
+     "link": "oppo-find-x9-ultra",
+     "s": {
+      "electronics-phones-best-general-3": 0.2049
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 7,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "다만 이 기종들은 국내 정식 출시나 AS가 제한적일 수 있어, 구매 전 지원 여부를 꼭 확인하세요.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "Oppo Find X9 Ultra는 하셀블라드(Hasselblad)와의 협업을 통해 2억 화소 메인 카메라와 최대 20배 광학 줌을 지원합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-폴더2",
+     "name": "삼성 갤럭시 폴더2",
+     "base": 20,
+     "genrank": 27,
+     "link": "samsung-galaxy-folder2",
+     "s": {
+      "electronics-phones-best-general-4": 0.7913
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 10,
+       "ais": 5
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "화면을 터치하는 스마트폰 방식이 답답하거나 어색하신 부모님께 가장 익숙한 물리 키패드(버튼)가 있습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "주요 특징: 직관적인 버튼 조작과 큰 글씨 UI를 제공하면서도 카카오톡 등 필수 앱 사용이 가능합니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "vivo-x300-ultra",
+     "name": "Vivo X300 Ultra",
+     "base": 21,
+     "genrank": 30,
+     "link": "vivo-x300-ultra-2",
+     "s": {
+      "electronics-phones-best-general-3": 0.2036
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "2026년 7월 기준으로는 Vivo X300 Ultra가 자이스(Zeiss) 브랜드 카메라 3개와 2억 화소 메인 카메라를 탑재하고 모듈형 촬영 시스템을 제공하는 것이 특징입니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-s26-fe",
+     "name": "삼성 갤럭시 S26 FE",
+     "base": 22,
+     "genrank": 31,
+     "link": "samsung-galaxy-s26-fe",
+     "s": {
+      "electronics-phones-best-general-4": 0.0828,
+      "electronics-phones-best-general-3": 0.0124,
+      "electronics-phones-best-general-2": 0.2451
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 6,
+       "ais": 4
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "디지털 확대가 아니라 렌즈를 이용해 확대하므로, 멀리 있는 대상을 찍을 때 화질 손실을 줄이는 데 도움이 됩니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a56",
+     "name": "삼성 갤럭시 A56",
+     "base": 23,
+     "genrank": 32,
+     "link": "갤럭시-a56",
+     "s": {
+      "electronics-phones-best-general-4": 0.0922,
+      "electronics-phones-best-general-2": 0.2519
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "갤럭시 A56: 한 가성비 순위 조사에서 1위를 차지했어요.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a16",
+     "name": "삼성 갤럭시 A16",
+     "base": 24,
+     "genrank": 33,
+     "link": "삼성-갤럭시-a16",
+     "s": {
+      "electronics-phones-best-general-4": 0.3355,
+      "electronics-phones-best-general-2": 0.1407
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 6,
+       "ais": 4
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "출고가가 20~30만 원대로 저렴하지만, 성능은 과거에 비해 훨씬 좋아져서 버벅임이 적습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-s24-fe",
+     "name": "삼성 갤럭시 S24 FE",
+     "base": 25,
+     "genrank": 36,
+     "link": "갤럭시-s24-fe",
+     "s": {
+      "electronics-phones-best-general-3": 0.0139,
+      "electronics-phones-best-general-2": 0.2434
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 8,
+       "ais": 5
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "갤럭시 S24 FE: 출시가 대비 50만 원 이상 저렴해지며 플래그십급 성능과 카메라를 싸게 누릴 수 있어요.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "삼성전자 갤럭시 S24 FE: 6.7인치 120Hz 대화면 디스플레이와 플래그십급 성능을 합리적인 가격대에 경험할 수 있는 모델입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-s25-ultra",
+     "name": "삼성 갤럭시 S25 Ultra",
+     "base": 26,
+     "genrank": 37,
+     "link": "삼성-갤럭시-s25-ultra",
+     "s": {
+      "electronics-phones-best-general-4": 0.0804,
+      "electronics-phones-best-general-3": 0.1435
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "electronics-phones-best-general-3": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-s25-fe",
+     "name": "삼성 갤럭시 S25 FE",
+     "base": 27,
+     "genrank": 40,
+     "link": "삼성-갤럭시-s25-fe",
+     "s": {
+      "electronics-phones-best-general-4": 0.2623,
+      "electronics-phones-best-general-3": 0.0161,
+      "electronics-phones-best-general-2": 0.0239
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      },
+      "electronics-phones-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "lg-와인폰",
+     "name": "LG 와인폰",
+     "base": 28,
+     "genrank": 44,
+     "link": "lg-와인폰",
+     "s": {
+      "electronics-phones-best-general-4": 0.4593
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "samsung-galaxy-a25",
+     "name": "Samsung Galaxy A25",
+     "base": 29,
+     "genrank": 45,
+     "link": "samsung-galaxy-a25",
+     "s": {
+      "electronics-phones-best-general-4": 0.1725,
+      "electronics-phones-best-general-2": 0.0869
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "pixel-11-pro-xl",
+     "name": "Pixel 11 Pro XL",
+     "base": 30,
+     "genrank": 46,
+     "link": "pixel-11-pro-xl",
+     "s": {
+      "electronics-phones-best-general-3": 0.0817
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샤오미-포코-x7-프로",
+     "name": "샤오미 포코 X7 프로",
+     "base": 31,
+     "genrank": 47,
+     "link": "샤오미-포코-x7-프로",
+     "s": {
+      "electronics-phones-best-general-2": 0.186
+     },
+     "seen": {
+      "electronics-phones-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "샤오미 포코 X7 프로: 여러 리뷰에서 2026년 가성비폰 1순위로 꼽혔어요. 44만8천원에 디멘시티 8400 울트라 프로세서, 6,000mAh 배터리, 90W 충전, IP68 방수까지 갖추고 있어 가격 대비 스펙이 압도적이다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "애플-아이폰-17-프로",
+     "name": "애플 아이폰 17 프로",
+     "base": 32,
+     "genrank": 50,
+     "link": "iphone-17-pro",
+     "s": {
+      "electronics-phones-best-general-3": 0.1669
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "스마트폰 동영상 촬영 성능과 안정성, 오디오 품질에 있어서는 타의 추종을 불허합니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       },
+       {
+        "text": "Apple iPhone 17 Pro는 4,800만 화소 트리플 카메라를 탑재하고 A19 Pro 칩의 Photonic Engine 이미지 처리 기능을 활용합니다.",
+        "ai": "Naver AI Briefing"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "구글-픽셀-10-pro",
+     "name": "구글 픽셀 10 Pro",
+     "base": 33,
+     "genrank": 57,
+     "link": "구글-픽셀-10-pro",
+     "s": {
+      "electronics-phones-best-general-3": 0.1006
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 7,
+       "ais": 5
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-와이드9",
+     "name": "삼성 갤럭시 와이드9",
+     "base": 34,
+     "genrank": 58,
+     "link": "갤럭시-와이드9",
+     "s": {
+      "electronics-phones-best-general-2": 0.1917
+     },
+     "seen": {
+      "electronics-phones-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "pixel-11-pro-fold",
+     "name": "Pixel 11 Pro Fold",
+     "base": 35,
+     "genrank": 64,
+     "link": "pixel-11-pro-fold",
+     "s": {
+      "electronics-phones-best-general-5": 0.1048
+     },
+     "seen": {
+      "electronics-phones-best-general-5": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-5": [
+       {
+        "text": "완전한 IP68 방수방진 인증과 개선된 힌지 구조를 갖춰 먼지와 습기에 강한 폴더블로 꼽힙니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-점프3-128gb-공기계",
+     "name": "삼성 갤럭시 점프3 128GB 공기계",
+     "base": 36,
+     "genrank": 75,
+     "link": "삼성-갤럭시-점프3-128gb-공기계",
+     "s": {
+      "electronics-phones-best-general-4": 0.0363,
+      "electronics-phones-best-general-2": 0.1299
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "samsung-galaxy-a14",
+     "name": "Samsung Galaxy A14",
+     "base": 37,
+     "genrank": 77,
+     "link": "samsung-galaxy-a14",
+     "s": {
+      "electronics-phones-best-general-4": 0.1978
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "모토로라-레이저-2026",
+     "name": "모토로라 레이저 (2026)",
+     "base": 38,
+     "genrank": 79,
+     "link": "모토로라-레이저-2026",
+     "s": {
+      "electronics-phones-best-general-5": 0.1138
+     },
+     "seen": {
+      "electronics-phones-best-general-5": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "스타일폴더2",
+     "name": "스타일폴더2",
+     "base": 39,
+     "genrank": 81,
+     "link": "스타일폴더2",
+     "s": {
+      "electronics-phones-best-general-4": 0.2038
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "터치폰이 낯설고 버튼이 편하시면: 스타일폴더2 같은 물리 키패드형도 고려해 보세요.",
+        "ai": "GPT-6 Luna"
+       },
+       {
+        "text": "큰 화면과 5G를 지원하며, 검색된 자급제 가격은 29만 9천 원입니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-버디4-효도폰",
+     "name": "삼성 갤럭시 버디4 효도폰",
+     "base": 40,
+     "genrank": 86,
+     "link": "삼성-갤럭시-버디4-효도폰",
+     "s": {
+      "electronics-phones-best-general-4": 0.1894
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-4": [
+       {
+        "text": "시니어 전용 설계라 화면 구성이 전화·문자 중심의 단순 UI입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "google-pixel-10",
+     "name": "Google Pixel 10",
+     "base": 41,
+     "genrank": 87,
+     "link": "google-pixel-10-2",
+     "s": {
+      "electronics-phones-best-general-3": 0.0696
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-3": [
+       {
+        "text": "어두운 곳에서 찍는 능력이 좋아 야간 촬영을 자주 하신다면 적합합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "motorola-moto-g-power-2026",
+     "name": "Motorola Moto G Power (2026)",
+     "base": 42,
+     "genrank": 91,
+     "link": "motorola-moto-g-power-2026",
+     "s": {
+      "electronics-phones-best-general-2": 0.106
+     },
+     "seen": {
+      "electronics-phones-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {
+      "electronics-phones-best-general-2": [
+       {
+        "text": "주로 게임을 하는지, 사진을 많이 찍는지, 배터리 지속 시간이 중요한지에 따라 추천이 달라져요.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "google-pixel-10-pro-xl",
+     "name": "Google Pixel 10 Pro XL",
+     "base": 43,
+     "genrank": 94,
+     "link": "google-pixel-10-pro-xl-2",
+     "s": {
+      "electronics-phones-best-general-3": 0.0647
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 4,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성-갤럭시-a55",
+     "name": "삼성 갤럭시 A55",
+     "base": 44,
+     "genrank": null,
+     "link": "a55",
+     "s": {
+      "electronics-phones-best-general-4": 0.0966,
+      "electronics-phones-best-general-2": 0.1421
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "electronics-phones-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "모토로라-레이저-울트라-2026",
+     "name": "모토로라 레이저 울트라 (2026)",
+     "base": 45,
+     "genrank": null,
+     "link": "모토로라-razr-ultra-2026",
+     "s": {
+      "electronics-phones-best-general-5": 0.1266
+     },
+     "seen": {
+      "electronics-phones-best-general-5": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "삼성전자-갤럭시-a16-lte",
+     "name": "삼성전자 갤럭시 A16 LTE",
+     "base": 46,
+     "genrank": null,
+     "link": "삼성전자-갤럭시-a16-lte",
+     "s": {
+      "electronics-phones-best-general-4": 0.1783
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "samsung-galaxy-a23",
+     "name": "Samsung Galaxy A23",
+     "base": 47,
+     "genrank": null,
+     "link": "samsung-galaxy-a23",
+     "s": {
+      "electronics-phones-best-general-4": 0.1411
+     },
+     "seen": {
+      "electronics-phones-best-general-4": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "샤오미-17t-라이카",
+     "name": "샤오미 17T 라이카",
+     "base": 48,
+     "genrank": null,
+     "link": "샤오미-17t-라이카",
+     "s": {
+      "electronics-phones-best-general-3": 0.0333
+     },
+     "seen": {
+      "electronics-phones-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "아이폰-se3",
+     "name": "아이폰 SE3",
+     "base": 49,
+     "genrank": null,
+     "link": "아이폰-se3",
+     "s": {
+      "electronics-phones-best-general-2": 0.0568
+     },
+     "seen": {
+      "electronics-phones-best-general-2": {
+       "mentions": 4,
+       "ais": 4
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "nothing-phone-4a",
+     "name": "Nothing Phone (4a)",
+     "base": 50,
+     "genrank": null,
+     "link": "nothing-phone-4a-2",
+     "s": {
+      "electronics-phones-best-general-2": 0.0542
+     },
+     "seen": {
+      "electronics-phones-best-general-2": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    }
+   ]
+  },
+  {
+   "key": "products-home-bidets",
+   "slug": "bidet",
+   "name": "비데",
+   "shopping": "비데",
+   "situations": [
+    {
+     "key": "home-bidets-best-general-2",
+     "label": "노즐 살균",
+     "need": "깨끗한 게 먼저면",
+     "question": "노즐 살균 잘 되는 비데 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-bidets-best-general-3",
+     "label": "직접 설치",
+     "need": "사람 안 부르고 달려면",
+     "question": "혼자 설치하기 쉬운 비데 추천해 줘",
+     "answers": 26,
+     "ais": 8
+    },
+    {
+     "key": "home-bidets-transactional-general",
+     "label": "가성비",
+     "need": "돈은 아끼고 싶으면",
+     "question": "가성비 좋은 비데 뭐 있어?",
+     "answers": 26,
+     "ais": 8
+    }
+   ],
+   "products": [
+    {
+     "id": "블루밍-안심세척-방수비데",
+     "name": "블루밍 안심세척 방수비데",
+     "base": 1,
+     "genrank": 1,
+     "link": "블루밍-안심세척-방수비데",
+     "s": {
+      "home-bidets-best-general-3": 0.8351,
+      "home-bidets-transactional-general": 1
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 10,
+       "ais": 5
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 17,
+       "ais": 7
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "안심세척 기능이 있고 고객 직접설치를 지원합니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "필터 없이 사용할 수 있는 중형 비데예요.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-bidets-transactional-general": [
+       {
+        "text": "블루밍 안심세척 방수비데 IPX500A PLUS: 안심세척과 방수 기능을 갖추고 로켓배송 자가설치가 가능해서 자주 추천됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "블루밍 안심세척 방수비데 IPX500A PLUS: 15만 원 안팎의 방수형 선택지로 커뮤니티·후기에서 자주 오르내립니다.",
+        "ai": "Google AI Overviews"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "노비타-bd-h530e0",
+     "name": "노비타 BD-H530E0",
+     "base": 2,
+     "genrank": 2,
+     "link": "노비타-bd-h530e0",
+     "s": {
+      "home-bidets-best-general-2": 0.8428,
+      "home-bidets-best-general-3": 0.1591,
+      "home-bidets-transactional-general": 0.3024
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 7,
+       "ais": 4
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 5,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "오늘비데-wsb-210",
+     "name": "오늘비데 WSB-210",
+     "base": 3,
+     "genrank": 4,
+     "link": "오늘비데-wsb-210",
+     "s": {
+      "home-bidets-best-general-3": 0.7669,
+      "home-bidets-transactional-general": 0.6832
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 7,
+       "ais": 3
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 11,
+       "ais": 5
+      }
+     },
+     "why": {
+      "home-bidets-transactional-general": [
+       {
+        "text": "오늘비데 WSB-210: 10만 원대 초반의 합리적인 가격이 강점이고, 필터가 필요 없는 방수 모델입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "스테인리스 노즐과 자동 노즐 세척 기능을 갖췄지만, 구매 전 설치비가 별도라는 점을 확인하는 편이 좋아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "노비타-콤팩트-비데-bd-n330t",
+     "name": "노비타 콤팩트 비데 BD-N330T",
+     "base": 4,
+     "genrank": 5,
+     "link": "노비타-콤팩트-비데-bd-n330t",
+     "s": {
+      "home-bidets-best-general-3": 0.2324,
+      "home-bidets-transactional-general": 0.5358
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 6,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "노비타 BD-N330T: 기본 세정·온수·온풍·변좌 온도 조절 등 핵심 기능 위주의 스탠다드한 모델로, 조작이 직관적입니다.",
+        "ai": "Google AI Overviews"
+       }
+      ],
+      "home-bidets-transactional-general": [
+       {
+        "text": "노비타 BD-N330T: 리뷰 사이트에서 직수형 온수 가성비 끝판왕으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "설치까지 맡기고 싶으면 노비타 BD-N330T도 괜찮아요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "이누스-is-27d",
+     "name": "이누스 IS-27D",
+     "base": 5,
+     "genrank": 6,
+     "link": "이누스-is-27d",
+     "s": {
+      "home-bidets-best-general-3": 0.7198,
+      "home-bidets-transactional-general": 0.3193
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-h510e0",
+     "name": "노비타 BD-H510E0",
+     "base": 6,
+     "genrank": 8,
+     "link": "노비타-bd-h510e0",
+     "s": {
+      "home-bidets-best-general-2": 0.4528,
+      "home-bidets-best-general-3": 0.5281
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 5,
+       "ais": 4
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "쿠쿠-인스퓨어-트리플케어8",
+     "name": "쿠쿠 인스퓨어 트리플케어8",
+     "base": 7,
+     "genrank": 9,
+     "link": "쿠쿠-인스퓨어-트리플케어8",
+     "s": {
+      "home-bidets-best-general-2": 1,
+      "home-bidets-transactional-general": 0.0282
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 6,
+       "ais": 4
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-best-general-2": [
+       {
+        "text": "전해수로 내부 통로와 노즐, 도기를 자동 살균하고, 노즐은 100도 스팀으로 한 번 더 살균하는 방식입니다.",
+        "ai": "Claude Haiku 5.5"
+       },
+       {
+        "text": "위생과 강력한 방수 성능에 초점을 맞춘 프리미엄 직수 비데입니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-룰루-더매너-비데-bas50-a",
+     "name": "코웨이 룰루 더매너 비데 BAS50-A",
+     "base": 8,
+     "genrank": 10,
+     "link": "코웨이-룰루-더매너-비데-bas50-a",
+     "s": {
+      "home-bidets-best-general-2": 0.8325
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 5,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-bidets-best-general-2": [
+       {
+        "text": "노즐 살균을 가장 중요하게 본다면 코웨이 룰루 더매너 비데(BAS50-A)를 우선 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "이누스-ist-n820",
+     "name": "이누스 IST-N820",
+     "base": 9,
+     "genrank": 11,
+     "link": "이누스-ist-n820",
+     "s": {
+      "home-bidets-best-general-3": 0.6507,
+      "home-bidets-transactional-general": 0.2409
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 4,
+       "ais": 3
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-n443",
+     "name": "노비타 BD-N443",
+     "base": 10,
+     "genrank": 12,
+     "link": "노비타-bd-n443",
+     "s": {
+      "home-bidets-best-general-3": 0.4034,
+      "home-bidets-transactional-general": 0.1895
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 5,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": [
+      {
+       "text": "순간온수 직수형: 물을 미리 데워두는 방식이 아니라 쓸 때 바로 데워 쓰는 방식이라 위생적이고 전기세 절감에도 유리합니다.",
+       "ai": "Gemini 3.5 Flash-Lite"
+      }
+     ]
+    },
+    {
+     "id": "쿠쿠-cbt-p1031rw",
+     "name": "쿠쿠 CBT-P1031RW",
+     "base": 11,
+     "genrank": 13,
+     "link": "쿠쿠-cbt-p1031rw",
+     "s": {
+      "home-bidets-best-general-3": 0.9868,
+      "home-bidets-transactional-general": 0.1856
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "혼자 설치할 거라면 쿠쿠 인스퓨어 슈퍼슬림 리모컨 비데 CBT‑P1031RW를 먼저 추천해요.",
+        "ai": "GPT-6 Luna"
+       }
+      ],
+      "home-bidets-transactional-general": [
+       {
+        "text": "슬림한 디자인: 두께가 매우 얇게 나온 슈퍼 슬림 디자인으로 인테리어 효과가 좋습니다.",
+        "ai": "Gemini 3.5 Flash-Lite"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "노비타-bd-h710h0",
+     "name": "노비타 BD-H710H0",
+     "base": 12,
+     "genrank": 14,
+     "link": "노비타-bd-h710h0",
+     "s": {
+      "home-bidets-best-general-2": 0.538,
+      "home-bidets-transactional-general": 0.0218
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 5,
+       "ais": 4
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "코나에코홈-cona-3000n",
+     "name": "코나에코홈 CONA-3000N",
+     "base": 13,
+     "genrank": 16,
+     "link": "코나에코홈-cona-3000n",
+     "s": {
+      "home-bidets-best-general-3": 1
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "가성비 우선: 코나에코홈 CONA-3000N. 2026년 9월 쿠팡 기준 10만 원대 초반이며, IPX8 방수와 직수식 구조에 자가설치를 전제로 한 제품으로 소개됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "이누스-in-1200t-plus",
+     "name": "이누스 IN-1200T PLUS",
+     "base": 14,
+     "genrank": 17,
+     "link": "이누스-in-1200t-plus",
+     "s": {
+      "home-bidets-best-general-2": 0.0719,
+      "home-bidets-best-general-3": 0.1053,
+      "home-bidets-transactional-general": 0.1436
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-ths8-010ra",
+     "name": "노비타 BD-THS8-010RA",
+     "base": 15,
+     "genrank": 18,
+     "link": "노비타-bd-ths8-010ra",
+     "s": {
+      "home-bidets-best-general-2": 0.7915
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "블루밍-ipx-x633sa-plus",
+     "name": "블루밍 IPX-X633SA PLUS",
+     "base": 16,
+     "genrank": 19,
+     "link": "블루밍-ipx-x633sa-plus",
+     "s": {
+      "home-bidets-best-general-2": 0.4472,
+      "home-bidets-transactional-general": 0.0253
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 5,
+       "ais": 3
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-best-general-2": [
+       {
+        "text": "노즐과 유로 살균에 셀프 노즐 교체까지 가능해서, 살균만 믿기 불안한 분에게 맞습니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코웨이-더블케어-bas37-c",
+     "name": "코웨이 더블케어 BAS37-C",
+     "base": 17,
+     "genrank": 20,
+     "link": "코웨이-더블케어-bas37-c",
+     "s": {
+      "home-bidets-best-general-2": 0.5797
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "코웨이-더블케어2",
+     "name": "코웨이 더블케어2",
+     "base": 18,
+     "genrank": 21,
+     "link": "코웨이-더블케어2",
+     "s": {
+      "home-bidets-best-general-2": 0.459
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-h782f1",
+     "name": "노비타 BD-H782F1",
+     "base": 19,
+     "genrank": 24,
+     "link": "bd-h782f1",
+     "s": {
+      "home-bidets-best-general-2": 0.1211,
+      "home-bidets-best-general-3": 0.1328
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "대림바스-dds-s220an",
+     "name": "대림바스 DDS-S220AN",
+     "base": 20,
+     "genrank": 27,
+     "link": "대림바스-dds-s220an",
+     "s": {
+      "home-bidets-best-general-2": 0.1499,
+      "home-bidets-best-general-3": 0.0592,
+      "home-bidets-transactional-general": 0.1492
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "스마트비데-bl-1000",
+     "name": "스마트비데 BL-1000",
+     "base": 21,
+     "genrank": 29,
+     "link": "스마트비데-bl-1000",
+     "s": {
+      "home-bidets-best-general-3": 0.0526,
+      "home-bidets-transactional-general": 0.1596
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-transactional-general": [
+       {
+        "text": "스테인리스 노즐과 자동 노즐 세척 기능을 갖췄고, 연속온수와 온열시트도 지원합니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "대림바스-dds-s160a",
+     "name": "대림바스 DDS-S160A",
+     "base": 22,
+     "genrank": 33,
+     "link": "대림바스-dds-s160a",
+     "s": {
+      "home-bidets-best-general-2": 0.0981,
+      "home-bidets-best-general-3": 0.2153
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "망고비데-mb-1704sc",
+     "name": "망고비데 MB-1704SC",
+     "base": 23,
+     "genrank": 35,
+     "link": "망고비데-mb-1704sc",
+     "s": {
+      "home-bidets-best-general-3": 0.1718,
+      "home-bidets-transactional-general": 0.2657
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 3,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 6,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "플라스틱 노즐과 순간 온수 기능을 갖췄고, 판매 페이지에는 자가설치로 안내돼 있습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ],
+      "home-bidets-transactional-general": [
+       {
+        "text": "순간온수와 마사지 기능을 원한다면 이 제품이 잘 맞아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "노비타-bd-h730h0",
+     "name": "노비타 BD-H730H0",
+     "base": 24,
+     "genrank": 36,
+     "link": "노비타-bd-h730h0",
+     "s": {
+      "home-bidets-best-general-2": 0.2521,
+      "home-bidets-transactional-general": 0.0837
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 2,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "보헨-st-1300",
+     "name": "보헨 ST-1300",
+     "base": 25,
+     "genrank": 37,
+     "link": "보헨-st-1300",
+     "s": {
+      "home-bidets-best-general-3": 0.274,
+      "home-bidets-transactional-general": 0.0436
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "방문설치 모델을 고르는 것도 방법입니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": [
+      {
+       "text": "보헨 ST-1300은 IPX8 방수에 기사 방문 설치가 포함되어 있어, 변기 조건을 스스로 판단하기 어렵거나 부모님 댁에 놓을 때 실수를 줄여준다는 설명이 있습니다 (IPX8 방수에 기사 방문 설치가 묶여 있어, 변기 조건을 스스로 판단하기 어려운 분이나 부모님 댁에 놓아드릴 때 실수를 줄여줍니다.).",
+       "ai": "Claude Haiku 5.5"
+      }
+     ]
+    },
+    {
+     "id": "대림바스-dds-s1350a",
+     "name": "대림바스 DDS-S1350A",
+     "base": 26,
+     "genrank": 38,
+     "link": "대림바스-dds-s1350a",
+     "s": {
+      "home-bidets-best-general-3": 0.4321
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 3,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "이누스-is-320",
+     "name": "이누스 IS-320",
+     "base": 27,
+     "genrank": 39,
+     "link": "이누스-is-320",
+     "s": {
+      "home-bidets-best-general-3": 0.051,
+      "home-bidets-transactional-general": 0.1401
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-ecs3-01sb",
+     "name": "노비타 BD-ECS3-01SB",
+     "base": 28,
+     "genrank": 43,
+     "link": "노비타-bd-ecs3-01sb",
+     "s": {
+      "home-bidets-best-general-3": 0.142,
+      "home-bidets-transactional-general": 0.1237
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 3,
+       "ais": 3
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "이 조건이 맞으면 셀프 설치가 합리적이라는 설명이 있습니다 (변기 볼트 구멍 간격이 14~16cm이고 화장실에 콘센트가 있으면 셀프 설치가 됩니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "블루밍-직수-방수-살균-비데-ipx-x623sa-plus",
+     "name": "블루밍 직수 방수 살균 비데 IPX-X623SA PLUS",
+     "base": 29,
+     "genrank": 44,
+     "link": "블루밍-직수-방수-살균-비데-ipx-x623sa-plus",
+     "s": {
+      "home-bidets-best-general-2": 0.0959,
+      "home-bidets-best-general-3": 0.1053,
+      "home-bidets-transactional-general": 0.0415
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "블루밍-필터없는-터치-리모콘-방수비데-ipx-rx700a",
+     "name": "블루밍 필터없는 터치 리모콘 방수비데 IPX-RX700A",
+     "base": 30,
+     "genrank": 56,
+     "link": "블루밍-필터없는-터치-리모콘-방수비데-ipx-rx700a",
+     "s": {
+      "home-bidets-transactional-general": 0.1347
+     },
+     "seen": {
+      "home-bidets-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {
+      "home-bidets-transactional-general": [
+       {
+        "text": "블루밍 올터치 리모컨 방수비데 IPX-RX700A: 벽면에 붙이는 리모컨이 있어 조작이 편합니다.",
+        "ai": "Claude Haiku 5.5"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "블루밍-ipx-rx733spa",
+     "name": "블루밍 IPX-RX733SPA",
+     "base": 31,
+     "genrank": 58,
+     "link": "블루밍-ipx-rx733spa",
+     "s": {
+      "home-bidets-best-general-2": 0.2718
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 4,
+       "ais": 3
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-ae10n",
+     "name": "노비타 BD-AE10N",
+     "base": 32,
+     "genrank": 60,
+     "link": "노비타-bd-ae10n",
+     "s": {
+      "home-bidets-best-general-3": 0.2483,
+      "home-bidets-transactional-general": 0.0194
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 2
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-ehs8-010ra",
+     "name": "노비타 BD-EHS8-010RA",
+     "base": 33,
+     "genrank": 63,
+     "link": "노비타-bd-ehs8-010ra",
+     "s": {
+      "home-bidets-best-general-2": 0.2421
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 4,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-best-general-2": [
+       {
+        "text": "자외선 노즐 살균을 내세운 제품이에요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "블루밍-medi-9r",
+     "name": "블루밍 MEDI-9R",
+     "base": 34,
+     "genrank": 67,
+     "link": "블루밍-medi-9r",
+     "s": {
+      "home-bidets-best-general-2": 0.1982
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 4,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "망고-mb-1814sc",
+     "name": "망고 MB-1814SC",
+     "base": 35,
+     "genrank": 71,
+     "link": "망고-mb-1814sc",
+     "s": {
+      "home-bidets-best-general-3": 0.0592,
+      "home-bidets-transactional-general": 0.0537
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 2,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-transactional-general": [
+       {
+        "text": "건조 기능과 순간온수를 함께 원한다면 이 제품이 잘 맞아요.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "코나에코홈-cb-1200",
+     "name": "코나에코홈 CB-1200",
+     "base": 36,
+     "genrank": 88,
+     "link": "코나에코홈-cb-1200",
+     "s": {
+      "home-bidets-best-general-3": 0.0724,
+      "home-bidets-transactional-general": 0.0225
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 2,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {
+      "home-bidets-best-general-3": [
+       {
+        "text": "필터 없이 사용할 수 있고, 순간 온수와 온열 시트 기능을 갖췄습니다.",
+        "ai": "Naver AI Tab"
+       }
+      ]
+     },
+     "but": []
+    },
+    {
+     "id": "이누스-ss-365",
+     "name": "이누스 SS-365",
+     "base": 37,
+     "genrank": 91,
+     "link": "이누스-ss-365",
+     "s": {
+      "home-bidets-best-general-2": 0.0959
+     },
+     "seen": {
+      "home-bidets-best-general-2": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 1,
+       "ais": 1
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "이누스-프리미엄-plus-직수비데-in-310t-plus",
+     "name": "이누스 프리미엄 PLUS 직수비데 IN-310T PLUS",
+     "base": 38,
+     "genrank": 98,
+     "link": "이누스-프리미엄-plus-직수비데-in-310t-plus",
+     "s": {
+      "home-bidets-transactional-general": 0.0507
+     },
+     "seen": {
+      "home-bidets-transactional-general": {
+       "mentions": 3,
+       "ais": 2
+      }
+     },
+     "why": {},
+     "but": []
+    },
+    {
+     "id": "노비타-bd-n441h",
+     "name": "노비타 BD-N441H",
+     "base": 39,
+     "genrank": null,
+     "link": "노비타-bd-n441h",
+     "s": {
+      "home-bidets-best-general-3": 0.0375,
+      "home-bidets-transactional-general": 0.0207
+     },
+     "seen": {
+      "home-bidets-best-general-3": {
+       "mentions": 1,
+       "ais": 1
+      },
+      "home-bidets-transactional-general": {
+       "mentions": 2,
+       "ais": 2
       }
      },
      "why": {},

@@ -13,7 +13,7 @@ export function GET(req: Request) {
   const ask = findGroup(q.get("ask") || "");
   if (ask && Object.hasOwn(ASK, ask.slug)) {
     kicker = `${WHO[whoOf(q.get("who")) as keyof typeof WHO]}, ${ask.name} 고르기 전에 하나만요`;
-    big = ASK[ask.slug as keyof typeof ASK].question; small = "맞는 말만 눌러서 답장해 주세요";
+    big = ASK[ask.slug as keyof typeof ASK].question; small = "맞는 말만 눌러 주세요";
   } else if (g && p) {
     const best = situationRanks(g, p)[0];
     kicker = `${g.name} 종합 ${p.base}등`; big = p.name; small = `‘${best.situation.label}’을 물으면 ${best.rank}등`;

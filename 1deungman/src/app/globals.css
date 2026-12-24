@@ -229,3 +229,5 @@ footer p+p{margin-top:6px}
 .ask-words small{font-size:16px;color:var(--dim)}
 .ask-words button{justify-self:start;background:var(--ink);color:#fff;border:0;border-radius:6px;min-height:56px;padding:10px 22px;font-weight:700;font-size:20px}
 .ask-words button:disabled{background:var(--line);color:var(--dim)}
+
+body{overflow-x:clip}

@@ -7,7 +7,7 @@ import { hear } from "@/lib/hear.mjs";
 import { shareLink } from "@/lib/share";
 
 export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typeof ASK; name: string; keys: string[]; who: keyof typeof WHO; call: boolean; room: string | null }) {
-  const ask = ASK[slug] as { question: string; only?: string; says: Record<string, string> };
+  const ask = ASK[slug] as { question: string; example: string; only?: string; says: Record<string, string> };
   const [chosen, setChosen] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [sent, setSent] = useState(false);
@@ -57,7 +57,7 @@ export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typ
       </div>
       <form className="ask-words" onSubmit={(e) => { e.preventDefault(); listen(); }}>
         <label htmlFor="words">여기 없으면 편하게 적어 주세요</label>
-        <textarea id="words" rows={2} maxLength={200} value={words} onChange={(e) => { setWords(e.target.value); setHeard(null); }} placeholder="예: 팔이 아파서 무거운 건 못 들어" />
+        <textarea id="words" rows={2} maxLength={200} value={words} onChange={(e) => { setWords(e.target.value); setHeard(null); }} placeholder={`예: ${ask.example}`} />
         <small>자판의 마이크를 누르면 말로도 돼요. 이 앱은 적은 글을 보내거나 저장하지 않아요.</small>
         <button type="submit" disabled={!words.trim()}>이 말로 고르기</button>
         <p role="status">{heard && (heard.length ? <>이렇게 알아들었어요: <b>{heard.map((k) => `“${ask.says[k]}”`).join(", ")}</b>. 다르면 위에서 고쳐 주세요.</> : "잘 못 알아들었어요. 위에서 비슷한 말을 골라 주시겠어요?")}</p>

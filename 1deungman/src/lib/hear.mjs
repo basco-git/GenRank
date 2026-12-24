@@ -6,7 +6,7 @@ const CHEAP = /비싸(?!도)|값싼|연금|부담\s*(안|없|스럽)|형편|비�
 const TOO_MUCH = /다\s*귀찮|청소(하기|가|는)?\s*(귀찮|싫|하기\s*싫)|알아서\s*(해|하|돌|청소)|로봇|대신\s*(해|청소)|누워|안\s*하고\s*싶|허리|무릎|청소\s*(를|는|도)?\s*(이제\s*)?못|기운\s*(이)?\s*없/;
 // 이 말이 같은 토막에 있으면 그 조건은 필요 없다는 뜻이다.
 const DONT_CARE = /상관\s*(은|이)?\s*없|괜찮|안\s*중요|중요하지\s*않|신경\s*안|문제\s*없|안\s*아프|안\s*아파|멀쩡|튼튼|아직\s*좋|(네|니|너)가\s*(알아서|골라)|너\s*알아서/;
-const NO_NEED = /필요\s*(는|도|가)?\s*없|됐어|됐고|안\s*(먹|마셔|마시|써|쓰|봐|키워|키우)|없어도|싫/;
+const NO_NEED = /필요\s*(는|도|가)?\s*없|됐어|됐고|안\s*(먹|마셔|마시|써|쓰|봐|키워|키우|찍)|없어도|싫/;
 
 // yes: 알아들을 말, wish: "필요 없다"가 붙으면 반대가 되는 바람인지
 const RULES = {
@@ -15,6 +15,7 @@ const RULES = {
     "home-vacuums-best-cordless-stick": { yes: /부스러기|머리카락|흡입|안\s*빨|빨아들|힘\s*(이)?\s*(좋|센|세|없)|먼지가\s*(안|남|그대로)|모래|과자/ },
     "home-vacuums-best-wet-dry-mop": { yes: /걸레|닦|끈적|쩍쩍|끈끈|물청소|얼룩|찐득/ },
     "home-vacuums-best-bed-cleaning": { yes: /이불|침대|침구|매트리스|진드기|베개|재채기|자고\s*(나|일어나)|코가\s*(간지|막)/ },
+    "home-vacuums-transactional-cordless-stick": { yes: /식탁|차\s*(안|에서|에)|자동차|책상|소파|잠깐|틈새|작은\s*거|핸디|한\s*손/ },
     "budget-friendly-vacuum-cleaners-ko": { yes: CHEAP },
     "home-vacuums-best-robot-vacuum": { yes: TOO_MUCH, wish: true },
   },
@@ -42,6 +43,17 @@ const RULES = {
     "home-coffee-machines-transactional-capsule": { yes: /캡슐/ },
     "home-coffee-machines-best-semi-automatic": { yes: /직접\s*(내|뽑)|내가\s*(내|뽑)|배워|배우|에스프레소|바리스타|라떼|카페처럼/, wish: true },
     "budget-coffee-machines-ko": { yes: CHEAP },
+  },
+  phone: {
+    "electronics-phones-best-general-4": { yes: /쉬운|쉽게|쉬웠|간단|단순|복잡|어려|전화만|통화만|글씨|글자|버튼|효도폰|잘\s*안\s*(보|들)|까막눈|모르겠/ },
+    "electronics-phones-best-general-3": { yes: /사진|카메라|손주|손녀|손자|꽃|동영상|찍/, wish: true },
+    "electronics-phones-best-general-5": { yes: /접는|접히|접었|접어|폴더|폴드|플립/, wish: true },
+    "electronics-phones-best-general-2": { yes: CHEAP },
+  },
+  bidet: {
+    "home-bidets-best-general-2": { yes: /깨끗|더러|위생|세균|살균|노즐|곰팡|찝찝|청결|때가?\s*끼/ },
+    "home-bidets-best-general-3": { yes: /설치|내가\s*(달|붙)|직접\s*(달|붙)|기사|사람\s*(이|을)?\s*(오|부르|불러)|누가\s*오/ },
+    "home-bidets-transactional-general": { yes: CHEAP },
   },
 };
 

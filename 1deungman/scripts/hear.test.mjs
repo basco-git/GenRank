@@ -53,6 +53,21 @@ const SAID = {
     ["거실이 커서 하나로 될까", ["거실이 넓어"]],
     ["강아지는 안 키워", []],
   ],
+  phone: [
+    ["전화만 잘 되면 되지 뭐", ["쓰기 쉬운 게 최고야"]],
+    ["글씨가 작아서 안 보여", ["쓰기 쉬운 게 최고야"]],
+    ["손주 사진 많이 찍고 싶어", ["사진이 잘 나왔으면 좋겠어"]],
+    ["사진은 안 찍어", []],
+    ["옛날 폴더폰처럼 접히는 거", ["접는 거 한번 써 보고 싶어"]],
+    ["접는 건 싫고 싼 거", ["비싼 건 싫어"]],
+    ["그냥 전화기지 뭐", []],
+  ],
+  bidet: [
+    ["노즐이 더러울까 봐 찝찝해", ["깨끗한지가 걱정돼"]],
+    ["기사 부르기 번거로워", ["설치하러 누가 오는 건 싫어"]],
+    ["저렴한 거로 달아 줘", ["비싼 건 싫어"]],
+    ["필요 없다니까", []],
+  ],
   coffee: [
     ["씻기 번거로운 건 싫어", ["씻는 게 귀찮아"]],
     ["나는 연하게 큰 컵으로 마셔", ["연하게 많이 마셔"]],
@@ -62,6 +77,9 @@ const SAID = {
 };
 for (const [slug, list] of Object.entries(SAID)) for (const [text, want] of list) test(`${slug}: ${text}`, () => {
   assert.deepEqual(hear(slug, text).map((k) => ASK[slug].says[k]).sort(), [...want].sort());
+});
+test("화면에 보여 주는 예시 문장은 실제로 알아듣는다", () => {
+  for (const [slug, ask] of Object.entries(ASK)) assert.ok(hear(slug, ask.example).length, slug);
 });
 test("이상한 입력에도 멈추지 않고, 보기에 없는 상황은 고르지 않는다", () => {
   for (const bad of [null, 3, "", "ㅋㅋㅋ", "가".repeat(5000)]) assert.deepEqual(hear("vacuum", bad), []);

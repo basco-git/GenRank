@@ -38,4 +38,11 @@ export const LINES: Record<string, Line> = {
   "electronics-audio-best-general-2": { me: "이어폰을 자꾸 잃어버려요", owner: "한쪽씩 잃어버리는 분", shout: "저는 잃어버려도 덜 우십니다." },
   "electronics-audio-best-general-4": { me: "뛰면 이어폰이 먼저 도망가요", owner: "이어폰 주우러 뛰는 분", shout: "뛰세요. 저는 안 도망갑니다." },
   "headphones-sound-quality-ko": { me: "가수 숨소리까지 들을래요", owner: "숨소리에 돈 쓰는 분", shout: "가수가 침 삼키는 소리까지 모십니다." },
+  "electronics-phones-best-general-4": { me: "전화만 잘 되면 돼요", owner: "복잡한 건 딱 질색인 분", shout: "어려운 기능이요? 저도 몰라요. 전화는 잘 됩니다." },
+  "electronics-phones-best-general-3": { me: "사진이 다 흔들려요", owner: "앨범에 손가락만 있는 분", shout: "찍으세요. 손 떨린 건 저만 알겠습니다." },
+  "electronics-phones-best-general-5": { me: "접는 폰 한번 써 보고 싶어요", owner: "뚝 닫으며 전화 끊고 싶은 분", shout: "저는 접을 줄 압니다. 1등 자리는 못 접습니다." },
+  "electronics-phones-best-general-2": { me: "전화기 값이 냉장고 값이에요", owner: "할부가 무서운 분", shout: "비싼 전화도 '여보세요'는 똑같습니다." },
+  "home-bidets-best-general-2": { me: "노즐 속이 의심스러워요", owner: "노즐까지 들여다보는 분", shout: "저부터 씻고 모시겠습니다." },
+  "home-bidets-best-general-3": { me: "화장실에 기사님은 좀…", owner: "화장실은 안 보여 주고 싶은 분", shout: "아무도 안 부르셔도 됩니다. 저만 들이세요." },
+  "home-bidets-transactional-general": { me: "엉덩이에 큰돈은 못 써요", owner: "화장실 예산이 빠듯한 분", shout: "값은 낮아도 물줄기는 당당합니다." },
 };

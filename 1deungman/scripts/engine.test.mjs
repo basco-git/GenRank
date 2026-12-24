@@ -41,6 +41,12 @@ test("다른 제품을 함께 말한 문장은 이유로 쓰지 않는다", () =
   assert.equal(r.get("a").length, 1);
   assert.equal(r.has("b"), false);
 });
+test("제목 바로 아래 줄만 그 제품 설명으로 본다", () => {
+  const map = new Map([["a", aliasesOf("쿠쿠 트리플케어8")]]);
+  const get = (t) => extractEvidence(t, map).get("a")?.length ?? 0;
+  assert.equal(get("**1. 쿠쿠 트리플케어8 비데**\n전해수로 노즐과 도기를 자동으로 살균합니다."), 1);
+  assert.equal(get("**1. 쿠쿠 트리플케어8 비데**\n\n전해수로 노즐과 도기를 자동으로 살균합니다."), 0);
+});
 test("부담을 줄인다는 말은 아쉬운 점이 아니다", () => {
   const map = new Map([["a", aliasesOf("LG전자 코드제로 A5")]]);
   const r = extractEvidence("- LG전자 코드제로 A5: 무게를 줄여 손목 부담을 최소화한 모델입니다.\n  - 비슷한 다른 제품보다 가격이 높은 편입니다.", map).get("a");
