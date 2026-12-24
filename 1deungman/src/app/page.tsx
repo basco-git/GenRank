@@ -16,6 +16,7 @@ const quote = example.winner.why[WRIST]?.at(-1);
 const exampleCode = example.group.situations.map((s) => (s.key === WRIST ? 2 : 0)).join("");
 const asked = upsets.filter((u) => Object.hasOwn(ASK, u.group.slug) && Object.hasOwn(ASK[u.group.slug as keyof typeof ASK].says, u.situation.key));
 const fallen = asked.filter((u) => u.winner.id !== u.favorite.id).length;
+const silent = asked.filter((u) => !u.favorite.seen[u.situation.key]?.mentions).length;
 
 export default function Home() {
   return (
@@ -41,7 +42,7 @@ export default function Home() {
       </section>
       <section className="finding">
         <h2>주인을 찾습니다</h2>
-        <p>부모님 가전 {items.length}종에 상황 {asked.length}개를 물었더니 <b>종합 1등이 {fallen}번 밀려났어요.</b> 그 자리에 올라온 제품들이에요. 측정 주 {weekStart}. 내 것을 고른다면 <Link href="/vacuum">내 조건으로 직접 고르기</Link>.</p>
+        <p>부모님 가전 {items.length}종에 상황 {asked.length}개를 물었더니 <b>종합 1등이 {fallen}번 밀려났어요.</b> 그중 {silent}개 상황에서는 AI 답변에 종합 1등 이름이 한 번도 안 나왔어요. 밀려난 자리에 올라온 제품들이에요. 측정 주 {weekStart}. 내 것을 고른다면 <Link href="/vacuum">내 조건으로 직접 고르기</Link>.</p>
         <UpsetList items={asked} />
       </section>
     </>

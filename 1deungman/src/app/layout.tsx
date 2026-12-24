@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { Black_Han_Sans } from "next/font/google";
 import "./globals.css";
 import { DataFreshness } from "@/components/data-freshness";
-import { PicksLink } from "@/components/picks-link";
+import { TopBar } from "@/components/top-bar";
 import { generatedAt, toppled, upsets, weekStart } from "@/lib/data";
 import { SITE, siteUrl } from "@/lib/site";
 
@@ -23,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" className={display.variable}>
       <body>
-        <header className="bar"><Link href="/" className="home">{SITE}</Link><nav><Link href="/vacuum">내 것 고르기</Link><PicksLink /><Link href="/how">계산 방법</Link></nav></header>
+        <TopBar />
         <main>{children}</main>
         <footer>
           <p>순위는 AI가 얼마나 자주, 앞에서 추천했는지를 뜻해요. 제품 품질이나 판매량 순위가 아니에요. 캐릭터 대사는 저희가 쓴 농담이고, AI 이름이 붙은 문장만 실제 답변이에요.</p>

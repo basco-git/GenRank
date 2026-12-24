@@ -4,10 +4,15 @@ import { useState } from "react";
 import { encodeWeights } from "@/lib/engine.mjs";
 import { ASK, MAX_SAYS, toggleSay, WHO } from "@/lib/family.mjs";
 import { hear } from "@/lib/hear.mjs";
+import type { Group } from "@/lib/data";
 import { shareLink } from "@/lib/share";
+import { Listener } from "./listener";
+import { useLiveGroup } from "./live-group";
+import { ParentResult } from "./parent-result";
 
-export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typeof ASK; name: string; keys: string[]; who: keyof typeof WHO; call: boolean; room: string | null }) {
+export function AskForm({ slug, group: stored, name, keys, who, call, room }: { slug: keyof typeof ASK; group: Group; name: string; keys: string[]; who: keyof typeof WHO; call: boolean; room: string | null }) {
   const ask = ASK[slug] as { question: string; example: string; only?: string; says: Record<string, string> };
+  const { group } = useLiveGroup(stored); // 자녀 화면과 같은 순위로 결과를 보여 준다
   const [chosen, setChosen] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [sent, setSent] = useState(false);
@@ -41,13 +46,14 @@ export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typ
   if (state === "done") return (
     <section className="ask-form ask-done" role="status">
       <p className="ask-thanks">잘 전해졌어요!</p>
-      <p className="ask-hint">{chosen.map((k) => `“${ask.says[k]}”`).join(", ")}</p>
+      <ParentResult group={group} who={who} chosen={chosen} says={ask.says} />
       <p className="ask-hint">이제 이 화면은 닫으셔도 돼요.</p>
       <button type="button" className="textlink" onClick={() => setState("idle")}>다시 고를래</button>
     </section>
   );
   return (
     <section className="ask-form">
+      <Listener kind={slug} chosen={chosen} />
       <p className="ask-hint">맞는 말을 모두 누르세요. {MAX_SAYS}개까지 돼요.</p>
       <div className="ask-says">
         {Object.entries(ask.says).map(([k, text]) => {
@@ -68,7 +74,7 @@ export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typ
         : <button type="button" className="big" onClick={send}>{sent ? "다시 보내기" : "답장 보내기"}</button>}
       {state === "failed" && <p className="ask-wait bad" role="alert">못 보냈어요. 한 번만 더 눌러 주세요.</p>}
       {notice && <p className="notice" role="status">{notice}</p>}
-      {sent && !call && <p className="ask-wait"><Link href={path}>뭐가 나왔는지 나도 볼래</Link></p>}
+      {sent && !call && <ParentResult group={group} who={who} chosen={chosen} says={ask.says} />}
     </section>
   );
 }

@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rerank } from "../src/lib/engine.mjs";
-import { ASK, CHECKS, josa, kindQuote, priceQuote, storesFor, toggleSay, topic, whoOf } from "../src/lib/family.mjs";
+import { REPLIES } from "../src/lib/replies.mjs";
+import { ASK, CHECKS, guessScore, josa, kindQuote, priceQuote, storesFor, toggleSay, topic, whoOf } from "../src/lib/family.mjs";
 
 const { groups } = JSON.parse(readFileSync(new URL("../src/data/products.json", import.meta.url), "utf8"));
 
@@ -45,4 +46,14 @@ test("매장, 호칭, 잘못된 주소 값", () => {
   assert.deepEqual([topic("엄마"), topic("부모님")], ["엄마는", "부모님은"]);
   assert.deepEqual([topic("커피머신"), topic("TV"), josa("청소기", "을", "를"), josa("커피머신", "이", "가")], ["커피머신은", "TV는", "청소기를", "커피머신이"]);
   assert.deepEqual([whoOf("f"), whoOf("<b>"), whoOf(["p"]), whoOf("toString")], ["f", "m", "m", "m"]);
+});
+
+test("부모님이 누를 수 있는 말마다 캐릭터의 대답이 있다", () => {
+  const keys = Object.values(ASK).flatMap((a) => Object.keys(a.says));
+  assert.deepEqual(keys.filter((k) => !REPLIES[k]), []);
+  assert.deepEqual(Object.keys(REPLIES).filter((k) => !keys.includes(k)), []);
+});
+test("찍은 말과 고른 말 견주기", () => {
+  assert.deepEqual(guessScore(["a", "b"], ["b", "c"]), { hits: ["b"], missed: ["c"] });
+  assert.deepEqual(guessScore([], ["a"]), { hits: [], missed: ["a"] });
 });

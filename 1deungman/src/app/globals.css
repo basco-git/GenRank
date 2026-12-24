@@ -252,3 +252,38 @@ body{overflow-x:clip}
 .offer .pills{margin:6px 0 0}.offer .pills button{padding:8px 12px}
 .offer .fine{margin:0}
 .parts{display:grid;gap:8px}.parts label{display:grid;grid-template-columns:52px 76px 1em 1fr;gap:8px;align-items:center;font-weight:700}.parts b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* 부모님 화면(/ask, /see): 회색 벽 대신 크림색 바탕과 노란 무대 */
+body:has(.ask-page){background:#fff6c4}
+.bar.plain{justify-content:center}
+.listener{position:sticky;top:0;z-index:2;margin:14px calc(50% - 50vw) 0;padding:8px max(16px,calc(50vw - 280px)) 0;background:var(--tape);border-bottom:4px solid var(--ink)}
+.listener-in{display:flex;align-items:center;gap:22px}
+.listener-who{width:84px;flex:none;animation:hop .5s ease-out 2}
+.listener .bubble{font-size:20px;flex:0 1 auto}
+.listener .bubble::after{left:-10px;bottom:50%;transform:translateY(50%) rotate(135deg)}
+.ask-page:has(.ask-done)>h1,.ask-page:has(.ask-done)>.ask-to{display:none}
+.parent-result{margin-top:18px;text-align:left}.parent-result>.ask-hint{text-align:center}
+.parent-result h2{font:400 clamp(32px,9vw,46px)/1.15 var(--display),var(--body);letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.parent-result h2 small{display:block;font:700 20px/1.5 var(--body);letter-spacing:0}
+.parent-result ul{list-style:none;padding:0;display:grid;gap:12px;margin-top:16px}
+.parent-result li{background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:14px 18px;font-size:19px}
+.parent-result h3{font-size:23px}.parent-result li p{margin-top:8px}.parent-result li b{color:var(--red)}
+.parent-result blockquote{font-size:20px;margin-top:6px}.parent-result cite{font-size:16px}
+
+/* 자녀 화면: 엄마 맞히기, 몇 번 나왔는지, 어디서 받은 순위인지 */
+.guess{margin-top:26px;background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:18px}
+.guess h2{font:400 27px/1.2 var(--display),var(--body)}.guess p{margin-top:8px}.guess .pills{margin-top:12px}
+.guess .pills button{font-size:16px;padding:8px 12px}.guess .pills button:disabled{color:#6b6f76;border-color:var(--line);cursor:default}
+.guess-result{background:var(--ink);color:#fff;margin:0 calc(50% - 50vw);padding:20px max(20px,calc(50vw - 360px)) 22px}
+.guess-result h2{font:400 clamp(38px,10vw,58px)/1.1 var(--display),var(--body);color:var(--tape);letter-spacing:-.02em;margin-top:4px}
+.guess-result dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.guess-result dt{color:#d6d8dc}.guess-result dd{margin:0}
+.guess-result b{color:var(--tape)}
+.fact{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:14px}
+.fact dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 0}
+.fact dl>div{display:flex;flex-direction:column;justify-content:space-between}
+.fact dt{font-size:14px;line-height:1.4}.fact dd{margin:4px 0 0;font:400 clamp(48px,14vw,76px)/1 var(--display),var(--body)}
+.fact .lost dd{color:var(--red)}
+.from{margin-top:12px;font-size:14px;color:var(--dim)}.from.live{color:var(--green);font-weight:700}
+.bar .home,.bar nav a{white-space:nowrap}
+@media(max-width:420px){.bar{gap:6px}.bar .home{font-size:13px}.bar nav{gap:8px;font-size:12.5px}}
+@media(max-width:374px){.bar{padding-inline:10px}.bar .home{font-size:12px}.bar nav{gap:7px;font-size:12px}}

@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Group } from "@/lib/data";
-import { WHO } from "@/lib/family.mjs";
+import { ASK, WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
 import { Answer } from "./answer";
 import { Character } from "./character";
+import { GuessBox, GuessResult } from "./guess";
 import { remember } from "./my-rooms";
 
 const EVERY_MS = 4000;
@@ -45,11 +46,13 @@ export function RoomView({ id, group, who, first, outdated }: { id: string; grou
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", check); };
   }, [id, name]);
 
+  const says = ASK[group.slug as keyof typeof ASK].says as Record<string, string>;
   const ask = `/ask/${group.slug}?who=${who}&r=${id}`;
   const send = async () => setNotice(await shareLink(`${name}, ${group.name} 고르기 전에 하나만요`, `${name}, ${group.name} 알아보고 있어요. 맞는 것만 눌러 주세요!`, window.location.origin + ask));
   if (code) return (
     <>
       {changed && <p className="changed" role="status">{name}께서 다시 고르셨어요. 새 답으로 바꿨어요.</p>}
+      <GuessResult id={id} name={name} said={group.situations.filter((_, i) => Number(code[i]) > 0 && says[group.situations[i].key]).map((s) => s.key)} says={says} />
       <Answer key={code} group={group} code={code} who={who} room={id} />
       <p className="same-link">{name}께 드린 링크는 그대로 살아 있어요. 다시 고르시면 이 화면도 바뀌어요. <button type="button" className="textlink" onClick={send}>같은 링크 다시 보내기</button></p>
       {notice && <p className="notice" role="status">{notice}</p>}
@@ -63,6 +66,7 @@ export function RoomView({ id, group, who, first, outdated }: { id: string; grou
       <button type="button" className="big" onClick={send}>링크 보내기</button>
       {notice && <p className="notice" role="status">{notice}</p>}
       <div className="stage idle"><div className="actor king"><p className="bubble">{name} 말씀 기다리는 중…</p><Character kind={group.slug} mood="shy" color="#8fdca6" /></div></div>
+      <GuessBox id={id} name={name} says={says} />
       <p className={trouble ? "wait-note bad" : "wait-note"} role="status">{trouble ? "연결이 잠깐 끊겼어요. 계속 다시 확인하고 있어요." : "답이 오면 저절로 바뀌어요. 닫았다면 첫 화면에서 다시 열 수 있어요."}</p>
       <p><Link href={`${ask}&call=1`}>지금 통화 중이면, 들으면서 내가 누르기</Link></p>
     </article>

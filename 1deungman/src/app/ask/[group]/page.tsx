@@ -28,7 +28,7 @@ export default async function AskPage(props: Props) {
     <div className="ask-page">
       <p className="ask-to">{call ? `${WHO[who]}께 이렇게 여쭤보세요` : `${WHO[who]}, ${group.name} 알아보고 있어요.`}</p>
       <h1>{ASK[slug].question}</h1>
-      <AskForm slug={slug} name={group.name} keys={group.situations.map((s) => s.key)} who={who} call={call} room={room} />
+      <AskForm slug={slug} group={group} name={group.name} keys={group.situations.map((s) => s.key)} who={who} call={call} room={room} />
     </div>
   );
 }

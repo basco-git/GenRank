@@ -31,6 +31,10 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
   const why = chosen.flatMap((s) => (best.why[s.key] || []).map((q) => ({ ...q, s }))).slice(0, 2);
   const price = priceQuote(best);
   const name = WHO[who];
+  const answers = chosen.reduce((n, s) => n + s.answers, 0);
+  const favSeen = favorite.seen[lead.key]?.mentions ?? 0;
+  const bestSeen = best.seen[lead.key]?.mentions ?? 0;
+  const counted = !same && bestSeen > favSeen;
   const missed = chosen.filter((s) => !best.s[s.key]);
 
   const ask = async () => setNotice(await shareLink(`${name}, 이거 어때요?`, `${name}, ${topic(group.name)} ${best.name} 어때요?`, `${window.location.origin}/answer/${slug}?who=${who}&w=${code}`));
@@ -40,9 +44,16 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
       <h1 className="page-title">{topic(name)} {chosen.map((s, i) => <span key={s.key}>{i > 0 && ", "}“{says[s.key] || s.label}”</span>)}</h1>
       <Stage kind={group.slug} favorite={favorite} champion={best} chosen shout={LINES[lead.key].shout} favRank={favRank} beat={best.id + code} />
       <div className="answer-pick">
-        <p>{same ? `이번엔 AI 1등이 ${name}한테도 1등이에요.` : favRank ? <>AI 종합 1등 {favorite.name}, 이 얘기에서는 {favRank}등이에요.</> : <>AI 종합 1등 {favorite.name}, 이 얘기에서는 최근 4주 동안 한 번도 안 나왔어요.</>}</p>
+        {counted && (
+          <div className="fact">
+            <p>AI에게 <a href={genrankQuestion(lead.key)} target="_blank" rel="noreferrer">“{lead.question}”</a>라고 물어 받은 답 <b>{lead.answers}개</b>에서</p>
+            <dl><div className="lost"><dt>AI 종합 1등<br />{favorite.name}</dt><dd>{favSeen}번</dd></div><div><dt>{name} 1등<br />{best.name}</dt><dd>{bestSeen}번</dd></div></dl>
+          </div>
+        )}
+        {!counted && <p>{same ? `이번엔 AI 1등이 ${name}한테도 1등이에요.` : favRank ? <>AI 종합 1등 {favorite.name}, 이 얘기에서는 {favRank}등이에요.</> : <>AI 종합 1등 {favorite.name}, 이 얘기에서는 최근 4주 동안 한 번도 안 나왔어요.</>}</p>}
         <h2><small>{name} 1등</small> {best.name}</h2>
         {missed.length > 0 && <p className="split">{missed.map((s) => `“${says[s.key] || s.label}”`).join(", ")} 얘기에서는 추천되지 않은 제품이에요. {name}께 이건 양보할 수 있는지 여쭤보세요.</p>}
+        <p className={`from ${live.status}`}>{live.status === "live" ? "GenRank API에서 받은 순위" : "저장해 둔 GenRank 순위"} · AI 답변 {answers}개 기준</p>
       </div>
 
       <section>

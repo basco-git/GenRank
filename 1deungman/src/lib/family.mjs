@@ -128,3 +128,6 @@ export const CHECKS = {
   massage: ["심장 박동기를 쓰시거나 골다공증, 혈전, 최근 수술이 있으면 의사와 먼저 상의했는지", "세기를 약하게 줄일 수 있는지", "혼자 차고 벗거나 앉고 일어서기 쉬운지"],
   coffee: ["캡슐이나 원두를 계속 사기 쉬운지", "물통과 받침을 꺼내 씻기 쉬운지", "놓을 자리의 높이를 쟀는지"],
 };
+
+// 자녀가 찍은 말과 부모님이 고른 말을 견준다.
+export const guessScore = (guess, said) => ({ hits: said.filter((k) => guess.includes(k)), missed: said.filter((k) => !guess.includes(k)) });
