@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { encodeWeights } from "@/lib/engine.mjs";
 import { ASK, MAX_SAYS, toggleSay, WHO } from "@/lib/family.mjs";
+import { hear } from "@/lib/hear.mjs";
 import { shareLink } from "@/lib/share";
 
 export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typeof ASK; name: string; keys: string[]; who: keyof typeof WHO; call: boolean; room: string | null }) {
@@ -10,6 +11,13 @@ export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typ
   const [chosen, setChosen] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [sent, setSent] = useState(false);
+  const [words, setWords] = useState("");
+  const [heard, setHeard] = useState<string[] | null>(null);
+  const listen = () => {
+    const keys = hear(slug, words);
+    setHeard(keys);
+    if (keys.length) { setChosen(keys); setSent(false); setNotice(""); }
+  };
   const path = `/answer/${slug}?who=${who}&w=${encodeWeights(keys, Object.fromEntries(chosen.map((k) => [k, 2])))}`;
   const [state, setState] = useState<"idle" | "sending" | "done" | "failed">("idle");
   // 답을 맡아 두는 곳으로 바로 보낸다. 부모님은 복사하거나 다시 보낼 필요가 없다.
@@ -47,6 +55,13 @@ export function AskForm({ slug, name, keys, who, call, room }: { slug: keyof typ
           return <button key={k} type="button" aria-pressed={on} disabled={!on && full && k !== ask.only} onClick={() => { setChosen(toggleSay(ask, chosen, k)); setNotice(""); setSent(false); }}>{text}</button>;
         })}
       </div>
+      <form className="ask-words" onSubmit={(e) => { e.preventDefault(); listen(); }}>
+        <label htmlFor="words">여기 없으면 편하게 적어 주세요</label>
+        <textarea id="words" rows={2} maxLength={200} value={words} onChange={(e) => { setWords(e.target.value); setHeard(null); }} placeholder="예: 팔이 아파서 무거운 건 못 들어" />
+        <small>자판의 마이크를 누르면 말로도 돼요. 이 앱은 적은 글을 보내거나 저장하지 않아요.</small>
+        <button type="submit" disabled={!words.trim()}>이 말로 고르기</button>
+        <p role="status">{heard && (heard.length ? <>이렇게 알아들었어요: <b>{heard.map((k) => `“${ask.says[k]}”`).join(", ")}</b>. 다르면 위에서 고쳐 주세요.</> : "잘 못 알아들었어요. 위에서 비슷한 말을 골라 주시겠어요?")}</p>
+      </form>
       {chosen.length === 0 ? <p className="ask-wait">하나를 누르면 보낼 수 있어요.</p>
         : room ? <button type="button" className="big" onClick={deliver} disabled={state === "sending"}>{state === "sending" ? "보내는 중…" : "다 골랐어"}</button>
         : call ? <Link className="big" href={path}>{WHO[who]}한테 맞는 {name} 보기</Link>

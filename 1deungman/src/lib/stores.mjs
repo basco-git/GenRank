@@ -3,7 +3,7 @@
 export const KAKAO_API = "https://dapi.kakao.com/v2/local/search/keyword.json";
 // 찾을 말 → 매장 이름에 꼭 들어 있어야 하는 말
 export const CHAINS = { "LG전자 베스트샵": "베스트샵", 삼성스토어: "삼성스토어", 롯데하이마트: "하이마트", 전자랜드: "전자랜드" };
-const NOT_STORE = /주차장|충전|서비스센터|물류|ATM|정류장|사거리/;
+const NOT_STORE = /주차장|충전|서비스센터|물류|ATM|정류장|사거리|LX|모바일/;
 const MAX = 5;
 
 export const cleanArea = (v) => (typeof v === "string" && /^[0-9A-Za-z가-힣 ]{2,20}$/.test(v.trim()) ? v.trim().replace(/\s+/g, " ") : null);
