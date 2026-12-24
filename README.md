@@ -36,10 +36,3 @@ GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받
 앱 서버의 `/api/genrank/{제품군}`이 GenRank API를 부르고, 계산한 결과를 하루 동안 저장해 씁니다. 화면은 저장된 순위로 먼저 뜨고, 응답이 오면 그 순위로 바뀝니다. 응답이 늦거나, 비었거나, 실패하면 화면에 알리고 저장된 순위를 보여 줍니다. 새 측정 주가 나오면 GitHub Actions가 저장된 데이터도 갱신합니다.
 
 AI가 추천한 순위이며 품질이나 판매 순위가 아닙니다. 출처: GenRank.com
-
-## SNS 그랑프리: AI 추천 순위 레이스
-
-AI가 추천하는 SNS 순위 데이터를 F1 레이싱 애니메이션으로 표현한 영상입니다.
-
-- 소스와 파일: [`sns-grand-prix/`](sns-grand-prix/) 폴더
-- 자세한 설명: [`sns-grand-prix/README.md`](sns-grand-prix/README.md)
