@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { GroupTabs } from "@/components/group-tabs";
 import { Ranker } from "@/components/ranker";
 import { UpsetList } from "@/components/upset-list";
-import { findGroup, findProduct, upsets } from "@/lib/data";
+import { findGroup, findProduct, upsets, weekStart } from "@/lib/data";
 import { activeKeys, decodeWeights, encodeWeights, rerank } from "@/lib/engine.mjs";
 import { genrankCategory } from "@/lib/site";
 
@@ -39,10 +39,11 @@ export default async function GroupPage(props: Props) {
     <>
       <GroupTabs current={group.slug} />
       <h1 className="page-title">1등 {group.name}, 정말 당신 거예요?</h1>
+      <p className="lead">결제하기 전에 요즘 짜증 나는 상황을 누르세요. AI가 그 상황에서 더 자주 추천한 제품을 찾아 드려요.</p>
       <Ranker key={group.slug} group={group} initial={code} />
       <section className="finding">
         <h2>{group.name}들이 주인을 찾습니다</h2>
-        <p>종합 순위는 <a href={genrankCategory(group.key)} target="_blank" rel="noreferrer">GenRank 원본 순위</a>에서 브랜드 이름과 다른 품목을 빼고 다시 센 거예요.</p>
+        <p>종합 순위는 <a href={genrankCategory(group.key)} target="_blank" rel="noreferrer">GenRank 원본 순위</a>에서 브랜드 이름과 다른 품목을 빼고 다시 센 거예요. 측정 주 {weekStart}.</p>
         <UpsetList items={upsets.filter((u) => u.group.slug === group.slug)} />
       </section>
     </>

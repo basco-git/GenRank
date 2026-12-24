@@ -3,8 +3,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Group, Product } from "@/lib/data";
 import { activeKeys, decodeWeights, encodeWeights, rerank, tippingPoint, type Weights } from "@/lib/engine.mjs";
-import { genrankQuestion, productPath, shoppingUrl } from "@/lib/site";
+import { genrankCategory, genrankEntity, genrankQuestion, productPath, shoppingUrl } from "@/lib/site";
 import { LINES } from "@/lib/lines";
+import { SourceNote, useLiveGroup } from "./live-group";
 import { togglePick, usePicks } from "./picks-store";
 import { Stage } from "./stage";
 
@@ -34,7 +35,11 @@ function useSlide(order: string) {
   return ref;
 }
 
-export function Ranker({ group, initial }: { group: Group; initial?: string }) {
+export function Ranker({ group: stored, initial }: { group: Group; initial?: string }) {
+  const live = useLiveGroup(stored);
+  const { group } = live;
+  // 이번에 새로 나타난 제품은 아직 상세 페이지가 없어 GenRank 페이지로 보낸다.
+  const hasPage = useMemo(() => new Set(stored.products.map((p) => p.id)), [stored]);
   const keys = useMemo(() => group.situations.map((s) => s.key), [group]);
   const [weights, setWeights] = useState<Weights>(() => decodeWeights(keys, initial));
   const [notice, setNotice] = useState("");
@@ -132,10 +137,11 @@ export function Ranker({ group, initial }: { group: Group; initial?: string }) {
               <li key={p.id} data-id={p.id} className={`row${top ? " top" : ""}${p.id === favorite.id ? " fav" : ""}`}>
                 <span className="num">{r.rank}</span>
                 <div className="who">
-                  <Link href={productPath(group.slug, p.id)}>{p.name}</Link>
+                  {hasPage.has(p.id) ? <Link href={productPath(group.slug, p.id)}>{p.name}</Link> : <a href={p.link ? genrankEntity(p.link) : genrankCategory(group.key)} target="_blank" rel="noreferrer">{p.name}</a>}
                   <small>
                     {chosen ? <Move base={p.base} rank={r.rank} /> : <Home home={homes.get(p.id)!} />}
                     {active.length > 1 && <> · 조건 {active.length}개 중 {r.covers}개에서 추천</>}
+                    {p.link && <> · <a className="origin" href={genrankEntity(p.link)} target="_blank" rel="noreferrer" aria-label={`${p.name} GenRank 페이지`}>GenRank{p.genrank ? ` ${p.genrank}위` : ""}</a></>}
                   </small>
                 </div>
                 {r.score !== null && <span className="score" aria-label={`내 점수 ${Math.round(r.score)}점`}>{Math.round(r.score)}</span>}
@@ -146,6 +152,8 @@ export function Ranker({ group, initial }: { group: Group; initial?: string }) {
         {toppled && (favRank === null || favRank > SHOWN) && (
           <p className="fallen"><span>{favRank ?? "밖"}</span>{favorite.name}<small>아까까지 1등이었던 제품</small></p>
         )}
+        {chosen && <p className="asked">AI에게 물은 말: {active.map((k, i) => <span key={k}>{i > 0 && ", "}<a href={genrankQuestion(k)} target="_blank" rel="noreferrer">“{group.situations.find((s) => s.key === k)!.question}”</a></span>)}</p>}
+        <SourceNote live={live} />
       </div>
       </div>
 

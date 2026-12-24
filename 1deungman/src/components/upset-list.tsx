@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Upset } from "@/lib/data";
 import { LINES } from "@/lib/lines";
-import { situationPath } from "@/lib/site";
+import { genrankQuestion, situationPath } from "@/lib/site";
 import { Character } from "./character";
 
 const COLORS = ["#8fdca6", "#ffc9bd", "#c9d9ff", "#ffe89a"];
@@ -23,6 +23,7 @@ export function UpsetList({ items }: { items: Upset[] }) {
                 <small className="q">“{u.situation.question}” 1등{!same && `. 종합 1등은 ${u.favoriteRank ? `${u.favoriteRank}등` : "순위 밖"}`}</small>
               </div>
             </Link>
+            <a className="origin" href={genrankQuestion(u.situation.key)} target="_blank" rel="noreferrer">GenRank에서 이 질문의 AI 답변 보기</a>
           </li>
         );
       })}

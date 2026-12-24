@@ -1,6 +1,7 @@
 # 1등만 추천하는 더러운 세상
 
 AI가 꼽은 1등이 내 사정에 맞지 않을 때, 그 상황에서 더 자주 추천된 후순위 제품을 찾아 주는 웹 앱입니다.
+AI가 추천한 1등 가전을 결제하기 직전, "나한테도 1등일까?" 싶은 사람이 엽니다.
 배포 주소: https://1deungman.vercel.app
 
 GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API 데이터에서 계산합니다. (출처: GenRank.com)
@@ -33,22 +34,39 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 | `scripts/fetch-situations.mjs` | 순위와 질문별 AI 답변 수집 |
 | `scripts/product-rules.mjs` | 제품군, 상황, 같은 제품 묶기, 제외 규칙 |
 | `scripts/evidence.mjs` | 답변 원문에서 그 제품만 말한 문장 고르기 |
+| `src/lib/genrank.mjs` | 앱 서버에서 GenRank API 호출 |
+| `src/lib/build-group.mjs` | API 응답을 화면용 순위로 정리 |
 | `scripts/build-products.mjs` | 화면용 `src/data/products.json` 만들기 |
 | `src/lib/engine.mjs` | 순위 다시 매기기, 뒤집히는 조건 찾기 |
 | `src/lib/lines.ts` | 상황별 푸념과 캐릭터 대사 |
 
 제품군을 늘리려면 `fetch-situations.mjs`의 GROUPS, `product-rules.mjs`, `lines.ts`, `character.tsx`에 추가합니다.
 
-## 실행
+## 실행 방법
 
 ```bash
+cd 1deungman
 npm install
-npm run dev      # 저장된 데이터로 동작하므로 API 키가 없어도 됩니다
+npm run dev     # http://localhost:3000
 npm test
 ```
 
-데이터를 새로 받으려면 `GENRANK_API_KEY`를 환경 변수로 넣고 `npm run fetch-data`, `npm run build-data`를 실행합니다.
-평소에는 GitHub Actions가 매주 월요일과 화요일에 새 측정 주를 확인해 자동으로 갱신합니다.
+GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받은 키`를 넣습니다. 키가 없으면 저장된 데이터로 동작합니다. 키는 서버에서만 쓰며 저장소와 브라우저에 나가지 않습니다.
+
+저장된 데이터를 직접 새로 받으려면 `GENRANK_API_KEY`를 환경 변수로 넣고 `npm run fetch-data`, `npm run build-data`를 실행합니다.
+
+## 쓴 GenRank.com API 경로
+
+기본 주소는 `https://www.genrank.com/api/v2`이고, `Authorization: Bearer <키>`로 부릅니다.
+
+| 경로 | 쓰는 곳 | 코드 |
+|---|---|---|
+| `GET /categories/{key}/rankings?language=ko&limit=100` | 제품군 종합 순위 | `1deungman/src/lib/genrank.mjs`, `1deungman/scripts/fetch-situations.mjs` |
+| `GET /questions/results?language=ko&slugs=...` | 상황 질문별 AI 답변과 4주 집계 | 위와 같음 |
+| `GET /categories/{key}/questions?language=ko` | 제품군의 질문 목록 | `1deungman/scripts/fetch-situations.mjs` |
+| `GET /runs?language=ko&weeks=4` | 새 측정 주 확인 | `1deungman/scripts/check-new-week.mjs` |
+
+앱 서버의 `/api/genrank/{제품군}`이 GenRank API를 부르고, 계산한 결과를 하루 동안 저장해 씁니다. 화면은 저장된 순위로 먼저 뜨고, 응답이 오면 그 순위로 바뀝니다. 응답이 늦거나, 비었거나, 실패하면 화면에 알리고 저장된 순위를 보여 줍니다. 새 측정 주가 나오면 GitHub Actions가 저장된 데이터도 갱신합니다.
 
 ## 쓴 AI 도구
 
