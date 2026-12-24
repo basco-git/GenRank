@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rerank } from "../src/lib/engine.mjs";
-import { ASK, CHECKS, josa, priceQuote, storesFor, toggleSay, topic, whoOf } from "../src/lib/family.mjs";
+import { ASK, CHECKS, josa, kindQuote, priceQuote, storesFor, toggleSay, topic, whoOf } from "../src/lib/family.mjs";
 
 const { groups } = JSON.parse(readFileSync(new URL("../src/data/products.json", import.meta.url), "utf8"));
 
@@ -31,6 +31,12 @@ test("‘그냥 다 귀찮아’의 답은 로봇청소기다", () => {
 test("가격을 말한 문장만 고르고 없으면 비워 둔다", () => {
   assert.equal(priceQuote({ why: { a: [{ text: "가볍습니다." }, { text: "30만 원대입니다." }] }, but: [] }).text, "30만 원대입니다.");
   assert.equal(priceQuote({ why: { a: [{ text: "원룸에 좋습니다." }] }, but: [] }), null);
+});
+test("부모님 화면의 이유에는 돈 얘기가 없다", () => {
+  const why = { a: [{ text: "30만 원대 중후반입니다." }, { text: "가성비가 좋습니다." }], b: [{ text: "가볍습니다." }] };
+  assert.equal(kindQuote({ why }, ["a", "b"]).text, "가볍습니다.");
+  assert.equal(kindQuote({ why }, ["a"]), null);
+  for (const g of groups) for (const p of g.products) { const q = kindQuote(p, g.situations.map((s) => s.key)); assert.ok(!q || !/\d\s*만?\s*원|가격|가성비/.test(q.text), q?.text); }
 });
 test("매장, 호칭, 잘못된 주소 값", () => {
   assert.equal(storesFor("LG전자 코드제로 A5")[0], "LG전자 베스트샵");

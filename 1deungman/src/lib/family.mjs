@@ -107,6 +107,9 @@ export function toggleSay(ask, chosen, key) {
 
 // AI 답변 문장에서 가격을 말한 것만 고른다. 지금 판매가가 아니라 AI가 한 말이다.
 const PRICE = /\d[\d,.]*\s*만?\s*원/;
+// 부모님 화면에 보일 추천 이유. 값이나 돈 얘기가 든 문장은 부담을 드릴 수 있어 뺀다.
+const MONEY = /\d\s*(천|만|백만)?\s*원|가격|할인|최저가|저렴|가성비|비싸|비싼|비용|예산|값(이|은|도|을|에|대)/;
+export const kindQuote = (product, keys) => keys.flatMap((k) => product.why[k] || []).find((q) => !MONEY.test(q.text)) ?? null;
 export const priceQuote = (product) => [...Object.values(product.why).flat(), ...product.but].find((q) => PRICE.test(q.text)) || null;
 
 // 제품 이름으로 직접 볼 만한 매장을 고른다. 제조사 매장이 있으면 먼저 보여 준다.
