@@ -40,7 +40,7 @@ export default function Home() {
       <SendCard items={items} />
       <section className="teaser">
         <h2>제2화는 2주 뒤에<br />“써 보니까 어떠세요?”</h2>
-        <p>사셨다고 눌러 두면 2주 뒤에 여쭤볼 날을 달력에 담아 드려요. 이번엔 진짜 괜찮으신지, 부모님은 한 번만 누르시면 돼요.</p>
+        <p>살 날만 골라 두면 2주 뒤에 여쭤볼 날이 달력에 잡혀요. 이번엔 진짜 괜찮으신지, 부모님은 한 번만 누르시면 돼요.</p>
         <Link href="/again/example">제2화 미리 보기</Link>
       </section>
       <section className="finding">

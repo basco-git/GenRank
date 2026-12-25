@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Group } from "@/lib/data";
-import { decodeWeights, rerank } from "@/lib/engine.mjs";
+import { coveredBy, decodeWeights, fit, rerank } from "@/lib/engine.mjs";
 import { ASK, CHECKS, priceQuote, storesFor, topic, WHO } from "@/lib/family.mjs";
 import { LINES } from "@/lib/lines";
 import { shareLink } from "@/lib/share";
@@ -35,7 +35,9 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
   const favSeen = favorite.seen[lead.key]?.mentions ?? 0;
   const bestSeen = best.seen[lead.key]?.mentions ?? 0;
   const counted = !same && bestSeen > favSeen;
-  const missed = chosen.filter((s) => !best.s[s.key]);
+  const keys = chosen.map((s) => s.key);
+  const missed = chosen.filter((s) => !fit(best, s.key, keys));
+  const also = chosen.flatMap((s) => { const by = !best.s[s.key] && coveredBy(best, s.key, keys); return by ? [{ s, by: group.situations.find((x) => x.key === by)! }] : []; });
 
   const ask = async () => setNotice(await shareLink(`${name}, 이거 어때요?`, `${name}, ${topic(group.name)} ${best.name} 어때요?`, `${window.location.origin}/answer/${slug}?who=${who}&w=${code}`));
 
@@ -52,7 +54,8 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
         )}
         {!counted && <p>{same ? `이번엔 AI 1등이 ${name}한테도 1등이에요.` : favRank ? <>AI 종합 1등 {favorite.name}, 이 얘기에서는 {favRank}등이에요.</> : <>AI 종합 1등 {favorite.name}, 이 얘기에서는 최근 4주 동안 한 번도 안 나왔어요.</>}</p>}
         <h2><small>{name} 1등</small> {best.name}</h2>
-        {missed.length > 0 && <p className="split">{missed.map((s) => `“${says[s.key] || s.label}”`).join(", ")} 얘기에서는 추천되지 않은 제품이에요. {name}께 이건 양보할 수 있는지 여쭤보세요.</p>}
+        {also.map(({ s, by }) => <p key={s.key} className="split">“{says[s.key]}”도 챙겼어요. AI에게 <a href={genrankQuestion(by.key)} target="_blank" rel="noreferrer">“{by.question}”</a>라고 값까지 함께 물었어요.</p>)}
+        {missed.map((s) => { const alt = of(rerank(group.products, { [s.key]: 1 })[0].id); return <p key={s.key} className="split">“{says[s.key] || s.label}”로 물은 답에는 이 제품 이름이 없었어요. 안 맞는다는 뜻은 아니니 사기 전에 확인해 보세요. {name}께 이 말이 더 중요하면 <a href={shoppingUrl(alt.name)} target="_blank" rel="noreferrer">{alt.name}</a>도 같이 보세요.</p>; })}
         <p className={`from ${live.status}`}>{live.status === "live" ? "GenRank API에서 받은 순위" : "저장해 둔 GenRank 순위"} · AI 답변 {answers}개 기준</p>
       </div>
 
@@ -82,7 +85,7 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
       </section>
 
       <div className="actions">
-        <DecideButton slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} />
+        <DecideButton room={room} slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} />
         <PickButton g={group.slug} id={best.id} w={code} rank={1} week={live.week} name={best.name} />
         <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
       </div>

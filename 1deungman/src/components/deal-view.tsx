@@ -8,7 +8,7 @@ import { shareLink } from "@/lib/share";
 import { danawaUrl, shoppingUrl } from "@/lib/site";
 import { weekStart } from "@/lib/week";
 import { Credits } from "./credits";
-import { rememberDeal, useDeal } from "./deal-store";
+import { rememberDeal, roomOf, useDeal } from "./deal-store";
 
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 const WHY: Record<string, string> = {
@@ -25,6 +25,8 @@ export function DealView({ id, first, name }: { id: string; first: FamilyDeal; n
   const item = deal.items[deal.pick];
   const { offer } = deal;
   const done = deal.parent === "yes" && allAgreed(offer);
+  const [room, setRoom] = useState<string | null>(null);
+  useEffect(() => setRoom(roomOf(id)), [id]);
   useEffect(() => { if (deal.owner) rememberDeal({ id, who: deal.who, name, tag: `${deal.grp}:${deal.who}:${deal.code}:${deal.items[0].id}` }); }, [id, deal.owner, deal.who, deal.grp, deal.code, deal.items, name]);
 
   const act = async (body: object) => { const r = await send(body); setNotice(r === null ? "" : WHY[r] ?? "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."); return r === null; };
@@ -35,6 +37,7 @@ export function DealView({ id, first, name }: { id: string; first: FamilyDeal; n
     <article className="answer deal">
       {done ? <Credits title="다 정해졌어요!" rows={[["출연", item.name], ["자막", `${who}께서 직접`], ...offer!.seats.map((s, i): [string, string] => [i ? "" : "제작 투자", `${SEATS[i]} ${s.pct}%`]), ["자료", "GenRank.com"], ["측정 주", weekStart]]} />
         : <h1 className="page-title">{who} {name}, 같이 정해요</h1>}
+      {done && room && <p className="to-sequel">제2화 “써 보니까 어떠세요?” <Link href={`/room/${room}#sequel`}>여쭤볼 날 잡기</Link></p>}
       <div className="answer-pick">
         <h2><small>{deal.parent === "yes" ? `${who}께서 고르셨어요` : deal.pick > 0 ? `${who}께서 넘기신 다음 ${deal.pick + 1}번째 후보` : "첫 번째 후보"}</small> {item.name}</h2>
         <p className="links"><a className="go" href={shoppingUrl(item.name)} target="_blank" rel="noreferrer">네이버 쇼핑 가격</a><a href={danawaUrl(item.name)} target="_blank" rel="noreferrer">다나와 가격 비교</a></p>

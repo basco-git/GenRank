@@ -4,6 +4,15 @@
 // 내 점수 = Σ(중요도 × 상황별 점수 ÷ 그 상황의 최고 점수) ÷ Σ중요도 × 100
 export const MAX_WEIGHT = 3;
 
+// 질문 안에 값 얘기가 이미 들어 있으면, 그 답은 "비싼 건 싫어"에도 답한 것이다.
+// "가성비 좋은 핸디 청소기 추천해 줘" → "가성비 좋은 청소기는?"
+export const ANSWERS_ALSO = { "home-vacuums-transactional-cordless-stick": "budget-friendly-vacuum-cleaners-ko" };
+export const coveredBy = (product, key, keys) => keys.find((k) => ANSWERS_ALSO[k] === key && product.s[k] > 0) ?? null;
+export const fit = (product, key, keys) => Math.max(product.s[key] || 0, ...keys.filter((k) => ANSWERS_ALSO[k] === key).map((k) => product.s[k] || 0));
+// 한 번 스친 이름은 맞는 제품으로 치지 않는다: 그 질문 최고 점수의 10% 이상, 답변 2번 이상
+const MIN_FIT = 0.1, MIN_SEEN = 2;
+const fitsWell = (product, key, keys) => fit(product, key, keys) >= MIN_FIT && (product.seen?.[coveredBy(product, key, keys) ?? key]?.mentions ?? MIN_SEEN) >= MIN_SEEN;
+
 export const orderScore = (rank) => (rank > 0 ? 1 / Math.log2(1 + rank) : 0);
 
 export function situationScore(cells, modelWeights) {
@@ -25,14 +34,17 @@ export function rerank(products, weights) {
     return [...products].sort((a, b) => a.base - b.base).map((p, i) => ({ id: p.id, rank: i + 1, score: null, covers: 0 }));
   }
   const total = keys.reduce((a, k) => a + weights[k], 0);
+  // 같은 무게로 고른 말이 여럿이면, 그 말에 모두 맞는 제품을 먼저 놓는다. 무게를 다르게 주면 점수만 본다.
+  const together = keys.length > 1 && keys.every((k) => weights[k] === weights[keys[0]]);
   return products
     .map((p) => ({
       id: p.id, base: p.base,
-      score: (keys.reduce((a, k) => a + weights[k] * (p.s[k] || 0), 0) / total) * 100,
-      covers: keys.filter((k) => p.s[k] > 0).length,
+      score: (keys.reduce((a, k) => a + weights[k] * fit(p, k, keys), 0) / total) * 100,
+      covers: keys.filter((k) => fit(p, k, keys) > 0).length,
+      all: together && keys.every((k) => fitsWell(p, k, keys)),
     }))
     .filter((p) => p.score > 0)
-    .sort((a, b) => b.score - a.score || a.base - b.base)
+    .sort((a, b) => b.all - a.all || b.score - a.score || a.base - b.base)
     .map((p, i) => ({ id: p.id, rank: i + 1, score: p.score, covers: p.covers }));
 }
 

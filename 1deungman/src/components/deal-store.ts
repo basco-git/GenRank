@@ -27,6 +27,14 @@ export function rememberDeal(d: MyDeal) {
   try { localStorage.setItem(LIST, JSON.stringify([d, ...readDeals().filter((x) => x.id !== d.id)].slice(0, MAX))); } catch { /* 목록만 못 보여 준다 */ }
 }
 
+// 같이 정하기를 연 결과 화면. 다 정해지면 제2화 날짜를 잡으러 돌아간다.
+const FROM = "only-first:deal-room";
+const links = (): [string, string][] => { try { const v = JSON.parse(localStorage.getItem(FROM) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+export const roomOf = (deal: string) => links().find(([d]) => d === deal)?.[1] ?? null;
+export function linkRoom(deal: string, room: string) {
+  try { localStorage.setItem(FROM, JSON.stringify([[deal, room], ...links().filter(([d]) => d !== deal)].slice(0, MAX))); } catch { /* 바로가기만 빠진다 */ }
+}
+
 const EVERY_MS = 4000;
 // 화면이 보이는 동안 상태를 맞춘다. 보내는 중에 받은 옛 상태로 덮지 않는다.
 export function useDeal<T>(id: string, first: T) {

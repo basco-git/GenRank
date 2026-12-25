@@ -19,7 +19,7 @@ export function createRooms(sql) {
       created_at timestamptz not null default now(), answered_at timestamptz)`;
     await sql`alter table ask_rooms add column if not exists bought text, add column if not exists bought_at timestamptz, add column if not exists after text`;
   })().catch((e) => { ready = undefined; throw e; }));
-  // 맡아 두는 기간은 30일. 샀다고 누르면 그날부터 다시 30일이라 2주 뒤 안부까지 남는다.
+  // 맡아 두는 기간은 30일. 살 날을 잡으면 그날부터 다시 30일이라 2주 뒤 안부까지 남는다.
   return {
     async create(grp, who) {
       await init();
@@ -41,12 +41,12 @@ export function createRooms(sql) {
       const rows = await sql`update ask_rooms set code = ${code}, answered_at = now() where id = ${id} and coalesce(bought_at, created_at) > now() - interval '30 days' returning id`;
       return rows.length > 0;
     },
-    // 답을 받은 뒤에만 살 수 있다. 다시 누르면 처음 산 날을 그대로 두고 제품만 바꾼다. null이면 취소.
-    async buy(id, product) {
+    // 답을 받은 뒤에만 살 수 있다. 살 날은 오늘부터 며칠 뒤(days)로 받고, 다시 고르면 바뀐다. null이면 취소.
+    async buy(id, product, days = 0) {
       await init();
       const rows = product === null
         ? await sql`update ask_rooms set bought = null, bought_at = null, after = null where id = ${id} and created_at > now() - interval '30 days' returning id`
-        : await sql`update ask_rooms set bought = ${product}, bought_at = coalesce(bought_at, now()), after = null where id = ${id} and code is not null and coalesce(bought_at, created_at) > now() - interval '30 days' returning id`;
+        : await sql`update ask_rooms set bought = ${product}, bought_at = now() + ${days} * interval '1 day', after = null where id = ${id} and code is not null and coalesce(bought_at, created_at) > now() - interval '30 days' returning id`;
       return rows.length > 0;
     },
     async say(id, word) {

@@ -371,3 +371,4 @@ body:has(.ask-page){background:#fff6c4}
 .still{max-width:720px;margin:34px auto 0}.still h2{font-size:22px}.still canvas{display:block;width:min(100%,320px);height:auto;margin-top:12px}
 .still-own{display:block;margin-top:12px;font-weight:700;padding:8px 0}.still-own input{width:22px;height:22px;vertical-align:-5px;margin-right:6px;accent-color:#111}.still-own small{display:block;font-weight:400;font-size:14px;color:var(--dim)}
 .answer>.credits,main>.sequel:first-child{margin-top:0}.again .ask-thanks{margin-top:20px}
+.sequel .actions .textlink{border:0;padding:9px 4px;text-decoration:underline}.to-sequel{background:#0c0a09;color:#fff;text-align:center;font-weight:700;margin:0 calc(50% - 50vw);padding:0 20px 24px}.to-sequel a{display:inline-block;padding:8px 4px}

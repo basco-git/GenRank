@@ -4,7 +4,7 @@ import type { FamilyDeal, ParentDeal } from "./deal-types";
 import { createRooms } from "./rooms.mjs";
 
 export interface Room { grp: string; who: string; code: string | null; bought: string | null; bought_at: string | Date | null; after: string | null }
-interface Rooms { create(grp: string, who: string): Promise<string | null>; get(id: string): Promise<Room | null>; answer(id: string, code: string): Promise<boolean>; buy(id: string, product: string | null): Promise<boolean>; say(id: string, word: string): Promise<boolean> }
+interface Rooms { create(grp: string, who: string): Promise<string | null>; get(id: string): Promise<Room | null>; answer(id: string, code: string): Promise<boolean>; buy(id: string, product: string | null, days?: number): Promise<boolean>; say(id: string, word: string): Promise<boolean> }
 type Deal = ParentDeal | FamilyDeal;
 interface Deals {
   create(input: { grp: string; who: string; code: string; items: { id: string; name: string }[]; key: string }): Promise<string | null>;

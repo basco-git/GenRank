@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { decodeWeights, encodeWeights, rerank, situationScore, tippingPoint } from "../src/lib/engine.mjs";
+import { decodeWeights, encodeWeights, fit, rerank, situationScore, tippingPoint } from "../src/lib/engine.mjs";
 import { aliasesOf, cleanLine, extractEvidence } from "./evidence.mjs";
 
 const P = [
@@ -68,4 +68,21 @@ test("모든 상황에 푸념·주인·대사가 있다", () => {
 test("소수점 숫자를 목록 번호로 착각해 자르지 않는다", () => {
   assert.equal(cleanLine("- 1.55kg의 가벼운 노트북입니다."), "1.55kg의 가벼운 노트북입니다.");
   assert.equal(cleanLine("2. 가벼운 노트북입니다."), "가벼운 노트북입니다.");
+});
+
+test("같은 무게로 고른 말에 모두 맞는 제품을 먼저 놓고, 한 번 스친 이름은 치지 않는다", () => {
+  const p = (id, base, x, y, n = 5) => ({ id, base, s: { x, y }, seen: { x: { mentions: n }, y: { mentions: n } } });
+  const only = p("한쪽만", 1, 1, 0), both = p("둘 다", 2, 0.3, 0.3);
+  assert.equal(rerank([only, both], { x: 2, y: 2 })[0].id, "둘 다");
+  assert.equal(rerank([only, both], { x: 3, y: 1 })[0].id, "한쪽만");
+  assert.equal(rerank([only, p("둘 다", 2, 0.3, 0.3, 1)], { x: 2, y: 2 })[0].id, "한쪽만");
+  assert.equal(rerank([only, p("둘 다", 2, 0.05, 0.3)], { x: 2, y: 2 })[0].id, "한쪽만");
+});
+test("값을 함께 물은 질문의 답은 '비싼 건 싫어'에도 맞는 것으로 본다", () => {
+  const g = JSON.parse(readFileSync(new URL("../src/data/products.json", import.meta.url)));
+  const v = (Array.isArray(g) ? g : g.groups ?? Object.values(g).find(Array.isArray)).find((x) => x.slug === "vacuum");
+  const keys = ["home-vacuums-transactional-cordless-stick", "budget-friendly-vacuum-cleaners-ko"];
+  const best = v.products.find((p) => p.id === rerank(v.products, { [keys[0]]: 2, [keys[1]]: 2 })[0].id);
+  assert.ok(keys.every((k) => fit(best, k, keys) > 0));
+  assert.equal(fit(best, keys[1], [keys[1]]), best.s[keys[1]] || 0); // 혼자 고르면 원래 점수 그대로
 });

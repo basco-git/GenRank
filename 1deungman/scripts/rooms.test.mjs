@@ -48,16 +48,14 @@ test("제2화: 답을 받은 뒤에만 샀다고 할 수 있고, 산 뒤에만 �
   await rooms.buy(id, null);
   assert.equal(sequelOf(await rooms.get(id)), null);
 });
-test("제2화: 산 날부터 30일을 맡아 두고, 제품을 바꿔도 산 날은 그대로다", async () => {
+test("제2화: 산 날부터 30일을 맡아 둔다", async () => {
   const id = await rooms.create("vacuum", "m");
   await rooms.answer(id, "0200000");
   await db.query("update ask_rooms set created_at = now() - interval '29 days' where id = $1", [id]);
   await rooms.buy(id, "가");
   await db.query("update ask_rooms set created_at = now() - interval '43 days', bought_at = now() - interval '14 days' where id = $1", [id]);
-  const before = sequelOf(await rooms.get(id)).at;
   await rooms.create("tv", "f");
-  await rooms.buy(id, "나");
-  assert.deepEqual([sequelOf(await rooms.get(id))].map((s) => [s.product, s.at])[0], ["나", before]);
+  assert.equal(sequelOf(await rooms.get(id)).product, "가");
   await db.query("update ask_rooms set bought_at = now() - interval '31 days' where id = $1", [id]);
   assert.equal(await rooms.get(id), null);
 });
@@ -68,4 +66,13 @@ test("예전에 만든 표에도 제2화 칸이 더해지고 받은 답은 남�
   const again = createRooms(async (s, ...v) => (await old.query(s.reduce((a, x, i) => a + "$" + i + x), v)).rows);
   assert.equal((await again.get("AAAAAAAAAAAAAAAA")).code, "0200");
   assert.equal(await again.buy("AAAAAAAAAAAAAAAA", "가"), true);
+});
+test("제2화: 사기 전에 살 날을 며칠 뒤로 잡고 바꿀 수 있다", async () => {
+  const id = await rooms.create("vacuum", "m");
+  await rooms.answer(id, "0200000");
+  const days = async () => Math.round((Date.parse(sequelOf(await rooms.get(id)).at) - Date.now()) / 86_400_000);
+  await rooms.buy(id, "가", 7);
+  assert.equal(await days(), 7);
+  await rooms.buy(id, "가", 1);
+  assert.equal(await days(), 1);
 });
