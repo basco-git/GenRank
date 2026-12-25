@@ -49,7 +49,7 @@ export function MyRooms() {
           if (res.status === 404) return null;
           const { code, sequel } = res.ok ? await res.json() : {};
           const left = sequel ? daysLeft(sequel.ask) : 0, toTrip = sequel ? daysLeft(sequel.at) : 0;
-          const label = sequel?.after ? "제2화 자막 도착!" : sequel ? (toTrip ? `사러 가는 날까지 ${toTrip}일` : left ? `여쭤볼 날까지 ${left}일` : "써 보니 어떠신지 여쭤볼 날") : code ? "자막 도착! 보기" : "자막 기다리는 중";
+          const label = sequel?.after ? "제2화 자막 도착!" : sequel ? (toTrip ? `사러 가는 날까지 ${toTrip}일` : left ? `안부 묻는 날까지 ${left}일` : "써 보니 어떠신지 여쭤볼 때예요") : code ? "자막 도착! 보기" : "자막 기다리는 중";
           // 지금 할 일이 있는 것부터: 제2화 도착, 여쭤볼 날, 자막 도착, 기다리는 중
           const order = sequel?.after ? 0 : sequel ? (left ? 4 : 1) : code ? 2 : 3;
           return { ...r, done: Boolean(code) && !(sequel && !sequel.after && left > 0), label, order };

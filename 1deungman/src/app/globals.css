@@ -24,7 +24,7 @@ main{max-width:1080px;margin:0 auto;padding:0 20px 72px}
 .stage{order:-1}
 .ask h2{font-size:20px;line-height:1.35}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-.chip{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px 10px;min-height:44px;text-align:left;line-height:1.3;font-size:15px}
+.chip{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:8px 14px;min-height:44px;text-align:left;line-height:1.3;font-size:15px}
 .chip span{display:block;font-size:13px;color:var(--dim)}
 .chip:hover{background:#fff6c4}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -153,14 +153,13 @@ footer p+p{margin-top:6px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.out .char{transform:rotate(76deg) translate(-6px,8px)}}
 
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-.pills button{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:8px 16px;min-height:48px;font-weight:700;font-size:17px}
+.pills button{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:10px 18px;min-height:48px;font-weight:700;font-size:17px}
 .pills [aria-pressed=true]{background:var(--ink);color:#fff}
 .big{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--red);color:#fff;border:0;border-radius:4px;font:400 26px/1.2 var(--display),var(--body);text-decoration:none;text-align:center}
 .send{background:var(--tape);margin:0 calc(50% - 50vw);padding:18px calc(50vw - 50%) 28px;overflow:hidden}
 .send h2{font-size:20px}
 .send-go{display:grid;justify-items:center;gap:12px}
 .send-go .char{width:96px;margin-bottom:-14px;animation:hop .55s ease-out 3}
-.send-go>a{font-weight:700;padding:6px 0}
 .ask-page{max-width:560px;margin:0 auto;padding-top:26px}
 .ask-page h1{font:400 clamp(36px,10vw,52px)/1.18 var(--display),var(--body);letter-spacing:-.02em;margin-top:6px;text-wrap:balance}
 .ask-to{font-size:21px;font-weight:700}
@@ -180,14 +179,14 @@ footer p+p{margin-top:6px}
 .buy dl{margin:6px 0 0}.buy dt{font-weight:700;color:var(--red);margin-top:16px}.buy dd{margin:4px 0 0}
 .buy ul{margin:0;padding-left:1.2em}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.links a{border:2px solid var(--ink);border-radius:4px;padding:8px 14px;min-height:46px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.links a{border:2px solid var(--ink);border-radius:4px;padding:10px 20px;min-height:48px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
 .links .go{background:var(--ink);color:#fff}
 .next{padding-left:1.2em}.next li{margin-top:8px}
 @media(min-width:760px){.send{display:grid;grid-template-columns:3fr 2fr;column-gap:40px;align-items:center}}
 @media(max-width:420px){.bar{padding-inline:14px;gap:8px}.bar nav{gap:10px;font-size:13px}}
 
 /* 누르는 곳은 모두 테두리 있는 단추다. 밑줄은 출처로 가는 링크에만 쓴다. */
-.textlink{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:8px 14px;min-height:46px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.textlink{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:10px 20px;min-height:48px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .big:disabled{opacity:.7;cursor:default}
 .mine{background:var(--tape);margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%) 6px;display:grid;gap:8px}
 .mine a{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:12px 14px;font-weight:700;text-decoration:none}
@@ -232,12 +231,12 @@ body{overflow-x:clip}
 .seats{list-style:none;padding:0;margin-top:8px;display:grid;gap:8px}
 .seats li{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:12px 14px;display:grid;gap:8px}.seats .me{background:var(--tape)}
 .seats p{display:flex;justify-content:space-between;gap:12px;font-size:18px}.seats em{font-style:normal;font-weight:700;color:var(--dim)}.seats .yes{color:var(--green)}.seats .none{color:var(--red)}.seats .me em{color:var(--ink)}
-.seats li>div{display:flex;flex-wrap:wrap;gap:8px}.seats button{border:2px solid var(--ink);background:#fff;border-radius:4px;min-height:50px;padding:8px 14px;font-weight:700;font-size:17px}.seats .go{background:var(--ink);color:#fff;flex:1 1 190px}
+.seats li>div{display:flex;flex-wrap:wrap;gap:8px}.seats button{border:2px solid var(--ink);background:#fff;border-radius:4px;min-height:52px;padding:10px 18px;font-weight:700;font-size:17px}.seats .go{background:var(--ink);color:#fff;flex:1 1 190px}
 .offer{display:grid;gap:14px;margin-top:10px;background:var(--card);padding:16px}
 .offer>label{font-weight:700;display:grid;gap:6px}
 .offer input,.offer select{font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:4px;padding:8px 12px;min-height:48px;background:#fff;color:inherit;min-width:0;width:100%}
 .offer fieldset{border:0;margin:0;padding:0;min-width:0}.offer legend{font-weight:700;padding:0}
-.offer .pills{margin:6px 0 0}.offer .pills button{padding:8px 12px}
+.offer .pills{margin:6px 0 0}.offer .pills button{padding:10px 18px}
 .offer .fine{margin:0}
 .parts{display:grid;gap:8px}.parts label{display:grid;grid-template-columns:52px 76px 1em 1fr;gap:8px;align-items:center;font-weight:700}.parts b{text-align:right;font-variant-numeric:tabular-nums}
 
@@ -261,7 +260,7 @@ body:has(.ask-page){background:#fff6c4}
 /* 자녀 화면: 엄마 맞히기, 몇 번 나왔는지, 어디서 받은 순위인지 */
 .guess{margin-top:26px;background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:18px}
 .guess h2{font:400 27px/1.2 var(--display),var(--body)}.guess p{margin-top:8px}.guess .pills{margin-top:12px}
-.guess .pills button{font-size:16px;padding:8px 12px}.guess .pills button:disabled{color:#6b6f76;border-color:var(--line);cursor:default}
+.guess .pills button{font-size:16px;padding:10px 16px}.guess .pills button:disabled{color:#6b6f76;border-color:var(--line);cursor:default}
 .guess-result{background:var(--ink);color:#fff;margin:0 calc(50% - 50vw);padding:20px max(20px,calc(50vw - 360px)) 22px}
 .guess-result h2{font:400 clamp(38px,10vw,58px)/1.1 var(--display),var(--body);color:var(--tape);letter-spacing:-.02em;margin-top:4px}
 .guess-result dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.guess-result dt{color:#d6d8dc}.guess-result dd{margin:0}
@@ -358,7 +357,7 @@ body:has(.ask-page){background:#fff6c4}
 .sequel h2,.teaser h2{font:400 28px/1.25 var(--display),var(--body)}.sequel p,.teaser p{margin-top:8px;max-width:60ch}
 .sequel-line{font-size:22px;font-weight:700}.sequel-line b{color:var(--tape)}
 .sequel .actions a,.sequel .actions button{background:none;color:#fff;border-color:#fff}.sequel .actions .go{background:#fff;color:var(--ink)}
-.teaser{margin-top:0;padding-inline:max(20px,calc(50vw - 520px))}.teaser a{display:inline-block;margin-top:12px;font-weight:700;padding:8px 0}
+.teaser{margin-top:0;padding-inline:max(20px,calc(50vw - 520px))}.teaser a{margin-top:12px}
 .again-sub{background:#0c0a09;color:#fff;margin:16px calc(50% - 50vw) 0;padding:16px max(20px,calc(50vw - 260px));text-align:center;font-weight:700;font-size:21px}
 .again-sub .char{width:84px;margin:0 auto;display:block}.again-sub .limbs,.again-sub .char>path[stroke-width="8"]{stroke:#f3ece2}
 .again-sub p+p{margin-top:8px}.again-sub b{color:var(--tape);font-weight:800;font-size:25px}.again-sub small{color:#cfc8c0;font-size:16px;margin-right:4px}.again-sub .was b{text-decoration:line-through;text-decoration-thickness:3px;opacity:.75}
@@ -379,7 +378,7 @@ body:has(.ask-page){background:#fff6c4}
 .portrait{position:relative;display:block;flex:none;width:96px;height:96px;overflow:hidden;border:3px solid var(--ink);background:#d9c79c}.portrait img{position:absolute;width:190%;max-width:none;left:-45%;top:-62%}.portrait.p{width:132px}.portrait.p img{width:122%;left:-11%;top:-46%}
 .send-go .portrait{margin:0 auto 12px;width:132px;height:132px}.send-go .portrait.p{width:190px}
 .again-sub .portrait{margin:0 auto 10px;width:120px;height:120px}.again-sub .portrait.p{width:170px}
-.duel{border-top:1px solid #4a433d;margin-top:16px;padding-top:14px}.duel button,.vs .boast button{margin-top:10px;background:#fff;color:var(--ink);border:0;border-radius:4px;font-weight:700;min-height:48px;padding:9px 16px}.duel ul{margin-top:12px;padding:0;list-style:none;font-weight:700}
+.duel{border-top:1px solid #4a433d;margin-top:16px;padding-top:14px}.duel button,.vs .boast button{margin-top:10px;background:#fff;color:var(--ink);border:0;border-radius:4px;font-weight:700;min-height:48px;padding:10px 20px}.duel ul{margin-top:12px;padding:0;list-style:none;font-weight:700}
 .guess-result>.duel:first-child{border:0;margin:0;padding:0}
 .vs{background:#0c0a09;color:#fff;margin:0 calc(50% - 50vw);padding:26px max(20px,calc(50vw - 260px)) 34px;text-align:center}
 .vs h1{font:400 clamp(34px,9.6vw,50px)/1.12 var(--display),var(--body);word-break:keep-all;text-wrap:balance}.vs .portrait{width:210px;height:210px;margin:18px auto 0}.vs .portrait.p{width:290px}
@@ -410,6 +409,19 @@ body:has(.ask-page){background:#fff6c4}
 .see-go .ask-hint{margin:0;text-align:center}.again .textlink{display:flex;margin:12px auto 0}.see-go .textlink{margin-top:0}
 .parent-result>.ask-thanks{text-align:center;margin-bottom:12px}
 /* 편 고르기와 소리도 밑줄 글씨가 아니라 단추로 보이게 한다 */
-.eps button,.eps button[aria-pressed=true]{text-decoration:none;box-shadow:none;border:2px solid #7d756d;border-radius:4px;padding:6px 10px;min-height:44px}.eps button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
-.sound{text-decoration:none;border:2px solid #7d756d;border-radius:4px;padding:6px 12px;min-height:44px}
+.eps button,.eps button[aria-pressed=true]{text-decoration:none;box-shadow:none;border:2px solid #7d756d;border-radius:4px;padding:6px 14px;min-height:44px}.eps button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.sound{text-decoration:none;border:2px solid #7d756d;border-radius:4px;padding:6px 18px;min-height:44px}
 .eps{margin:-5px 0 6px}.sound{margin-top:10px}
+@media(max-width:374px){.eps span{display:none}}
+.trip .pills button,.keep .pills button{padding:10px 18px}
+/* 비용 나누기: 묶음 사이는 22px, 묶음 안은 12px로 고르게 띄운다 */
+.offer{gap:22px;padding:20px 18px}.offer>label{gap:10px}.offer legend{margin-bottom:10px}.offer .pills{margin:0;gap:10px}.offer fieldset>.textlink{margin-bottom:12px}.parts{gap:12px}.offer .actions{margin-top:0}.seats{gap:12px}.seats li{padding:16px;gap:12px}
+/* 날짜 카드: 그 날의 단추를 카드 안에 둔다 */
+.when{padding:16px 18px}.when p{margin:0}.when .why{font:400 16px/1.5 var(--body);margin-top:8px}.when-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.when-go .textlink{margin:0;font-family:var(--body)}
+.textlink.dark,.actions>.textlink.dark{background:var(--ink);color:#fff}.next-day{border:2px solid var(--ink)}
+/* 결과 화면: 탭은 위에, 지금 할 일 단추는 아래에 늘 붙어 있다 */
+.view-tabs{position:sticky;top:0;z-index:5;display:flex;margin:0 calc(50% - 50vw);padding:0 max(0px,calc(50vw - 360px));background:var(--card);border-bottom:3px solid var(--ink)}
+.view-tabs button{flex:1;min-height:54px;padding:8px 6px;background:none;border:0;font-weight:700;font-size:17px;color:var(--dim)}.view-tabs [aria-selected=true]{background:var(--ink);color:#fff}
+.tab-panel>section:first-child{margin-top:20px}.tab-panel>.guess-result:first-child{margin-top:0}
+.answer .next-step{position:sticky;bottom:0;z-index:4;margin:24px calc(50% - 50vw) 0;padding:10px max(20px,calc(50vw - 360px)) calc(10px + env(safe-area-inset-bottom));background:var(--wall);border-top:1px solid var(--line)}
+.answer-sub .note{margin-top:8px;color:#cfc8c0}.finding .fold{margin-top:16px;max-width:none}

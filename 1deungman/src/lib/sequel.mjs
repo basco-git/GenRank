@@ -53,3 +53,9 @@ export function googleCalendar({ at, minutes = 30, title, url }) {
   const local = (t) => kst(t).slice(0, 19).replace(/[-:]/g, "");
   return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: title, dates: `${local(at)}/${local(ms(at) + minutes * 60_000)}`, ctz: "Asia/Seoul", details: `이 링크를 열면 이어서 할 수 있어요.\n${url}` })}`;
 }
+// 안드로이드는 구글 캘린더 앱을 지정해 연다. 앱이 받는 주소는 www.google.com/calendar/event다(calendar.google.com은 PC 화면이 뜬다).
+// 앱이 없거나 받지 못하면 휴대폰이 캘린더 파일(ics)을 대신 연다.
+export function androidCalendar({ at, minutes = 30, title, url, ics }) {
+  const q = new URLSearchParams({ action: "TEMPLATE", text: title, dates: `${stamp(at)}/${stamp(ms(at) + minutes * 60_000)}`, details: `이 링크를 열면 이어서 할 수 있어요.\n${url}` });
+  return `intent://www.google.com/calendar/event?${String(q).replace(/\+/g, "%20")}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(ics)};end`;
+}

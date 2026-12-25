@@ -11,9 +11,10 @@ import { SourceNote, useLiveGroup } from "./live-group";
 import { DecideButton } from "./decide-button";
 import { PickButton } from "./pick-button";
 import { Stage } from "./stage";
+import { Tabs } from "./tabs";
 import { StoreFinder } from "./store-finder";
 
-export function Answer({ group: stored, code, who, room, liked, planned = false }: { group: Group; code: string; who: keyof typeof WHO; room?: string; liked?: string | null; planned?: boolean }) {
+export function Answer({ group: stored, code, who, room, liked, planned = false, family, note }: { group: Group; code: string; who: keyof typeof WHO; room?: string; liked?: string | null; planned?: boolean; family?: React.ReactNode; note?: string }) {
   const live = useLiveGroup(stored);
   const { group } = live;
   const [notice, setNotice] = useState("");
@@ -43,7 +44,9 @@ export function Answer({ group: stored, code, who, room, liked, planned = false 
 
   return (
     <article className="answer">
-      <h1 className="answer-sub"><small>{name}의 “괜찮다”에 달린 자막</small> <span>({chosen.map((s) => says[s.key] || s.label).join(", ")})</span></h1>
+      <h1 className="answer-sub"><small>{name}의 “괜찮다”에 달린 자막</small> <span>({chosen.map((s) => says[s.key] || s.label).join(", ")})</span>{note && <small className="note">{note}</small>}</h1>
+      <Tabs label="결과 나눠 보기" tabs={[
+        { key: "pick", name: "추천 제품", body: <>
       <Stage kind={group.slug} favorite={favorite} champion={best} chosen shout={LINES[lead.key].shout} favRank={favRank} beat={best.id + code} />
       <div className="answer-pick">
         {counted && (
@@ -59,8 +62,6 @@ export function Answer({ group: stored, code, who, room, liked, planned = false 
         {missed.map((s) => { const alt = of(rerank(group.products, { [s.key]: 1 })[0].id); return <p key={s.key} className="split">“{says[s.key] || s.label}”로 물은 답에는 이 제품 이름이 없었어요. 안 맞는다는 뜻은 아니니 사기 전에 확인해 보세요. {name}께 이 말이 더 중요하면 <a href={shoppingUrl(alt.name)} target="_blank" rel="noreferrer">{alt.name}</a>도 같이 보세요.</p>; })}
         <p className={`from ${live.status}`}>{live.status === "live" ? "GenRank API에서 받은 순위" : "저장해 둔 GenRank 순위"} · AI 답변 {answers}개 기준</p>
       </div>
-      <div className="next-step"><DecideButton room={room} slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} planned={planned} /><p>형제에게도 보내 같이 갈지 묻고, 비용도 나눌 수 있어요.</p></div>
-
       <section>
         <h2>AI가 이걸 고른 이유</h2>
         {why.length ? why.map((q) => <blockquote key={q.text}>{q.text}<cite>{q.ai}, <a href={genrankQuestion(q.s.key)} target="_blank" rel="noreferrer">“{q.s.question}”</a>에 한 답</cite></blockquote>)
@@ -68,6 +69,20 @@ export function Answer({ group: stored, code, who, room, liked, planned = false 
         {best.but[0] && <p className="but"><b>{name}께 미리 말씀드릴 것</b>{best.but[0].text}<cite>{best.but[0].ai}</cite></p>}
       </section>
 
+      {ranked.length > 1 && (
+        <section>
+          <h2>{name}께서 마음에 안 드신다면</h2>
+          <ul className="next">{ranked.slice(1, 3).map((r) => { const p = of(r.id); return <li key={p.id}><b>{p.name}</b> <a className="origin" href={shoppingUrl(p.name)} target="_blank" rel="noreferrer">가격</a>{p.link && <> <a className="origin" href={genrankEntity(p.link)} target="_blank" rel="noreferrer">GenRank</a></>}</li>; })}</ul>
+        </section>
+      )}
+      <div className="actions">
+        <PickButton g={group.slug} id={best.id} w={code} rank={1} week={live.week} name={best.name} />
+        <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
+      </div>
+      <p className="asked">AI에게 물은 말: {chosen.map((s, i) => <span key={s.key}>{i > 0 && ", "}<a href={genrankQuestion(s.key)} target="_blank" rel="noreferrer">“{s.question}”</a></span>)}</p>
+      <SourceNote live={live} />
+        </> },
+        { key: "buy", name: "가격·매장", body: <>
       <section className="buy">
         <h2>얼마고, 어디서 사요?</h2>
         <dl>
@@ -86,20 +101,11 @@ export function Answer({ group: stored, code, who, room, liked, planned = false 
         </dl>
       </section>
 
-      <div className="actions">
-        <PickButton g={group.slug} id={best.id} w={code} rank={1} week={live.week} name={best.name} />
-        <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
-      </div>
+        </> },
+        ...(family ? [{ key: "duel", name: "형제 대결", body: family }] : []),
+      ]} />
       {notice && <p className="notice" role="status">{notice}</p>}
-
-      {ranked.length > 1 && (
-        <section>
-          <h2>{name}께서 마음에 안 드신다면</h2>
-          <ul className="next">{ranked.slice(1, 3).map((r) => { const p = of(r.id); return <li key={p.id}><b>{p.name}</b> <a className="origin" href={shoppingUrl(p.name)} target="_blank" rel="noreferrer">가격</a>{p.link && <> <a className="origin" href={genrankEntity(p.link)} target="_blank" rel="noreferrer">GenRank</a></>}</li>; })}</ul>
-        </section>
-      )}
-      <p className="asked">AI에게 물은 말: {chosen.map((s, i) => <span key={s.key}>{i > 0 && ", "}<a href={genrankQuestion(s.key)} target="_blank" rel="noreferrer">“{s.question}”</a></span>)}</p>
-      <SourceNote live={live} />
+      <div className="next-step"><DecideButton room={room} slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} planned={planned} /></div>
     </article>
   );
 }

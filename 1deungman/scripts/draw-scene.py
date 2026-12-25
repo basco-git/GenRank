@@ -89,25 +89,26 @@ def features(t):
         o+='<path d="M500 356q-24 38-2 48 24-6 2-48z" fill="#9fdcf2" stroke="%s" stroke-width="5"/><path d="M492 384q0 10 6 12" stroke="#fff" stroke-width="4" fill="none"/>'%K
     return o
 def phonearm():
-    o=P('M640 940Q716 800 664 660L640 566 566 596Q592 700 560 800 548 880 560 940z','#7a3c8f')+'<path d="M640 930Q704 800 652 660L640 606" fill="none" stroke="#3d1a4c" stroke-width="20" opacity=".35"/>'
-    for x,y in[(606,690),(640,760),(596,820),(630,880)]:o+=flower(x,y,13,'#ffc94d' if y%4 else '#ff8fa3','#fff3c4')
-    o+='<g transform="rotate(9 555 470)"><rect x="532" y="362" width="46" height="196" rx="13" fill="#23262e" stroke="%s" stroke-width="7"/><rect x="566" y="376" width="7" height="60" rx="3" fill="#5a6170"/></g>'%K
-    # 왼손으로 전화기를 귀에 댄 모습을 앞에서 본 것. 손바닥은 귀 쪽, 엄지는 전화기 뒤에 있어 보이지 않는다.
-    # 팔뚝에서 올라온 손등이 바깥쪽(그림 오른쪽)에 있고, 네 손가락이 관절에서 이어져 전화기 앞 모서리를 비스듬히 감싼다.
-    for bx,by,tx,ty,h in((606,540,545,516,26),(616,516,530,488,30),(620,487,524,457,32),(616,457,530,427,31)):
-        n=math.hypot(bx-tx,by-ty);ux,uy=(tx-bx)/n,(ty-by)/n;nx,ny=-uy*h/2,ux*h/2
-        if ny>0:nx,ny=-nx,-ny
-        q=lambda t,k:f'{bx+(tx-bx)*t+nx*k:.1f} {by+(ty-by)*t+ny*k:.1f}'
-        tip=lambda e,k:f'{tx+ux*e+nx*k:.1f} {ty+uy*e+ny*k:.1f}'
-        o+=P(f'M{q(0,1)}C{q(.35,1.08)} {q(.7,.94)} {q(.93,.98)}C{tip(7,.95)} {tip(13,.5)} {tip(12,-.1)}C{tip(11,-.75)} {tip(4,-1)} {q(.9,-1)}C{q(.7,-.96)} {q(.35,-1.06)} {q(0,-1)}',SK,K,6)
-        o+=f'<path d="M{q(.95,.62)}C{tip(5,.6)} {tip(8,.3)} {tip(7.5,-.05)}C{tip(7,-.4)} {tip(3,-.5)} {q(.93,-.45)}C{q(.86,-.2)} {q(.86,.35)} {q(.95,.62)}z" fill="#fde3d3" stroke="{SD}" stroke-width="2.5"/>'+P(f'M{q(.5,.55)}Q{q(.46,.05)} {q(.5,-.45)}','none',SD,3.5)
+    """왼손으로 전화기를 귀에 댄 모습을 손등 쪽에서 본 것.
+    손목은 전화기 아래에서 곧게 올라오고, 검지는 전화기 뒷면을 따라 위로 받치고,
+    중지, 약지, 새끼는 위로 올라가다 둘째 마디에서 꺾여 얼굴 쪽 모서리를 감싼다. 엄지는 전화기 앞쪽에 있어 보이지 않는다."""
+    o=P('M566 712C556 780 560 860 580 940L740 940Q716 800 652 704z','#7a3c8f')+'<path d="M722 930Q698 810 640 716" fill="none" stroke="#3d1a4c" stroke-width="20" opacity=".35"/>'
+    for x,y in[(604,772),(664,812),(610,850)]:o+=flower(x,y,13,'#ffc94d' if y%4 else '#ff8fa3','#fff3c4')
+    o+='<g transform="rotate(21 562 462)"><rect x="522" y="352" width="80" height="196" rx="17" fill="#23262e" stroke="%s" stroke-width="7"/><rect x="586" y="372" width="7" height="92" rx="3" fill="#5a6170"/><circle cx="541" cy="372" r="6" fill="#5a6170"/></g>'%K
+    def finger(d,w):return f'<path d="{d}" fill="none" stroke="{K}" stroke-width="{w+13}" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="{SK}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    o+=finger('M566 640Q536 596 520 572Q510 560 487 574',28)
+    o+=finger('M586 626Q556 562 541 535Q530 520 498 535',32)
+    o+=finger('M610 618Q588 540 572 507Q560 488 520 501',34)
+    o+=finger('M634 620Q636 560 624 520Q616 492 597 453',31)
     # 손등과 손목은 한 덩어리로 덮어 손가락 뿌리의 선이 남지 않게 한다
-    o+=f'<path d="M600 435.7L618 441.8C640 450 651 462 655 478 662 508 654 540 646 566L649 584 571 611 574 590C577 574 584 562 596 553L602 530 611 502 614 472z" fill="{SK}"/>'
-    o+=f'<path d="M655 478C662 508 654 540 646 566L649 584 628 591C630 570 644 530 640 470z" fill="{SD}" opacity=".7"/>'
-    o+=P('M596 434.4L618 441.6C640 450 651 462 655 478 662 508 654 540 646 566L649 584','none',K,7)+P('M595 549.4L600 551.6C586 560 577 574 574 590L571 611','none',K,7)
-    for x,y in((622,463),(626,491),(621,519)):o+=P(f'M{x} {y-7}q8 7 5 15','none',SD,3.5)
-    for x,y in((609,470.5),(607,499.5),(598,526.5)):o+=f'<path d="M{x-3} {y-3.6}L{x+20} {y+6.5} {x-5} {y+2}z" fill="{K}"/>'
-    o+=P('M556 622L654 588 646 558 548 592z','#92509f')
+    o+=f'<path d="M651 600C656 640 652 680 642 726L576 730C576 700 566 676 553 650L546 638 566 622 588 606 617 592z" fill="{SK}"/>'
+    o+=f'<path d="M652 606C656 644 652 684 643 726L622 727C634 690 640 655 640 600z" fill="{SD}" opacity=".7"/>'
+    o+=P('M653.5 600C657 642 652 684 642 726','none',K,7)+P('M543 636C560 662 575 690 575 728','none',K,7)+''.join(P(d,'none',K,7) for d in('M607 576Q609 590 613 602','M578 594Q582 605 588 616','M558 612Q563 622 569 631'))
+    # 관절 주름과 손등뼈
+    for d in('M617 507q8-5 14-3','M563 497q5-8 14-9','M533 526q5-7 13-8','M513 563q4-6 11-7','M604 632q-2 14 2 26','M580 642q-1 12 4 22'):o+=P(d,'none',SD,3.5)
+    # 검지 손톱
+    o+=f'<path d="M588 456C584 446 586 440 592 439 599 439 603 446 606 456 600 462 592 462 588 456z" fill="#fde3d3" stroke="{SD}" stroke-width="2.5"/>'
+    o+=P('M556 706L656 696 660 730 558 742z','#92509f')
     return o
 AT='transform="translate(27.3 92) scale(.93)"'
 def scene():return f'{wall()}<g transform="translate(22 28) scale(.94)">{photo(0,0)}</g>{clock(700,104)}{sofa()}<g {AT}>{hairback()}{body()}{facebase()}{bangs()}{phonearm()}</g>'

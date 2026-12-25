@@ -17,23 +17,23 @@ export function TripBox({ id, room, who, thing, trip, owner, busy, save, join, i
   const net = trip.how === "net";
   return (
     <>
-      <p className="when" role="status"><small>{net ? "인터넷으로 사는 날" : "매장 가는 날"}</small>{whenText(trip.at)}</p>
+      <div className="when"><p role="status"><small>{net ? "인터넷으로 사는 날" : "매장 가는 날"}</small>{whenText(trip.at)}</p>
+        {owner && <div className="when-go"><KeepDate at={trip.at} minutes={120} title={tripTitle(who, thing)} ics={room ? `/api/room/${room}/calendar?only=trip` : `/api/deal/${id}/calendar`} path={room ? `/room/${room}` : `/deal/${id}`} /><button type="button" className="textlink" onClick={() => setEdit("trip")}>날 바꾸기</button></div>}
+      </div>
       {!net && !owner && trip.mine === null && <div className="see-go two">
         <button type="button" className="big" disabled={busy} onClick={() => join(true)}>같이 갈게요</button>
         <button type="button" className="big plain" disabled={busy} onClick={() => join(false)}>저는 못 가요</button>
       </div>}
       {!net && (trip.yes > 0 || trip.no > 0) && <p className="go-count">형제 중 <b>{trip.yes}명</b> 같이 가요{trip.no > 0 && `, ${trip.no}명은 못 가요`}</p>}
-      {!owner && trip.mine === true && <div className="see-go"><KeepDate items={[{ label: "사러 가는 날", at: trip.at, minutes: 120, title: tripTitle(who, thing) }]} ics={`/api/deal/${id}/calendar`} path={`/deal/${id}`} /><button type="button" className="textlink" disabled={busy} onClick={() => join(false)}>못 가게 됐어요</button></div>}
+      {!owner && trip.mine === true && <div className="actions"><KeepDate at={trip.at} minutes={120} title={tripTitle(who, thing)} ics={`/api/deal/${id}/calendar`} path={`/deal/${id}`} /><button type="button" className="textlink" disabled={busy} onClick={() => join(false)}>못 가게 됐어요</button></div>}
       {!owner && trip.mine === false && <div className="actions"><button type="button" disabled={busy} onClick={() => join(true)}>같이 갈 수 있게 됐어요</button></div>}
       {owner && <>
         {room && (edit === "ask" ? <AskForm trip={trip} busy={busy} save={async (ask) => { if (await save({ at: trip.at, how: trip.how, ask })) setEdit(null); }} cancel={() => setEdit(null)} />
-          : <p className="when next-day"><small>{who}께 “써 보니까 어떠세요?” 여쭤볼 날. 2주 뒤 저녁이 기본이에요</small>{whenText(trip.ask)}<button type="button" className="textlink" onClick={() => setEdit("ask")}>바꾸기</button></p>)}
-        <div className="see-go">
-          {!net && <button type="button" className="big" onClick={invite}>형제에게 같이 가자고 보내기</button>}
-          <KeepDate items={[{ label: net ? "사는 날" : "사러 가는 날", at: trip.at, minutes: 120, title: tripTitle(who, thing) }, ...(room ? [{ label: "여쭤볼 날", at: trip.ask, title: askTitle(who) }] : [])]} ics={room ? `/api/room/${room}/calendar` : `/api/deal/${id}/calendar`} path={room ? `/room/${room}` : `/deal/${id}`} />
-          <button type="button" className="textlink" onClick={() => setEdit("trip")}>날 바꾸기</button>
-        </div>
-        <p className="fine">웹이라 저절로 알림이 울리지는 않아요. 캘린더에 담아 두면 그때 알림이 이 화면 링크와 함께 떠요.</p>
+          : <div className="when next-day"><p><small>사고 2주 뒤, {who}께 안부 묻는 날</small>{whenText(trip.ask)}</p>
+            <p className="why">“새 {thing}, 써 보니까 어떠세요?” 하고 여쭤보는 날이에요. 캘린더에 담아 두면 그때 알려 줘요.</p>
+            <div className="when-go"><KeepDate at={trip.ask} title={askTitle(who)} ics={`/api/room/${room}/calendar?only=ask`} path={`/room/${room}`} /><button type="button" className="textlink" onClick={() => setEdit("ask")}>날 바꾸기</button></div></div>)}
+        {!net && <div className="see-go"><button type="button" className="big" onClick={invite}>형제에게 같이 가자고 보내기</button></div>}
+        <p className="fine">이 웹은 저절로 알림을 울리지 못해요. 캘린더에 담으면 캘린더가 알려 줘요.</p>
       </>}
     </>
   );
@@ -71,7 +71,7 @@ function AskForm({ trip, busy, save, cancel }: { trip: Trip; busy: boolean; save
   const submit = (e: FormEvent) => { e.preventDefault(); const ask = day ? fromKst(day, time) : ""; if (badTrip({ at: new Date(Math.max(Date.parse(trip.at), Date.now())).toISOString(), ask })) return setBad(true); save(ask); };
   return (
     <form className="offer" onSubmit={submit}>
-      <div className="date-row"><label>여쭤볼 날<input type="date" value={day} onChange={(e) => setDay(e.target.value)} required /></label>
+      <div className="date-row"><label>안부 묻는 날<input type="date" value={day} onChange={(e) => setDay(e.target.value)} required /></label>
         <label>시각<select value={time} onChange={(e) => setTime(e.target.value)}>{times(time).map((h) => <option key={h} value={h}>{hourText(h)}</option>)}</select></label></div>
       {bad && <p className="bad" role="alert">사는 날보다 뒤로 골라 주세요.</p>}
       <button type="submit" className="big" disabled={busy}>이날 여쭤보기</button>

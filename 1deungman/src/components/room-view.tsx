@@ -81,17 +81,16 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
     const { hits, missed } = guessScore(guess, said);
     const line = !guess.length ? "자식은 자막 켜고 알았다" : !missed.length ? "자식은 다 알고 있었다" : hits.length ? `자식은 ${said.length}개 중 ${hits.length}개만 알았다` : "자식은 하나도 몰랐다";
     const next = sequel && <Sequel id={id} who={who} group={group} sequel={sequel} deal={deal} show={show} />;
-    const now = sequel && (sequel.after || Date.parse(sequel.at) < Date.now()); // 살 날이 지났거나 소감이 왔으면 맨 위로 올린다
     return (
     <>
-      {now && next}
+      {next}
       {changed && <p className="changed" role="status">{name}께서 다시 고르셨어요. 새 답으로 바꿨어요.</p>}
+      <Answer key={code} group={group} code={code} who={who} room={id} liked={pick} planned={Boolean(sequel)} note={guess.length ? `나는 ${said.length}개 중 ${hits.length}개 맞혔어요` : undefined} family={<>
       <GuessResult id={id} name={name} said={said} says={says} />
-      <Answer key={code} group={group} code={code} who={who} room={id} liked={pick} planned={Boolean(sequel)} />
-      {!now && next}
       <section className="guess-result"><Duel room={id} who={who} name={name} guess={guess} said={said} /></section>
       <details className="fold"><summary>친구에게 보낼 그림 만들기</summary><StillCut who={who} mood={moodOf(said)} line={line} real={said.map((k) => says[k]).join(", ")} /></details>
       <div className="same-link"><p>{name}께 드린 링크는 하나로 계속 쓰여요. 다시 고르시면 이 화면도 바뀌어요.</p><button type="button" className="textlink" onClick={send}>같은 링크 다시 보내기</button></div>
+      </>} />
       {notice && <p className="notice" role="status">{notice}</p>}
     </>
     );

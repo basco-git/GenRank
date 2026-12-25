@@ -46,14 +46,14 @@ export default function Home() {
       <AskGap />
       <section className="teaser">
         <h2>제2화는 2주 뒤에<br />“써 보니까 어떠세요?”</h2>
-        <p>사러 갈 날만 잡아 두면 2주 뒤에 여쭤볼 날도 저절로 잡혀요. 이번엔 진짜 괜찮으신지, 부모님은 한 번만 누르시면 돼요.</p>
+        <p>사러 갈 날만 잡아 두면 2주 뒤 안부 묻는 날도 저절로 잡혀요. 이번엔 진짜 괜찮으신지, 부모님은 한 번만 누르시면 돼요.</p>
         <Link className="textlink" href="/again/example">제2화 미리 보기</Link>
       </section>
       <section className="finding">
         <h2>주인을 찾습니다</h2>
         <p>부모님 가전 {items.length}종에 상황 {asked.length}개를 물었더니 <b>종합 1등이 {fallen}번 밀려났어요.</b> 그중 {silent}개 상황에서는 AI 답변에 종합 1등 이름이 한 번도 안 나왔어요. 밀려난 자리에 올라온 제품들이에요. 측정 주 {weekStart}.</p>
         <Link className="textlink" href="/vacuum">내 것 고르기</Link>
-        <UpsetList items={asked} />
+        <details className="fold"><summary>상황 {asked.length}개 모두 보기</summary><UpsetList items={asked} /></details>
       </section>
     </>
   );

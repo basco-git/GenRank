@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { askEvent, autoAsk, badTrip, calendar, daysLeft, fromKst, googleCalendar, quickDays, toKst, tripEvent, whenText } from "../src/lib/sequel.mjs";
+import { androidCalendar, askEvent, autoAsk, badTrip, calendar, daysLeft, fromKst, googleCalendar, quickDays, toKst, tripEvent, whenText } from "../src/lib/sequel.mjs";
 
 const NOW = Date.parse("2026-12-25T03:00:00Z"); // 한국 금요일 낮 12시
 test("여쭤볼 날은 산 날부터 2주 뒤 저녁 7시로 저절로 잡힌다", () => {
@@ -40,4 +40,14 @@ test("구글 캘린더 주소는 한국 시각이고 링크가 들어 있다", (
   const q = new URL(googleCalendar({ at: "2026-12-27T05:00:00Z", minutes: 120, title: "사러 가기", url: "https://a.b/room/A" })).searchParams;
   assert.equal(q.get("dates"), "20261227T140000/20261227T160000");
   assert.match(q.get("details"), /https:\/\/a\.b\/room\/A/);
+});
+test("안드로이드는 구글 캘린더 앱을 지정해 열고, 못 열면 캘린더 파일로 넘어간다", () => {
+  const link = androidCalendar({ at: "2026-12-27T05:00:00Z", minutes: 120, title: "엄마 청소기 사러 가기", url: "https://a.b/room/A", ics: "https://a.b/api/room/A/calendar?only=trip" });
+  const [url, intent] = link.split("#Intent;");
+  const q = new URL(url.replace("intent://", "https://"));
+  assert.equal(q.host + q.pathname, "www.google.com/calendar/event");
+  assert.equal(q.searchParams.get("dates"), "20261227T050000Z/20261227T070000Z");
+  assert.equal(q.searchParams.get("text"), "엄마 청소기 사러 가기");
+  assert.ok(!url.includes("+") && !url.includes(";"));
+  assert.match(intent, /^scheme=https;package=com\.google\.android\.calendar;S\.browser_fallback_url=https%3A%2F%2Fa\.b%2Fapi%2Froom%2FA%2Fcalendar%3Fonly%3Dtrip;end$/);
 });

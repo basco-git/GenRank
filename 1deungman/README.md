@@ -34,7 +34,7 @@
 2. **부모님**은 큰 글씨 화면에서 "손목이 아파" 같은 말을 누르고, 같은 화면에서 나온 제품에 "좋다, 이걸로"를 누릅니다.
 3. 자녀 화면에 자막이 도착합니다. 켜면 엄마 속말, 맞는 제품, AI가 실제로 한 말, 가격 비교 링크와 가까운 매장이 나옵니다.
 4. "사러 갈 날 잡기"에서 날짜를 누르면 끝입니다. **형제**에게 보내면 "같이 갈게요"를 눌러 자기 캘린더에 담고, 비용도 한 번 눌러 동의합니다.
-5. 2주 뒤 저녁이 "써 보니까 어떠세요?" 여쭤볼 날로 저절로 잡힙니다. 부모님이 처음 받은 링크가 소감을 누르는 화면으로 바뀌고, 새 가전 사진을 찍어 친구에게 자랑할 수도 있습니다.
+5. 2주 뒤 저녁이 "써 보니까 어떠세요?" 안부 묻는 날로 저절로 잡힙니다. 부모님이 처음 받은 링크가 소감을 누르는 화면으로 바뀌고, 새 가전 사진을 찍어 친구에게 자랑할 수도 있습니다.
 
 링크는 나갔다 와도 처음으로 돌아가지 않습니다. 단계마다 하는 일은 [`docs/flow.md`](docs/flow.md)에 자세히 적었습니다.
 
@@ -69,9 +69,9 @@
 
 | 화면 | 가로 넘침 | 첫 화면 "자막 켜기" 단추의 아래 끝 |
 |---|---|---|
-| 320×568 | 0px | 652px. 조금 내려야 다 보임 |
+| 320×568 | 0px | 632px. 조금 내려야 다 보임 |
 | 360×640 | 0px | 637px. 내리지 않고 누름 |
-| 375×667 | 0px | 631px |
+| 375×667 | 0px | 651px |
 | 390×844 | 0px | 740px |
 | 412×915 | 0px | 764px |
 | 430×932 | 0px | 782px |
@@ -86,10 +86,12 @@
 :root{--ink:#111;--tape:#ffd81f;--wall:#e9eaec;--card:#fff;--dim:#5b5f66;--line:#c9ccd1;--red:#c81e1e;--green:#0b6b3a;--body:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 .big{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--red);color:#fff;border:0;border-radius:4px;font:400 26px/1.2 var(--display),var(--body);text-decoration:none;text-align:center}
 .ask-says button{background:var(--card);border:3px solid var(--ink);border-radius:8px;min-height:72px;padding:12px 18px;font-size:25px;font-weight:700;line-height:1.3;text-align:left}
-.textlink{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:8px 14px;min-height:46px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.textlink{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:10px 20px;min-height:48px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.view-tabs{position:sticky;top:0;z-index:5;display:flex;margin:0 calc(50% - 50vw);padding:0 max(0px,calc(50vw - 360px));background:var(--card);border-bottom:3px solid var(--ink)}
 ```
 
 - **정보 순서:** 한 화면에 가장 큰 단추(빨강 또는 노랑)는 지금 할 일 하나입니다. 다시 고르기, 바꾸기는 작은 테두리 단추입니다.
+- **긴 화면은 탭으로 나눕니다.** 자녀가 보는 결과는 "추천 제품, 가격·매장, 형제 대결" 탭이고, "사러 갈 날 잡기"는 화면 아래에 늘 붙어 있습니다. 휴대폰 폭 390px에서 약 3,150px이던 길이가 1,894px로 줄었습니다.
 - **누르는 곳은 모두 테두리나 바탕이 있는 단추**이고, 밑줄은 출처로 가는 링크에만 씁니다.
 - **글꼴:** 제목은 Black Han Sans, 본문은 기기의 한글 글꼴. 부모님 화면 본문은 19px 이상, 답 단추는 25px입니다.
 - **글자 대비(WCAG 계산식):** 본문 회색 글씨 5.3:1, 빨강 단추 5.7:1, 노랑 단추 13.6:1, 검은 화면의 노란 자막 14.2:1. 모두 4.5:1 이상입니다.
@@ -154,7 +156,7 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 | `scripts/build-products.mjs` | 화면용 `src/data/products.json` 만들기 |
 | `src/components/subtitle-scene.tsx` | 첫 화면의 엄마 자막 장면 |
 | `src/components/arrival.tsx` | 자막이 도착한 화면 |
-| `src/lib/sequel.mjs`, `src/components/sequel.tsx` | 사러 가는 날, 2주 뒤 여쭤볼 날, 캘린더 |
+| `src/lib/sequel.mjs`, `src/components/sequel.tsx` | 사러 가는 날, 2주 뒤 안부 묻는 날, 캘린더 |
 | `src/lib/duels.mjs`, `src/components/duel-view.tsx` | 형제 대결 |
 | `src/components/trip-box.tsx` | 사러 갈 날 잡기, 형제의 "같이 갈게요" |
 | `src/lib/shows.mjs`, `src/components/show-photo.tsx` | 새 가전 사진 자랑 |
@@ -177,7 +179,7 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 cd 1deungman
 npm install
 npm run dev     # http://localhost:3000
-npm test        # 시험 150개
+npm test        # 시험 151개
 ```
 
 GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받은 키`를 넣습니다. 키가 없으면 저장된 데이터로 동작합니다. 키는 서버에서만 쓰며 저장소와 브라우저에 나가지 않습니다.
