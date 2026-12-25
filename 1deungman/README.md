@@ -6,7 +6,7 @@
 
 - **누가 언제:** 부모님이 "청소기 하나 사 줘"라고 전화하신 직후, 대신 골라 드려야 하는 자녀가 엽니다.
 - **써 보기:** https://1deungman.vercel.app (로그인 없음. 첫 화면의 "엄마 자막 켜기"를 누르면 바로 됩니다)
-- **시연 영상:** https://www.youtube.com/watch?v=PRnDnotljB4
+- **시연 영상:** https://youtu.be/hKk6WGFdnNg
 - GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API 데이터에서 계산합니다. (출처: GenRank.com)
 
 ## 알게 된 것
