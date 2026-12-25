@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { WHO } from "@/lib/family.mjs";
+import { daysLeft } from "@/lib/sequel.mjs";
 import { LIST as DEALS, readDeals, type MyDeal } from "./deal-store";
 
 // 이 브라우저에서 보낸 질문. 화면을 닫았다가 와도 답을 찾을 수 있게 한다.
@@ -21,7 +22,7 @@ export function remember(r: Mine) {
 }
 
 export function MyRooms() {
-  const [list, setList] = useState<(Mine & { done: boolean })[]>([]);
+  const [list, setList] = useState<(Mine & { done: boolean; label: string })[]>([]);
   const [deals, setDeals] = useState<MyDeal[]>([]);
   const [undo, setUndo] = useState<{ list: typeof list; deals: MyDeal[]; saved: (string | null)[] } | null>(null);
   useEffect(() => {
@@ -32,8 +33,11 @@ export function MyRooms() {
         try {
           const res = await fetch(`/api/room/${r.id}`);
           if (res.status === 404) return null;
-          return { ...r, done: res.ok && Boolean((await res.json()).code) };
-        } catch { return { ...r, done: false }; }
+          const { code, sequel } = res.ok ? await res.json() : {};
+          const left = sequel ? daysLeft(sequel.at) : 0;
+          const label = sequel?.after ? "제2화 자막 도착!" : sequel ? (left ? `제2화까지 ${left}일` : "오늘은 제2화 하는 날") : code ? "자막 도착! 보기" : "자막 기다리는 중";
+          return { ...r, done: Boolean(code) && !(sequel && !sequel.after && left > 0), label };
+        } catch { return { ...r, done: false, label: "자막 기다리는 중" }; }
       }));
       const kept = new Set(readMine().map((r) => r.id)); // 확인하는 사이에 지운 것은 다시 띄우지 않는다
       if (!gone) setList(found.filter((r) => r !== null).filter((r) => kept.has(r.id)));
@@ -60,7 +64,7 @@ export function MyRooms() {
   return (
     <section className="mine" aria-label="여쭤본 것">
       {count > 0 && <div className="mine-top"><h2>여쭤본 것 {count}개</h2><button type="button" className="textlink" onClick={() => drop(() => true)}>전부 지우기</button></div>}
-      {list.map((r) => <div key={r.id} className="mine-row"><Link href={`/room/${r.id}`} className={r.done ? "done" : ""}><span>{WHO[r.who]} {r.name}</span><b>{r.done ? "답 왔어요! 보기" : "답 기다리는 중"}</b></Link>{x(r.id, `${WHO[r.who]} ${r.name}`)}</div>)}
+      {list.map((r) => <div key={r.id} className="mine-row"><Link href={`/room/${r.id}`} className={r.done ? "done" : ""}><span>{WHO[r.who]} {r.name}</span><b>{r.label}</b></Link>{x(r.id, `${WHO[r.who]} ${r.name}`)}</div>)}
       {deals.map((d) => <div key={d.id} className="mine-row"><Link href={`/deal/${d.id}`}><span>{WHO[d.who]} {d.name}</span><b>같이 정하는 중</b></Link>{x(d.id, `${WHO[d.who]} ${d.name}, 같이 정하는 중`)}</div>)}
       {undo && <p className="mine-undo" role="status">목록에서 지웠어요. 보낸 링크는 그대로 열려요. <button type="button" className="textlink" onClick={back}>되돌리기</button></p>}
     </section>

@@ -1,4 +1,6 @@
 import type { Group } from "@/lib/data";
+import { genrankQuestion } from "@/lib/site";
+import { weekStart } from "@/lib/week";
 import { rerank } from "@/lib/engine.mjs";
 import { kindQuote, WHO } from "@/lib/family.mjs";
 import { Character } from "./character";
@@ -19,11 +21,12 @@ export function ParentResult({ group, who, chosen, says }: { group: Group; who: 
             <li key={k}>
               <h3>“{says[k]}”</h3>
               {quote && <blockquote>{quote.text}<cite>AI({quote.ai})가 한 말이에요.</cite></blockquote>}
-              <p>{seen ? <>이 얘기로 AI에게 물었더니, 답 {answers}개 중 <b>{seen}개</b>에 이 제품이 나왔어요.</> : "이 말씀에는 AI가 이 제품을 추천하지 않았어요. 같이 한번 더 얘기해 보세요."}</p>
+              <p>{seen ? <>이 얘기로 AI에게 물었더니, <a href={genrankQuestion(k)} target="_blank" rel="noreferrer">답 {answers}개</a> 중 <b>{seen}개</b>에 이 제품이 나왔어요.</> : "이 말씀에는 AI가 이 제품을 추천하지 않았어요. 같이 한번 더 얘기해 보세요."}</p>
             </li>
           );
         })}
       </ul>
+      <p className="ask-hint small">출처: GenRank.com, 측정 주 {weekStart}</p>
       <p className="ask-hint">아직 산 건 아니에요. 같이 보고 정하시면 돼요.</p>
     </div>
   );

@@ -41,7 +41,7 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
 
   return (
     <article className="answer">
-      <h1 className="page-title">{topic(name)} {chosen.map((s, i) => <span key={s.key}>{i > 0 && ", "}“{says[s.key] || s.label}”</span>)}</h1>
+      <h1 className="answer-sub"><small>{name}의 “괜찮다”에 달린 자막</small> <span>({chosen.map((s) => says[s.key] || s.label).join(", ")})</span></h1>
       <Stage kind={group.slug} favorite={favorite} champion={best} chosen shout={LINES[lead.key].shout} favRank={favRank} beat={best.id + code} />
       <div className="answer-pick">
         {counted && (

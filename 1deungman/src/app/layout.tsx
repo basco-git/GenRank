@@ -3,18 +3,18 @@ import { Black_Han_Sans } from "next/font/google";
 import "./globals.css";
 import { DataFreshness } from "@/components/data-freshness";
 import { TopBar } from "@/components/top-bar";
-import { generatedAt, toppled, upsets, weekStart } from "@/lib/data";
+import { generatedAt, weekStart } from "@/lib/data";
 import { SITE, siteUrl } from "@/lib/site";
 
 const display = Black_Han_Sans({ weight: "400", preload: false, variable: "--display", display: "swap" });
-const description = `부모님께 링크로 여쭤보고, 고르신 말에 맞는 가전을 AI 추천에서 다시 찾아 드립니다. 구매 상황 ${upsets.length}개 중 ${toppled.length}개에서 종합 1등이 밀려났습니다.`;
+const description = "엄마는 괜찮다고 했습니다. 링크로 부모님 속말을 듣고, 그 말에 맞는 가전을 AI 추천에서 다시 찾아 드립니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${SITE} | 부모님 가전 대신 고르기`, template: `%s | ${SITE}` },
   description,
-  openGraph: { title: SITE, description, type: "website", locale: "ko_KR", siteName: SITE, images: ["/og"] },
-  twitter: { card: "summary_large_image", title: SITE, description, images: ["/og"] },
+  openGraph: { title: SITE, description, type: "website", locale: "ko_KR", siteName: SITE, images: ["/scene/share.png"] },
+  twitter: { card: "summary_large_image", title: SITE, description, images: ["/scene/share.png"] },
 };
 export const viewport: Viewport = { themeColor: "#ffd81f", colorScheme: "light" };
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MyRooms } from "@/components/my-rooms";
 import { SendCard } from "@/components/send-card";
+import { SubtitleScene } from "@/components/subtitle-scene";
 import { UpsetList } from "@/components/upset-list";
 import { findGroup, upsets, weekStart } from "@/lib/data";
 import { ASK } from "@/lib/family.mjs";
@@ -21,24 +22,26 @@ const silent = asked.filter((u) => !u.favorite.seen[u.situation.key]?.mentions).
 export default function Home() {
   return (
     <>
-      <div className="hero">
-        <h1><span><s>1등</s>만 추천하는</span> <span>더러운 세상</span></h1>
-        <p>AI는 엄마 손목을 몰라요. 링크로 여쭤보고, 우리 엄마한테 맞는 가전을 찾아 드리세요.</p>
-      </div>
       <MyRooms />
+      <SubtitleScene
+        kind={example.group.slug} inner={ASK.vacuum.says[WRIST]} answers={example.situation.answers} source={genrankQuestion(WRIST)}
+        favorite={{ name: example.favorite.name, mentions: example.favorite.seen[WRIST]?.mentions ?? 0 }}
+        winner={{ name: example.winner.name, mentions: example.winner.seen[WRIST]?.mentions ?? 0 }}
+        more={<>
+          {quote && <blockquote>{quote.text}<cite>{quote.ai}, <a href={genrankQuestion(WRIST)} target="_blank" rel="noreferrer">“{example.situation.question}”</a>에 한 답. 측정 주 {weekStart}</cite></blockquote>}
+          <Link href={`/answer/vacuum?who=m&w=${exampleCode}`}>가격과 가까운 매장까지 보기</Link>
+          <p className="fine">엄마와 대사는 예시예요. 실제로는 엄마가 직접 고르신 말만 자막으로 달아요.</p>
+        </>}
+      >
+        <p>주말 가족드라마 제1화 {example.group.name} 편</p>
+        <h1>엄마는 괜찮다고 했다</h1>
+        <p className="what">링크로 부모님 속말을 듣고, 맞는 가전을 찾아요.</p>
+      </SubtitleScene>
       <SendCard items={items} />
-      <section className="finding example">
-        <h2>엄마가 답하면 이렇게 와요</h2>
-        <ol className="talk">
-          <li className="me">엄마, 청소할 때 뭐가 제일 힘드세요?</li>
-          <li className="mom">손목이 아파</li>
-          <li className="me">
-            <p>AI 종합 1등은 {example.favorite.name}. {example.favoriteRank ? `손목 얘기에서는 ${example.favoriteRank}등이에요.` : "그런데 손목 얘기에는 최근 4주 동안 한 번도 안 나왔어요."}</p>
-            <p><b>엄마 1등은 {example.winner.name}</b></p>
-            {quote && <blockquote>{quote.text}<cite>{quote.ai}, <a href={genrankQuestion(WRIST)} target="_blank" rel="noreferrer">“{example.situation.question}”</a>에 한 답. 측정 주 {weekStart}</cite></blockquote>}
-            <Link href={`/answer/vacuum?who=m&w=${exampleCode}`}>가격과 가까운 매장까지 보기</Link>
-          </li>
-        </ol>
+      <section className="teaser">
+        <h2>제2화는 2주 뒤에<br />“써 보니까 어떠세요?”</h2>
+        <p>사셨다고 눌러 두면 2주 뒤에 여쭤볼 날을 달력에 담아 드려요. 이번엔 진짜 괜찮으신지, 부모님은 한 번만 누르시면 돼요.</p>
+        <Link href="/again/example">제2화 미리 보기</Link>
       </section>
       <section className="finding">
         <h2>주인을 찾습니다</h2>

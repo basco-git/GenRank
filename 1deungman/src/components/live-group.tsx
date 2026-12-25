@@ -8,11 +8,15 @@ type Status = "loading" | "slow" | "live" | "no-key" | "limited" | "empty" | "fa
 export interface Live { group: Group; status: Status; week: string; fetchedAt: string | null }
 const SLOW_MS = 4000;
 const GIVE_UP_MS = 28_000;
+// 오류 안내를 바로 확인하는 주소: /vacuum?demo=slow, empty, limited, failed
+const DEMO = ["slow", "empty", "limited", "failed"] as const;
 
 // 저장된 순위로 먼저 그리고, GenRank API 응답이 오면 그 순위로 바꾼다.
 export function useLiveGroup(stored: Group): Live {
   const [live, setLive] = useState<Live>({ group: stored, status: "loading", week: weekStart, fetchedAt: null });
   useEffect(() => {
+    const demo = DEMO.find((d) => d === new URLSearchParams(window.location.search).get("demo"));
+    if (demo) return setLive((v) => ({ ...v, status: demo }));
     const ctrl = new AbortController();
     let gone = false;
     const slow = setTimeout(() => setLive((v) => ({ ...v, status: "slow" })), SLOW_MS);

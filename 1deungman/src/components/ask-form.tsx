@@ -53,8 +53,8 @@ export function AskForm({ slug, group: stored, name, keys, who, call, room }: { 
   );
   return (
     <section className="ask-form">
-      <Listener kind={slug} chosen={chosen} />
-      <p className="ask-hint">맞는 말을 모두 누르세요. {MAX_SAYS}개까지 돼요.</p>
+      <Listener kind={slug} chosen={chosen} says={ask.says} />
+      <p className="ask-hint">맞는 말을 누르시면 자막이 달려요. {MAX_SAYS}개까지 돼요.</p>
       <div className="ask-says">
         {Object.entries(ask.says).map(([k, text]) => {
           const on = chosen.includes(k);
@@ -69,9 +69,9 @@ export function AskForm({ slug, group: stored, name, keys, who, call, room }: { 
         <p role="status">{heard && (heard.length ? <>이렇게 알아들었어요: <b>{heard.map((k) => `“${ask.says[k]}”`).join(", ")}</b>. 다르면 위에서 고쳐 주세요.</> : "잘 못 알아들었어요. 위에서 비슷한 말을 골라 주시겠어요?")}</p>
       </form>
       {chosen.length === 0 ? <p className="ask-wait">하나를 누르면 보낼 수 있어요.</p>
-        : room ? <button type="button" className="big" onClick={deliver} disabled={state === "sending"}>{state === "sending" ? "보내는 중…" : "다 골랐어"}</button>
+        : room ? <button type="button" className="big" onClick={deliver} disabled={state === "sending"}>{state === "sending" ? "보내는 중…" : "이 자막 보내기"}</button>
         : call ? <Link className="big" href={path}>{WHO[who]}한테 맞는 {name} 보기</Link>
-        : <button type="button" className="big" onClick={send}>{sent ? "다시 보내기" : "답장 보내기"}</button>}
+        : <button type="button" className="big" onClick={send}>{sent ? "다시 보내기" : "이 자막 보내기"}</button>}
       {state === "failed" && <p className="ask-wait bad" role="alert">못 보냈어요. 한 번만 더 눌러 주세요.</p>}
       {notice && <p className="notice" role="status">{notice}</p>}
       {sent && !call && <ParentResult group={group} who={who} chosen={chosen} says={ask.says} />}

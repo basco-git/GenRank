@@ -6,6 +6,8 @@ import type { FamilyDeal, Offer } from "@/lib/deal-types";
 import { topic, WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
 import { danawaUrl, shoppingUrl } from "@/lib/site";
+import { weekStart } from "@/lib/week";
+import { Credits } from "./credits";
 import { rememberDeal, useDeal } from "./deal-store";
 
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
@@ -31,7 +33,8 @@ export function DealView({ id, first, name }: { id: string; first: FamilyDeal; n
 
   return (
     <article className="answer deal">
-      <h1 className="page-title">{done ? "다 정해졌어요!" : `${who} ${name}, 같이 정해요`}</h1>
+      {done ? <Credits title="다 정해졌어요!" rows={[["출연", item.name], ["자막", `${who}께서 직접`], ...offer!.seats.map((s, i): [string, string] => [i ? "" : "제작 투자", `${SEATS[i]} ${s.pct}%`]), ["자료", "GenRank.com"], ["측정 주", weekStart]]} />
+        : <h1 className="page-title">{who} {name}, 같이 정해요</h1>}
       <div className="answer-pick">
         <h2><small>{deal.parent === "yes" ? `${who}께서 고르셨어요` : deal.pick > 0 ? `${who}께서 넘기신 다음 ${deal.pick + 1}번째 후보` : "첫 번째 후보"}</small> {item.name}</h2>
         <p className="links"><a className="go" href={shoppingUrl(item.name)} target="_blank" rel="noreferrer">네이버 쇼핑 가격</a><a href={danawaUrl(item.name)} target="_blank" rel="noreferrer">다나와 가격 비교</a></p>

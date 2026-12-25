@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { groups, weekStart } from "@/lib/data";
 import { genrankCategory } from "@/lib/site";
-export const metadata: Metadata = { title: "계산 방법", description: "GenRank의 AI 답변 데이터로 상황별 순위를 다시 계산하는 방법과 한계를 설명합니다.", alternates: { canonical: "/how" } };
+const title = "계산 방법";
+const description = "GenRank의 AI 답변 데이터로 상황별 순위를 다시 계산하는 방법과 한계를 설명합니다.";
+const images = ["/og?how=1"];
+export const metadata: Metadata = { title, description, alternates: { canonical: "/how" }, openGraph: { title, description, images }, twitter: { card: "summary_large_image", title, description, images } };
 export default function How() {
   const n = groups.reduce((a, g) => a + g.products.length, 0);
   return (

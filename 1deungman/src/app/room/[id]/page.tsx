@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RoomView } from "@/components/room-view";
+import type { SequelState } from "@/components/sequel";
 import { findGroup } from "@/lib/data";
 import { WHO, whoOf } from "@/lib/family.mjs";
-import { fitCode, ROOM_ID } from "@/lib/rooms.mjs";
+import { fitCode, ROOM_ID, sequelOf } from "@/lib/rooms.mjs";
 import { rooms, type Room } from "@/lib/rooms-db";
 
 export const dynamic = "force-dynamic";
@@ -20,5 +21,5 @@ export default async function RoomPage({ params }: { params: Promise<{ id: strin
     <article className="product"><h1>{broken ? "지금은 답을 확인할 수 없어요" : "없거나 오래된 질문이에요"}</h1><p className="lead">{broken ? "잠시 뒤 이 화면을 다시 열어 주세요." : "답은 30일 동안만 맡아 둬요. 다시 여쭤봐 주세요."}</p><div className="actions"><Link className="go" href="/">처음으로</Link></div></article>
   );
   const first = fitCode(room.code, group.situations.length);
-  return <RoomView id={id} group={group} who={whoOf(room.who) as keyof typeof WHO} first={first} outdated={Boolean(room.code && !first)} />;
+  return <RoomView id={id} group={group} who={whoOf(room.who) as keyof typeof WHO} first={first} sequel={sequelOf(room) as SequelState | null} outdated={Boolean(room.code && !first)} />;
 }
