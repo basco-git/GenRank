@@ -45,7 +45,7 @@ def clock(x,y):
 def sofa():
     o=P('M-20 940V640Q-20 560 70 560H710Q800 560 800 640V940z','#7b3f2a')
     for x in(150,390,630):o+=P(f'M{x} 566V900','none','#57291b',6)
-    for x in(30,270,510,750):
+    for x in(30,270,750): # 510은 전화기 끝에 매달린 것처럼 보여 뺐다
         for y in(640,):o+=C(x,y,9,'#c98a5e',K,4)
     return o+'<path d="M40 584Q390 572 740 584" stroke="#a9654a" stroke-width="8" fill="none" stroke-linecap="round"/>'
 # ---------- 엄마 ----------
@@ -89,26 +89,21 @@ def features(t):
         o+='<path d="M500 356q-24 38-2 48 24-6 2-48z" fill="#9fdcf2" stroke="%s" stroke-width="5"/><path d="M492 384q0 10 6 12" stroke="#fff" stroke-width="4" fill="none"/>'%K
     return o
 def phonearm():
-    """왼손으로 전화기를 귀에 댄 모습을 손등 쪽에서 본 것.
-    손목은 전화기 아래에서 곧게 올라오고, 검지는 전화기 뒷면을 따라 위로 받치고,
-    중지, 약지, 새끼는 위로 올라가다 둘째 마디에서 꺾여 얼굴 쪽 모서리를 감싼다. 엄지는 전화기 앞쪽에 있어 보이지 않는다."""
-    o=P('M566 712C556 780 560 860 580 940L740 940Q716 800 652 704z','#7a3c8f')+'<path d="M722 930Q698 810 640 716" fill="none" stroke="#3d1a4c" stroke-width="20" opacity=".35"/>'
-    for x,y in[(604,772),(664,812),(610,850)]:o+=flower(x,y,13,'#ffc94d' if y%4 else '#ff8fa3','#fff3c4')
-    o+='<g transform="rotate(21 562 462)"><rect x="522" y="352" width="80" height="196" rx="17" fill="#23262e" stroke="%s" stroke-width="7"/><rect x="586" y="372" width="7" height="92" rx="3" fill="#5a6170"/><circle cx="541" cy="372" r="6" fill="#5a6170"/></g>'%K
-    def finger(d,w):return f'<path d="{d}" fill="none" stroke="{K}" stroke-width="{w+13}" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="{SK}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
-    o+=finger('M566 640Q536 596 520 572Q510 560 487 574',28)
-    o+=finger('M586 626Q556 562 541 535Q530 520 498 535',32)
-    o+=finger('M610 618Q588 540 572 507Q560 488 520 501',34)
-    o+=finger('M634 620Q636 560 624 520Q616 492 597 453',31)
-    # 손등과 손목은 한 덩어리로 덮어 손가락 뿌리의 선이 남지 않게 한다
-    o+=f'<path d="M651 600C656 640 652 680 642 726L576 730C576 700 566 676 553 650L546 638 566 622 588 606 617 592z" fill="{SK}"/>'
-    o+=f'<path d="M652 606C656 644 652 684 643 726L622 727C634 690 640 655 640 600z" fill="{SD}" opacity=".7"/>'
-    o+=P('M653.5 600C657 642 652 684 642 726','none',K,7)+P('M543 636C560 662 575 690 575 728','none',K,7)+''.join(P(d,'none',K,7) for d in('M607 576Q609 590 613 602','M578 594Q582 605 588 616','M558 612Q563 622 569 631'))
-    # 관절 주름과 손등뼈
-    for d in('M617 507q8-5 14-3','M563 497q5-8 14-9','M533 526q5-7 13-8','M513 563q4-6 11-7','M604 632q-2 14 2 26','M580 642q-1 12 4 22'):o+=P(d,'none',SD,3.5)
-    # 검지 손톱
-    o+=f'<path d="M588 456C584 446 586 440 592 439 599 439 603 446 606 456 600 462 592 462 588 456z" fill="#fde3d3" stroke="{SD}" stroke-width="2.5"/>'
-    o+=P('M556 706L656 696 660 730 558 742z','#92509f')
+    """정면 얼굴에서 왼손으로 전화기를 귀에 댄 모습. 손은 전화기 바깥쪽에 있고, 보이는 것은 전화기 옆을 감싼 짧은 네 손가락뿐이다.
+    엄지는 전화기 뒤에 가려진다. 손 전체는 주먹 하나 크기의 한 덩어리 윤곽이고, 손가락 사이는 선 하나로 나눈다.
+    전화기 가운데를 원점으로 그린 뒤 턱 쪽으로 기울인다."""
+    o=P('M566 716C556 780 560 860 580 940L740 940Q716 800 654 706z','#7a3c8f')+'<path d="M722 930Q698 810 642 718" fill="none" stroke="#3d1a4c" stroke-width="20" opacity=".35"/>'
+    for x,y in[(604,776),(664,816),(610,854)]:o+=flower(x,y,13,'#ffc94d' if y%4 else '#ff8fa3','#fff3c4')
+    k=1.15;w=round(7/k,2);line=lambda d,c=K,t=5.4:P(d,'none',c,t)
+    o+=f'<g transform="translate(558 462) rotate(17) scale({k})">'
+    o+=f'<rect x="-31" y="-104" width="62" height="208" rx="15" fill="#23262e" stroke="{K}" stroke-width="{w}"/><path d="M-19-84V84" stroke="#5a6170" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="-84" r="5.5" fill="#5a6170"/>'
+    hand='M72 226C66 192 62 164 56 142C52 124 42 109 24 107L14 106C-6 105-8 74 8 70L-2 70C-26 70-26 34-4 33L-10 33C-34 33-34-5-10-6L-6-6C-28-6-28-43-4-43C18-44 40-44 56-34C70-26 76-10 78 8C86 26 88 44 88 62C90 86 92 106 100 126C110 148 124 172 138 196z'
+    o+=f'<clipPath id="hd"><path d="{hand}"/></clipPath>'+P(hand,SK)+f'<g clip-path="url(#hd)"><path d="M66-40C74 0 74 60 76 90 84 130 110 180 130 230L170 220 120 60 90-40z" fill="{SD}" opacity=".5"/></g>'+P(hand,'none',K,w)
+    o+=line('M-8-6Q20-9 44-3')+line('M-6 33Q22 30 48 36')+line('M6 70Q28 67 48 73')
+    # 손톱과 마디 주름
+    for x,y,h in((-13,-25,15),(-18,13,16),(-12,51,15),(3,88,13)):o+=f'<rect x="{x-6}" y="{y-h/2}" width="13" height="{h}" rx="6" fill="#fde3d3" stroke="{SD}" stroke-width="2.4"/>'
+    for d in('M58-22q7 8 7 17','M64 14q7 8 7 17','M65 50q7 8 6 17'):o+=line(d,SD,3.6)
+    o+='</g>'+P('M556 708L656 694 662 728 558 744z','#92509f')
     return o
 AT='transform="translate(27.3 92) scale(.93)"'
 def scene():return f'{wall()}<g transform="translate(22 28) scale(.94)">{photo(0,0)}</g>{clock(700,104)}{sofa()}<g {AT}>{hairback()}{body()}{facebase()}{bangs()}{phonearm()}</g>'
@@ -202,7 +197,7 @@ def wish(dad=False):
 ATD='transform="translate(-34 177) scale(.74)"'
 ATM='transform="translate(231 177) scale(.74)"'
 def swap(s,name): # 한 그림에 두 사람을 넣으므로 자르기 틀 이름이 겹치지 않게 한다
-    for k in('fc','bd','db'):s=s.replace(f'id="{k}"',f'id="{name}{k}"').replace(f'#{k})',f'#{name}{k})')
+    for k in('fc','bd','db','hd'):s=s.replace(f'id="{k}"',f'id="{name}{k}"').replace(f'#{k})',f'#{name}{k})')
     return s.replace('id="face"','')
 def couple():
     dface=facebase().replace(C(246,500,9,'#fffdf4',K,4),'')
