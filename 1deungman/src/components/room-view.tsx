@@ -88,7 +88,7 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
     <>
       {now && next}
       {changed && <p className="changed" role="status">{name}께서 다시 고르셨어요. 새 답으로 바꿨어요.</p>}
-      <GuessResult id={id} name={name} said={said} says={says}><Duel room={id} name={name} guess={guess} total={said.length} /></GuessResult>
+      <GuessResult id={id} name={name} said={said} says={says}><Duel room={id} who={who} name={name} guess={guess} said={said} /></GuessResult>
       <Answer key={code} group={group} code={code} who={who} room={id} />
       {!now && next}
       <StillCut who={who} mood={moodOf(said)} line={line} real={said.map((k) => says[k]).join(", ")} />

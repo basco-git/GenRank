@@ -1,6 +1,6 @@
 // 두, 두, 둥 연출의 박자와 북소리. 첫 화면과 자막이 도착한 화면이 함께 쓴다.
 // [장면 이름, 머무는 시간(ms), 북소리 높이, 크기]
-export const BEATS = [["b1", 1050, 120, 0.5], ["b2", 1050, 120, 0.6], ["b3", 1900, 88, 0.95]] as const;
+export const BEATS = [["b1", 820, 120, 0.5], ["b2", 820, 120, 0.6], ["b3", 1450, 88, 0.95]] as const;
 export type Beat = (typeof BEATS)[number][0];
 export const calmPlease = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 

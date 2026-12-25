@@ -1,4 +1,5 @@
-"""첫 화면 장면(엄마, 거실, 파스 붙인 손목)을 public/scene/*.svg로 그린다. 실행: python scripts/draw-scene.py"""
+"""첫 화면 장면(엄마, 거실, 파스 붙인 손목)을 public/scene/*.svg로 그린다. 실행: python scripts/draw-scene.py
+인물과 표정은 휴대폰에서 끊기지 않게 node scripts/scene-webp.mjs로 그림 파일(webp)로 바꿔 쓴다."""
 import math,random
 from pathlib import Path
 random.seed(7)
@@ -196,6 +197,67 @@ def couple():
     return f'{wall()}<g transform="translate(22 28) scale(.94)">{photo(0,0)}</g>{clock(700,104)}{sofa()}<g {ATD}>{dad}</g><g {ATM}>{mom}</g>'
 def both(d,m):return f'<g {ATD}>{d}</g><g {ATM}>{m}</g>'
 
+# ---------- 아빠의 까닭: 글씨와 단추가 깨알 같은 휴대폰 ----------
+def tiny():
+    """왼손이 휴대폰을 뒤에서 받쳐 쥔다(손바닥이 아빠 쪽): 엄지는 왼쪽 테두리 앞으로, 네 손가락 끝은 오른쪽 테두리로 감겨 나온다.
+    오른손은 손등이 보이는 방향에서 검지만 펴서 화면을 향한다. 엄지는 검지 아래, 접은 세 손가락은 검지 위쪽(바깥쪽)."""
+    o='<rect width="780" height="460" fill="#7b3f2a"/>'
+    for x in(90,400,710):o+=P(f'M{x} 0V460','none','#57291b',6)
+    # 왼손 바탕(휴대폰 뒤)
+    o+=P('M-20 470L-20 330Q60 250 130 205 190 172 240 190L330 470z','#5d86a6',K,8)+P('M40 470Q70 330 150 262 200 226 260 236L420 470z',SK,K,8)
+    for y in(214,270,326,380):o+=f'<rect x="470" y="{y}" width="92" height="50" rx="25" fill="{SK}" stroke="{K}" stroke-width="7"/>'
+    # 휴대폰
+    o+=f'<g><rect x="196" y="36" width="332" height="560" rx="40" fill="#23262e" stroke="{K}" stroke-width="8"/><rect x="214" y="56" width="296" height="520" rx="22" fill="#dfe8ee"/><rect x="330" y="66" width="64" height="12" rx="6" fill="#23262e"/>'
+    cols=['#c9d9ff','#ffc9bd','#8fdca6','#ffffff','#b8c4cc','#f2c49b']
+    for r in range(9):
+        for c in range(7):
+            x=228+c*39;y=92+r*42
+            o+=f'<rect x="{x}" y="{y}" width="24" height="24" rx="6" fill="{cols[(r*3+c*5)%6]}" stroke="{K}" stroke-width="2.5"/><path d="M{x+1} {y+31}h{16+(r+c)%3*3}" stroke="#6b737b" stroke-width="2.5"/>'
+            if (r*2+c)%4==0:o+=f'<circle cx="{x+24}" cy="{y+1}" r="6" fill="#c81e1e"/>'
+    # 겹쳐 뜬 안내창 두 장: 읽을 수 없게 작은 글씨
+    for x,y,w,h in((236,120,214,118),(264,186,226,132)):
+        o+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="{K}" stroke-width="5"/>'
+        for i in range(6):o+=f'<path d="M{x+16} {y+20+i*11}h{(w-34)-(i*37)%60}" stroke="#7d858c" stroke-width="3"/>'
+        o+=f'<rect x="{x+16}" y="{y+h-32}" width="{w/2-22}" height="20" rx="4" fill="#e3e7ea" stroke="{K}" stroke-width="2.5"/><rect x="{x+w/2+6}" y="{y+h-32}" width="{w/2-22}" height="20" rx="4" fill="#e3e7ea" stroke="{K}" stroke-width="2.5"/><path d="M{x+w-22} {y+10}l9 9m0-9l-9 9" stroke="{K}" stroke-width="2.5"/>'
+    o+='</g>'
+    # 감겨 나온 손가락 끝은 테두리 앞에 온다
+    for y in(214,270,326,380):o+=f'<path d="M520 {y+3}H536Q560 {y+4} 560 {y+25} 560 {y+47} 536 {y+47}H520Q506 {y+44} 506 {y+25} 506 {y+6} 520 {y+3}z" fill="{SK}" stroke="{K}" stroke-width="7"/>'
+    # 왼손 엄지: 왼쪽 테두리 앞
+    o+=P('M70 470Q92 380 138 322 172 276 214 258 246 248 254 272 258 294 232 312 206 336 196 380L190 470z',SK,K,8)+P('M216 268Q240 258 246 274 246 288 228 296 212 300 208 286z','#fbe3d0',K,4)+P('M160 330q14 6 20 20','none',SD,5)
+    # 오른손: 손등이 보이고 검지만 편 손. 손끝을 위로 둔 채 한 덩어리로 그린 뒤 화면 쪽으로 기울인다.
+    # 왼쪽부터 엄지(손바닥 쪽으로 접힘), 검지(길이 190), 접은 중지·약지·새끼(관절에서 꺾여 짧게 보임), 손등, 손목
+    h=P('M4 470C-34 420-76 350-74 292-72 256-46 240-34 262L-25 284-25 28Q-24 0 0 0T24 28L26 170Q28 144 50 144T75 174Q78 158 97 158T119 190Q122 178 138 180 157 184 158 214C164 310 156 380 142 470z',SK,K,8)
+    h+=P('M75 174Q78 196 74 214M119 190Q121 212 115 228M26 170Q27 190 25 204','none',K,6)
+    h+=P('M-34 262Q-30 300-44 330','none',K,6)
+    h+=P('M-14 218q14-12 28 0M38 224q13-11 26 0M84 238q12-10 24 0M124 254q10-9 20 0M-12 78q12 6 24 0M-13 136q13 6 26 0M-12 143q12 6 24 0','none',SD,5)
+    h+=P('M4 246Q14 310 34 360M52 252Q56 310 62 356M94 266Q92 316 90 356','none',SD,4)
+    h+=P('M-14 32Q-15 11 0 11T14 32L12 44Q0 50-12 44z','#fbe3d0',K,4)
+    h+=P('M-22 420Q70 392 164 420L176 560H-34z','#7ba3c2',K,8)
+    o+=f'<g transform="translate(494 212) rotate(-48)">{h}</g>'
+    for d in('M462 180l-20-22M492 168l-3-30M448 210l-28-8',):o+=P(d,'none','#c81e1e',9,'class="throb"')
+    return o
+# ---------- 두 분의 까닭: 이불 속에서 보면 거실 TV가 문틀에 반만 보인다 ----------
+def half():
+    o='<rect width="780" height="460" fill="#5d5670"/>'
+    for i in range(0,780,52):o+=f'<rect x="{i}" width="22" height="460" fill="#565066"/>'
+    # 문 너머 거실
+    o+='<clipPath id="dr"><rect x="150" y="20" width="330" height="330"/></clipPath><g clip-path="url(#dr)"><rect x="150" y="20" width="330" height="330" fill="#e4d3a6"/>'
+    for i in range(150,480,40):o+=f'<rect x="{i}" y="20" width="16" height="330" fill="#dbc794"/>'
+    o+='<rect x="150" y="286" width="330" height="70" fill="#caa56f"/>'+P('M150 286H480','none','#9c7440',6)
+    # TV는 무거운 장식장 위에, 전선은 콘센트에 팽팽하게 묶여 있다
+    o+='<g transform="translate(48 0)">'+P('M292 236H640V320H292z','#8c4a2f')+P('M306 250H388V306H306zM402 250H484V306H402z','#a35c3c',K,5)+C(376,278,5,'#e8bf62',K,3)+C(414,278,5,'#e8bf62',K,3)
+    o+=f'<rect x="314" y="76" width="300" height="150" rx="10" fill="#23262e" stroke="{K}" stroke-width="8"/><clipPath id="tvs"><rect x="328" y="90" width="272" height="122"/></clipPath><g clip-path="url(#tvs)"><rect x="328" y="90" width="272" height="122" fill="#9fdcf2"/><ellipse cx="420" cy="226" rx="66" ry="44" fill="#e9a0ad" stroke="{K}" stroke-width="4"/>'+head(418,152,1.35,'#f0c39a','#3a2620','girl')+'</g>'
+    o+=P('M448 226v12M330 226v10','none',K,8)+'</g>'+P('M362 200L204 262','none',K,5)+f'<rect x="184" y="250" width="26" height="30" rx="4" fill="#fffaf0" stroke="{K}" stroke-width="5"/></g>'
+    # 문틀: 오른쪽 벽이 TV의 반을 가린다
+    o+=P('M150 360V20H480V360','none',K,34)+P('M150 360V20H480V360','none','#a8742c',22)
+    # 이불: 발 네 개가 봉긋하다
+    q='M-20 480V372Q40 350 86 344 104 284 138 284 168 286 176 336 190 280 222 282 254 288 262 342 330 352 410 344 420 282 454 280 486 284 492 336 506 282 538 284 572 290 580 344 690 352 800 372V480z'
+    o+=f'<clipPath id="qt"><path d="{q}"/></clipPath>'+P(q,'#c85a78',K,8)+'<g clip-path="url(#qt)">'
+    for i,(x,y) in enumerate(((60,410),(140,340),(222,336),(300,412),(384,402),(454,336),(538,340),(620,414),(700,400),(180,420),(500,424),(760,440))):o+=flower(x,y,13,['#ffd9e2','#ffe08a'][i%2],'#fff')
+    o+='<path d="M-20 446Q390 420 800 446V480H-20z" fill="#fff" opacity=".85"/></g>'+P('M-20 446Q390 420 800 446','none',K,6)
+    for x in(138,222,454,538):o+=P(f'M{x-12} 300q12-8 24 0','none','#8f3a54',5)
+    return o
+
 if __name__=='__main__':
     out=Path(__file__).resolve().parent.parent/'public'/'scene';out.mkdir(parents=True,exist_ok=True)
     save=lambda n,h,i:(out/f'{n}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 {h}" width="780" height="{h}" stroke-linejoin="round" stroke-linecap="round">{i}</svg>',encoding='utf-8',newline='\n')
@@ -212,3 +274,5 @@ if __name__=='__main__':
     save('both-calm',808,both(dadfeatures('calm'),features('calm')))
     save('both-true',808,both(dadfeatures('true'),features('true')))
     save('both-wish',808,both(wish(True),wish()))
+    save('tiny',412,tiny())
+    save('half',412,half())

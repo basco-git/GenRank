@@ -1,6 +1,7 @@
 import { findGroup } from "@/lib/data";
 import { saidOf } from "@/lib/duels.mjs";
-import { ASK, guessScore, MAX_SAYS } from "@/lib/family.mjs";
+import { ASK, MAX_SAYS } from "@/lib/family.mjs";
+import { duelScore } from "@/lib/score.mjs";
 import { fitCode, ROOM_ID } from "@/lib/rooms.mjs";
 import { duels } from "@/lib/rooms-db";
 
@@ -20,9 +21,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const guess: unknown[] = Array.isArray(body?.guess) ? [...new Set(body.guess)] : [];
     if (!guess.length || guess.length > MAX_SAYS || !guess.every((k) => typeof k === "string" && Object.hasOwn(says, k))) return reply({ reason: "bad-request" }, 400);
     const said = saidOf(group.situations, duel.code, says);
-    const hits = guessScore(guess, said).hits.length;
-    await duels.play(id, hits);
-    return reply({ hits, said, first: duel.hits });
+    const mine = duelScore(guess, said);
+    await duels.play(id, mine);
+    return reply({ mine, said, first: duel.first });
   } catch (e) {
     console.error("대결 저장소:", (e as Error).message);
     return reply({ reason: "failed" }, 503);

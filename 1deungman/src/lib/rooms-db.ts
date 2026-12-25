@@ -6,7 +6,8 @@ import { createRooms } from "./rooms.mjs";
 
 export interface Room { grp: string; who: string; code: string | null; bought: string | null; bought_at: string | Date | null; after: string | null }
 interface Rooms { create(grp: string, who: string): Promise<string | null>; get(id: string): Promise<Room | null>; answer(id: string, code: string): Promise<boolean>; buy(id: string, product: string | null, days?: number): Promise<boolean>; say(id: string, word: string): Promise<boolean> }
-interface Duels { open(d: { room: string; grp: string; who: string; code: string; hits: number | null }): Promise<string>; get(id: string): Promise<{ grp: string; who: string; code: string; hits: number | null } | null>; play(id: string, hits: number): Promise<void>; plays(room: string): Promise<number[]> }
+export interface Score { hits: number; picks: number; score: number }
+interface Duels { open(d: { room: string; grp: string; who: string; code: string; first: Score | null }): Promise<string>; get(id: string): Promise<{ grp: string; who: string; code: string; first: Score | null } | null>; play(id: string, result: Score): Promise<void>; plays(room: string): Promise<Score[]> }
 type Deal = ParentDeal | FamilyDeal;
 interface Deals {
   create(input: { grp: string; who: string; code: string; items: { id: string; name: string }[]; key: string }): Promise<string | null>;

@@ -1,6 +1,7 @@
 import { findGroup } from "@/lib/data";
 import { saidOf } from "@/lib/duels.mjs";
-import { ASK, guessScore } from "@/lib/family.mjs";
+import { ASK } from "@/lib/family.mjs";
+import { duelScore } from "@/lib/score.mjs";
 import { fitCode, ROOM_ID } from "@/lib/rooms.mjs";
 import { duels, rooms } from "@/lib/rooms-db";
 
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
     const code = room && group && fitCode(room.code, group.situations.length);
     if (!room || !group || !code) return reply({ reason: "not-found" }, 404);
     const said = saidOf(group.situations, code, ASK[group.slug as keyof typeof ASK].says);
-    return reply({ id: await duels.open({ room: body.room, grp: room.grp, who: room.who, code, hits: body.guess.length ? guessScore(body.guess, said).hits.length : null }) });
+    return reply({ id: await duels.open({ room: body.room, grp: room.grp, who: room.who, code, first: body.guess.length ? duelScore(body.guess, said) : null }) });
   } catch (e) {
     console.error("대결 저장소:", (e as Error).message);
     return reply({ reason: "failed" }, 503);

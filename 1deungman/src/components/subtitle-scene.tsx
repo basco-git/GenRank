@@ -6,7 +6,14 @@ import { WHO } from "@/lib/family.mjs";
 import { Character } from "./character";
 
 // 첫 화면: 엄마의 겉말에 자막을 켜면 속말이 보이고 1등이 바뀐다. 박자는 lib/drama.ts
-const SPLIT = 650, LETTER = 95, FALL = 750;
+// 속말은 글자 수와 상관없이 같은 시간(WRITE) 안에 다 쓴다. 그래야 세 편의 길이가 같다.
+const SPLIT = 600, WRITE = 800, FALL = 650;
+// 편마다 말하지 않은 까닭을 보여 주는 두 번째 그림
+const INSERT: Record<Who, { src: string; sfx: string; alt: string }> = {
+  m: { src: "/scene/wrist.svg", sfx: "욱신", alt: "손목에 파스를 붙이고 청소기를 쥔 엄마의 손" },
+  f: { src: "/scene/tiny.svg", sfx: "깨알깨알", alt: "글씨와 단추가 깨알 같은 휴대폰 앞에서 머뭇거리는 아빠의 손" },
+  p: { src: "/scene/half.svg", sfx: "반만 보여", alt: "이불 속에 나란히 누운 두 분에게 문틀에 가려 반만 보이는 거실 TV" },
+};
 
 export const Sfx = () => <><span className="sfx s1" aria-hidden="true">두</span><span className="sfx s2" aria-hidden="true">두</span><span className="sfx s3" aria-hidden="true">둥!</span></>;
 
@@ -17,7 +24,7 @@ export interface Episode { who: Who; thing: string; kind: string; say: string; i
 export function SubtitleScene({ episodes }: { episodes: Episode[] }) {
   const [at, setAt] = useState(0);
   const { who, thing, kind, say, inner, innerKey, favorite, winner, answers, source, more } = episodes[at];
-  const wrist = who === "m"; // 손목 그림은 엄마 편에만 있다
+  const insert = INSERT[who];
   const [step, setStep] = useState<"off" | Beat | "cut" | "fall" | "on">("off");
   const [typed, setTyped] = useState(0);
   const [loud, setLoud] = useState(true);
@@ -42,8 +49,8 @@ export function SubtitleScene({ episodes }: { episodes: Episode[] }) {
     }
     then(() => setStep("cut"));
     at += SPLIT;
-    for (let i = 1; i <= words.length; i++) { then(() => setTyped(i)); at += LETTER; }
-    at += 400;
+    for (let i = 1; i <= words.length; i++) { then(() => setTyped(i)); at += WRITE / words.length; }
+    at += 350;
     if (!same) { then(() => setStep("fall")); at += FALL; }
     then(finish);
   };
@@ -60,14 +67,14 @@ export function SubtitleScene({ episodes }: { episodes: Episode[] }) {
         <h1>{who === "p" ? "두 분은" : `${WHO[who]}는`} 괜찮다고 했다</h1>
         <p className="what">링크로 부모님 속말을 듣고, 맞는 가전을 찾아요.</p>
       </div>
-      <div className={`scene ${who}${wrist ? "" : " solo"} ${look}${shock ? " shock" : ""}`}>
+      <div className={`scene ${who} ${look}${shock ? " shock" : ""}`}>
         <div className="cam">
           <img src={base(who)} width={780} height={808} alt={`가족사진이 걸린 거실에서 전화를 받는 ${WHO[who]}`} />
           <img className="calm" src={face(who, "calm")} width={780} height={808} alt="" />
           <img className="true" src={face(who, moodOf([innerKey]))} width={780} height={808} alt="" />
         </div>
         <Sfx />
-        {wrist && <div className="insert"><img src="/scene/wrist.svg" width={780} height={412} alt={shock ? "손목에 파스를 붙이고 청소기를 쥔 엄마의 손" : ""} /><span className="ache" aria-hidden="true">욱신</span></div>}
+        <div className="insert"><img key={who} src={insert.src} width={780} height={412} alt={shock ? insert.alt : ""} /><span className="ache" aria-hidden="true">{insert.sfx}</span></div>
       </div>
       <div className="subs"><p>{say}</p><p className="inner" aria-hidden={!on}>{words.slice(0, typed)}</p></div>
       <div className="drama-go">
