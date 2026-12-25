@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Black_Han_Sans } from "next/font/google";
 import "./globals.css";
 import { DataFreshness } from "@/components/data-freshness";
+import { KakaoReady } from "@/components/kakao-ready";
 import { TopBar } from "@/components/top-bar";
 import { generatedAt, weekStart } from "@/lib/data";
 import { SITE, siteUrl } from "@/lib/site";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" className={display.variable}>
       <body>
         <TopBar />
+        <KakaoReady />
         <main>{children}</main>
         <footer>
           <p>순위는 AI가 얼마나 자주, 앞에서 추천했는지를 뜻해요. 제품 품질이나 판매량 순위가 아니에요. 캐릭터 대사는 저희가 쓴 농담이고, AI 이름이 붙은 문장만 실제 답변이에요.</p>

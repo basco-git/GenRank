@@ -22,11 +22,11 @@ test("형제 점수는 쌓이고, 부모님이 다시 고르시면 처음부터 
   assert.deepEqual((await duels.get(id)).first, A);
   await make(room, "2000"); assert.deepEqual(await duels.plays(room), []);
 });
-test("점수는 정해진 수까지만 받고, 30일이 지나면 열리지 않는다", async () => {
+test("점수는 정해진 수까지만 받고, 180일이 지나면 열리지 않는다", async () => {
   const room = newId(), id = await make(room);
   for (let i = 0; i < MAX_PLAYS + 3; i++) await duels.play(id, A);
   assert.equal((await duels.plays(room)).length, MAX_PLAYS);
-  await db.query("update duels set created_at = now() - interval '31 days' where id = $1", [id]);
+  await db.query("update duels set created_at = now() - interval '181 days' where id = $1", [id]);
   assert.equal(await duels.get(id), null);
 });
 test("고르신 말만 꺼낸다", () => assert.deepEqual(saidOf([{ key: "a" }, { key: "b" }, { key: "c" }], "202", { a: "가", b: "나" }), ["a"]));

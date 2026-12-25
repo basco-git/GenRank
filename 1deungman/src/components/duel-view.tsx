@@ -20,13 +20,21 @@ export function DuelView({ id, who, thing, says, total, first }: { id: string; w
   const [notice, setNotice] = useState("");
   // 한 번 채점한 결과는 이 브라우저에 남겨 다시 와도 같은 결과를 본다.
   useEffect(() => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}")[id]; if (v && Array.isArray(v.said) && typeof v.mine?.score === "number") setScore(v); } catch { /* 새로 한다 */ } }, [id]);
+  // 형제가 받는 링크도 이것 하나다. 맞혀 본 뒤에는 사러 갈 날과 비용을 정하는 화면으로 이어진다.
+  const [deal, setDeal] = useState<string | null>(null);
+  useEffect(() => {
+    if (!score) return;
+    const look = async () => { try { const res = await fetch(`/api/duel/${id}`); if (res.ok) setDeal((await res.json()).deal); } catch { /* 다음에 다시 본다 */ } };
+    look(); document.addEventListener("visibilitychange", look);
+    return () => document.removeEventListener("visibilitychange", look);
+  }, [id, score]);
   const check = async () => {
     setBusy(true);
     try {
       const res = await fetch(`/api/duel/${id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ guess }) });
       if (!res.ok) throw new Error();
       const got: Score = await res.json();
-      try { localStorage.setItem(KEY, JSON.stringify({ [id]: got })); } catch { /* 이번에만 보인다 */ }
+      try { localStorage.setItem(KEY, JSON.stringify({ ...Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(KEY) || "{}")).filter(([k]) => k !== id).slice(-9)), [id]: got })); } catch { /* 이번에만 보인다 */ }
       setScore(got); setNotice(""); window.scrollTo(0, 0);
     } catch { setNotice("채점하지 못했어요. 잠시 뒤 다시 눌러 주세요."); }
     setBusy(false);
@@ -44,6 +52,7 @@ export function DuelView({ id, who, thing, says, total, first }: { id: string; w
         {theirs && mine.score > theirs.score && <Boast who={who} mine={mine.score} theirs={theirs.score} />}
         <p>{name}께서 {thing} 때문에 직접 고르신 속말 {total}개예요.</p>
         <p className="fine">점수는 맞힌 말 ÷ (고르신 말 + 헛짚은 말)이에요. 많이 찍는다고 오르지 않아요.</p>
+        {deal && <Link className="big" href={`/deal/${deal}`}>언제 사러 갈지 같이 정하기</Link>}
         <div className="actions"><button type="button" className="go" onClick={share}>내 점수 알리기</button><Link href={`/?who=${who}#send`}>나도 {name}께 여쭤보기</Link></div>
         {notice && <p role="status">{notice}</p>}
       </article>

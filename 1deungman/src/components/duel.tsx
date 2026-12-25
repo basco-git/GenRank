@@ -37,11 +37,12 @@ export function Duel({ room, who, name, guess, said }: { room: string; who: Who;
   const top = Math.max(-1, ...plays.map((p) => p.score));
   return (
     <div className="duel">
-      <p><b>형제 대결.</b> 형제에게 보내면 {name} 속말을 먼저 맞혀 보고, 점수가 여기에 떠요. 다 맞혀 본 뒤에는 {name}께서 고르신 말이 보이니, 먼저 괜찮으신지 여쭤보세요.</p>
+      <h2>형제 대결</h2>
+      <p>형제가 {name} 속말을 맞혀 보면 점수가 여기에 떠요. 맞혀 본 뒤에는 고르신 말이 보이니, {name}께 먼저 괜찮으신지 여쭤보세요.</p>
       <button type="button" onClick={send} disabled={busy}>“너는 {josa(name, "을", "를")} 얼마나 알아?” 보내기</button>
       {plays.length > 0 && <ul role="status">{plays.map((p, i) => <li key={i}>{i + 1}번째로 해 본 사람 <b>{p.score}점</b>{mine && `, 나 ${mine.score}점. ${winner(mine.score, p.score)}`}<small>{p.picks}개 찍어 {p.hits}개 맞힘</small></li>)}</ul>}
       {mine && plays.length > 0 && mine.score > top && <Boast who={who} mine={mine.score} theirs={top} />}
-      {mine && plays.length > 0 && <p className="fine">이 결과로 비용을 나눠 보는 건 어때요? 재미로만요. 정하는 건 아래 “같이 정하기”에서 가족끼리 해요.</p>}
+      {mine && plays.length > 0 && <p className="fine">이 결과로 비용을 나눠 보는 건 어때요? 재미로만요. 정하는 건 “사러 갈 날 잡기” 화면에서 가족끼리 해요.</p>}
       {notice && <p role="status">{notice}</p>}
     </div>
   );

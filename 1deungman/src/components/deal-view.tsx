@@ -4,10 +4,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { allAgreed, amounts, badOffer, evenParts, MAX_PRICE, MIN_PRICE, PLACES, SEATS } from "@/lib/deal.mjs";
 import type { FamilyDeal, Offer } from "@/lib/deal-types";
 import { topic, WHO } from "@/lib/family.mjs";
+import { whenText } from "@/lib/sequel.mjs";
 import { shareLink } from "@/lib/share";
 import { danawaUrl, shoppingUrl } from "@/lib/site";
 import { weekStart } from "@/lib/week";
 import { Credits } from "./credits";
+import { TripBox } from "./trip-box";
 import { rememberDeal, roomOf, useDeal } from "./deal-store";
 
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
@@ -30,14 +32,14 @@ export function DealView({ id, first, name }: { id: string; first: FamilyDeal; n
   useEffect(() => { if (deal.owner) rememberDeal({ id, who: deal.who, name, tag: `${deal.grp}:${deal.who}:${deal.code}:${deal.items[0].id}` }); }, [id, deal.owner, deal.who, deal.grp, deal.code, deal.items, name]);
 
   const act = async (body: object) => { const r = await send(body); setNotice(r === null ? "" : WHY[r] ?? "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."); return r === null; };
-  const toParent = async () => setNotice(await shareLink(`${who}, 이거 어때요?`, `${who}, ${topic(name)} 이거 어때요? 보고 한 번만 눌러 주세요!`, `${window.location.origin}/see/${deal.pid}`));
-  const toFamily = async () => setNotice(await shareLink(`${who} ${name}, 같이 정하자`, `${who} ${name} ${item.name} 어때? 보고 동의해 줘.`, `${window.location.origin}/deal/${id}`));
+  // 방이 있으면 처음 드린 링크를 그대로 쓴다. 그 링크를 열면 이 제품을 묻는 화면이 나온다.
+  const toParent = async () => setNotice(await shareLink(`${who}, 이거 어때요?`, `${who}, ${topic(name)} 이거 어때요? 보고 한 번만 눌러 주세요!`, window.location.origin + (room ? `/ask/${deal.grp}?who=${deal.who}&r=${room}` : `/see/${deal.pid}`)));
+  const toFamily = async () => setNotice(await shareLink(`${who} ${name}, 같이 정하자`, deal.trip && deal.trip.how === "store" ? `${who} ${name} 사러 ${whenText(deal.trip.at)}에 가자. 갈 수 있는지 눌러 줘.` : `${who} ${name} ${item.name} 어때? 보고 동의해 줘.`, `${window.location.origin}/deal/${id}`));
 
   return (
     <article className="answer deal">
       {done ? <Credits title="다 정해졌어요!" rows={[["출연", item.name], ["자막", `${who}께서 직접`], ...offer!.seats.map((s, i): [string, string] => [i ? "" : "제작 투자", `${SEATS[i]} ${s.pct}%`]), ["자료", "GenRank.com"], ["측정 주", weekStart]]} />
-        : <h1 className="page-title">{who} {name}, 같이 정해요</h1>}
-      {done && room && <p className="to-sequel">제2화 “써 보니까 어떠세요?” <Link href={`/room/${room}#sequel`}>여쭤볼 날 잡기</Link></p>}
+        : <h1 className="page-title">{who} {name}, {deal.owner ? "사러 가요" : "같이 정해요"}</h1>}
       <div className="answer-pick">
         <h2><small>{deal.parent === "yes" ? `${who}께서 고르셨어요` : deal.pick > 0 ? `${who}께서 넘기신 다음 ${deal.pick + 1}번째 후보` : "첫 번째 후보"}</small> {item.name}</h2>
         <p className="links"><a className="go" href={shoppingUrl(item.name)} target="_blank" rel="noreferrer">네이버 쇼핑 가격</a><a href={danawaUrl(item.name)} target="_blank" rel="noreferrer">다나와 가격 비교</a></p>
@@ -47,20 +49,26 @@ export function DealView({ id, first, name }: { id: string; first: FamilyDeal; n
         <h2>1. {who} 마음</h2>
         <p className={`stamp ${deal.parent ?? "wait"}`} role="status">{deal.parent === "yes" ? "좋다, 이걸로!" : deal.parent === "none" ? "세 가지 다 마음에 안 드신대요." : "답을 기다리고 있어요."}</p>
         {deal.parent === "none" ? <div className="actions"><Link className="go" href={`/ask/${deal.grp}?who=${deal.who}&call=1`}>통화하면서 다시 고르기</Link></div>
-          : deal.owner && <div className="actions"><button type="button" className={deal.parent ? "" : "go"} onClick={toParent}>{who}께 {deal.parent ? "다시 " : ""}보내기</button></div>}
+          : deal.owner && deal.parent !== "yes" && <div className="actions"><button type="button" className="go" onClick={toParent}>{who}께 보내기</button></div>}
       </section>
 
+      {deal.parent !== "none" && <section id="trip">
+        <h2>2. 사러 갈 날</h2>
+        <TripBox id={id} room={deal.owner ? room : null} who={who} thing={name} trip={deal.trip} owner={deal.owner} busy={busy} save={(t) => act({ do: "trip", ...t })} join={(ok) => act({ do: "join", v: deal.trip!.v, ok })} invite={toFamily} />
+      </section>}
+
       {deal.parent !== "none" && <section>
-        <h2>2. 비용 나누기</h2>
+        <h2>3. 비용 나누기</h2>
         {!offer && !deal.owner && <p>아직 값과 비율을 정하지 않았어요. 정해지면 이 화면에 떠요.</p>}
-        {deal.owner && (!offer || edit) && <OfferForm key={offer?.v ?? 0} old={offer} busy={busy} cancel={offer ? () => setEdit(false) : undefined} save={async (o) => { if (await act({ do: "offer", pick: deal.pick, ...o })) setEdit(false); }} />}
+        {deal.owner && !offer && !edit && <><p>혼자 내실 거면 넘어가도 돼요.</p><div className="actions"><button type="button" onClick={() => setEdit(true)}>형제와 나눠 낼래요</button></div></>}
+        {deal.owner && edit && <OfferForm key={offer?.v ?? 0} old={offer} busy={busy} cancel={() => setEdit(false)} save={async (o) => { if (await act({ do: "offer", pick: deal.pick, ...o })) setEdit(false); }} />}
         {offer && !edit && <>
           <p className="deal-price"><b>{won(offer.price)}</b> <span>{offer.place}에서 본 값</span></p>
           <Votes offer={offer} busy={busy} vote={(seat, ok) => act({ do: "vote", v: offer.v, seat, ok })} />
           {allAgreed(offer) && <p className="changed" role="status">모두 동의했어요.{deal.parent !== "yes" && ` 이제 ${who} 답만 남았어요.`}</p>}
-          {deal.owner && <div className="actions"><button type="button" className="go" onClick={toFamily}>형제자매에게 보내기</button><button type="button" onClick={() => setEdit(true)}>값이나 비율 고치기</button></div>}
+          {deal.owner && <div className="actions"><button type="button" className="go" onClick={toFamily}>형제에게 알리기</button><button type="button" onClick={() => setEdit(true)}>값이나 비율 고치기</button></div>}
         </>}
-        <p className="fine">서로 한 약속을 적어 두는 곳이에요. 돈을 보내거나 받지 않고, {who} 화면에는 값과 분담이 나오지 않아요. 30일 뒤에는 볼 수 없어요.</p>
+        <p className="fine">서로 한 약속을 적어 두는 곳이에요. 돈을 보내거나 받지 않고, {who} 화면에는 값과 분담이 나오지 않아요. 마지막으로 바뀐 날부터 180일 동안 이 링크로 계속 볼 수 있어요.</p>
       </section>}
       {notice && <p className="notice" role="status">{notice}</p>}
       {trouble && <p className="wait-note bad" role="status">연결이 잠깐 끊겼어요. 계속 다시 확인하고 있어요.</p>}
@@ -68,22 +76,26 @@ export function DealView({ id, first, name }: { id: string; first: FamilyDeal; n
   );
 }
 
+// 줄마다 단추가 있어 한 번만 누르면 내 자리와 동의가 함께 정해진다.
 function Votes({ offer, busy, vote }: { offer: Offer; busy: boolean; vote: (seat: number, ok: boolean) => void }) {
   const cash = amounts(offer.price, offer.seats.map((s) => s.pct));
   const mine = offer.seats.findIndex((s) => s.mine);
-  const [picked, setPicked] = useState<number | null>(null);
-  const seat = picked ?? (mine >= 0 ? mine : null);
   return (
     <>
-      <p className="deal-ask">내 자리를 누르고 답해 주세요.</p>
+      <p className="deal-ask">{mine < 0 ? "내 줄에서 한 번만 눌러 주세요." : "내 답을 적어 뒀어요."}</p>
       <ul className="seats">
         {offer.seats.map((s, i) => (
-          <li key={i}><button type="button" aria-pressed={seat === i} disabled={busy || (s.taken && !s.mine)} onClick={() => setPicked(i)}>
-            <b>{SEATS[i]}{s.mine && " (나)"}</b><span>{s.pct}%, {won(cash[i])}</span><em className={s.ok === true ? "yes" : s.ok === false ? "none" : ""}>{s.ok === true ? "동의" : s.ok === false ? "다시 얘기해요" : "기다리는 중"}</em>
-          </button></li>
+          <li key={i} className={s.mine ? "me" : ""}>
+            <p><b>{SEATS[i]}{s.mine && " (나)"}</b><span>{s.pct}%, {won(cash[i])}</span></p>
+            {s.ok !== null && <em className={s.ok ? "yes" : "none"}>{s.ok ? "동의했어요" : "다시 얘기해요"}</em>}
+            {(s.mine || (mine < 0 && !s.taken)) && <div>
+              {s.ok !== true && <button type="button" className="go" disabled={busy} onClick={() => vote(i, true)}>내가 {won(cash[i])} 낼게요</button>}
+              {s.ok !== false && <button type="button" disabled={busy} onClick={() => vote(i, false)}>다시 얘기해요</button>}
+            </div>}
+            {!s.mine && !s.taken && mine >= 0 && <em>기다리는 중</em>}
+          </li>
         ))}
       </ul>
-      {seat !== null && <div className="actions"><button type="button" className="go" disabled={busy} onClick={() => vote(seat, true)}>{won(cash[seat])} 동의해요</button><button type="button" disabled={busy} onClick={() => vote(seat, false)}>다시 얘기해요</button></div>}
     </>
   );
 }

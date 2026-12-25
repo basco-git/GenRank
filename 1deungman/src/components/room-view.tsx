@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { Group } from "@/lib/data";
 import { decodeWeights, rerank } from "@/lib/engine.mjs";
 import { ASK, guessScore, WHO } from "@/lib/family.mjs";
-import { daysLeft } from "@/lib/sequel.mjs";
 import { shareLink } from "@/lib/share";
 import { Answer } from "./answer";
 import { Arrival } from "./arrival";
@@ -31,8 +30,8 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
   const [notice, setNotice] = useState("");
   const [opened, setOpened] = useState(false);
   const [sequel, setSequel] = useState(firstSequel);
+  const [pick, setPick] = useState<string | null>(null), [deal, setDeal] = useState<string | null>(null), [show, setShow] = useState<string | null>(null);
   const [guess, setGuess] = useState<string[]>([]);
-  const turn = useRef(0); // 누르는 사이에 받은 옛 상태로 덮지 않는다
   const name = WHO[who];
   useEffect(() => { setOpened(openedIds().includes(id)); setGuess(guessOf(id)); }, [id, code]);
   const open = () => {
@@ -48,12 +47,11 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
     const check = async () => {
       if (document.hidden || busy) return;
       busy = true;
-      const mine = turn.current;
       try {
         const res = await fetch(`/api/room/${id}`);
         const body = await res.json();
         setTrouble(!res.ok);
-        if (res.ok && mine === turn.current) setSequel(body.sequel ?? null);
+        if (res.ok) { setSequel(body.sequel ?? null); setPick(body.pick ?? null); setDeal(body.deal ?? null); setShow(body.show ?? null); }
         if (res.ok && body.code && body.code !== known.current) {
           setChanged(known.current !== null);
           known.current = body.code;
@@ -82,17 +80,18 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
   if (code && best) {
     const { hits, missed } = guessScore(guess, said);
     const line = !guess.length ? "자식은 자막 켜고 알았다" : !missed.length ? "자식은 다 알고 있었다" : hits.length ? `자식은 ${said.length}개 중 ${hits.length}개만 알았다` : "자식은 하나도 몰랐다";
-    const next = <Sequel id={id} who={who} group={group} best={best} sequel={sequel} onChange={(s) => { turn.current++; setSequel(s); }} />;
-    const now = sequel && (sequel.after || !daysLeft(sequel.at)); // 여쭤볼 날이거나 소감이 왔으면 맨 위로 올린다
+    const next = sequel && <Sequel id={id} who={who} group={group} sequel={sequel} deal={deal} show={show} />;
+    const now = sequel && (sequel.after || Date.parse(sequel.at) < Date.now()); // 살 날이 지났거나 소감이 왔으면 맨 위로 올린다
     return (
     <>
       {now && next}
       {changed && <p className="changed" role="status">{name}께서 다시 고르셨어요. 새 답으로 바꿨어요.</p>}
-      <GuessResult id={id} name={name} said={said} says={says}><Duel room={id} who={who} name={name} guess={guess} said={said} /></GuessResult>
-      <Answer key={code} group={group} code={code} who={who} room={id} />
+      <GuessResult id={id} name={name} said={said} says={says} />
+      <Answer key={code} group={group} code={code} who={who} room={id} liked={pick} planned={Boolean(sequel)} />
       {!now && next}
-      <StillCut who={who} mood={moodOf(said)} line={line} real={said.map((k) => says[k]).join(", ")} />
-      <p className="same-link">{name}께 드린 링크는 그대로 살아 있어요. 다시 고르시면 이 화면도 바뀌어요. <button type="button" className="textlink" onClick={send}>같은 링크 다시 보내기</button></p>
+      <section className="guess-result"><Duel room={id} who={who} name={name} guess={guess} said={said} /></section>
+      <details className="fold"><summary>친구에게 보낼 그림 만들기</summary><StillCut who={who} mood={moodOf(said)} line={line} real={said.map((k) => says[k]).join(", ")} /></details>
+      <div className="same-link"><p>{name}께 드린 링크는 하나로 계속 쓰여요. 다시 고르시면 이 화면도 바뀌어요.</p><button type="button" className="textlink" onClick={send}>같은 링크 다시 보내기</button></div>
       {notice && <p className="notice" role="status">{notice}</p>}
     </>
     );
@@ -107,7 +106,7 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
       <div className="waiting-sub"><Portrait who={who} /><div><p>괜찮다~ 아무거나 사.</p><p className="inner">(자막 기다리는 중…)</p></div></div>
       <GuessBox id={id} who={who} slug={group.slug} name={name} says={says} />
       <p className={trouble ? "wait-note bad" : "wait-note"} role="status">{trouble ? "연결이 잠깐 끊겼어요. 계속 다시 확인하고 있어요." : "자막이 오면 저절로 바뀌어요. 닫았다면 첫 화면에서 다시 열 수 있어요."}</p>
-      <p><Link href={`${ask}&call=1`}>지금 통화 중이면, 들으면서 내가 누르기</Link></p>
+      <p><Link className="textlink" href={`${ask}&call=1`}>통화 중이면 내가 대신 누르기</Link></p>
     </article>
   );
 }

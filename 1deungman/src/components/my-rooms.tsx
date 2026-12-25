@@ -9,7 +9,7 @@ import { LIST as DEALS, readDeals, type MyDeal } from "./deal-store";
 // 이 브라우저에서 보낸 질문. 화면을 닫았다가 와도 답을 찾을 수 있게 한다.
 export interface Mine { id: string; who: keyof typeof WHO; name: string }
 const KEY = "only-first:rooms";
-const MAX = 5;
+const MAX = 10;
 const LISTS = [KEY, DEALS];
 
 export function readMine(): Mine[] {
@@ -48,8 +48,8 @@ export function MyRooms() {
           const res = await fetch(`/api/room/${r.id}`);
           if (res.status === 404) return null;
           const { code, sequel } = res.ok ? await res.json() : {};
-          const left = sequel ? daysLeft(sequel.at) : 0;
-          const label = sequel?.after ? "제2화 자막 도착!" : sequel ? (left ? `제2화까지 ${left}일` : "오늘은 제2화 하는 날") : code ? "자막 도착! 보기" : "자막 기다리는 중";
+          const left = sequel ? daysLeft(sequel.ask) : 0, toTrip = sequel ? daysLeft(sequel.at) : 0;
+          const label = sequel?.after ? "제2화 자막 도착!" : sequel ? (toTrip ? `사러 가는 날까지 ${toTrip}일` : left ? `여쭤볼 날까지 ${left}일` : "써 보니 어떠신지 여쭤볼 날") : code ? "자막 도착! 보기" : "자막 기다리는 중";
           // 지금 할 일이 있는 것부터: 제2화 도착, 여쭤볼 날, 자막 도착, 기다리는 중
           const order = sequel?.after ? 0 : sequel ? (left ? 4 : 1) : code ? 2 : 3;
           return { ...r, done: Boolean(code) && !(sequel && !sequel.after && left > 0), label, order };

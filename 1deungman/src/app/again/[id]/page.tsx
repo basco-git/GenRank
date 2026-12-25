@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { AgainView } from "@/components/again-view";
-import { findGroup, findProduct, upsets } from "@/lib/data";
-import { ASK, WHO, whoOf } from "@/lib/family.mjs";
-import { saidOf } from "@/lib/duels.mjs";
-import { fitCode, ROOM_ID, sequelOf } from "@/lib/rooms.mjs";
+import { againOf } from "@/lib/again";
+import { upsets } from "@/lib/data";
+import { ASK, whoOf } from "@/lib/family.mjs";
+import { ROOM_ID } from "@/lib/rooms.mjs";
 import { rooms, type Room } from "@/lib/rooms-db";
 
 export const dynamic = "force-dynamic";
@@ -19,17 +19,12 @@ export default async function AgainPage({ params }: Props) {
   const { id } = await params;
   if (id === "example") {
     const u = upsets.find((x) => x.situation.key === WRIST)!;
-    return <AgainView id={null} who="m" keys={[WRIST]} product={u.winner.name} said={ASK.vacuum.says[WRIST]} first={null} />;
+    return <AgainView id={null} who="m" keys={[WRIST]} product={u.winner.name} thing={u.group.name} said={ASK.vacuum.says[WRIST]} first={null} />;
   }
   let room: Room | null = null;
   let broken = !rooms;
   if (rooms && ROOM_ID.test(id)) try { room = await rooms.get(id); } catch { broken = true; }
-  const group = room && findGroup(room.grp);
-  const sequel = room && sequelOf(room);
-  const code = room && group && fitCode(room.code, group.situations.length);
-  if (!room || !group || !sequel) return <article className="ask-page"><h1>{broken ? "지금은 열 수 없어요" : "없거나 오래된 링크예요"}</h1><p className="ask-hint">{broken ? "잠시 뒤 다시 열어 주세요." : "자녀분께 다시 보내 달라고 해 주세요."}</p></article>;
-  const says = ASK[group.slug as keyof typeof ASK].says as Record<string, string>;
-  const keys = code ? saidOf(group.situations, code, says) : [];
-  const said = keys.map((k: string) => says[k]).join(", ");
-  return <AgainView id={id} who={whoOf(room.who) as keyof typeof WHO} keys={keys} product={findProduct(group, sequel.product)?.name ?? `새 ${group.name}`} said={said} first={sequel.after} />;
+  const again = room && await againOf(id, room);
+  if (!again) return <article className="ask-page"><h1>{broken ? "지금은 열 수 없어요" : "없거나 오래된 링크예요"}</h1><p className="ask-hint">{broken ? "잠시 뒤 다시 열어 주세요." : "자녀분께 다시 보내 달라고 해 주세요."}</p></article>;
+  return <AgainView {...again} />;
 }

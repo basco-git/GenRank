@@ -1,5 +1,5 @@
 import { DEAL_ID } from "@/lib/deal.mjs";
-import { deals } from "@/lib/rooms-db";
+import { deals, rooms } from "@/lib/rooms-db";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ id: string }> };
@@ -26,9 +26,11 @@ export async function POST(req: Request, { params }: Props) {
   if (!DEAL_ID.test(id)) return reply({ reason: "not-found" }, 404);
   const body = await req.json().catch(() => null);
   const key = keyOf(req);
-  if (!body || typeof body !== "object" || (body.do === "vote" && !key)) return reply({ reason: "bad-request" }, 400);
+  if (!body || typeof body !== "object" || ((body.do === "vote" || body.do === "join") && !key)) return reply({ reason: "bad-request" }, 400);
   try {
-    const { deal, reason } = await deals.act(id, body, key);
+    const { deal, reason, sync } = await deals.act(id, body, key);
+    // 날을 잡거나 부모님이 제품을 바꾸시면 방의 제2화 날짜와 제품도 함께 바꾼다.
+    if (deal && sync && rooms && body.do !== "join" && body.do !== "vote" && body.do !== "offer") await rooms.buy(sync.room, sync.product, sync.trip?.at, sync.trip?.ask);
     return deal ? reply({ deal }) : reply({ reason }, STATUS[reason!] ?? 409);
   } catch (e) {
     console.error("가족 결정:", (e as Error).message);

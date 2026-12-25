@@ -3,7 +3,7 @@ import { saidOf } from "@/lib/duels.mjs";
 import { ASK, MAX_SAYS } from "@/lib/family.mjs";
 import { duelScore } from "@/lib/score.mjs";
 import { fitCode, ROOM_ID } from "@/lib/rooms.mjs";
-import { duels } from "@/lib/rooms-db";
+import { duels, rooms } from "@/lib/rooms-db";
 
 const reply = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -28,4 +28,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     console.error("대결 저장소:", (e as Error).message);
     return reply({ reason: "failed" }, 503);
   }
+}
+
+// 맞혀 본 형제에게 가족 결정 화면이 열렸는지 알려 준다.
+export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const duel = duels && ROOM_ID.test(id) ? await duels.get(id).catch(() => null) : null;
+  return reply({ deal: duel && rooms ? ((await rooms.get(duel.room).catch(() => null))?.deal ?? null) : null });
 }

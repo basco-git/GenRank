@@ -5,7 +5,7 @@ import type { WHO } from "@/lib/family.mjs";
 // 이 브라우저의 열쇠. 제안한 사람과 동의한 자리를 알아보는 데만 쓰는 아무 뜻 없는 값이다.
 const KEY = "only-first:key";
 export const LIST = "only-first:deals";
-const MAX = 5;
+const MAX = 10;
 let memory: string | null = null;
 export function myKey(): string {
   try { memory = localStorage.getItem(KEY) || memory; } catch { /* 저장이 막히면 이번 방문 동안만 쓴다 */ }

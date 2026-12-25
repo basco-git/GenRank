@@ -34,10 +34,10 @@ export function GuessBox({ id, who, slug, name, says }: { id: string; who: keyof
   );
 }
 
-export function GuessResult({ id, name, said, says, children }: { id: string; name: string; said: string[]; says: Record<string, string>; children?: React.ReactNode }) {
+export function GuessResult({ id, name, said, says }: { id: string; name: string; said: string[]; says: Record<string, string> }) {
   const [guess, setGuess] = useState<string[]>([]);
   useEffect(() => setGuess(guessOf(id)), [id]);
-  if (!guess.length) return <section className="guess-result">{children}</section>;
+  if (!guess.length) return null;
   const { hits, missed } = guessScore(guess, said);
   const list = (keys: string[]) => keys.map((k) => `“${says[k]}”`).join(", ");
   return (
@@ -48,7 +48,6 @@ export function GuessResult({ id, name, said, says, children }: { id: string; na
         <dt>내가 찍은 말</dt><dd>{list(guess)}</dd>
         {missed.length > 0 && <><dt>몰랐던 {name} 마음</dt><dd><b>{list(missed)}</b></dd></>}
       </dl>
-      {children}
     </section>
   );
 }

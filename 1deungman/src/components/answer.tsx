@@ -13,7 +13,7 @@ import { PickButton } from "./pick-button";
 import { Stage } from "./stage";
 import { StoreFinder } from "./store-finder";
 
-export function Answer({ group: stored, code, who, room }: { group: Group; code: string; who: keyof typeof WHO; room?: string }) {
+export function Answer({ group: stored, code, who, room, liked, planned = false }: { group: Group; code: string; who: keyof typeof WHO; room?: string; liked?: string | null; planned?: boolean }) {
   const live = useLiveGroup(stored);
   const { group } = live;
   const [notice, setNotice] = useState("");
@@ -54,10 +54,12 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
         )}
         {!counted && <p>{same ? `이번엔 AI 1등이 ${name}한테도 1등이에요.` : favRank ? <>AI 종합 1등 {favorite.name}, 이 얘기에서는 {favRank}등이에요.</> : <>AI 종합 1등 {favorite.name}, 이 얘기에서는 최근 4주 동안 한 번도 안 나왔어요.</>}</p>}
         <h2><small>{name} 1등</small> {best.name}</h2>
+        {liked && <p className="liked" role="status">{liked === best.id ? `${name}께서 “좋다, 이걸로” 하셨어요.` : <>{name}께서는 <b>{of(liked)?.name ?? "다른 제품"}</b>을 보고 “좋다, 이걸로” 하셨어요.</>}</p>}
         {also.map(({ s, by }) => <p key={s.key} className="split">“{says[s.key]}”도 챙겼어요. AI에게 <a href={genrankQuestion(by.key)} target="_blank" rel="noreferrer">“{by.question}”</a>라고 값까지 함께 물었어요.</p>)}
         {missed.map((s) => { const alt = of(rerank(group.products, { [s.key]: 1 })[0].id); return <p key={s.key} className="split">“{says[s.key] || s.label}”로 물은 답에는 이 제품 이름이 없었어요. 안 맞는다는 뜻은 아니니 사기 전에 확인해 보세요. {name}께 이 말이 더 중요하면 <a href={shoppingUrl(alt.name)} target="_blank" rel="noreferrer">{alt.name}</a>도 같이 보세요.</p>; })}
         <p className={`from ${live.status}`}>{live.status === "live" ? "GenRank API에서 받은 순위" : "저장해 둔 GenRank 순위"} · AI 답변 {answers}개 기준</p>
       </div>
+      <div className="next-step"><DecideButton room={room} slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} planned={planned} /><p>형제에게도 보내 같이 갈지 묻고, 비용도 나눌 수 있어요.</p></div>
 
       <section>
         <h2>AI가 이걸 고른 이유</h2>
@@ -85,7 +87,6 @@ export function Answer({ group: stored, code, who, room }: { group: Group; code:
       </section>
 
       <div className="actions">
-        <DecideButton room={room} slug={slug} who={who} code={code} ids={ranked.slice(0, 3).map((r) => r.id)} fallback={ask} />
         <PickButton g={group.slug} id={best.id} w={code} rank={1} week={live.week} name={best.name} />
         <Link href={`/ask/${slug}?who=${who}${room ? `&r=${room}` : ""}&call=1`}>다시 고르기</Link>
       </div>

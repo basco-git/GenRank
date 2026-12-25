@@ -68,9 +68,41 @@ test("동시에 눌러도 둘 다 남는다", async () => {
   await Promise.all([0, 1, 2].map((seat) => deals.act(id, { do: "vote", v: 1, seat, ok: true }, newId())));
   assert.equal(allAgreed((await deals.get(id)).offer), true);
 });
-test("30일이 지나면 두 주소 모두 읽히지 않는다", async () => {
+test("마지막으로 바뀐 날부터 180일이 지나면 두 주소 모두 읽히지 않는다", async () => {
   const { id, pid } = await start();
-  await db.query("update family_deals set created_at = now() - interval '31 days' where id = $1", [id]);
+  await db.query("update family_deals set created_at = now() - interval '181 days', used_at = null where id = $1", [id]);
   assert.deepEqual([await deals.get(id), await deals.get(pid)], [null, null]);
   assert.equal((await deals.act(pid, { say: "yes", pick: 0 }, null)).reason, "not-found");
+});
+const DAY = 86_400_000, day = (n) => new Date(Date.now() + n * DAY).toISOString();
+const trip = (o = {}) => ({ do: "trip", at: day(2), ask: day(16), how: "store", ...o });
+test("사러 갈 날은 만든 사람만 잡고, 지난 날이나 살 날보다 앞선 여쭤볼 날은 거른다", async () => {
+  const { id, pid } = await start();
+  assert.equal((await deals.act(id, trip(), newId())).reason, "not-owner");
+  for (const o of [{ at: day(-2) }, { at: day(100) }, { at: "내일" }, { ask: day(1) }, { ask: null }, { how: "<b>" }]) assert.equal((await deals.act(id, trip(o), owner)).reason, "bad-request");
+  assert.equal((await deals.act(id, trip(), owner)).deal.trip.v, 1);
+  assert.equal("trip" in (await deals.get(pid)), false);
+});
+test("같이 간다는 답은 한 사람이 하나씩이고, 날이 바뀌면 다시 받고, 여쭤볼 날만 바꾸면 남는다", async () => {
+  const { id } = await start(), sister = newId(), t = trip();
+  await deals.act(id, t, owner);
+  await deals.act(id, { do: "join", v: 1, ok: false }, sister);
+  const got = (await deals.act(id, { do: "join", v: 1, ok: true }, sister)).deal.trip;
+  assert.deepEqual([got.yes, got.no, got.mine], [1, 0, true]);
+  assert.equal(JSON.stringify(await deals.get(id, owner)).includes(sister), false);
+  assert.equal((await deals.act(id, { ...t, ask: day(20) }, owner)).deal.trip.yes, 1);
+  assert.equal((await deals.act(id, { ...t, at: day(3) }, owner)).deal.trip.yes, 0);
+  assert.equal((await deals.act(id, { do: "join", v: 1, ok: true }, sister)).reason, "changed");
+});
+test("방에서 열면 부모님이 고르신 제품으로 시작하고, 말을 다시 고르셔도 같은 링크와 날이 남는다", async () => {
+  const input = { grp: "vacuum", who: "m", code: "2000000", items, key: owner, room: newId(), liked: "나" };
+  const id = await deals.create(input), first = await deals.get(id, owner);
+  assert.deepEqual([first.pick, first.parent], [1, "yes"]);
+  assert.equal(JSON.stringify(await deals.get(id, newId())).includes(input.room), false);
+  assert.equal((await deals.act(id, trip(), owner)).sync.product, "나");
+  const { sync } = await deals.renew(id, { ...input, code: "0200000", items: [items[2], items[0]], liked: null });
+  const next = await deals.get(id, owner);
+  assert.deepEqual([sync.product, next.items[0].id, next.parent, next.trip.v], ["다", "다", null, 1]);
+  await deals.renew(id, { ...input, code: "0200000", key: sync.room });
+  assert.equal((await deals.get(id, sync.room)).owner, true);
 });

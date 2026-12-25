@@ -1,10 +1,13 @@
 # 1등만 추천하는 더러운 세상
 
 엄마는 괜찮다고 합니다. 그 말에 자막을 달아, 엄마 속말에 맞는 가전을 찾아 주는 웹 앱입니다.
-부모님이 "청소기 하나 사 줘"라고 전화하신 직후, 대신 골라 드려야 하는 자녀가 엽니다.
-배포 주소: https://1deungman.vercel.app
 
-GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API 데이터에서 계산합니다. (출처: GenRank.com)
+![휴대폰 화면 네 장: 자막을 켠 첫 화면, 엄마가 속말을 고르는 화면, 자막이 도착한 화면, 자녀가 보는 결과](docs/screens.png)
+
+- **누가 언제:** 부모님이 "청소기 하나 사 줘"라고 전화하신 직후, 대신 골라 드려야 하는 자녀가 엽니다.
+- **써 보기:** https://1deungman.vercel.app (로그인 없음. 첫 화면의 "엄마 자막 켜기"를 누르면 바로 됩니다)
+- **시연 영상:** https://www.youtube.com/watch?v=PRnDnotljB4
+- GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API 데이터에서 계산합니다. (출처: GenRank.com)
 
 ## 알게 된 것
 
@@ -13,39 +16,43 @@ GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API
 부모님 가전 8종의 속말 35개 중 **28개에서 AI 종합 1등이 바뀌었고,** **20개에서는 AI 답변에 종합 1등 이름이 한 번도 나오지 않았습니다.** "부모님 쓰시기 좋은 효도폰 추천해 줘"에 AI가 한 답 26개에서 종합 1등 갤럭시 S26 울트라는 0번, 갤럭시 A37은 11번 나왔습니다. (측정 주 2026-12-20)
 예를 들어 "드립 커피머신 괜찮은 거 추천해 줘"의 1등은 커피머신 종합 22등 제품입니다.
 
-## 쓰는 방법
+## 무엇을 어디서 보나
 
-첫 화면에서 "엄마 자막 켜기"를 누르면 "괜찮다~ 아무거나 사." 아래에 "(손목이 아파)"가 뜨고, AI 종합 1등이 넘어지고 그 말에 맞는 제품이 나옵니다. 위에서 아빠 편(휴대폰)과 두 분이 함께 나오는 부모님 편(TV)으로 바꿀 수 있습니다. 인물과 대사는 예시이고, 제품과 횟수는 GenRank 데이터입니다.
+| 볼 것 | 화면 | 코드 |
+|---|---|---|
+| 겉말에 자막을 켜면 1등이 바뀜 | [첫 화면](https://1deungman.vercel.app/) | [`subtitle-scene.tsx`](src/components/subtitle-scene.tsx) |
+| AI가 되물은 것을 9주치 세기 | [첫 화면 아래](https://1deungman.vercel.app/) | [`asks.mjs`](src/lib/asks.mjs), [`count-asks.mjs`](scripts/count-asks.mjs) |
+| 고른 말에 따라 달라지는 추천 | [부모님 화면](https://1deungman.vercel.app/ask/vacuum?who=m) | [`engine.mjs`](src/lib/engine.mjs) |
+| 결과에서 가격, 매장, 결제 전 확인 | [결과 예시](https://1deungman.vercel.app/answer/vacuum?who=m&w=0200000) | [`answer.tsx`](src/components/answer.tsx) |
+| 2주 뒤 다시 열 때 | [제2화 예시](https://1deungman.vercel.app/again/example) | [`sequel.mjs`](src/lib/sequel.mjs) |
+| 느리거나 비었거나 실패했을 때 | [늦음](https://1deungman.vercel.app/vacuum?demo=slow), [빈 결과](https://1deungman.vercel.app/vacuum?demo=empty), [한도](https://1deungman.vercel.app/vacuum?demo=limited), [실패](https://1deungman.vercel.app/vacuum?demo=failed) | [`live-group.tsx`](src/components/live-group.tsx) |
+| GenRank API를 부르고 하루 저장, 새 주에 갱신 | [응답 보기](https://1deungman.vercel.app/api/genrank/vacuum) | [`genrank.mjs`](src/lib/genrank.mjs) |
 
-1. 자녀가 누구께 어떤 가전을 드릴지 고르고 링크를 보냅니다. 통화 중이면 들으면서 대신 누릅니다(`/ask/{제품군}`).
-   기다리는 동안 자녀는 "나는 엄마를 얼마나 알까?"에서 엄마가 고를 말을 찍어 봅니다. 찍은 말은 자녀의 브라우저에만 남고, 형제 대결을 열 때 맞힌 개수를 세는 데만 씁니다.
-2. 부모님은 큰 글씨 화면에서 "손목이 아파", "비싼 건 싫어" 같은 말을 세 개까지 누르고 "이 자막 보내기"를 한 번 누릅니다. 누를 때마다 "괜찮다~" 옆에 노란 자막이 달립니다. 그러면 맞는 제품과, 고른 말마다 AI가 한 말이 바로 나옵니다.
-3. 자녀가 열어 둔 화면(`/room/{번호}`)에 "자막이 도착했어요"가 저절로 뜹니다. "엄마 자막 켜기"를 누르면 맨 위에 "2개 중 1개 맞혔어요"와 몰랐던 엄마 마음이 나옵니다. 자녀는 그 말에 맞는 제품 하나와 AI가 말한 이유, 가격 비교 링크, 엄마 동네나 내 주변의 매장(카카오 로컬 API), 결제 전 확인할 것을 받습니다(`/answer/{제품군}`).
-4. "같이 정하기"를 누르면 가족 결정 화면(`/deal/{번호}`)이 열립니다. 부모님은 따로 받은 링크(`/see/{번호}`)에서 "좋다, 이걸로"나 "다른 거 볼래"를 누르고, 다른 거를 누르면 다음 후보가 바로 나옵니다.
-5. 자녀가 실제 파는 값과 구매처를 적고 반반이나 원하는 비율로 나누면, 형제자매가 각자 자기 몫에 동의합니다. 값, 비율, 제품이 바뀌면 앞서 받은 동의는 지워집니다.
-   부모님 답과 모두의 동의가 모이면 엔딩 크레딧이 올라갑니다. "출연 LG전자 코드제로 A5, 자막 엄마께서 직접, 제작 투자 첫째 50%, 둘째 50%"처럼 나오고 값은 적지 않습니다.
-6. **제2화.** 자녀가 결과를 보는 자리에서 살 날(오늘, 이번 토요일, 다음 주쯤)만 고르면 그 2주 뒤가 잡힙니다. 구글 캘린더나 아이폰 캘린더에 바로 담고, 그날 일정에 화면 링크가 들어 있어 사고 나서 다시 찾아올 필요가 없습니다. 그날 부모님께 "써 보니까 어떠세요?"(`/again/{번호}`)를 보내면 "이제 진짜 괜찮다"나 "아직 그래"를 한 번 누르시고, 자녀 화면 맨 위에 제2화 자막이 도착합니다. 저장하지 않는 예시는 `/again/example`에서 볼 수 있습니다.
-7. **스틸컷.** 자막이 박힌 그림 한 장을 형제나 친구에게 보냅니다. 처음에는 "자식은 하나도 몰랐다" 같은 해설만 들어가고, 부모님이 고르신 말은 직접 켜야 들어갑니다. 그림은 브라우저 안에서만 그립니다.
-8. **형제 대결.** "너는 엄마를 얼마나 알아?"(`/vs/{번호}`)를 형제에게 보냅니다. 받은 사람은 엄마 속말을 먼저 찍어 보고 점수를 견줍니다. 고르신 말은 찍기 전에는 화면에도 응답에도 보내지 않습니다. 이름은 받지 않고 점수만 남깁니다(`src/lib/duels.mjs`).
-   점수는 맞힌 말 ÷ (부모님이 고르신 말 + 헛짚은 말) × 100입니다. 고르신 말이 2개일 때 2개만 찍어 다 맞히면 100점, 5개를 찍어 2개 맞히면 40점이라 많이 찍는다고 유리하지 않습니다(`src/lib/score.mjs`, 화면에서는 3개까지만 찍습니다). 이긴 사람은 "엄마는 내가 더 잘 알아요~" 자랑 카드를 부모님께 보냅니다. 카드에는 점수만 있고 고르신 말은 없습니다.
-9. **부모님이 잇기.** 부모님은 다 누르신 뒤 "아빠 것도 물어봐 줘"를 자녀에게 보내거나 친구에게 알려 줄 수 있습니다.
-10. **속말 수첩.** 고르신 말을 자녀의 브라우저에 적어 두고, 다음 가전을 고를 때 다시 보여 줍니다. 새 측정 주에 그 말의 1등이 바뀌면 첫 화면 맨 위에 "엄마 청소기 1등이 바뀌었어요"가 뜹니다.
-11. 찜해 두고 다음 주 순위와 비교할 수도 있습니다.
+## 쓰는 방법: 부모님 링크 하나, 형제 링크 하나
 
-부모님이 문장으로 적으면 낱말 규칙으로 맞는 말을 골라 줍니다(`src/lib/hear.mjs`). 이 처리는 브라우저 안에서만 하고 문장을 보내거나 저장하지 않으며, 못 알아들으면 모른다고 말합니다.
-부모님이 누르는 말은 모두 GenRank의 상황 질문 하나와 이어집니다(`src/lib/family.mjs`). 답은 자녀 화면에 띄우려고 고른 번호만 Neon Postgres에 30일 동안 맡아 두고(살 날을 잡으면 그날부터 30일), 이름이나 연락처는 받지 않습니다(`src/lib/rooms.mjs`). `DATABASE_URL`이 없으면 링크로 답을 주고받습니다.
-가족 결정도 30일 동안만 볼 수 있고, 이름 대신 첫째, 둘째 같은 자리로 구분합니다. 누가 동의했는지는 브라우저가 만든 임의의 값으로만 알아봅니다. 부모님 화면과 그 응답에는 값과 분담을 보내지 않습니다. 약속을 적어 두는 기능이며 돈을 보내거나 받지 않습니다(`src/lib/deal.mjs`).
-내 것을 고를 때는 `/vacuum`처럼 제품군 주소에서 조건을 직접 고릅니다.
+1. **자녀**가 누구께 어떤 가전을 드릴지 고르고 링크를 한 번 보냅니다.
+2. **부모님**은 큰 글씨 화면에서 "손목이 아파" 같은 말을 누르고, 같은 화면에서 나온 제품에 "좋다, 이걸로"를 누릅니다.
+3. 자녀 화면에 자막이 도착합니다. 켜면 엄마 속말, 맞는 제품, AI가 실제로 한 말, 가격 비교 링크와 가까운 매장이 나옵니다.
+4. "사러 갈 날 잡기"에서 날짜를 누르면 끝입니다. **형제**에게 보내면 "같이 갈게요"를 눌러 자기 캘린더에 담고, 비용도 한 번 눌러 동의합니다.
+5. 2주 뒤 저녁이 "써 보니까 어떠세요?" 여쭤볼 날로 저절로 잡힙니다. 부모님이 처음 받은 링크가 소감을 누르는 화면으로 바뀌고, 새 가전 사진을 찍어 친구에게 자랑할 수도 있습니다.
+
+링크는 나갔다 와도 처음으로 돌아가지 않습니다. 단계마다 하는 일은 [`docs/flow.md`](docs/flow.md)에 자세히 적었습니다.
+
+## 다시 여는 때
+
+- **사러 가기 전날과 그날:** 캘린더 알림에 화면 링크가 함께 뜹니다.
+- **산 뒤 2주:** "구매하셨나요? 엄마께 여쭤보기" 알림이 뜨고, 부모님 소감이 자녀 화면에 "제2화 자막"으로 도착합니다.
+- **다음 가전을 고를 때:** 속말 수첩에 지난번 고르신 말이 남아 있습니다.
+- **새 측정 주:** 고르신 말의 1등이 바뀌면 첫 화면 맨 위에 뜹니다.
+- **형제 대결:** "너는 엄마를 얼마나 알아?"를 보내면 형제의 점수가 자녀 화면에 도착합니다.
 
 ## 화면을 이렇게 만든 이유
 
-![휴대폰 화면 네 장: 자막을 켠 첫 화면, 엄마가 속말을 고르는 화면, 자막이 도착한 화면, 자녀가 보는 결과](docs/screens.png)
-
-![이어지는 화면 네 장: 엔딩 크레딧, 제2화를 기다리는 자녀 화면, 부모님의 제2화 화면, 스틸컷](docs/screens-2.png)
+![이어지는 화면 네 장: 엄마가 같은 화면에서 제품을 고름, 자녀가 사러 갈 날을 잡음, 형제가 같이 간다고 누름, 부모님의 제2화](docs/screens-2.png)
 
 ![나중에 더한 화면 네 장: 아빠 편, 부모님 편, 형제 대결 문제, 대결 결과](docs/screens-3.png)
 
-첫 줄은 왼쪽부터 자막을 켠 첫 화면, 엄마가 속말을 고르는 화면, 자녀에게 자막이 도착한 화면, 자녀가 보는 결과입니다. (휴대폰 폭 390px, 로컬 실행 화면)
+(휴대폰 폭 390px, 로컬 실행 화면)
 
 - **주말 가족드라마의 틀을 빌렸습니다.** 부모는 괜찮다고 하고 자식은 뒤늦게 압니다. 겉말은 흰 자막, 속말은 노란 자막입니다. 부모님께서 직접 고르신 말만 자막으로 달고, 앱이 속마음을 짐작하지 않습니다.
 - **세 편의 박자가 같습니다.** 속말은 글자 수와 상관없이 0.8초 안에 다 쓰고, 인물 그림은 webp로 바꿔 두어 당길 때 다시 그리지 않습니다(`scripts/scene-webp.mjs`).
@@ -56,21 +63,36 @@ GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API
 - **부모님께 값을 보여 드리지 않습니다.** 결과에는 제품 이름, 고르신 말마다 AI가 한 말, AI 답변 몇 개에 나왔는지만 나옵니다.
 - **색은 노랑, 검정, 빨강 셋이 중심입니다.** 검은 화면의 노랑은 속말 자막과 자막 켜기에, 밝은 화면의 노랑은 캐릭터가 서는 무대에 씁니다. 빨강은 아픔, 가장 중요한 버튼, 밀려난 1등에 씁니다. 그라데이션, 유리 효과, 이모지 아이콘은 쓰지 않았습니다.
 - **제목은 굵은 Black Han Sans, 본문은 기기의 한글 글꼴**입니다. 가전 캐릭터 10종은 직접 그린 SVG이고 제품군마다 몸통이, 처지마다 표정이 다릅니다.
-- **꾸밈 규칙은 `src/app/globals.css` 한 곳에 있고, 첫 HTML에 함께 들어갑니다.** 스타일 파일을 기다리지 않습니다.
 - 움직임 줄이기 설정을 켠 기기에서는 애니메이션을 끕니다.
 
-휴대폰 폭별 실측(크롬 휴대폰 크기 흉내, 2026-12-25. `/`, `/ask`, `/answer`, `/vacuum`, `/again/example`):
+휴대폰 폭별 실측(크롬 휴대폰 크기 흉내, 2026-12-25. `/`, `/ask`, `/answer`, `/vacuum`, `/again/example`의 다섯 쪽):
 
 | 화면 | 가로 넘침 | 첫 화면 "자막 켜기" 단추의 아래 끝 |
 |---|---|---|
-| 320×568 | 0px | 631px. 조금 내려야 다 보임 |
-| 360×640 | 0px | 636px. 내리지 않고 누름 |
-| 375×667 | 0px | 630px |
-| 390×844 | 0px | 739px |
-| 412×915 | 0px | 763px |
-| 430×932 | 0px | 781px |
+| 320×568 | 0px | 652px. 조금 내려야 다 보임 |
+| 360×640 | 0px | 637px. 내리지 않고 누름 |
+| 375×667 | 0px | 631px |
+| 390×844 | 0px | 740px |
+| 412×915 | 0px | 764px |
+| 430×932 | 0px | 782px |
 
-단추는 모두 높이 44px 이상이고, 부모님이 누르는 답 단추는 72px 이상입니다.
+단추와 메뉴는 높이 44px 이상이고, 부모님이 누르는 답 단추는 72px 이상입니다.
+
+## 꾸밈 규칙
+
+규칙은 [`src/app/globals.css`](src/app/globals.css) 한 곳에 있고 `next.config.ts`의 `inlineCss`로 첫 HTML에 함께 들어갑니다.
+
+```css
+:root{--ink:#111;--tape:#ffd81f;--wall:#e9eaec;--card:#fff;--dim:#5b5f66;--line:#c9ccd1;--red:#c81e1e;--green:#0b6b3a;--body:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--red);color:#fff;border:0;border-radius:4px;font:400 26px/1.2 var(--display),var(--body);text-decoration:none;text-align:center}
+.ask-says button{background:var(--card);border:3px solid var(--ink);border-radius:8px;min-height:72px;padding:12px 18px;font-size:25px;font-weight:700;line-height:1.3;text-align:left}
+.textlink{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:8px 14px;min-height:46px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+```
+
+- **정보 순서:** 한 화면에 가장 큰 단추(빨강 또는 노랑)는 지금 할 일 하나입니다. 다시 고르기, 바꾸기는 작은 테두리 단추입니다.
+- **누르는 곳은 모두 테두리나 바탕이 있는 단추**이고, 밑줄은 출처로 가는 링크에만 씁니다.
+- **글꼴:** 제목은 Black Han Sans, 본문은 기기의 한글 글꼴. 부모님 화면 본문은 19px 이상, 답 단추는 25px입니다.
+- **글자 대비(WCAG 계산식):** 본문 회색 글씨 5.3:1, 빨강 단추 5.7:1, 노랑 단추 13.6:1, 검은 화면의 노란 자막 14.2:1. 모두 4.5:1 이상입니다.
 
 ## 느리거나, 비었거나, 실패했을 때
 
@@ -78,12 +100,12 @@ GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API
 
 | 상황 | 화면 안내 | 바로 보기 |
 |---|---|---|
-| 응답이 4초 넘게 걸림 | GenRank 응답이 늦어지고 있어요. 저장해 둔 순위로 먼저 보여 드려요. | `/vacuum?demo=slow` |
-| 빈 결과 | GenRank가 빈 결과를 보내서 저장해 둔 순위를 보여 드려요. | `/vacuum?demo=empty` |
-| 호출 한도 초과 | GenRank 호출 한도에 걸려 저장해 둔 순위를 보여 드려요. | `/vacuum?demo=limited` |
-| 연결 실패, 시간 초과 | GenRank에 연결하지 못해 저장해 둔 순위를 보여 드려요. | `/vacuum?demo=failed` |
+| 응답이 4초 넘게 걸림 | GenRank 응답이 늦어지고 있어요. 저장해 둔 순위로 먼저 보여 드려요. | [`/vacuum?demo=slow`](https://1deungman.vercel.app/vacuum?demo=slow) |
+| 빈 결과 | GenRank가 빈 결과를 보내서 저장해 둔 순위를 보여 드려요. | [`/vacuum?demo=empty`](https://1deungman.vercel.app/vacuum?demo=empty) |
+| 호출 한도 초과 | GenRank 호출 한도에 걸려 저장해 둔 순위를 보여 드려요. | [`/vacuum?demo=limited`](https://1deungman.vercel.app/vacuum?demo=limited) |
+| 연결 실패, 시간 초과 | GenRank에 연결하지 못해 저장해 둔 순위를 보여 드려요. | [`/vacuum?demo=failed`](https://1deungman.vercel.app/vacuum?demo=failed) |
 
-코드는 `1deungman/src/components/live-group.tsx`와 `1deungman/src/lib/genrank.mjs`에 있습니다.
+코드는 `src/components/live-group.tsx`와 `src/lib/genrank.mjs`에 있습니다.
 
 ## 주소마다 다른 제목과 공유 그림
 
@@ -97,9 +119,14 @@ GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API
 | `/answer/{제품군}` | 엄마 1등 제품 이름 | 고른 말의 1등 | `src/app/answer/[group]/page.tsx` |
 | `/vs/{번호}` | 너는 엄마를 얼마나 알아? | 여쭤본 분의 그림 | `src/app/vs/[id]/page.tsx` |
 | `/again/{번호}` | 써 보니까 어떠세요? | 여쭤본 분의 그림 | `src/app/again/[id]/page.tsx` |
+| `/show/{번호}` | 우리 집 새 가전 | 올리신 사진 | `src/app/show/[id]/page.tsx` |
 | `/how` | 계산 방법 | 세는 방법 한 줄 | `src/app/how/page.tsx` |
 
 그림은 `src/app/og/route.tsx`가 주소마다 그립니다. 첫 화면 그림만 `scripts/share-card.html`을 찍은 `public/scene/share.png`입니다.
+
+## 맡아 두는 것
+
+고른 말의 번호, 제품, 날짜, 소감, 점수, 비용 약속, 부모님이 올린 사진만 마지막으로 쓴 날부터 180일 동안 맡아 둡니다. 이름, 연락처, 계좌는 받지 않고, 부모님 화면에는 값과 비용 분담을 보내지 않습니다. 부모님이 누르는 말은 모두 GenRank의 상황 질문 하나와 이어집니다([`family.mjs`](src/lib/family.mjs)).
 
 ## 계산식
 
@@ -127,8 +154,11 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 | `scripts/build-products.mjs` | 화면용 `src/data/products.json` 만들기 |
 | `src/components/subtitle-scene.tsx` | 첫 화면의 엄마 자막 장면 |
 | `src/components/arrival.tsx` | 자막이 도착한 화면 |
-| `src/lib/sequel.mjs`, `src/components/sequel.tsx` | 제2화: 2주 뒤 날짜, 달력, 소감 |
+| `src/lib/sequel.mjs`, `src/components/sequel.tsx` | 사러 가는 날, 2주 뒤 여쭤볼 날, 캘린더 |
 | `src/lib/duels.mjs`, `src/components/duel-view.tsx` | 형제 대결 |
+| `src/components/trip-box.tsx` | 사러 갈 날 잡기, 형제의 "같이 갈게요" |
+| `src/lib/shows.mjs`, `src/components/show-photo.tsx` | 새 가전 사진 자랑 |
+| `src/lib/share.ts` | 휴대폰 공유 창, 카카오톡, 링크 복사 순서로 보내기 |
 | `src/components/notebook.tsx` | 속말 수첩 |
 | `src/lib/score.mjs`, `src/components/boast.tsx` | 맞히기 점수, 자랑 카드 |
 | `src/lib/faces.ts` | 인물과 표정 고르기 |
@@ -147,7 +177,7 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 cd 1deungman
 npm install
 npm run dev     # http://localhost:3000
-npm test
+npm test        # 시험 150개
 ```
 
 GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받은 키`를 넣습니다. 키가 없으면 저장된 데이터로 동작합니다. 키는 서버에서만 쓰며 저장소와 브라우저에 나가지 않습니다.
@@ -160,11 +190,11 @@ GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받
 
 | 경로 | 쓰는 곳 | 코드 |
 |---|---|---|
-| `GET /categories/{key}/rankings?language=ko&limit=100` | 제품군 종합 순위 | `1deungman/src/lib/genrank.mjs`, `1deungman/scripts/fetch-situations.mjs` |
+| `GET /categories/{key}/rankings?language=ko&limit=100` | 제품군 종합 순위 | `src/lib/genrank.mjs`, `scripts/fetch-situations.mjs` |
 | `GET /questions/results?language=ko&slugs=...` | 상황 질문별 AI 답변과 4주 집계 | 위와 같음 |
-| `GET /categories/{key}/questions?language=ko` | 제품군의 질문 목록 | `1deungman/scripts/fetch-situations.mjs` |
-| `GET /runs?language=ko&weeks=4` | 새 측정 주 확인 | `1deungman/scripts/check-new-week.mjs` |
-| `GET /questions/{slug}/results?language=ko&week=...` | 지난 주 답변(되묻기를 9주로 셈) | `1deungman/scripts/fetch-history.mjs` |
+| `GET /categories/{key}/questions?language=ko` | 제품군의 질문 목록 | `scripts/fetch-situations.mjs` |
+| `GET /runs?language=ko&weeks=4` | 새 측정 주 확인 | `scripts/check-new-week.mjs` |
+| `GET /questions/{slug}/results?language=ko&week=...` | 지난 주 답변(되묻기를 9주로 셈) | `scripts/fetch-history.mjs` |
 
 앱 서버의 `/api/genrank/{제품군}`이 GenRank API를 부르고, 계산한 결과를 하루 동안 저장해 씁니다. 화면은 저장된 순위로 먼저 뜨고, 응답이 오면 그 순위로 바뀝니다. 응답이 늦거나, 비었거나, 실패하면 화면에 알리고 저장된 순위를 보여 줍니다. 새 측정 주가 나오면 GitHub Actions가 저장된 데이터도 갱신합니다.
 

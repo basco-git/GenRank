@@ -25,7 +25,7 @@ export default async function VsPage({ params }: Props) {
   const duel = await load(id);
   const group = duel && findGroup(duel.grp);
   const code = duel && group && fitCode(duel.code, group.situations.length);
-  if (!duel || !group || !code) return <article className="product"><h1>{duels ? "없거나 오래된 대결이에요" : "지금은 열 수 없어요"}</h1><p className="lead">{duels ? "30일이 지나면 사라져요. 다시 보내 달라고 해 주세요." : "잠시 뒤 다시 열어 주세요."}</p><div className="actions"><Link className="go" href="/">처음으로</Link></div></article>;
+  if (!duel || !group || !code) return <article className="product"><h1>{duels ? "없거나 오래된 대결이에요" : "지금은 열 수 없어요"}</h1><p className="lead">{duels ? "180일이 지나면 사라져요. 다시 보내 달라고 해 주세요." : "잠시 뒤 다시 열어 주세요."}</p><div className="actions"><Link className="go" href="/">처음으로</Link></div></article>;
   const says = ASK[group.slug as keyof typeof ASK].says as Record<string, string>;
   return <DuelView id={id} who={whoOf(duel.who) as Who} thing={josa(group.name, "을", "를").slice(0, -1)} says={says} total={saidOf(group.situations, code, says).length} first={duel.first !== null} />;
 }

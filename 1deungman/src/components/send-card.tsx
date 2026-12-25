@@ -54,7 +54,7 @@ export function SendCard({ items }: { items: { slug: string; name: string }[] })
         <Portrait who={who} />
         <button type="button" className="big" onClick={send} disabled={busy}>{busy ? "링크 만드는 중…" : `${WHO[who]}께 자막 받기`}</button>
         {fallback && <p className="notice" role="status">지금은 답을 자동으로 받을 수 없어요. <button type="button" className="textlink" onClick={sendPlain}>링크만 보내기</button>를 누르면 {WHO[who]}께서 답을 다시 보내 주셔야 해요.</p>}
-        <Link href={`${path}&call=1`}>지금 통화 중이면, 들으면서 내가 누르기</Link>
+        <Link className="textlink" href={`${path}&call=1`}>통화 중이면 내가 대신 누르기</Link>
         {notice && <p className="notice" role="status">{notice}</p>}
       </div>
     </section>
