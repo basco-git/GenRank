@@ -10,6 +10,7 @@
     "build-data": "node scripts/build-products.mjs && node scripts/count-asks.mjs",
     "check-new-week": "node scripts/check-new-week.mjs",
     "beat": "node scripts/beat.mjs",
+    "flow": "node scripts/flow.mjs",
     "submit-check": "node scripts/submit-check.mjs",
     "test": "node --test scripts/*.test.mjs"
   },

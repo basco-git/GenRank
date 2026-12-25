@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { judge, measure } from "./beat.mjs";
+import { flow } from "./flow.mjs";
 
 const SITE = "https://1deungman.vercel.app";
 const REPO = "https://github.com/basco-git/GenRank/commit/";
@@ -26,6 +27,11 @@ say(Boolean(api?.ok), "사이트에서 GenRank API 응답을 받음", "Vercel의
 // 세 편의 박자. 크롬으로 직접 재므로 30초쯤 걸린다.
 const beat = await measure(SITE).catch((e) => e);
 say(!(beat instanceof Error) && judge(beat).ok, `첫 화면 세 편의 길이가 비슷함 (${beat instanceof Error ? beat.message : Object.entries(beat).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}초`).join(", ")})`, "npm run beat 로 다시 재고, 그래도 같으면 src/lib/drama.ts의 박자를 보세요.");
+
+// 세 휴대폰 흐름과 버튼 여백. 이 PC의 임시 저장소로만 돌아 공개 사이트에는 답이 남지 않는다. 박자 재기와 겹치지 않게 뒤에 돌린다.
+const steps = await flow().catch((e) => e), broke = steps instanceof Error;
+say(!broke, "자녀, 엄마, 동생 휴대폰으로 처음부터 결정까지 이어짐", broke ? steps.message.slice(0, 400) : "");
+if (!broke) say(!steps.narrow.length, "버튼 글씨가 꽉 차거나 화면이 옆으로 넘치는 곳 없음", steps.narrow.join("\n        "));
 
 if (!existsSync(NOTE)) say(false, "제출문 찾기", `파일이 없습니다: ${NOTE}`);
 else {

@@ -147,6 +147,7 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 | `scripts/fetch-situations.mjs` | 순위와 질문별 AI 답변 수집 |
 | `scripts/fetch-history.mjs`, `scripts/count-asks.mjs` | 지난 주 답변 수집, 되물은 것을 주마다 세어 `src/data/asks.json`에 적기(원문은 싣지 않음) |
 | `scripts/beat.mjs` | 첫 화면 세 편의 길이가 같은지 느린 휴대폰 조건에서 재기(`npm run beat`) |
+| `scripts/flow.mjs` | 자녀, 엄마, 동생 휴대폰 세 대를 흉내 내 처음부터 결정까지 눌러 보고, 버튼 여백과 가로 넘침 재기(`npm run flow`) |
 | `scripts/product-rules.mjs` | 제품군, 상황, 같은 제품 묶기, 제외 규칙 |
 | `scripts/evidence.mjs` | 답변 원문에서 그 제품만 말한 문장 고르기 |
 | `src/lib/genrank.mjs` | 앱 서버에서 GenRank API 호출 |
