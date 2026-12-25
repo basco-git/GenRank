@@ -3,10 +3,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { WHO } from "@/lib/family.mjs";
 import { AFTER } from "@/lib/sequel.mjs";
-import { Character } from "./character";
+import { moodOf } from "@/lib/faces";
+import { PassOn } from "./pass-on";
+import { Portrait } from "./portrait";
 
 // 부모님이 보는 제2화. 누를 것은 두 개뿐이다. id가 없으면 저장하지 않는 예시 화면이다.
-export function AgainView({ id, who, kind, product, said, first }: { id: string | null; who: keyof typeof WHO; kind: string; product: string; said: string; first: keyof typeof AFTER | null }) {
+export function AgainView({ id, who, keys, product, said, first }: { id: string | null; who: keyof typeof WHO; keys: string[]; product: string; said: string; first: keyof typeof AFTER | null }) {
   const [after, setAfter] = useState(first);
   const [busy, setBusy] = useState(false);
   const [bad, setBad] = useState(false);
@@ -25,7 +27,7 @@ export function AgainView({ id, who, kind, product, said, first }: { id: string 
       <p className="ask-to">{WHO[who]}, 제2화예요.{!id && " (예시 화면이라 저장하지 않아요)"}</p>
       <h1>써 보니까 어떠세요?</h1>
       <div className="again-sub" role="status">
-        <Character kind={kind} mood={after === "still" ? "shy" : "joy"} color="#8fdca6" />
+        <Portrait who={who} mood={after === "still" ? "true" : after === "ok" ? "calm" : moodOf(keys)} />
         <p>{product}</p>
         {said && <p className={after ? "was" : ""}><small>제1화</small> 괜찮다~ <b>({said})</b></p>}
         <p><small>제2화</small> 괜찮다~ <b>({after ? AFTER[after] : "골라 주세요"})</b></p>
@@ -34,6 +36,7 @@ export function AgainView({ id, who, kind, product, said, first }: { id: string 
         <p className="ask-thanks">{id ? "잘 전해졌어요!" : "이렇게 전해져요!"}</p>
         <p className="ask-hint">{id ? "이제 이 화면은 닫으셔도 돼요." : "자녀 화면에 제2화 자막이 도착해요."}</p>
         <button type="button" className="textlink" onClick={() => setAfter(null)}>다시 고를래</button>
+        {id && <PassOn who={who} />}
         {!id && <p className="ask-hint"><Link href="/">처음으로</Link></p>}
       </> : <div className="see-go">
         <button type="button" className="big" disabled={busy} onClick={() => say("ok")}>{AFTER.ok}</button>

@@ -154,12 +154,14 @@ def dadfront():
     o=P('M262 372Q252 262 318 232 420 204 494 246 526 276 518 372L500 336Q488 312 452 306 372 318 318 296 292 312 282 338z','#2f2a2a')
     o+=P('M316 262Q390 232 470 262M330 284Q400 262 484 292','none','#5b5252',5)
     return o+P('M264 366L276 344 278 416 266 420zM516 366L504 344 502 416 514 420z','#9a948e',K,5)
+def dadglasses():
+    return P('M284 414h78q8 0 8 10v30q0 22-24 22h-46q-24 0-24-22v-30q0-10 8-10zM418 414h78q8 0 8 10v30q0 22-24 22h-46q-24 0-24-22v-30q0-10 8-10z','#ffffff',K,6,'fill-opacity=".16"')+P('M370 430q20-10 40 0M276 430l-14-4M504 430l12-4','none',K,6)
 def dadfeatures(t):
     o=features(t).replace('#8d2327','#7c2024')
     # 눈썹은 굵게, 안경은 콧등에 걸치고 다리는 귀로 간다
     brow='M292 396Q322 374 352 392M428 392Q458 374 488 396' if t=='calm' else 'M294 396Q326 384 352 366M428 366Q454 384 486 396'
     o+=P(brow,'none','#2f2a2a',15)
-    return o+P('M284 414h78q8 0 8 10v30q0 22-24 22h-46q-24 0-24-22v-30q0-10 8-10zM418 414h78q8 0 8 10v30q0 22-24 22h-46q-24 0-24-22v-30q0-10 8-10z','#ffffff',K,6,'fill-opacity=".16"')+P('M370 430q20-10 40 0M276 430l-14-4M504 430l12-4','none',K,6)
+    return o+dadglasses()
 def dadarm():
     a=phonearm().replace('#7a3c8f',SHIRT).replace('#3d1a4c','#2c4a60').replace('#92509f','#7ba3c2')
     import re
@@ -167,6 +169,32 @@ def dadarm():
 def dadscene():
     face=facebase().replace(C(246,500,9,'#fffdf4',K,4),'').replace('id="face"','').replace('id="fc"','id="dfc"').replace('#fc)','#dfc)')
     return f'{wall()}<g transform="translate(22 28) scale(.94)">{photo(0,0)}</g>{clock(700,104)}{sofa()}<g {AT}>{dadhair()}{dadbody()}{face}{dadfront()}{dadarm()}</g>'
+
+# ---------- 바람을 말할 때의 표정: 눈을 살짝 옆으로 피하며 입을 다물고 웃는다. 땀과 찡그림은 없다 ----------
+def wish(dad=False):
+    L=lambda d,w=7,c=K:P(d,'none',c,w)
+    o=L('M388 440Q376 484 380 492 392 502 406 492',6,'#a8653f')
+    if dad:o+=P('M290 384Q322 362 354 380M426 380Q458 362 490 384','none','#2f2a2a',15)
+    else:o+=L('M294 382Q322 360 352 376',9,'#3a2620')+L('M428 376Q458 360 486 382',9,'#3a2620')
+    for x in(324,456):
+        o+=f'<path d="M{x-30} 442Q{x} 406 {x+30} 442 {x} 466 {x-30} 442z" fill="#fff"/><circle cx="{x+10}" cy="438" r="15" fill="{K}"/><circle cx="{x+15}" cy="431" r="5" fill="#fff"/><circle cx="{x+5}" cy="443" r="2.5" fill="#fff"/>'+L(f'M{x-32} 444Q{x} 404 {x+32} 444',8)+L(f'M{x-20} 466q20 6 40 0',4,'#a8653f')
+    o+='<ellipse cx="318" cy="502" rx="38" ry="22" fill="#ee7f6b" opacity=".55"/><ellipse cx="462" cy="502" rx="38" ry="22" fill="#ee7f6b" opacity=".55"/>'
+    for x in(302,316,330,448,462,476):o+=L(f'M{x+5} 494l-9 16',4,'#c9604d')
+    o+=L('M346 548Q390 588 434 542',8)+L('M338 540q2 10 12 12M426 548q10-2 14-12',6)+L('M374 592q16 6 32 0',4,'#a8653f')
+    if dad:o+=dadglasses()
+    return o
+# ---------- 두 분이 함께: 같은 소파에 나란히. 아빠는 왼쪽, 전화는 엄마가 받고 아빠는 귀를 기울인다 ----------
+ATD='transform="translate(-34 177) scale(.74)"'
+ATM='transform="translate(231 177) scale(.74)"'
+def swap(s,name): # 한 그림에 두 사람을 넣으므로 자르기 틀 이름이 겹치지 않게 한다
+    for k in('fc','bd','db'):s=s.replace(f'id="{k}"',f'id="{name}{k}"').replace(f'#{k})',f'#{name}{k})')
+    return s.replace('id="face"','')
+def couple():
+    dface=facebase().replace(C(246,500,9,'#fffdf4',K,4),'')
+    dad=swap(dadhair()+dadbody()+dface+dadfront(),'d')
+    mom=swap(hairback()+body()+facebase()+bangs()+phonearm(),'m')
+    return f'{wall()}<g transform="translate(22 28) scale(.94)">{photo(0,0)}</g>{clock(700,104)}{sofa()}<g {ATD}>{dad}</g><g {ATM}>{mom}</g>'
+def both(d,m):return f'<g {ATD}>{d}</g><g {ATM}>{m}</g>'
 
 if __name__=='__main__':
     out=Path(__file__).resolve().parent.parent/'public'/'scene';out.mkdir(parents=True,exist_ok=True)
@@ -178,3 +206,9 @@ if __name__=='__main__':
     save('dad',808,dadscene())
     save('dad-calm',808,f'<g {AT}>{dadfeatures("calm")}</g>')
     save('dad-true',808,f'<g {AT}>{dadfeatures("true")}</g>')
+    save('wish',808,f'<g {AT}>{wish()}</g>')
+    save('dad-wish',808,f'<g {AT}>{wish(True)}</g>')
+    save('both',808,couple())
+    save('both-calm',808,both(dadfeatures('calm'),features('calm')))
+    save('both-true',808,both(dadfeatures('true'),features('true')))
+    save('both-wish',808,both(wish(True),wish()))

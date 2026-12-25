@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { WHO } from "@/lib/family.mjs";
 import { shareLink } from "@/lib/share";
-import { Character } from "./character";
+import { Notebook } from "./notebook";
+import { Portrait } from "./portrait";
 import { readMine } from "./my-rooms";
 
 type Who = keyof typeof WHO;
@@ -16,6 +17,14 @@ export function SendCard({ items }: { items: { slug: string; name: string }[] })
   const [busy, setBusy] = useState(false);
   const [fallback, setFallback] = useState(false);
   const router = useRouter();
+  // "아빠 것도 물어봐 줘" 링크(?who=f)와 첫 화면에서 고른 편을 따른다.
+  useEffect(() => {
+    const pick = (v: unknown) => { if (typeof v === "string" && Object.hasOwn(WHO, v)) setWho(v as Who); };
+    pick(new URLSearchParams(window.location.search).get("who"));
+    const on = (e: Event) => pick((e as CustomEvent).detail);
+    window.addEventListener("only-first:who", on);
+    return () => window.removeEventListener("only-first:who", on);
+  }, []);
   const name = items.find((i) => i.slug === slug)!.name;
   const path = `/ask/${slug}?who=${who}`;
   const send = async () => {
@@ -39,9 +48,10 @@ export function SendCard({ items }: { items: { slug: string; name: string }[] })
         <div className="pills">{(Object.keys(WHO) as Who[]).map((k) => <button key={k} type="button" aria-pressed={who === k} onClick={() => { setWho(k); setNotice(""); }}>{WHO[k]}</button>)}</div>
         <h2>뭐가 필요하대요?</h2>
         <div className="pills">{items.map((i) => <button key={i.slug} type="button" aria-pressed={slug === i.slug} onClick={() => { setSlug(i.slug); setNotice(""); }}>{i.name}</button>)}</div>
+        <Notebook key={who} who={who} except={slug} erase />
       </div>
       <div className="send-go">
-        <Character kind={slug} mood="joy" color="#8fdca6" />
+        <Portrait who={who} />
         <button type="button" className="big" onClick={send} disabled={busy}>{busy ? "링크 만드는 중…" : `${WHO[who]}께 자막 받기`}</button>
         {fallback && <p className="notice" role="status">지금은 답을 자동으로 받을 수 없어요. <button type="button" className="textlink" onClick={sendPlain}>링크만 보내기</button>를 누르면 {WHO[who]}께서 답을 다시 보내 주셔야 해요.</p>}
         <Link href={`${path}&call=1`}>지금 통화 중이면, 들으면서 내가 누르기</Link>

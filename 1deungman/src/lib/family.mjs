@@ -96,6 +96,8 @@ export const ASK = {
   },
 };
 export const MAX_SAYS = 3;
+// 아프거나 불편하다는 말이 아니라 바람을 말한 것. 그림의 표정이 달라진다.
+export const WISH = ["home-water-purifiers-best-general-2", "electronics-tvs-best-general-2", "tvs-picture-quality-ko", "electronics-tvs-best-general-4", "home-coffee-machines-best-drip-filter", "home-coffee-machines-best-semi-automatic", "electronics-phones-best-general-3", "electronics-phones-best-general-5", "health-massage-transactional-massage-chair"];
 
 // 고른 말 → 다음 상태. "그냥 다 귀찮아"는 혼자만 남고, 셋을 넘으면 그대로 둔다.
 export function toggleSay(ask, chosen, key) {

@@ -11,10 +11,14 @@ import { genrankQuestion } from "@/lib/site";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const items = Object.keys(ASK).map((slug) => ({ slug, name: findGroup(slug)!.name }));
-const WRIST = "home-vacuums-best-cordless-stick-2";
-const example = upsets.find((u) => u.situation.key === WRIST)!;
-const quote = example.winner.why[WRIST]?.at(-1);
-const exampleCode = example.group.situations.map((s) => (s.key === WRIST ? 2 : 0)).join("");
+// 첫 화면의 세 편. 대사는 예시이고 제품, 횟수, 인용문은 데이터에서 읽는다.
+const EPISODES = [
+  { who: "m", key: "home-vacuums-best-cordless-stick-2", say: "괜찮다~ 아무거나 사." },
+  { who: "f", key: "electronics-phones-best-general-4", say: "괜찮다~ 쓰던 거 쓰면 된다." },
+  { who: "p", key: "electronics-tvs-best-general-4", say: "괜찮다~ 보던 거 보면 된다." },
+] as const;
+// 새 측정 주에 1등이 그대로인 상황이 되면 그 편은 쉰다. 넘어질 1등이 없기 때문이다.
+const fell = (key: string) => key === EPISODES[0].key || upsets.some((u) => u.situation.key === key && u.winner.id !== u.favorite.id);
 const asked = upsets.filter((u) => Object.hasOwn(ASK, u.group.slug) && Object.hasOwn(ASK[u.group.slug as keyof typeof ASK].says, u.situation.key));
 const fallen = asked.filter((u) => u.winner.id !== u.favorite.id).length;
 const silent = asked.filter((u) => !u.favorite.seen[u.situation.key]?.mentions).length;
@@ -23,20 +27,20 @@ export default function Home() {
   return (
     <>
       <MyRooms />
-      <SubtitleScene
-        kind={example.group.slug} inner={ASK.vacuum.says[WRIST]} answers={example.situation.answers} source={genrankQuestion(WRIST)}
-        favorite={{ name: example.favorite.name, mentions: example.favorite.seen[WRIST]?.mentions ?? 0 }}
-        winner={{ name: example.winner.name, mentions: example.winner.seen[WRIST]?.mentions ?? 0 }}
-        more={<>
-          {quote && <blockquote>{quote.text}<cite>{quote.ai}, <a href={genrankQuestion(WRIST)} target="_blank" rel="noreferrer">“{example.situation.question}”</a>에 한 답. 측정 주 {weekStart}</cite></blockquote>}
-          <Link href={`/answer/vacuum?who=m&w=${exampleCode}`}>가격과 가까운 매장까지 보기</Link>
-          <p className="fine">엄마와 대사는 예시예요. 실제로는 엄마가 직접 고르신 말만 자막으로 달아요.</p>
-        </>}
-      >
-        <p>주말 가족드라마 제1화 {example.group.name} 편</p>
-        <h1>엄마는 괜찮다고 했다</h1>
-        <p className="what">링크로 부모님 속말을 듣고, 맞는 가전을 찾아요.</p>
-      </SubtitleScene>
+      <SubtitleScene episodes={EPISODES.filter(({ key }) => fell(key)).map(({ who, key, say }) => {
+        const u = upsets.find((x) => x.situation.key === key)!;
+        const quote = u.winner.why[key]?.at(-1);
+        const code = u.group.situations.map((s) => (s.key === key ? 2 : 0)).join("");
+        const pick = (p: typeof u.winner) => ({ name: p.name, mentions: p.seen[key]?.mentions ?? 0 });
+        return {
+          who, say, thing: `${u.group.name} 편`, kind: u.group.slug, innerKey: key, inner: (ASK[u.group.slug as keyof typeof ASK].says as Record<string, string>)[key], answers: u.situation.answers, source: genrankQuestion(key), favorite: pick(u.favorite), winner: pick(u.winner),
+          more: <>
+            {quote && <blockquote>{quote.text}<cite>{quote.ai}, <a href={genrankQuestion(key)} target="_blank" rel="noreferrer">“{u.situation.question}”</a>에 한 답. 측정 주 {weekStart}</cite></blockquote>}
+            <Link href={`/answer/${u.group.slug}?who=${who}&w=${code}`}>가격과 가까운 매장까지 보기</Link>
+            <p className="fine">인물과 대사는 예시예요. 실제로는 직접 고르신 말만 자막으로 달아요.</p>
+          </>,
+        };
+      })} />
       <SendCard items={items} />
       <section className="teaser">
         <h2>제2화는 2주 뒤에<br />“써 보니까 어떠세요?”</h2>

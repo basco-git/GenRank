@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { BEATS, calmPlease, drumFor, type Beat } from "@/lib/drama";
+import { base, face, moodOf, type Who } from "@/lib/faces";
+import { WHO } from "@/lib/family.mjs";
 import { Character } from "./character";
 
 // 첫 화면: 엄마의 겉말에 자막을 켜면 속말이 보이고 1등이 바뀐다. 박자는 lib/drama.ts
@@ -10,9 +12,12 @@ export const Sfx = () => <><span className="sfx s1" aria-hidden="true">두</span
 
 interface Pick { name: string; mentions: number }
 
-export function SubtitleScene({ kind, inner, favorite, winner, answers, source, more, children }: {
-  kind: string; inner: string; favorite: Pick; winner: Pick; answers: number; source: string; more: React.ReactNode; children: React.ReactNode;
-}) {
+export interface Episode { who: Who; thing: string; kind: string; say: string; inner: string; innerKey: string; favorite: Pick; winner: Pick; answers: number; source: string; more: React.ReactNode }
+
+export function SubtitleScene({ episodes }: { episodes: Episode[] }) {
+  const [at, setAt] = useState(0);
+  const { who, thing, kind, say, inner, innerKey, favorite, winner, answers, source, more } = episodes[at];
+  const wrist = who === "m"; // 손목 그림은 엄마 편에만 있다
   const [step, setStep] = useState<"off" | Beat | "cut" | "fall" | "on">("off");
   const [typed, setTyped] = useState(0);
   const [loud, setLoud] = useState(true);
@@ -43,31 +48,36 @@ export function SubtitleScene({ kind, inner, favorite, winner, answers, source, 
     then(finish);
   };
   const reset = () => { clear(); setTyped(0); setStep("off"); };
+  const turnTo = (i: number) => { reset(); setAt(i); window.dispatchEvent(new CustomEvent("only-first:who", { detail: episodes[i].who })); };
   const on = step === "on", off = step === "off";
   const shock = !off && step !== "b1" && step !== "b2";
   const look = step === "fall" || on ? "cut" : step;
 
   return (
     <section className="drama" aria-label="예시 장면">
-      <div className="drama-title">{children}</div>
-      <div className={`scene ${look}${shock ? " shock" : ""}`}>
+      <div className="drama-title">
+        <div className="eps" role="group" aria-label="누구 편을 볼까요">{episodes.map((e, i) => <button key={e.who} type="button" aria-pressed={i === at} onClick={() => turnTo(i)}>{WHO[e.who]} 편</button>)}<span>{thing}</span></div>
+        <h1>{who === "p" ? "두 분은" : `${WHO[who]}는`} 괜찮다고 했다</h1>
+        <p className="what">링크로 부모님 속말을 듣고, 맞는 가전을 찾아요.</p>
+      </div>
+      <div className={`scene ${who}${wrist ? "" : " solo"} ${look}${shock ? " shock" : ""}`}>
         <div className="cam">
-          <img src="/scene/mom.svg" width={780} height={808} alt="가족사진이 걸린 거실에서 전화를 받는 엄마" />
-          <img className="calm" src="/scene/calm.svg" width={780} height={808} alt="" />
-          <img className="true" src="/scene/true.svg" width={780} height={808} alt="" />
+          <img src={base(who)} width={780} height={808} alt={`가족사진이 걸린 거실에서 전화를 받는 ${WHO[who]}`} />
+          <img className="calm" src={face(who, "calm")} width={780} height={808} alt="" />
+          <img className="true" src={face(who, moodOf([innerKey]))} width={780} height={808} alt="" />
         </div>
         <Sfx />
-        <div className="insert"><img src="/scene/wrist.svg" width={780} height={412} alt={shock ? "손목에 파스를 붙이고 청소기를 쥔 엄마의 손" : ""} /><span className="ache" aria-hidden="true">욱신</span></div>
+        {wrist && <div className="insert"><img src="/scene/wrist.svg" width={780} height={412} alt={shock ? "손목에 파스를 붙이고 청소기를 쥔 엄마의 손" : ""} /><span className="ache" aria-hidden="true">욱신</span></div>}
       </div>
-      <div className="subs"><p>괜찮다~ 아무거나 사.</p><p className="inner" aria-hidden={!on}>{words.slice(0, typed)}</p></div>
+      <div className="subs"><p>{say}</p><p className="inner" aria-hidden={!on}>{words.slice(0, typed)}</p></div>
       <div className="drama-go">
-        <button type="button" className={off ? "cc" : "cc quiet"} onClick={off ? play : on ? reset : finish}>{off ? "엄마 자막 켜기" : on ? "자막 끄고 다시 보기" : "건너뛰기"}</button>
+        <button type="button" className={off ? "cc" : "cc quiet"} onClick={off ? play : on ? reset : finish}>{off ? `${WHO[who]} 자막 켜기` : on ? "자막 끄고 다시 보기" : "건너뛰기"}</button>
         <button type="button" className="sound" onClick={() => { loudNow.current = !loud; setLoud(!loud); }}>{loud ? "소리 끄기" : "소리 켜기"}</button>
       </div>
       <div className="cast" role="status">
         <div className={`cast-one${step === "fall" ? " falls" : ""}`} hidden={on}>
           <Character kind={kind} mood={step === "fall" ? "shock" : "smug"} />
-          <div><p>“아무거나”를 믿으면</p><h2>{favorite.name}</h2><p>AI 추천 종합 1등</p></div>
+          <div><p>“괜찮다”를 믿으면</p><h2>{favorite.name}</h2><p>AI 추천 종합 1등</p></div>
         </div>
         <div className="cast-one" hidden={!on}>
           <Character kind={kind} mood="joy" color="#8fdca6" />

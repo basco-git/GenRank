@@ -1,14 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { base, face } from "@/lib/faces";
 import { WHO } from "@/lib/family.mjs";
 
 const W = 1080, SCENE = 960, H = 1350;
-export const ART = { m: "mom", f: "dad", p: null } as const;
-const faces = { m: ["mom", "true"], f: ["dad", "dad-true"], p: [] } as const;
 const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 // 자막이 박힌 그림 한 장. 그림은 이 브라우저에서만 그린다. 부모님이 고르신 말은 켜야만 들어간다.
-export function StillCut({ who, line, real }: { who: keyof typeof WHO; line: string; real: string }) {
+export function StillCut({ who, mood, line, real }: { who: keyof typeof WHO; mood: "true" | "wish"; line: string; real: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [own, setOwn] = useState(false);
   const [notice, setNotice] = useState("");
@@ -16,7 +15,7 @@ export function StillCut({ who, line, real }: { who: keyof typeof WHO; line: str
   useEffect(() => {
     let gone = false;
     (async () => {
-      const art = await Promise.all(faces[who].map((n) => load(`/scene/${n}.svg`))).catch(() => []);
+      const art = await Promise.all([base(who), face(who, mood)].map(load)).catch(() => []);
       const g = canvas.current?.getContext("2d");
       if (gone || !g) return;
       const font = getComputedStyle(document.body).fontFamily;
@@ -39,7 +38,7 @@ export function StillCut({ who, line, real }: { who: keyof typeof WHO; line: str
       g.fillStyle = "#cfc8c0"; g.font = `600 32px ${font}`; g.fillText("1등만 추천하는 더러운 세상 · 1deungman.vercel.app", W / 2, H - 46);
     })();
     return () => { gone = true; };
-  }, [who, words]);
+  }, [who, mood, words]);
 
   const send = async () => {
     const blob = await new Promise<Blob | null>((r) => canvas.current!.toBlob(r, "image/png"));
@@ -57,7 +56,7 @@ export function StillCut({ who, line, real }: { who: keyof typeof WHO; line: str
   return (
     <section className="still">
       <h2>스틸컷 보내기</h2>
-      <p>형제나 친구도 {WHO[who]} 속말을 아는지 물어보세요.</p>
+      <p>자막이 박힌 그림 한 장을 친구에게 보내요.</p>
       <canvas ref={canvas} width={W} height={H} role="img" aria-label={`괜찮다~ ${words}라고 자막이 달린 그림`} />
       <label className="still-own"><input type="checkbox" checked={own} onChange={(e) => setOwn(e.target.checked)} /> {WHO[who]}께서 고르신 말 넣기 <small>먼저 괜찮으신지 여쭤보세요.</small></label>
       <div className="actions"><button type="button" className="go" onClick={send}>스틸컷 보내기</button></div>

@@ -37,7 +37,7 @@ export function Sequel({ id, who, group, best, sequel, onChange }: { id: string;
   const left = daysLeft(sequel.at);
   const here = () => `${window.location.origin}/room/${id}`;
   const keep = async () => setNotice(await shareLink(sequelTitle(name), `${dueText(sequel.at)}에 열 링크: ${sequelTitle(name)}`, here()));
-  const send = async () => setNotice(await shareLink(`${name}, 써 보니까 어떠세요?`, `${name}, 새 ${group.name} 써 보니까 어떠세요? 한 번만 눌러 주세요!`, `${window.location.origin}/again/${id}`));
+  const send = async () => setNotice(await shareLink(`${name}, 써 보니까 어떠세요?`, `${name}, 새 ${group.name} 써 보니까 어떠세요? 한 번만 눌러 주세요!`, `${window.location.origin}/again/${id}?who=${who}`));
   return (
     <section className="sequel" id="sequel">
       <h2>{sequel.after ? `${name} 제2화 자막이 도착했어요` : left ? `제2화까지 ${left}일` : "오늘은 제2화 하는 날"}</h2>

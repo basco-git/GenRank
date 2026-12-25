@@ -9,6 +9,7 @@ import { shareLink } from "@/lib/share";
 import { Listener } from "./listener";
 import { useLiveGroup } from "./live-group";
 import { ParentResult } from "./parent-result";
+import { PassOn } from "./pass-on";
 
 export function AskForm({ slug, group: stored, name, keys, who, call, room }: { slug: keyof typeof ASK; group: Group; name: string; keys: string[]; who: keyof typeof WHO; call: boolean; room: string | null }) {
   const ask = ASK[slug] as { question: string; example: string; only?: string; says: Record<string, string> };
@@ -48,6 +49,7 @@ export function AskForm({ slug, group: stored, name, keys, who, call, room }: { 
       <p className="ask-thanks">잘 전해졌어요!</p>
       <ParentResult group={group} who={who} chosen={chosen} says={ask.says} />
       <p className="ask-hint">이제 이 화면은 닫으셔도 돼요.</p>
+      <PassOn who={who} />
       <button type="button" className="textlink" onClick={() => setState("idle")}>다시 고를래</button>
     </section>
   );

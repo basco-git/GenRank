@@ -8,11 +8,15 @@ import { daysLeft } from "@/lib/sequel.mjs";
 import { shareLink } from "@/lib/share";
 import { Answer } from "./answer";
 import { Arrival } from "./arrival";
-import { Character } from "./character";
 import { GuessBox, guessOf, GuessResult } from "./guess";
 import { remember } from "./my-rooms";
 import { Sequel, type SequelState } from "./sequel";
 import { StillCut } from "./still-cut";
+import { Duel } from "./duel";
+import { writeNote } from "./notebook";
+import { Portrait } from "./portrait";
+import { moodOf } from "@/lib/faces";
+import { weekStart } from "@/lib/week";
 
 const EVERY_MS = 4000;
 // 한 번 켠 자막은 다시 와도 켜져 있다. 이 브라우저에만 적어 둔다.
@@ -69,11 +73,14 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
   const says = ASK[group.slug as keyof typeof ASK].says as Record<string, string>;
   const ask = `/ask/${group.slug}?who=${who}&r=${id}`;
   const send = async () => setNotice(await shareLink(`${name}, ${group.name} 고르기 전에 하나만요`, `${name}, ${group.name} 알아보고 있어요. “괜찮다” 말고, 맞는 말만 눌러 주세요!`, window.location.origin + ask));
-  if (code && !opened) return <Arrival who={who} name={name} onOpen={open} />;
-  if (code) {
-    const said = group.situations.filter((_, i) => Number(code[i]) > 0 && says[group.situations[i].key]).map((s) => s.key);
+  const said = code ? group.situations.filter((s, i) => Number(code[i]) > 0 && says[s.key]).map((s) => s.key) : [];
+  const best = code ? group.products.find((p) => p.id === rerank(group.products, decodeWeights(group.situations.map((s) => s.key), code))[0].id)! : null;
+  useEffect(() => {
+    if (code && opened && best) writeNote({ room: id, who, g: group.slug as keyof typeof ASK, name: group.name, said, code, best: best.id, bestName: best.name, week: weekStart });
+  }, [id, who, code, opened, group.slug]); // eslint-disable-line react-hooks/exhaustive-deps -- 답이 바뀔 때만 적는다
+  if (code && !opened) return <Arrival who={who} mood={moodOf(said)} name={name} onOpen={open} />;
+  if (code && best) {
     const { hits, missed } = guessScore(guess, said);
-    const best = group.products.find((p) => p.id === rerank(group.products, decodeWeights(group.situations.map((s) => s.key), code))[0].id)!;
     const line = !guess.length ? "자식은 자막 켜고 알았다" : !missed.length ? "자식은 다 알고 있었다" : hits.length ? `자식은 ${said.length}개 중 ${hits.length}개만 알았다` : "자식은 하나도 몰랐다";
     const next = <Sequel id={id} who={who} group={group} best={best} sequel={sequel} onChange={(s) => { turn.current++; setSequel(s); }} />;
     const now = sequel && (sequel.after || !daysLeft(sequel.at)); // 여쭤볼 날이거나 소감이 왔으면 맨 위로 올린다
@@ -81,10 +88,10 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
     <>
       {now && next}
       {changed && <p className="changed" role="status">{name}께서 다시 고르셨어요. 새 답으로 바꿨어요.</p>}
-      <GuessResult id={id} name={name} said={said} says={says} />
+      <GuessResult id={id} name={name} said={said} says={says}><Duel room={id} name={name} guess={guess} total={said.length} /></GuessResult>
       <Answer key={code} group={group} code={code} who={who} room={id} />
       {!now && next}
-      <StillCut who={who} line={line} real={said.map((k) => says[k]).join(", ")} />
+      <StillCut who={who} mood={moodOf(said)} line={line} real={said.map((k) => says[k]).join(", ")} />
       <p className="same-link">{name}께 드린 링크는 그대로 살아 있어요. 다시 고르시면 이 화면도 바뀌어요. <button type="button" className="textlink" onClick={send}>같은 링크 다시 보내기</button></p>
       {notice && <p className="notice" role="status">{notice}</p>}
     </>
@@ -97,8 +104,8 @@ export function RoomView({ id, group, who, first, sequel: firstSequel = null, ou
       {outdated && <p className="notice" role="status">그사이 질문이 바뀌어 전에 받은 답을 쓸 수 없어요. 링크를 다시 보내 한 번 더 여쭤봐 주세요.</p>}
       <button type="button" className="big" onClick={send}>{name}께 링크 보내기</button>
       {notice && <p className="notice" role="status">{notice}</p>}
-      <div className="waiting-sub"><Character kind={group.slug} mood="shy" color="#8fdca6" /><div><p>괜찮다~ 아무거나 사.</p><p className="inner">(자막 기다리는 중…)</p></div></div>
-      <GuessBox id={id} name={name} says={says} />
+      <div className="waiting-sub"><Portrait who={who} /><div><p>괜찮다~ 아무거나 사.</p><p className="inner">(자막 기다리는 중…)</p></div></div>
+      <GuessBox id={id} who={who} slug={group.slug} name={name} says={says} />
       <p className={trouble ? "wait-note bad" : "wait-note"} role="status">{trouble ? "연결이 잠깐 끊겼어요. 계속 다시 확인하고 있어요." : "자막이 오면 저절로 바뀌어요. 닫았다면 첫 화면에서 다시 열 수 있어요."}</p>
       <p><Link href={`${ask}&call=1`}>지금 통화 중이면, 들으면서 내가 누르기</Link></p>
     </article>
