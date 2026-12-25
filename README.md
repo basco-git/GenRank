@@ -36,6 +36,7 @@ GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받
 | `GET /questions/results?language=ko&slugs=...` | 상황 질문별 AI 답변과 4주 집계 | 위와 같음 |
 | `GET /categories/{key}/questions?language=ko` | 제품군의 질문 목록 | `1deungman/scripts/fetch-situations.mjs` |
 | `GET /runs?language=ko&weeks=4` | 새 측정 주 확인 | `1deungman/scripts/check-new-week.mjs` |
+| `GET /questions/{slug}/results?language=ko&week=...` | 지난 주 답변(되묻기를 9주로 셈) | `1deungman/scripts/fetch-history.mjs` |
 
 앱 서버의 `/api/genrank/{제품군}`이 GenRank API를 부르고, 계산한 결과를 하루 동안 저장해 씁니다. 화면은 저장된 순위로 먼저 뜨고, 응답이 오면 그 순위로 바뀝니다. 응답이 늦거나, 비었거나, 실패하면 화면에 알리고 저장된 순위를 보여 줍니다. 새 측정 주가 나오면 GitHub Actions가 저장된 데이터도 갱신합니다.
 

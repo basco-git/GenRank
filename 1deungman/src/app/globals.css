@@ -390,3 +390,10 @@ body:has(.ask-page){background:#fff6c4}
 .pass-on{display:grid;gap:10px;margin-top:22px}
 .boast{margin-top:16px}.boast canvas{display:block;width:min(100%,300px);height:auto}.vs .boast canvas{margin:0 auto}
 .duel .fine,.vs .fine{color:#cfc8c0;font-size:15px;margin-top:10px}.vs dd small,.duel small{font:600 15px/1.4 var(--body);color:#cfc8c0;display:block}
+/* AI가 되묻지 않는 것 */
+.gap{padding:38px 0 34px;max-width:720px;margin-inline:auto}
+.gap h2{font:400 clamp(28px,5vw,44px)/1.2 var(--display),var(--body);letter-spacing:-.02em;text-wrap:balance}.gap h2 em{font-style:normal;color:#c81e1e}
+.gap p{margin-top:10px}.gap dl{margin:20px 0 16px;display:grid;gap:10px}
+.gap dl div{display:grid;grid-template-columns:76px 1fr;align-items:center}.gap dt{font-weight:700}
+.gap dd{margin:0;display:flex;align-items:center;gap:10px}.gap dd i{height:30px;background:#0c0a09;min-width:3px}.gap dd b{font:400 24px/1 var(--display),var(--body);white-space:nowrap}
+.gap .few i{background:#c81e1e}.gap .few b{color:#c81e1e;font-size:40px}

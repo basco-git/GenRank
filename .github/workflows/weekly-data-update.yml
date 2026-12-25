@@ -32,6 +32,10 @@ on:
         description: "raw_only에서 받을 제품군 이름(쉼표로 구분, 비우면 전체)"
         type: string
         default: ""
+      history_key:
+        description: "지난 주 답변을 받을 때 쓰는 일회용 공개키(base64). 적으면 이 키로 잠근 파일만 올리고 끝냄"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -57,8 +61,41 @@ jobs:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
           FIND: ${{ inputs.find }}
 
+  # 되묻기를 셀 때 쓰는 지난 주 답변. 저장소가 공개라 원문을 그대로 올리지 않고 잠가서 올린다.
+  history:
+    if: inputs.history_key != '' && inputs.history_key != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 지난 주 답변 수집
+        working-directory: 1deungman
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: node scripts/fetch-history.mjs
+      - name: 잠그기
+        env:
+          HISTORY_KEY: ${{ inputs.history_key }}
+        run: |
+          echo "$HISTORY_KEY" | base64 -d > pub.pem
+          openssl rand -hex 32 > pass
+          tar -C 1deungman/.raw -czf - history | openssl enc -aes-256-cbc -pbkdf2 -pass file:pass -out history.enc
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in pass -out pass.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-locked
+          path: |
+            history.enc
+            pass.enc
+          retention-days: 1
+
   raw:
-    if: inputs.raw_only == true && !inputs.find
+    if: inputs.raw_only == true && !inputs.find && !inputs.history_key
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -82,7 +119,7 @@ jobs:
           retention-days: 1
 
   update:
-    if: inputs.raw_only != true && !inputs.find
+    if: inputs.raw_only != true && !inputs.find && !inputs.history_key
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:

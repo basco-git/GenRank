@@ -4,6 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { judge, measure } from "./beat.mjs";
 
 const SITE = "https://1deungman.vercel.app";
 const REPO = "https://github.com/basco-git/GenRank/commit/";
@@ -21,6 +22,10 @@ const live = await json("/api/version").catch(() => null);
 say(live?.body.commit === main, "배포된 사이트가 GitHub main과 같음", `배포 중이거나 실패했습니다. 지금 배포된 커밋: ${live?.body.commit ?? "확인 못 함"}`);
 const api = await json("/api/genrank/vacuum").catch(() => null);
 say(Boolean(api?.ok), "사이트에서 GenRank API 응답을 받음", "Vercel의 GENRANK_API_KEY를 확인하세요.");
+
+// 세 편의 박자. 크롬으로 직접 재므로 30초쯤 걸린다.
+const beat = await measure(SITE).catch((e) => e);
+say(!(beat instanceof Error) && judge(beat).ok, `첫 화면 세 편의 길이가 비슷함 (${beat instanceof Error ? beat.message : Object.entries(beat).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}초`).join(", ")})`, "npm run beat 로 다시 재고, 그래도 같으면 src/lib/drama.ts의 박자를 보세요.");
 
 if (!existsSync(NOTE)) say(false, "제출문 찾기", `파일이 없습니다: ${NOTE}`);
 else {

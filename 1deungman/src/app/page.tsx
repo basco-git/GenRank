@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskGap } from "@/components/ask-gap";
 import { MyRooms } from "@/components/my-rooms";
 import { SendCard } from "@/components/send-card";
 import { SubtitleScene } from "@/components/subtitle-scene";
@@ -42,6 +43,7 @@ export default function Home() {
         };
       })} />
       <SendCard items={items} />
+      <AskGap />
       <section className="teaser">
         <h2>제2화는 2주 뒤에<br />“써 보니까 어떠세요?”</h2>
         <p>살 날만 골라 두면 2주 뒤에 여쭤볼 날이 달력에 잡혀요. 이번엔 진짜 괜찮으신지, 부모님은 한 번만 누르시면 돼요.</p>

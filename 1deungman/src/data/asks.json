@@ -1,0 +1,65 @@
+{
+ "2026-10-25": {
+  "answers": 56,
+  "budget": 26,
+  "pet": 15,
+  "wrist": 0,
+  "wristSaid": 21
+ },
+ "2026-11-01": {
+  "answers": 56,
+  "budget": 28,
+  "pet": 18,
+  "wrist": 1,
+  "wristSaid": 21
+ },
+ "2026-11-08": {
+  "answers": 56,
+  "budget": 21,
+  "pet": 16,
+  "wrist": 0,
+  "wristSaid": 22
+ },
+ "2026-11-15": {
+  "answers": 56,
+  "budget": 25,
+  "pet": 11,
+  "wrist": 0,
+  "wristSaid": 22
+ },
+ "2026-11-22": {
+  "answers": 56,
+  "budget": 26,
+  "pet": 15,
+  "wrist": 0,
+  "wristSaid": 25
+ },
+ "2026-11-29": {
+  "answers": 56,
+  "budget": 29,
+  "pet": 16,
+  "wrist": 0,
+  "wristSaid": 20
+ },
+ "2026-12-06": {
+  "answers": 42,
+  "budget": 24,
+  "pet": 12,
+  "wrist": 0,
+  "wristSaid": 11
+ },
+ "2026-12-13": {
+  "answers": 42,
+  "budget": 22,
+  "pet": 9,
+  "wrist": 0,
+  "wristSaid": 12
+ },
+ "2026-12-20": {
+  "answers": 42,
+  "budget": 18,
+  "pet": 10,
+  "wrist": 0,
+  "wristSaid": 12
+ }
+}

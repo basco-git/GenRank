@@ -8,6 +8,8 @@ GenRank.com 개발 트랙 출품작이며 화면의 모든 순위는 GenRank API
 
 ## 알게 된 것
 
+**AI는 손목을 묻지 않습니다.** 9주(2026-10-25~12-20) 동안 청소기를 추천한 AI 답 462개가 "알려 주시면 더 좁혀 드릴게요"라며 되물은 것을 셌습니다. 예산은 219개, 반려동물은 122개, **손목은 1개**가 물었습니다. 손목이라는 말은 166개 답에 나오지만 쓰는 사람의 손목이 어떤지는 거의 묻지 않습니다. 그래서 이 앱은 부모님께 직접 여쭤봅니다. 묻는 문장과 그 아래 목록만 세며(`src/lib/asks.mjs`), 청소기 질문 7개에 한정한 값입니다. 안마기처럼 몸 상태를 묻는 가전도 있습니다.
+
 부모님 가전 8종의 속말 35개 중 **28개에서 AI 종합 1등이 바뀌었고,** **20개에서는 AI 답변에 종합 1등 이름이 한 번도 나오지 않았습니다.** "부모님 쓰시기 좋은 효도폰 추천해 줘"에 AI가 한 답 26개에서 종합 1등 갤럭시 S26 울트라는 0번, 갤럭시 A37은 11번 나왔습니다. (측정 주 2026-12-20)
 예를 들어 "드립 커피머신 괜찮은 거 추천해 줘"의 1등은 커피머신 종합 22등 제품입니다.
 
@@ -114,6 +116,8 @@ AI가 자주 추천했다는 뜻이며 품질이나 판매 순위가 아닙니�
 | 위치 | 하는 일 |
 |---|---|
 | `scripts/fetch-situations.mjs` | 순위와 질문별 AI 답변 수집 |
+| `scripts/fetch-history.mjs`, `scripts/count-asks.mjs` | 지난 주 답변 수집, 되물은 것을 주마다 세어 `src/data/asks.json`에 적기(원문은 싣지 않음) |
+| `scripts/beat.mjs` | 첫 화면 세 편의 길이가 같은지 느린 휴대폰 조건에서 재기(`npm run beat`) |
 | `scripts/product-rules.mjs` | 제품군, 상황, 같은 제품 묶기, 제외 규칙 |
 | `scripts/evidence.mjs` | 답변 원문에서 그 제품만 말한 문장 고르기 |
 | `src/lib/genrank.mjs` | 앱 서버에서 GenRank API 호출 |
@@ -160,6 +164,7 @@ GenRank API를 부르려면 `1deungman/.env.local`에 `GENRANK_API_KEY=발급받
 | `GET /questions/results?language=ko&slugs=...` | 상황 질문별 AI 답변과 4주 집계 | 위와 같음 |
 | `GET /categories/{key}/questions?language=ko` | 제품군의 질문 목록 | `1deungman/scripts/fetch-situations.mjs` |
 | `GET /runs?language=ko&weeks=4` | 새 측정 주 확인 | `1deungman/scripts/check-new-week.mjs` |
+| `GET /questions/{slug}/results?language=ko&week=...` | 지난 주 답변(되묻기를 9주로 셈) | `1deungman/scripts/fetch-history.mjs` |
 
 앱 서버의 `/api/genrank/{제품군}`이 GenRank API를 부르고, 계산한 결과를 하루 동안 저장해 씁니다. 화면은 저장된 순위로 먼저 뜨고, 응답이 오면 그 순위로 바뀝니다. 응답이 늦거나, 비었거나, 실패하면 화면에 알리고 저장된 순위를 보여 줍니다. 새 측정 주가 나오면 GitHub Actions가 저장된 데이터도 갱신합니다.
 

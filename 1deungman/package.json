@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "fetch-data": "node scripts/fetch-situations.mjs",
-    "build-data": "node scripts/build-products.mjs",
+    "build-data": "node scripts/build-products.mjs && node scripts/count-asks.mjs",
     "check-new-week": "node scripts/check-new-week.mjs",
+    "beat": "node scripts/beat.mjs",
     "submit-check": "node scripts/submit-check.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
